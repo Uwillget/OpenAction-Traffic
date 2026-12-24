@@ -12,31 +12,51 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONIOENCODING=utf-8 \
     PIP_NO_CACHE_DIR=1
 
-# Minimal runtime system utilities (bash, procps for process inspection, libgomp1 for SUMO/Eigen, ca-certificates for HTTPS API)
+# Runtime system utilities + FOX 1.6 / X11 / OpenGL shared libraries required by Linux `eclipse-sumo` wheel
 RUN apt-get update && apt-get install -y --no-install-recommends \
         bash \
         ca-certificates \
         curl \
+        libfontconfig1 \
+        libfreetype6 \
+        libgl1 \
+        libglib2.0-0 \
+        libglu1-mesa \
         libgomp1 \
+        libice6 \
+        libsm6 \
+        libx11-6 \
+        libxcursor1 \
+        libxext6 \
+        libxfixes3 \
+        libxft2 \
+        libxi6 \
+        libxinerama1 \
+        libxrandr2 \
+        libxrender1 \
         procps \
         tini \
     && rm -rf /var/lib/apt/lists/*
 
-# Install exact Eclipse SUMO 1.29.0 + traci + sumolib for 100% physics & RNG parity across environments
+# Install exact Eclipse SUMO 1.29.0 + traci + sumolib and register bundled *.libs directories with ldconfig
 RUN pip install --upgrade pip && \
     pip install \
         "eclipse-sumo==${SUMO_VERSION}" \
         "traci==${SUMO_VERSION}" \
         "sumolib==${SUMO_VERSION}" && \
-    python -c "import os, sumo; p = sumo.SUMO_HOME; assert os.path.isdir(p), p; os.symlink(p, '/opt/sumo')"
+    python -c "import os, pathlib, site, sumo; p = pathlib.Path(sumo.SUMO_HOME).resolve(); assert p.is_dir(), p; os.symlink(str(p), '/opt/sumo'); sp = [pathlib.Path(x) for x in site.getsitepackages()]; dirs = sorted({str(d.resolve()) for s in sp for d in list(s.glob('*.libs')) + [f.parent for f in s.rglob('libFOX*.so*')] if d.is_dir()}); pathlib.Path('/etc/ld.so.conf.d/eclipse_sumo.conf').write_text('\n'.join(dirs) + '\n') if dirs else None; print('Registered SUMO shared-lib dirs:', dirs)" && \
+    ldconfig
 
 ENV SUMO_HOME=/opt/sumo \
+    PROJ_LIB=/opt/sumo/data/proj \
+    PROJ_DATA=/opt/sumo/data/proj \
     PATH="/opt/sumo/bin:/usr/local/bin:${PATH}" \
     PYTHONPATH="/app:/opt/sumo/tools"
 
-# Fail-fast build-time check: exact SUMO 1.29.0 binaries + traci import
-RUN sumo --version | head -n 2 && \
-    netconvert --version | head -n 2 && \
+# Fail-fast build-time check (no pipe masking exit codes!): verify raw ELF binaries load all .so dependencies cleanly
+RUN /opt/sumo/bin/sumo --version && \
+    /opt/sumo/bin/netconvert --version && \
+    /opt/sumo/bin/duarouter --version && \
     python -c "import traci, sumolib, sumo; print('SUMO_HOME =', sumo.SUMO_HOME)"
 
 # Non-root user matching host UID/GID so mounted gcp_runs/ is writable and Linux kernel enforces 0400 read-only inputs
@@ -61,5 +81,5 @@ RUN mkdir -p /app/traffic_opt/work/workspace_eval_runs /app/traffic_opt/results 
 
 USER ${RUNNER_UID}:${RUNNER_GID}
 
-ENTRYPOINT ["/usr/bin/tini", "--"]
+ENTRYPOINT ["/usr/bin/tini", "-s", "--"]
 CMD ["python", "traffic_opt/eval_harness/verify_workspace_harness.py"]
