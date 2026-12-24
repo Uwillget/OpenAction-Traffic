@@ -12,11 +12,13 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONIOENCODING=utf-8 \
     PIP_NO_CACHE_DIR=1
 
-# Runtime system utilities + FOX 1.6 / X11 / OpenGL shared libraries required by Linux `eclipse-sumo` wheel
+# Runtime system utilities + C/X11/OpenGL shared libraries required by Linux `eclipse-sumo==1.29.0` wheel
 RUN apt-get update && apt-get install -y --no-install-recommends \
         bash \
         ca-certificates \
         curl \
+        libatomic1 \
+        libexpat1 \
         libfontconfig1 \
         libfreetype6 \
         libgl1 \
@@ -38,18 +40,27 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         tini \
     && rm -rf /var/lib/apt/lists/*
 
-# Install exact Eclipse SUMO 1.29.0 + traci + sumolib and register bundled *.libs directories with ldconfig
+# Install exact Eclipse SUMO 1.29.0 + traci + sumolib, repair auditwheel hash mismatch in sumo_data/.libs, and run ldconfig
 RUN pip install --upgrade pip && \
     pip install \
         "eclipse-sumo==${SUMO_VERSION}" \
         "traci==${SUMO_VERSION}" \
         "sumolib==${SUMO_VERSION}" && \
-    python -c "import os, pathlib, site, sumo; p = pathlib.Path(sumo.SUMO_HOME).resolve(); assert p.is_dir(), p; os.symlink(str(p), '/opt/sumo'); sp = [pathlib.Path(x) for x in site.getsitepackages()]; dirs = sorted({str(d.resolve()) for s in sp for d in list(s.glob('*.libs')) + [f.parent for f in s.rglob('libFOX*.so*')] if d.is_dir()}); pathlib.Path('/etc/ld.so.conf.d/eclipse_sumo.conf').write_text('\n'.join(dirs) + '\n') if dirs else None; print('Registered SUMO shared-lib dirs:', dirs)" && \
+    python -c "import os, pathlib, site, subprocess, sumo; \
+p = pathlib.Path(sumo.SUMO_HOME).resolve(); assert p.is_dir(), p; os.symlink(str(p), '/opt/sumo'); \
+sp = [pathlib.Path(x) for x in site.getsitepackages()]; \
+lib_dirs = sorted({d.resolve() for s in sp for pat in ('*.libs', '*/.libs') for d in s.glob(pat) if d.is_dir()}); \
+strip_h = lambda n: (n.partition('.')[0].rsplit('-', 1)[0] + '.' + n.partition('.')[2]) if ('.' in n and '-' in n.partition('.')[0] and len(n.partition('.')[0].rsplit('-', 1)[1]) == 8 and all(c in '0123456789abcdef' for c in n.partition('.')[0].rsplit('-', 1)[1])) else n; \
+canon = {strip_h(f.name): f for d in lib_dirs for f in d.iterdir() if f.is_file() and '.so' in f.name}; \
+[os.symlink(canon[strip_h(m)].name, canon[strip_h(m)].parent / m) for _ in range(2) for b in sorted((p / 'bin').iterdir()) if b.is_file() for ln in subprocess.run(['ldd', str(b)], capture_output=True, text=True).stdout.splitlines() if 'not found' in ln for m in [ln.strip().split()[0]] if strip_h(m) in canon and not (canon[strip_h(m)].parent / m).exists()]; \
+pathlib.Path('/etc/ld.so.conf.d/eclipse_sumo.conf').write_text(chr(10).join(str(d) for d in lib_dirs) + chr(10)) if lib_dirs else None; \
+print('Registered SUMO shared-lib dirs:', [str(d) for d in lib_dirs])" && \
     ldconfig
 
 ENV SUMO_HOME=/opt/sumo \
     PROJ_LIB=/opt/sumo/data/proj \
     PROJ_DATA=/opt/sumo/data/proj \
+    LD_LIBRARY_PATH="/usr/local/lib/python3.12/site-packages/sumo_data/.libs" \
     PATH="/opt/sumo/bin:/usr/local/bin:${PATH}" \
     PYTHONPATH="/app:/opt/sumo/tools"
 
