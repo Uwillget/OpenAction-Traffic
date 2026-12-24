@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "lust_luxembourg_signal_e90_01__slot3",
+  "case_number": 29,
+  "blinded_case_id": "Case_29",
+  "case_code": "S1",
+  "case_id": "lust_luxembourg_signal_e90_01",
+  "role": "synthesized",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "degradation_type": "S0_param",
+  "degradation_preset": "shift_-20_antiphase",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/lust_luxembourg_signal_e90_01",
+  "starter_file_relative": "traffic_opt/cases/lust_luxembourg_signal_e90_01/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/lust_luxembourg_signal_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "fbe7e2c5901a843653c68dfc2f7e71b0c819a8eab14f4bbb500cc8ef3de49533",
+  "seeds": {
+    "calibration": [
+      50000,
+      50001,
+      50002,
+      50003,
+      50004,
+      50005,
+      50006,
+      50007
+    ],
+    "validation": [
+      50100,
+      50101,
+      50102,
+      50103,
+      50104,
+      50105,
+      50106,
+      50107
+    ],
+    "heldout": [
+      50200,
+      50201,
+      50202,
+      50203,
+      50204,
+      50205,
+      50206,
+      50207
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 92.7,
+    "min_arrival_ratio": 0.957
+  },
+  "s_star_heldout_j_global": 0.9462,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 4.0948,
+  "s0_heldout_score": 0.2311,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.0519,
+  "s0_cal_seeds": [
+    50000,
+    50001
+  ]
+}

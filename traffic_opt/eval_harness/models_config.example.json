@@ -1,0 +1,30 @@
+[
+  {
+    "model": "DeepSeek-V4.1-Flash",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "EVAL_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 16384
+  },
+  {
+    "model": "qwen3.8-flash",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "EVAL_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 16384
+  },
+  {
+    "model": "glm-5.3-flash",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "EVAL_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 16384
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "EVAL_API_KEY",
+    "temperature": 0.2,
+    "max_tokens": 16384
+  }
+]

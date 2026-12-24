@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_varlane_b003__slot3",
+  "case_number": 55,
+  "blinded_case_id": "Case_55",
+  "case_code": "S5",
+  "case_id": "intas_ingolstadt_varlane_b003",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_55",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_25579770_2633530003_2633530004_2633530005' (24 non-internal edges). On NB/SB approaches, lane(s) 31342064#1.83_1, 257907860#1.168_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "31342064#1.83",
+          "num_lanes": 3,
+          "dual_connection_lane": "31342064#1.83_1"
+        },
+        "SB": {
+          "in_edge": "257907860#1.168",
+          "num_lanes": 3,
+          "dual_connection_lane": "257907860#1.168_1"
+        },
+        "EB": {
+          "in_edge": "137463477#0",
+          "num_lanes": 3
+        },
+        "WB": {
+          "in_edge": "25796398#0",
+          "num_lanes": 3
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 54233,
+      "sha256": "5741ba4573d15ae25bcb0d0a7aad3757ebb285a2aafd9e1f8337d245e3291c0d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 836,
+      "sha256": "3283e679347f58c958a49dcfb74ca45a7cc93c7dd1b671cc39f204769a1a494c"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 546747,
+      "sha256": "0ad63706675ab8568a023ae4f68b75e133ecdf803c24d55182ee147dd7de80d5"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    links = ctx.tls_links(\"starting.net.xml\", 'cluster_25579770_2633530003_2633530004_2633530005')\n    n = len(links)\n    ns = set(['257907860#1.168', '31342064#1.83'])\n    vmap = {'31342064#1.83': 1, '257907860#1.168': 1}\n    def build_prog(pid, splits, var_left, var_thru):\n        def st(grp):\n            out = []\n            for lk in links:\n                fe = lk[\"from\"]\n                is_ns = fe in ns\n                d = lk[\"dir\"].lower()\n                fl = lk[\"fromLane\"]\n                if is_ns and fl == vmap.get(fe, -1):\n                    if grp == \"NS_L\" and d == \"l\" and var_left: out.append(\"G\")\n                    elif grp == \"NS_SR\" and d in (\"s\", \"r\") and var_thru: out.append(\"G\")\n                    else: out.append(\"r\")\n                elif grp == \"NS_L\" and is_ns and d == \"l\": out.append(\"G\")\n                elif grp == \"NS_SR\" and is_ns and d in (\"s\", \"r\"): out.append(\"G\")\n                elif grp == \"EW_L\" and (not is_ns) and d == \"l\": out.append(\"G\")\n                elif grp == \"EW_SR\" and (not is_ns) and d in (\"s\", \"r\"): out.append(\"G\")\n                else: out.append(\"r\")\n            return \"\".join(out)\n        ar = \"r\" * n\n        ls = ['<tlLogic id=\"cluster_25579770_2633530003_2633530004_2633530005\" type=\"static\" programID=\"' + pid + '\" offset=\"0\">']\n        for grp, dur in zip((\"NS_L\", \"NS_SR\", \"EW_L\", \"EW_SR\"), splits):\n            g = st(grp)\n            y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n            ls += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n        ls.append(\"</tlLogic>\")\n        return ls\n    lines = [\"<additional>\"]\n    lines += build_prog(\"prog_pm\", (42, 14, 17, 17), False, True)\n    lines += build_prog(\"prog_clear\", (26, 30, 17, 17), True, True)\n    lines += build_prog(\"prog_am\", (30, 26, 17, 17), True, False)\n    lines.append(\"</additional>\")\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.sw_perm = False\n        self.sw_clear = False\n        self.sw_pm = False\n        self.vlanes = ['31342064#1.83_1', '257907860#1.168_1']\n    def step(self, t):\n        t_sw = 2700\n        if t_sw is None:\n            return\n        st = self.env.get_signal_state('cluster_25579770_2633530003_2633530004_2633530005')\n        is_ar = bool(st) and all(c.lower() == \"r\" for c in st)\n        if not self.sw_perm and t >= t_sw:\n            for vl in self.vlanes:\n                self.env.set_lane_permissions(vl, allowed=[\"custom2\"])\n            self.sw_perm = True\n        if self.sw_perm and not self.sw_clear and is_ar:\n            ph = self.env.get_signal_phase('cluster_25579770_2633530003_2633530004_2633530005')\n            self.env.set_signal_program('cluster_25579770_2633530003_2633530004_2633530005', \"prog_clear\", start_phase=(ph + 1) % 12)\n            self.sw_clear = True\n        elif self.sw_perm and not self.sw_pm and is_ar:\n            has_res = any(\"custom1\" in self.env.get_lane_vehicle_classes(vl) for vl in self.vlanes)\n            if not has_res:\n                ph = self.env.get_signal_phase('cluster_25579770_2633530003_2633530004_2633530005')\n                self.env.set_signal_program('cluster_25579770_2633530003_2633530004_2633530005', \"prog_pm\", start_phase=(ph + 1) % 12)\n                self.sw_pm = True",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot3/C11.json",
+      "json_sha256": "7217e3acb3272fcc9d578e82fbbcf8b8ad2d7907e656150d890a4b1a375c4a91",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot3/C11.md",
+      "md_sha256": "4647e603d53fcaa541c4ad9b60d63ddaf8d3adf9ecbc6283c29fada69e501db7"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot3/C10.json",
+      "json_sha256": "d3e2893ab1c003c23b3b831f3621b3bd6044a2ef31efb148ec8da39a66732586",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot3/C10.md",
+      "md_sha256": "49e6085b8b0ca43227a7e61077ed6b44f1a61a60adc2910e2571a1219d2c6567"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot3/C01.json",
+      "json_sha256": "67ed946ea2d9cb1a21fb4b0d7878c80cb32e5331ff313e2b0e5f7db254e9e7e5",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot3/C01.md",
+      "md_sha256": "4187726d389835c6134bbbf8069e16f99d7f1f85000a18396f00c468fa2f903d"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot3/C00.json",
+      "json_sha256": "8d378497ea04a9e1f0ed3b39a95c1abfb89f27f98de230e706fe434ce338aff7",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot3/C00.md",
+      "md_sha256": "26370e60c3097c5ef662ea9feca1ef4b2c82912e7ffd80da3170a58099a007d2"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot3/unmasked.json",
+      "json_sha256": "74b60a353644aa76454153a80c19fecd9c335c76045410c61c8f03ed8102c66d",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot3/unmasked.md",
+      "md_sha256": "3a9da1788078c8790e45743a19023ef49c7d0f70079c235513634113419d3e8e"
+    }
+  }
+}

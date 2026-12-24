@@ -1,0 +1,87 @@
+{
+  "case_code": "S6",
+  "case_id": "seoul_gangnam_gating_e90_01",
+  "case_dir": "traffic_opt/cases/seoul_gangnam_gating_e90_01",
+  "objective_version": "j_global_dimensionless/1.0",
+  "strict_batch": true,
+  "accepted": true,
+  "gates": {
+    "G1_artifacts": {
+      "pass": true,
+      "case_id": "seoul_gangnam_gating_e90_01",
+      "source_network": "traffic_opt/data/networks_pool/seoul_gangnam.net.xml",
+      "objective_version": "j_global_dimensionless/1.0"
+    },
+    "G2_disjoint_seeds": {
+      "pass": true,
+      "errors": []
+    },
+    "G3_s_star_pass_zero_safety": {
+      "pass": true,
+      "summary": {
+        "s_star_cal": {
+          "pass": true,
+          "j_global": 0.8736,
+          "safety_total": 0
+        },
+        "s_star_val": {
+          "pass": true,
+          "j_global": 0.8658,
+          "safety_total": 0
+        },
+        "s_star_heldout": {
+          "pass": true,
+          "j_global": 0.936,
+          "safety_total": 0
+        }
+      },
+      "errors": []
+    },
+    "G4_interior_near_optimal": {
+      "pass": true,
+      "has_diagnostics": true,
+      "errors": []
+    },
+    "G5_s0_failure_and_gap": {
+      "pass": true,
+      "s0_scores": {
+        "s0_val": 0.4684,
+        "s0_heldout": 0.228
+      },
+      "max_allowed": 0.72,
+      "errors": []
+    },
+    "G6_anti_shortcut": {
+      "pass": true,
+      "errors": []
+    },
+    "G7_sumo_worker_e2e": {
+      "pass": true,
+      "info": {
+        "s0_heldout0": {
+          "status": "SIMULATED",
+          "j_global": 2.3901,
+          "pass": false,
+          "starting_variant": "default"
+        },
+        "sstar_cal0": {
+          "status": "SIMULATED",
+          "j_global": 0.878,
+          "pass": true,
+          "safety_total": 0
+        },
+        "sstar_hold0": {
+          "status": "SIMULATED",
+          "j_global": 0.8679,
+          "pass": true,
+          "safety_total": 0
+        }
+      },
+      "errors": []
+    },
+    "G8_zero_leakage": {
+      "pass": true,
+      "errors": []
+    }
+  }
+}

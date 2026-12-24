@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_varlane_e90_01__slot2",
+  "case_number": 48,
+  "blinded_case_id": "Case_48",
+  "case_code": "S5",
+  "case_id": "toronto_downtown_varlane_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_48",
+    "location": "Toronto_CA",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1895180032_32547297_32547299"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_1895180032_32547297_32547299' (18 non-internal edges). On NB/SB approaches, lane(s) 21674222#0_1, 62058056_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "21674222#0",
+          "num_lanes": 3,
+          "dual_connection_lane": "21674222#0_1"
+        },
+        "SB": {
+          "in_edge": "62058056",
+          "num_lanes": 3,
+          "dual_connection_lane": "62058056_1"
+        },
+        "EB": {
+          "in_edge": "64370254#2",
+          "num_lanes": 2
+        },
+        "WB": {
+          "in_edge": "-62058057#2",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 43819,
+      "sha256": "5b143d534498ad9f8769db5add6512e28963b1ad304e460e95bc5250d00eebe0"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 823,
+      "sha256": "66c65da31a02fd398ec26b8ec50b08f32bd831f71d0722b7833a780cb0257ab7"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 453837,
+      "sha256": "8e874ca1a05b5c8b928c19206ff9135a184ba2f8e369f75bc920d8b0d63d8f87"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    links = ctx.tls_links(\"starting.net.xml\", 'cluster_1895180032_32547297_32547299')\n    n = len(links)\n    ns = set(['21674222#0', '62058056'])\n    vmap = {'21674222#0': 1, '62058056': 1}\n    def build_prog(pid, splits, var_left, var_thru):\n        def st(grp):\n            out = []\n            for lk in links:\n                fe = lk[\"from\"]\n                is_ns = fe in ns\n                d = lk[\"dir\"].lower()\n                fl = lk[\"fromLane\"]\n                if is_ns and fl == vmap.get(fe, -1):\n                    if grp == \"NS_L\" and d == \"l\" and var_left: out.append(\"G\")\n                    elif grp == \"NS_SR\" and d in (\"s\", \"r\") and var_thru: out.append(\"G\")\n                    else: out.append(\"r\")\n                elif grp == \"NS_L\" and is_ns and d == \"l\": out.append(\"G\")\n                elif grp == \"NS_SR\" and is_ns and d in (\"s\", \"r\"): out.append(\"G\")\n                elif grp == \"EW_L\" and (not is_ns) and d == \"l\": out.append(\"G\")\n                elif grp == \"EW_SR\" and (not is_ns) and d in (\"s\", \"r\"): out.append(\"G\")\n                else: out.append(\"r\")\n            return \"\".join(out)\n        ar = \"r\" * n\n        ls = ['<tlLogic id=\"cluster_1895180032_32547297_32547299\" type=\"static\" programID=\"' + pid + '\" offset=\"0\">']\n        for grp, dur in zip((\"NS_L\", \"NS_SR\", \"EW_L\", \"EW_SR\"), splits):\n            g = st(grp)\n            y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n            ls += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n        ls.append(\"</tlLogic>\")\n        return ls\n    lines = [\"<additional>\"]\n    lines += build_prog(\"prog_pm\", (26, 34, 14, 16), False, True)\n    lines += build_prog(\"prog_clear\", (28, 32, 14, 16), True, True)\n    lines += build_prog(\"prog_am\", (32, 28, 14, 16), True, False)\n    lines.append(\"</additional>\")\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.sw_perm = False\n        self.sw_clear = False\n        self.sw_pm = False\n        self.vlanes = ['21674222#0_1', '62058056_1']\n    def step(self, t):\n        t_sw = 0\n        if t_sw is None:\n            return\n        st = self.env.get_signal_state('cluster_1895180032_32547297_32547299')\n        is_ar = bool(st) and all(c.lower() == \"r\" for c in st)\n        if not self.sw_perm and t >= t_sw:\n            for vl in self.vlanes:\n                self.env.set_lane_permissions(vl, allowed=[\"custom2\"])\n            self.sw_perm = True\n        if self.sw_perm and not self.sw_clear and is_ar:\n            ph = self.env.get_signal_phase('cluster_1895180032_32547297_32547299')\n            self.env.set_signal_program('cluster_1895180032_32547297_32547299', \"prog_clear\", start_phase=(ph + 1) % 12)\n            self.sw_clear = True\n        elif self.sw_perm and not self.sw_pm and is_ar:\n            has_res = any(\"custom1\" in self.env.get_lane_vehicle_classes(vl) for vl in self.vlanes)\n            if not has_res:\n                ph = self.env.get_signal_phase('cluster_1895180032_32547297_32547299')\n                self.env.set_signal_program('cluster_1895180032_32547297_32547299', \"prog_pm\", start_phase=(ph + 1) % 12)\n                self.sw_pm = True",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot2/C11.json",
+      "json_sha256": "c417aa4fb75cf9c44395d642d3afac93bf90fd7d0e90b599b4a30da97f4c4b95",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot2/C11.md",
+      "md_sha256": "07e01faedcc09130c2b96e5f903f41bdae5d84aef0b8c01a37e3f3ec28b11c90"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot2/C10.json",
+      "json_sha256": "4284c5afd8bc23d0f2ee1d55d933360fb90db8f9035428d56fc135db34fa9bb5",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot2/C10.md",
+      "md_sha256": "4f9bd2e42dd1b94708faacbf8b4629ae4f7cc2bade425b03944e43ae95d2ed4a"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot2/C01.json",
+      "json_sha256": "a84ea3c00a770b6cad81cc09a41d1651f53915d5a08bbff92f2981f7f577c68a",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot2/C01.md",
+      "md_sha256": "70c275f4967d1416a1beb15b74d9392814d7b56e7937f37460c08ecc776e0eea"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot2/C00.json",
+      "json_sha256": "bf0bfc5df5091df18d918c9083fd42ab180903110ee73980a1ac30f0a21acb87",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot2/C00.md",
+      "md_sha256": "5412aae70706b3c3e453e20d5bb6430f38950c0f04da355751ab0aa2c40abd37"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot2/unmasked.json",
+      "json_sha256": "f67b79e6649c7247b35d3369a3bcd497b97bf8cbb388a5dfa9d9988bfc5c0fdc",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot2/unmasked.md",
+      "md_sha256": "c3db303391a99c73b32b33dca1a6a9c7a9fc8b2de4ef181f205728b38595f4ef"
+    }
+  }
+}

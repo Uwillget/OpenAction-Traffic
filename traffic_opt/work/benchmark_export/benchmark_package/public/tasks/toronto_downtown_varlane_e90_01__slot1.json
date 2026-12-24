@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_varlane_e90_01__slot1",
+  "case_number": 48,
+  "blinded_case_id": "Case_48",
+  "case_code": "S5",
+  "case_id": "toronto_downtown_varlane_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_48",
+    "location": "Toronto_CA",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1895180032_32547297_32547299"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_1895180032_32547297_32547299' (18 non-internal edges). On NB/SB approaches, lane(s) 21674222#0_1, 62058056_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "21674222#0",
+          "num_lanes": 3,
+          "dual_connection_lane": "21674222#0_1"
+        },
+        "SB": {
+          "in_edge": "62058056",
+          "num_lanes": 3,
+          "dual_connection_lane": "62058056_1"
+        },
+        "EB": {
+          "in_edge": "64370254#2",
+          "num_lanes": 2
+        },
+        "WB": {
+          "in_edge": "-62058057#2",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 43819,
+      "sha256": "5b143d534498ad9f8769db5add6512e28963b1ad304e460e95bc5250d00eebe0"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 823,
+      "sha256": "66c65da31a02fd398ec26b8ec50b08f32bd831f71d0722b7833a780cb0257ab7"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 453837,
+      "sha256": "8e874ca1a05b5c8b928c19206ff9135a184ba2f8e369f75bc920d8b0d63d8f87"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot1/C11.json",
+      "json_sha256": "632b174ad6adcfda75492ff6112c01f3f6e3a2beaaf58df2c5630a34776f54ac",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot1/C11.md",
+      "md_sha256": "26a5d5b9285802b80ab6a901631a4a2d7dd30257835ecf6e16e7a472715f92dc"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot1/C10.json",
+      "json_sha256": "b74d0f691f9e1ec0a9cbfd820f7b8f08eb6bd9887db5c1e768a502a5d50fd77d",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot1/C10.md",
+      "md_sha256": "6f719279f130c97e3a26131729b32099710bfda7eb68c924df20fd4a081b2ee2"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot1/C01.json",
+      "json_sha256": "8746b955464c63115ab9eab95cdb0a509872f55b9a235172afaa789d4485bcb2",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot1/C01.md",
+      "md_sha256": "2864a89ec5d60103f90e513b4240c50fbcc902c5816d51aeb03b9ab5f3999ffc"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot1/C00.json",
+      "json_sha256": "788be5382b13cb89653f9ff9a9521914d2a61a0c88346fd8e360d4dec933f5ce",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot1/C00.md",
+      "md_sha256": "5b455821cfb3c7262d2679fb74497e4f7e5ac58fdac7e525dba0fa59c0c2686c"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_varlane_e90_01__slot1/unmasked.json",
+      "json_sha256": "35ccf48c680275c87d9c11f1df676bb6984b2b63a8a9bf7df1e92f28c629142f",
+      "md": "prompts/toronto_downtown_varlane_e90_01__slot1/unmasked.md",
+      "md_sha256": "8cec1e062118c6bfd0cfd2acc770e57e1010a21f696b1559082cd5946cf02389"
+    }
+  }
+}

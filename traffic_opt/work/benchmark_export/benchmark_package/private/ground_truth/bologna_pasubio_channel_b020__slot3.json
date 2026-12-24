@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "bologna_pasubio_channel_b020__slot3",
+  "case_number": 34,
+  "blinded_case_id": "Case_34",
+  "case_code": "S4",
+  "case_id": "bologna_pasubio_channel_b020",
+  "role": "synthesized",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "starve_ewl_10",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/bologna_pasubio_channel_b020",
+  "starter_file_relative": "traffic_opt/cases/bologna_pasubio_channel_b020/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/bologna_pasubio_channel_b020/reference_strategy.py",
+  "reference_strategy_sha256": "c3dec467e63aba8ee6979a59e746bb73c90a8859faa363c47dc2a31442ab07f1",
+  "seeds": {
+    "calibration": [
+      142001,
+      142002,
+      142003,
+      142004,
+      142005,
+      142006,
+      142007,
+      142008
+    ],
+    "validation": [
+      142021,
+      142022,
+      142023,
+      142024,
+      142025,
+      142026,
+      142027,
+      142028
+    ],
+    "heldout": [
+      142041,
+      142042,
+      142043,
+      142044,
+      142045,
+      142046,
+      142047,
+      142048
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 128.3,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 103.6
+  },
+  "s_star_heldout_j_global": 0.8716,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 2.4296,
+  "s0_heldout_score": 0.3587,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 2.3523,
+  "s0_cal_seeds": [
+    142001,
+    142002
+  ]
+}

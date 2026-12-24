@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "hamburg_tavf_signal_b001__slot2",
+  "case_number": 71,
+  "blinded_case_id": "Case_71",
+  "case_code": "S1",
+  "case_id": "hamburg_tavf_signal_b001",
+  "role": "synthesized",
+  "city": "Hamburg_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "shift_20_antiphase",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/hamburg_tavf_signal_b001",
+  "starter_file_relative": "traffic_opt/cases/hamburg_tavf_signal_b001/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/hamburg_tavf_signal_b001/reference_strategy.py",
+  "reference_strategy_sha256": "26897f79d2ba5f8d23041ed164a409c5550bf8e7028b939a5cb761e137323f90",
+  "seeds": {
+    "calibration": [
+      110101,
+      110102,
+      110103,
+      110104,
+      110105,
+      110106,
+      110107,
+      110108
+    ],
+    "validation": [
+      110121,
+      110122,
+      110123,
+      110124,
+      110125,
+      110126,
+      110127,
+      110128
+    ],
+    "heldout": [
+      110141,
+      110142,
+      110143,
+      110144,
+      110145,
+      110146,
+      110147,
+      110148
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 31.4,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.9081,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 2.3052,
+  "s0_heldout_score": 0.3939,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 2.3212,
+  "s0_cal_seeds": [
+    110101,
+    110102
+  ]
+}

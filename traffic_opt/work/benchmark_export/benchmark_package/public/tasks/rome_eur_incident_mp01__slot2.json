@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_eur_incident_mp01__slot2",
+  "case_number": 24,
+  "blinded_case_id": "Case_24",
+  "case_code": "S3",
+  "case_id": "rome_eur_incident_mp01",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_24",
+    "location": "Rome_IT",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (134 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 34612646#0 (between approach 34597183#5 and downstream exit 107562712#0) from t=120 s to t=600 s: lane 34612646#0_0 is closed to traffic and remaining lane 34612646#0_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "34612646#0_0",
+        "34612646#0_1"
+      ],
+      "upstream_corridor_prefix_edge": "34597183#5",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '34597183#5' must preserve their exact upstream route prefix up to '34597183#5'; any route change applies only from '34597183#5' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 231234,
+      "sha256": "c26fc8e386e0968f249ee12380e1400934e45d157541c7c6a8e0bfc8dacb15ca"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 237714,
+      "sha256": "240fdb144f724cd757ae06ec8db4025596dc88933a78e8dcde2f69d4d28d99db"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.15 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['34612646#0']\nDETOUR_EDGES = ['-27721106#3', '-27721106#1', '-27720843#0', '190344681#0', '190344681#1', '190344681#3', '203041008', '107562657#0']\nDIVERSION_SHARE = 0.1500\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_eur_incident_mp01__slot2/C11.json",
+      "json_sha256": "fdd6b1b68241462b118e0e47205928f153c8a3e67d810f080b98b96741265308",
+      "md": "prompts/rome_eur_incident_mp01__slot2/C11.md",
+      "md_sha256": "d06f6eb005628cfefc83a68e5c475e7ae0c8b9372abeab1f3b7e5b2b2cd68cb9"
+    },
+    "C10": {
+      "json": "prompts/rome_eur_incident_mp01__slot2/C10.json",
+      "json_sha256": "d5ba1718ca86bb82237af8c0e15da78c56358e3905e02d182b3db4df57fdd2d2",
+      "md": "prompts/rome_eur_incident_mp01__slot2/C10.md",
+      "md_sha256": "91c9322df8fb47493538ce82036b82b9d5f071481005499e9bb69b99c3cb20bb"
+    },
+    "C01": {
+      "json": "prompts/rome_eur_incident_mp01__slot2/C01.json",
+      "json_sha256": "5f791bdceb8ae4f529ebbeda672e5d6b93dd3a9bbc215c0bd301352577cb8cf0",
+      "md": "prompts/rome_eur_incident_mp01__slot2/C01.md",
+      "md_sha256": "0437b92d4b6179058c371c8dcf01b003ef616132d0979900611049ae9874e155"
+    },
+    "C00": {
+      "json": "prompts/rome_eur_incident_mp01__slot2/C00.json",
+      "json_sha256": "0a2764bdbaee2fefd3f066bf7fe48681e057bab51bc7a4772efd16fe5a5ed595",
+      "md": "prompts/rome_eur_incident_mp01__slot2/C00.md",
+      "md_sha256": "8cde215dcdbbe2cc2f3ec4ca517e6140c230cbfd2ab8fd62efcdb0621b057d16"
+    },
+    "unmasked": {
+      "json": "prompts/rome_eur_incident_mp01__slot2/unmasked.json",
+      "json_sha256": "2f97b893268b212905834b69282d851796bcb3067b5fc395152b529484273f06",
+      "md": "prompts/rome_eur_incident_mp01__slot2/unmasked.md",
+      "md_sha256": "4ca20893d522e2ab158393dc4fbaa58a351afdb5affc295b7b3ad2448dca5753"
+    }
+  }
+}

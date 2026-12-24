@@ -1,0 +1,204 @@
+{
+  "case_id": "phoenix_central_channel_e90_01",
+  "template_id": "intersection_channelization_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "phoenix_central",
+  "city": "Phoenix_US",
+  "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+  "source_network_sha256": "56bd8524b51db6a0ac944467d07e47d6c33384f21c8399f2d5c3d0c03da07669",
+  "junction_id": "41649612",
+  "tls_id": "41649612",
+  "keep_edges": [
+    "-422283677#0",
+    "-422283677#1",
+    "-436947767#1",
+    "-436947769#1",
+    "-436947771#4",
+    "-537986765#0",
+    "-537986765#1",
+    "-537986766#1",
+    "-537986767#1",
+    "-537986768#3",
+    "422283677#0",
+    "436947767#0",
+    "436947769#0",
+    "436947771#2",
+    "436947771#3",
+    "436947771#4",
+    "537986765#0",
+    "537986766#0",
+    "537986767#0",
+    "537986768#0",
+    "537986768#2"
+  ],
+  "approaches": {
+    "eb": {
+      "in_edge": "537986767#0",
+      "right_edge": "436947769#0",
+      "straight_edge": "537986766#0",
+      "left_edge": "-436947767#1",
+      "num_lanes": 4
+    },
+    "wb": {
+      "in_edge": "-537986766#1",
+      "right_edge": "-436947767#1",
+      "straight_edge": "-537986767#1",
+      "left_edge": "436947769#0",
+      "num_lanes": 4
+    },
+    "nb": {
+      "in_edge": "-436947769#1",
+      "right_edge": "537986766#0",
+      "straight_edge": "-436947767#1",
+      "left_edge": "-537986767#1",
+      "num_lanes": 4
+    },
+    "sb": {
+      "in_edge": "436947767#0",
+      "right_edge": "-537986767#1",
+      "straight_edge": "436947769#0",
+      "left_edge": "537986766#0",
+      "num_lanes": 3
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    2400
+  ],
+  "demand_end_seconds": 2400,
+  "horizon_seconds": 3000,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "EW_L",
+      "EW_SR",
+      "NS_L",
+      "NS_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 238.7,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 118.6
+  },
+  "seeds": {
+    "calibration": [
+      52600,
+      52601,
+      52602,
+      52603,
+      52604,
+      52605,
+      52606,
+      52607
+    ],
+    "validation": [
+      52700,
+      52701,
+      52702,
+      52703,
+      52704,
+      52705,
+      52706,
+      52707
+    ],
+    "heldout": [
+      52800,
+      52801,
+      52802,
+      52803,
+      52804,
+      52805,
+      52806,
+      52807
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/238.7) + 0.25*(ns_travel_time/118.6)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 238.7
+      },
+      "ns_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 118.6
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ns_travel_time": {
+        "sense": "<=",
+        "threshold": 118.6,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ns_travel_time - 118.6) / 118.6)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "eb_layout": "dual_left",
+    "wb_layout": "dual_left",
+    "splits": {
+      "EW_L": 30,
+      "EW_SR": 25,
+      "NS_L": 18,
+      "NS_SR": 17
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "unchannelized_baseline",
+      "params": {
+        "apply_channelization": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "signal_only_no_channelization",
+      "params": {
+        "apply_channelization": false,
+        "splits": [
+          30,
+          25,
+          18,
+          17
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "starve_ewl_10",
+      "params": {
+        "splits": [
+          20,
+          25,
+          23,
+          22
+        ],
+        "apply_channelization": true
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

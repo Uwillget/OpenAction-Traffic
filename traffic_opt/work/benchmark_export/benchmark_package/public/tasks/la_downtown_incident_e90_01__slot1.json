@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_incident_e90_01__slot1",
+  "case_number": 37,
+  "blinded_case_id": "Case_37",
+  "case_code": "S3",
+  "case_id": "la_downtown_incident_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_37",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (178 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 294585476#0 (between approach 206372071#0 and downstream exit 404995538#0) from t=120 s to t=600 s: lane 294585476#0_0 is closed to traffic and remaining lane 294585476#0_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "294585476#0_0",
+        "294585476#0_1"
+      ],
+      "upstream_corridor_prefix_edge": "206372071#0",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '206372071#0' must preserve their exact upstream route prefix up to '206372071#0'; any route change applies only from '206372071#0' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 500405,
+      "sha256": "d6f5f30abe3838a3d80af2c29fb2876925bb8f5770d9a9445a9d23031556ad4d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 224814,
+      "sha256": "f960506f2e21de7465752e8d8b1d1c36f0f7da7b020a7d23984cfe1b406d34b1"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_incident_e90_01__slot1/C11.json",
+      "json_sha256": "005eeb3be85e24a092d3bd64d4a05603f5fafedd4edd2a21268bc5a9d705ad77",
+      "md": "prompts/la_downtown_incident_e90_01__slot1/C11.md",
+      "md_sha256": "80ed2425dc0ca477ba477f542bf11232a78ee26561e5a6e9c227ad250ff6b38f"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_incident_e90_01__slot1/C10.json",
+      "json_sha256": "077b673ec652168ebd1d31f00038e0a152fda5e76e1f00f01b55065bec8d1575",
+      "md": "prompts/la_downtown_incident_e90_01__slot1/C10.md",
+      "md_sha256": "c760c3211fdffd02ae1c7227461c9f4ae7768194696ae49f0da51810c0aa34c3"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_incident_e90_01__slot1/C01.json",
+      "json_sha256": "46d1145b1d19ab630b0325dc0d82ce18a6414522382d6bb0999f5472e9cb0964",
+      "md": "prompts/la_downtown_incident_e90_01__slot1/C01.md",
+      "md_sha256": "4fa5f7ea6f409ac1635f3d139a20698c451a2d5bb6f4681d35ace4c265a24b63"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_incident_e90_01__slot1/C00.json",
+      "json_sha256": "083120e65e27fbba098e49861f20697a4635dc688be9bb72e559fc147688a4f0",
+      "md": "prompts/la_downtown_incident_e90_01__slot1/C00.md",
+      "md_sha256": "e2b9db798efebddca5b56344025a8c812bca9f58e4882b3b56520aaba2d71e22"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_incident_e90_01__slot1/unmasked.json",
+      "json_sha256": "04712d6411310e7567850ebf2250ce615e84d4c8623d4993c1224b8ce1151a7a",
+      "md": "prompts/la_downtown_incident_e90_01__slot1/unmasked.md",
+      "md_sha256": "28ef15be90a0e9f8ea7918482a3c6f69c535022b5fb3124b3c0e7dfdff3dca98"
+    }
+  }
+}

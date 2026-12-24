@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_channel_b024__slot2",
+  "case_number": 73,
+  "blinded_case_id": "Case_73",
+  "case_code": "S4",
+  "case_id": "lust_luxembourg_channel_b024",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_73",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-11552"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '-11552' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "--32278#6",
+          "num_lanes": 4,
+          "right_edge": "-32974#1",
+          "straight_edge": "--32278#5",
+          "left_edge": "--32974#0"
+        },
+        "WB": {
+          "in_edge": "-32278#5",
+          "num_lanes": 4,
+          "right_edge": "--32974#0",
+          "straight_edge": "-32278#6",
+          "left_edge": "-32974#1"
+        },
+        "NB": {
+          "in_edge": "--32974#1",
+          "num_lanes": 2,
+          "right_edge": "--32278#5",
+          "straight_edge": "--32974#0",
+          "left_edge": "-32278#6"
+        },
+        "SB": {
+          "in_edge": "-32974#0",
+          "num_lanes": 2,
+          "right_edge": "-32278#6",
+          "straight_edge": "-32974#1",
+          "left_edge": "--32278#5"
+        }
+      },
+      "exit_lane_counts": {
+        "--32278#5": 4,
+        "--32974#0": 2,
+        "-32278#6": 4,
+        "-32974#1": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 24035,
+      "sha256": "ce6a1c3a30de172dd6fd03a58087f1bac5822931e2f93361ca693c79a831c620"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 20885,
+      "sha256": "e3018e552cf68f9a8eb2fd60814e9644ae3af05677c3c47e8c4d9db869b837d5"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 769,
+      "sha256": "eccdd675a36746299fea4b7157e584233b48ee12c5486a0c9c402e20168e9637"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 321847,
+      "sha256": "01afd02430679c0597d66f0a2a16552a7fda0c480492b4f5a3ba2459a7e2a4c9"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"--32278#6\" to=\"-32974#1\"/>\\n    <delete from=\"--32278#6\" to=\"--32278#5\"/>\\n    <delete from=\"--32278#6\" to=\"--32974#0\"/>\\n    <connection from=\"--32278#6\" to=\"-32974#1\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32278#6\" to=\"--32278#5\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"--32278#6\" to=\"--32974#0\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"--32278#6\" to=\"--32974#0\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"-32278#5\" to=\"--32974#0\"/>\\n    <delete from=\"-32278#5\" to=\"-32278#6\"/>\\n    <delete from=\"-32278#5\" to=\"-32974#1\"/>\\n    <connection from=\"-32278#5\" to=\"--32974#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32278#5\" to=\"-32278#6\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-32278#5\" to=\"-32974#1\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"-32278#5\" to=\"-32974#1\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"--32974#1\" to=\"--32278#5\"/>\\n    <delete from=\"--32974#1\" to=\"--32974#0\"/>\\n    <delete from=\"--32974#1\" to=\"-32278#6\"/>\\n    <connection from=\"--32974#1\" to=\"--32278#5\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32974#1\" to=\"--32974#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32974#1\" to=\"-32278#6\" fromLane=\"1\" toLane=\"3\"/>\\n    <delete from=\"-32974#0\" to=\"-32278#6\"/>\\n    <delete from=\"-32974#0\" to=\"-32974#1\"/>\\n    <delete from=\"-32974#0\" to=\"--32278#5\"/>\\n    <connection from=\"-32974#0\" to=\"-32278#6\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32974#0\" to=\"-32974#1\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32974#0\" to=\"--32278#5\" fromLane=\"1\" toLane=\"3\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", '-11552')\n    n = len(links)\n    ew = set(['--32278#6', '-32278#5'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"-11552\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 30), (\"EW_SR\", 25), (\"NS_L\", 17), (\"NS_SR\", 18)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot2/C11.json",
+      "json_sha256": "c6c8f1ff7056ee15c4e2d8e266e3298efc35371c34001c36f41a055a8daf9d0c",
+      "md": "prompts/lust_luxembourg_channel_b024__slot2/C11.md",
+      "md_sha256": "5700bb08e7df6bd2308c7b09caf1fdc4798b4c8a0ab8c001d693cca145a12653"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot2/C10.json",
+      "json_sha256": "12a307aede96ce2f7fc016cf8ae4b10f3d29b4eeda25a337e7c5980a6c922dd8",
+      "md": "prompts/lust_luxembourg_channel_b024__slot2/C10.md",
+      "md_sha256": "616cb6c8f77859ec5649dacb3a97855f0f2f753c7d5c76ebf3b534503da0ab57"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot2/C01.json",
+      "json_sha256": "8ce6c93ed6ab6b56bb9bb976c0eb894e4abdd36a7a2acc4e503d31a87b1b5710",
+      "md": "prompts/lust_luxembourg_channel_b024__slot2/C01.md",
+      "md_sha256": "1c8ee67b2457f3c97888d3c59cd1c84630c1ff5549cf411fbc7facb7baa379c1"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot2/C00.json",
+      "json_sha256": "f8d7ea75afb9eb19f580b92960a49cde539bc759d2dacd93848d9509e0aac8d9",
+      "md": "prompts/lust_luxembourg_channel_b024__slot2/C00.md",
+      "md_sha256": "1bdee8ca5326d16bdfa865fead9b6b074dd24b51368c72f32c6ecd032f961039"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot2/unmasked.json",
+      "json_sha256": "d28a19a925c9ec175172461c615307ab1af3a30a7fc44eaac8944a2857d83630",
+      "md": "prompts/lust_luxembourg_channel_b024__slot2/unmasked.md",
+      "md_sha256": "d810d6d414ebeb3b58860dc362883042f257effe40b2dfe9017b0fcfc4da542b"
+    }
+  }
+}

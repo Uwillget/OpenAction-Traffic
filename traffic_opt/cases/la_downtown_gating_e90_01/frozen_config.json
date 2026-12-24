@@ -1,0 +1,249 @@
+{
+  "case_id": "la_downtown_gating_e90_01",
+  "template_id": "oversaturated_arterial_queue_management",
+  "template_version": "1.0.0",
+  "network_id": "la_downtown",
+  "city": "LosAngeles_US",
+  "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+  "source_network_sha256": "469c69ca084e79752e4b5168edf750fd506d84919a2031e46de1a2916c1886cb",
+  "upstream_gating_junction": "123396141",
+  "downstream_bottleneck_junction": "68214664",
+  "upstream_tls_id": "123396141",
+  "downstream_tls_id": "68214664",
+  "spillback_edge": "382238064#0",
+  "spillback_detector_lanes": [
+    "382238064#0_1",
+    "382238064#0_2"
+  ],
+  "detector_ids": [
+    "e2_mid_L1",
+    "e2_mid_L2"
+  ],
+  "keep_edges": [
+    "-382238064#4",
+    "-382238485#2",
+    "-404995537",
+    "-405180170#1",
+    "-425993525#1",
+    "1047110571#0",
+    "1059493772",
+    "185949000#0",
+    "382219102#0",
+    "382219105#0",
+    "382237279",
+    "382238064#0",
+    "382238485#0",
+    "382238491#0",
+    "382238932#0",
+    "399181819#0",
+    "404995537",
+    "404995542",
+    "405162734#0",
+    "405162737#0",
+    "608204604#0"
+  ],
+  "warmup_seconds": 300,
+  "cohort_window": [
+    300,
+    2250
+  ],
+  "demand_end_seconds": 2250,
+  "horizon_seconds": 2850,
+  "downstream_bottleneck_window": [
+    0,
+    1200
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 80,
+    "min_green_seconds": 6,
+    "normal_ns_green": 48,
+    "normal_ew_green": 32,
+    "downstream_bottleneck_ns_green": 22,
+    "downstream_bottleneck_ew_green": 58,
+    "downstream_normal_ns_green": 48,
+    "downstream_normal_ew_green": 32
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 247.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 55.0,
+    "max_nb_travel_time": 176.0
+  },
+  "seeds": {
+    "calibration": [
+      61000,
+      61001,
+      61002,
+      61003,
+      61004,
+      61005,
+      61006,
+      61007
+    ],
+    "validation": [
+      61100,
+      61101,
+      61102,
+      61103,
+      61104,
+      61105,
+      61106,
+      61107
+    ],
+    "heldout": [
+      61200,
+      61201,
+      61202,
+      61203,
+      61204,
+      61205,
+      61206,
+      61207
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.60*(cohort_travel_time/247) + 0.20*(ew_travel_time/55) + 0.20*(nb_travel_time/176)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.6,
+        "norm_threshold": 247.0
+      },
+      "ew_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 55.0
+      },
+      "nb_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 176.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 55.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 55) / 55)"
+      },
+      "nb_travel_time": {
+        "sense": "<=",
+        "threshold": 176.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (nb_travel_time - 176) / 176)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "enabled": true,
+    "g_ns_norm": 48,
+    "g_ns_gate": 24,
+    "g_ew_gate": 56,
+    "theta_on": 25.0,
+    "theta_off": 10.0,
+    "active_window": [
+      0,
+      2850
+    ]
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "no_gating_baseline",
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "late_window_after_1500",
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "late_theta_85_75",
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "heldout_seed_windows": {
+    "61200": [
+      0,
+      1200
+    ],
+    "61201": [
+      0,
+      1200
+    ],
+    "61202": [
+      60,
+      1260
+    ],
+    "61203": [
+      210,
+      1410
+    ],
+    "61204": [
+      360,
+      1560
+    ],
+    "61205": [
+      510,
+      1710
+    ],
+    "61206": [
+      660,
+      1860
+    ],
+    "61207": [
+      810,
+      2010
+    ]
+  },
+  "heldout_sliding_demand_windows": {
+    "61200": [
+      0,
+      1200
+    ],
+    "61201": [
+      150,
+      1350
+    ],
+    "61202": [
+      300,
+      1500
+    ],
+    "61203": [
+      450,
+      1650
+    ],
+    "61204": [
+      600,
+      1800
+    ],
+    "61205": [
+      750,
+      1950
+    ],
+    "61206": [
+      900,
+      2100
+    ],
+    "61207": [
+      1050,
+      2250
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+import hashlib
+import xml.etree.ElementTree as ET
+
+def _h(vid):
+    d = hashlib.sha256(f"borrow:{vid}".encode("utf-8")).digest()
+    return int.from_bytes(d[:8], "big") / float(1 << 64)
+
+def build(ctx):
+    root = ET.fromstring(ctx.read_text("demand_qcrit.rou.xml"))
+    e_chain = ['-446996497~1', '-446996497~2', '-446996497~3']
+    for v in root.findall("vehicle"):
+        rt = v.find("route")
+        es = rt.get("edges").split()
+        if '-446996497~2' not in es:
+            continue
+        dep = float(v.get("depart"))
+        if 125.0 <= dep < 435.0 and _h(v.get("id")) < 0.5:
+            idx = es.index(e_chain[0])
+            rt.set("edges", " ".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))
+    ctx.write_text("routes.rou.xml", ET.tostring(root, encoding="unicode"))

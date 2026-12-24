@@ -1,0 +1,32 @@
+<connections>
+    <delete from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00112"/>
+    <delete from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00096"/>
+    <delete from="X_F_MEC00095_02_MEC00095" to="-E4"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00112" fromLane="0" toLane="0"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00096" fromLane="1" toLane="0"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00096" fromLane="2" toLane="1"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="E_MEC00095_MEC00096" fromLane="3" toLane="2"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="-E4" fromLane="3" toLane="1"/>
+    <connection from="X_F_MEC00095_02_MEC00095" to="-E4" fromLane="4" toLane="2"/>
+    <delete from="E_MEC00096_MEC00095" to="-E4"/>
+    <delete from="E_MEC00096_MEC00095" to="X_MEC00095_F_MEC00095_01"/>
+    <delete from="E_MEC00096_MEC00095" to="E_MEC00095_MEC00112"/>
+    <connection from="E_MEC00096_MEC00095" to="-E4" fromLane="0" toLane="0"/>
+    <connection from="E_MEC00096_MEC00095" to="X_MEC00095_F_MEC00095_01" fromLane="1" toLane="0"/>
+    <connection from="E_MEC00096_MEC00095" to="X_MEC00095_F_MEC00095_01" fromLane="2" toLane="1"/>
+    <connection from="E_MEC00096_MEC00095" to="X_MEC00095_F_MEC00095_01" fromLane="3" toLane="2"/>
+    <connection from="E_MEC00096_MEC00095" to="E_MEC00095_MEC00112" fromLane="3" toLane="1"/>
+    <connection from="E_MEC00096_MEC00095" to="E_MEC00095_MEC00112" fromLane="4" toLane="2"/>
+    <delete from="E4" to="X_MEC00095_F_MEC00095_01"/>
+    <delete from="E4" to="E_MEC00095_MEC00112"/>
+    <delete from="E4" to="E_MEC00095_MEC00096"/>
+    <connection from="E4" to="X_MEC00095_F_MEC00095_01" fromLane="0" toLane="0"/>
+    <connection from="E4" to="E_MEC00095_MEC00112" fromLane="0" toLane="0"/>
+    <connection from="E4" to="E_MEC00095_MEC00096" fromLane="1" toLane="3"/>
+    <delete from="E_MEC00112_MEC00095" to="E_MEC00095_MEC00096"/>
+    <delete from="E_MEC00112_MEC00095" to="-E4"/>
+    <delete from="E_MEC00112_MEC00095" to="X_MEC00095_F_MEC00095_01"/>
+    <connection from="E_MEC00112_MEC00095" to="E_MEC00095_MEC00096" fromLane="0" toLane="0"/>
+    <connection from="E_MEC00112_MEC00095" to="-E4" fromLane="1" toLane="0"/>
+    <connection from="E_MEC00112_MEC00095" to="X_MEC00095_F_MEC00095_01" fromLane="2" toLane="4"/>
+</connections>

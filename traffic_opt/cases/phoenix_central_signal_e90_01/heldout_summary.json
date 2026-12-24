@@ -1,0 +1,435 @@
+{
+  "case_id": "phoenix_central_signal_e90_01",
+  "primary_metric": "cost_per_vehicle_seconds",
+  "objective_version": "j_global_dimensionless/1.0",
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/62.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 62.2
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.983,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.983 - arrival_ratio) / 0.983)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "s0_cal": {
+    "status": "SIMULATED",
+    "cost_per_vehicle_seconds_mean": 79.4494,
+    "arrival_ratio_mean": 0.9809,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 1.2882,
+    "j_global_breakdown": {
+      "j_global": 1.2882,
+      "j_eff": 1.2773,
+      "p_guard": 0.0109,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 1.2773
+      },
+      "guard_terms": {
+        "arrival_ratio_shortfall": 0.0109
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": false,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cost_per_vehicle_seconds <= 62.2": false,
+      "arrival_ratio >= 0.983": false
+    }
+  },
+  "s0_val": {
+    "status": "SIMULATED",
+    "pass": false,
+    "metrics": {
+      "cost_per_vehicle_seconds": 80.1896,
+      "arrival_ratio": 0.98
+    },
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_total": 0,
+    "j_global": 1.3045,
+    "j_global_breakdown": {
+      "j_global": 1.3045,
+      "j_eff": 1.2892,
+      "p_guard": 0.0153,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 1.2892
+      },
+      "guard_terms": {
+        "arrival_ratio_shortfall": 0.0153
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "score": 0.7271,
+    "cost_per_vehicle_seconds": 80.1896,
+    "cost_per_vehicle_seconds_mean": 80.1896,
+    "arrival_ratio": 0.98,
+    "arrival_ratio_mean": 0.98
+  },
+  "s0_heldout": {
+    "status": "SIMULATED",
+    "pass": false,
+    "metrics": {
+      "cost_per_vehicle_seconds": 80.8316,
+      "arrival_ratio": 0.9796
+    },
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_total": 0,
+    "j_global": 1.3168,
+    "j_global_breakdown": {
+      "j_global": 1.3168,
+      "j_eff": 1.2995,
+      "p_guard": 0.0173,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 1.2995
+      },
+      "guard_terms": {
+        "arrival_ratio_shortfall": 0.0173
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "score": 0.6925,
+    "cost_per_vehicle_seconds": 80.8316,
+    "cost_per_vehicle_seconds_mean": 80.8316,
+    "arrival_ratio": 0.9796,
+    "arrival_ratio_mean": 0.9796
+  },
+  "s_star_cal": {
+    "status": "SIMULATED",
+    "cost_per_vehicle_seconds_mean": 56.7686,
+    "arrival_ratio_mean": 0.9976,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9127,
+    "j_global_breakdown": {
+      "j_global": 0.9127,
+      "j_eff": 0.9127,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 0.9127
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cost_per_vehicle_seconds <= 62.2": true,
+      "arrival_ratio >= 0.983": true
+    }
+  },
+  "s_star_val": {
+    "status": "SIMULATED",
+    "cost_per_vehicle_seconds_mean": 58.9952,
+    "arrival_ratio_mean": 0.9952,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9485,
+    "j_global_breakdown": {
+      "j_global": 0.9485,
+      "j_eff": 0.9485,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 0.9485
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cost_per_vehicle_seconds <= 62.2": true,
+      "arrival_ratio >= 0.983": true
+    }
+  },
+  "s_star_heldout": {
+    "status": "SIMULATED",
+    "cost_per_vehicle_seconds_mean": 56.7195,
+    "arrival_ratio_mean": 0.997,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9119,
+    "j_global_breakdown": {
+      "j_global": 0.9119,
+      "j_eff": 0.9119,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 0.9119
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cost_per_vehicle_seconds <= 62.2": true,
+      "arrival_ratio >= 0.983": true
+    },
+    "optimality_score": 1.0
+  },
+  "near_optimality_diagnostics": {
+    "scan_count": 11,
+    "gap_to_best_pct": 0.0,
+    "best_candidate": {
+      "delta": {
+        "cluster_1307391566_41610835": 15,
+        "cluster_1307391606_41610831": 0
+      },
+      "offset_dn": 15
+    },
+    "ends_strictly_worse": true
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 80.1896,
+          "arrival_ratio": 0.98
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.3045,
+        "j_global_breakdown": {
+          "j_global": 1.3045,
+          "j_eff": 1.2892,
+          "p_guard": 0.0153,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 1.2892
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.0153
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.7271
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 80.8316,
+          "arrival_ratio": 0.9796
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.3168,
+        "j_global_breakdown": {
+          "j_global": 1.3168,
+          "j_eff": 1.2995,
+          "p_guard": 0.0173,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 1.2995
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.0173
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.6925
+      }
+    },
+    "S0_dom": {
+      "preset": "opp_split_zero_off",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 344.2721,
+          "arrival_ratio": 0.7436
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 6.7526,
+        "j_global_breakdown": {
+          "j_global": 6.7526,
+          "j_eff": 5.5349,
+          "p_guard": 1.2177,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 5.5349
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 1.2177
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1405
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 344.9314,
+          "arrival_ratio": 0.7428
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 6.7673,
+        "j_global_breakdown": {
+          "j_global": 6.7673,
+          "j_eff": 5.5455,
+          "p_guard": 1.2218,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 5.5455
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 1.2218
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1348
+      }
+    },
+    "S0_param": {
+      "preset": "shift_15_antiphase",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 193.5447,
+          "arrival_ratio": 0.8621
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 3.7266,
+        "j_global_breakdown": {
+          "j_global": 3.7266,
+          "j_eff": 3.1117,
+          "p_guard": 0.615,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 3.1117
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.615
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.2545
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cost_per_vehicle_seconds": 192.114,
+          "arrival_ratio": 0.8635
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 3.6965,
+        "j_global_breakdown": {
+          "j_global": 3.6965,
+          "j_eff": 3.0886,
+          "p_guard": 0.6078,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cost_per_vehicle_seconds": 3.0886
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.6078
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.2467
+      }
+    }
+  }
+}

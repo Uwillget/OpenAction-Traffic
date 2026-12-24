@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "intas_ingolstadt_signal_b020__slot3",
+  "case_number": 56,
+  "blinded_case_id": "Case_56",
+  "case_code": "S1",
+  "case_id": "intas_ingolstadt_signal_b020",
+  "role": "synthesized",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "uncoordinated_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/intas_ingolstadt_signal_b020",
+  "starter_file_relative": "traffic_opt/cases/intas_ingolstadt_signal_b020/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/intas_ingolstadt_signal_b020/reference_strategy.py",
+  "reference_strategy_sha256": "a0737e1e18de24a257141d491d007555179674e7e5ab4b3d85a835124f810629",
+  "seeds": {
+    "calibration": [
+      112001,
+      112002,
+      112003,
+      112004,
+      112005,
+      112006,
+      112007,
+      112008
+    ],
+    "validation": [
+      112021,
+      112022,
+      112023,
+      112024,
+      112025,
+      112026,
+      112027,
+      112028
+    ],
+    "heldout": [
+      112041,
+      112042,
+      112043,
+      112044,
+      112045,
+      112046,
+      112047,
+      112048
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 41.5,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8954,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.2147,
+  "s0_heldout_score": 0.7371,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.2423,
+  "s0_cal_seeds": [
+    112001,
+    112002
+  ]
+}

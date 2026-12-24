@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_signal_e90_01__slot1",
+  "case_number": 29,
+  "blinded_case_id": "Case_29",
+  "case_code": "S1",
+  "case_id": "lust_luxembourg_signal_e90_01",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_29",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-5236",
+      "-5554"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 18 non-internal edges and 2 controllable signalized junctions (-5236, -5554). 1247 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "-5236": [
+          0,
+          3
+        ],
+        "-5554": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 37795,
+      "sha256": "c2a9bc011be43a6b8c0b639bb42e6d9361dcefc4d9ce11bf52d1ef1a58c532db"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 888,
+      "sha256": "1a878e83a70fed9e69d3fd00af87e814ecb6b86407fc911cf40e4d6df59221e7"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 189629,
+      "sha256": "fc8107615fdd07681ad775fde8c7057724e95ee150fc536b70931f60dfef97cd"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'-5236': -20, '-5554': -15}\n    offs = {'-5236': 0, '-5554': 0}\n    idx_map = {'-5236': (0, 3), '-5554': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_signal_e90_01__slot1/C11.json",
+      "json_sha256": "7b2dd1f03df4de467a8cff99fbd458250055c46f0137d895322966bfc5f34981",
+      "md": "prompts/lust_luxembourg_signal_e90_01__slot1/C11.md",
+      "md_sha256": "4e9bc1d92534914058a51ffdf5576c48e5008db2c4106cd84d7389d32f3ad64c"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_signal_e90_01__slot1/C10.json",
+      "json_sha256": "8807e9b5ffa9ca3c867b55354c0700cf1643f42dbff44dbbef18b468775ccafa",
+      "md": "prompts/lust_luxembourg_signal_e90_01__slot1/C10.md",
+      "md_sha256": "4a0799b5a6c7dce3c2649e2283665f5393636d38efdcbf4e4f9c68deeba2bae3"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_signal_e90_01__slot1/C01.json",
+      "json_sha256": "9d61ab700905102479eab9ed1702df3d21d9718da0ae91b97cf99193f3ee55de",
+      "md": "prompts/lust_luxembourg_signal_e90_01__slot1/C01.md",
+      "md_sha256": "ff4fcdc365062a4129cf8373d48a3a574df5b0b3b9f45966cb427be67fede7f4"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_signal_e90_01__slot1/C00.json",
+      "json_sha256": "4cb202cdeae75e4b5fe355cb3c37978159533cf2c6c4a2d4f70b9034493043aa",
+      "md": "prompts/lust_luxembourg_signal_e90_01__slot1/C00.md",
+      "md_sha256": "ad7edceff128dd8d79c7bac649d07e4b16b1f29cebffda34b7d47dc4e783d27d"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_signal_e90_01__slot1/unmasked.json",
+      "json_sha256": "1c0bbf06d2653ce560c93b44ea56ac77ab83205f4f9915dafe93c5f8e85012a6",
+      "md": "prompts/lust_luxembourg_signal_e90_01__slot1/unmasked.md",
+      "md_sha256": "5f2ba186f4fc84318feae447b734ccbafde2690bc83b942fda0ebb02f17d199d"
+    }
+  }
+}

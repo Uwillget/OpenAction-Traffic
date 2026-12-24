@@ -1,0 +1,5905 @@
+{
+  "summary": {
+    "total_cases": 90,
+    "by_scenario": {
+      "S1": 15,
+      "S2": 15,
+      "S3": 15,
+      "S4": 15,
+      "S5": 15,
+      "S6": 15
+    },
+    "anchors": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "synthesized": {
+      "S1": 14,
+      "S2": 14,
+      "S3": 14,
+      "S4": 14,
+      "S5": 14,
+      "S6": 14
+    },
+    "by_city": {
+      "Barcelona_ES": {
+        "S3": 2
+      },
+      "Berlin_DE": {
+        "S2": 1,
+        "S6": 1
+      },
+      "Bologna_IT": {
+        "S1": 3,
+        "S4": 1
+      },
+      "Chicago_US": {
+        "S3": 3
+      },
+      "Delmenhorst_DE": {
+        "S2": 3,
+        "S3": 1
+      },
+      "Hamburg_DE": {
+        "S1": 1,
+        "S2": 1
+      },
+      "Ingolstadt_DE": {
+        "S1": 1,
+        "S2": 3,
+        "S3": 2,
+        "S4": 1,
+        "S5": 1,
+        "S6": 1
+      },
+      "LosAngeles_US": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1,
+        "S5": 2,
+        "S6": 1
+      },
+      "Luxembourg_LU": {
+        "S1": 2,
+        "S3": 1,
+        "S4": 2,
+        "S5": 2,
+        "S6": 2
+      },
+      "Madrid_ES": {
+        "S1": 1,
+        "S2": 1,
+        "S4": 1,
+        "S5": 2
+      },
+      "Munich_DE": {
+        "S4": 1,
+        "S6": 1
+      },
+      "Phoenix_US": {
+        "S1": 1,
+        "S2": 1,
+        "S3": 1,
+        "S4": 2,
+        "S5": 1,
+        "S6": 1
+      },
+      "Rome_IT": {
+        "S2": 1,
+        "S3": 2,
+        "S1": 2,
+        "S6": 1
+      },
+      "Seoul_KR": {
+        "S1": 1,
+        "S3": 1,
+        "S6": 1
+      },
+      "Shanghai_Lingang_CN": {
+        "S4": 4,
+        "S5": 5,
+        "S6": 5,
+        "S1": 2,
+        "S2": 1
+      },
+      "Taipei_TW": {
+        "S1": 1,
+        "S2": 1
+      },
+      "Toronto_CA": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 2,
+        "S5": 2,
+        "S6": 1
+      }
+    },
+    "city_split": {
+      "Ingolstadt_DE": "train_kb",
+      "Luxembourg_LU": "train_kb",
+      "Bologna_IT": "test_eval",
+      "Rome_IT": "test_eval",
+      "Chicago_US": "test_eval",
+      "Barcelona_ES": "test_eval",
+      "Monaco_MC": "test_eval",
+      "Wildau_DE": "test_eval",
+      "Shanghai_Lingang_CN": "test_eval",
+      "Hamburg_DE": "test_eval",
+      "Delmenhorst_DE": "test_eval",
+      "Seoul_KR": "test_eval",
+      "Toronto_CA": "test_eval",
+      "Madrid_ES": "test_eval",
+      "Phoenix_US": "test_eval",
+      "Taipei_TW": "test_eval",
+      "LosAngeles_US": "test_eval",
+      "Berlin_DE": "test_eval",
+      "Munich_DE": "test_eval"
+    }
+  },
+  "cases": [
+    {
+      "case_code": "S1",
+      "case_id": "bologna_pasubio_signal_010",
+      "role": "anchor",
+      "city": "Bologna_IT",
+      "split": "test_eval",
+      "network_id": null,
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 600,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 145.0,
+        "min_arrival_ratio": 0.82
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.4272,
+      "s_star_heldout_j_global": 0.988,
+      "s0_heldout_score": 0.6923,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          5201,
+          5202,
+          5203,
+          5204,
+          5205,
+          5206,
+          5207,
+          5208
+        ],
+        "validation": [
+          6401,
+          6402,
+          6403,
+          6404,
+          6405,
+          6406,
+          6407,
+          6408
+        ],
+        "heldout": [
+          7401,
+          7402,
+          7403,
+          7404,
+          7405,
+          7406,
+          7407,
+          7408
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/bologna_pasubio_signal_010/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/bologna_pasubio_signal_010",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/bologna_pasubio_signal_010/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/bologna_pasubio_signal_010/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/bologna_pasubio_signal_010/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6923,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "roma_marconi_borrow_004",
+      "role": "anchor",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": null,
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 55.0,
+        "max_northbound_travel_time": 58.5,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 2.0424,
+      "s_star_heldout_j_global": 0.853,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          8111,
+          8112,
+          8113,
+          8114,
+          8115,
+          8116,
+          8117,
+          8118
+        ],
+        "validation": [
+          8311,
+          8312,
+          8313,
+          8314,
+          8315,
+          8316,
+          8317,
+          8318
+        ],
+        "heldout": [
+          9311,
+          9312,
+          9313,
+          9314,
+          9315,
+          9316,
+          9317,
+          9318
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/roma_marconi_borrow_004/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/roma_marconi_borrow_004",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/roma_marconi_borrow_004/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/roma_marconi_borrow_004/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/roma_marconi_borrow_004/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4176,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S3",
+      "case_id": "rome_eur_incident_mp01",
+      "role": "anchor",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": "rome_eur",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 347.2,
+        "max_post_clear_travel_time": 213.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 2.5405,
+      "s_star_heldout_j_global": 0.8816,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          35100,
+          35101,
+          35102,
+          35103,
+          35104,
+          35105,
+          35106,
+          35107
+        ],
+        "validation": [
+          35200,
+          35201,
+          35202,
+          35203,
+          35204,
+          35205,
+          35206,
+          35207
+        ],
+        "heldout": [
+          35300,
+          35301,
+          35302,
+          35303,
+          35304,
+          35305,
+          35306,
+          35307
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/rome_eur_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/rome_eur_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/rome_eur_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/rome_eur_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/rome_eur_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.347,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lingang_mec76_channel_002",
+      "role": "anchor",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "shanghai_lingang_mec00076_4approach",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 132.0,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 125.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.7803,
+      "s_star_heldout_j_global": 0.934,
+      "s0_heldout_score": 0.2471,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ],
+        "validation": [
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218
+        ],
+        "heldout": [
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_mec76_channel_002/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_mec76_channel_002",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_mec76_channel_002/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_mec76_channel_002/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_mec76_channel_002/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2471,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lingang_mec97_varlane_002",
+      "role": "anchor",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "shanghai_lingang_mec00097_5lane",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 222.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 167.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.8411,
+      "s_star_heldout_j_global": 0.9379,
+      "s0_heldout_score": 0.1937,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ],
+        "validation": [
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228
+        ],
+        "heldout": [
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_mec97_varlane_002/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_mec97_varlane_002",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_mec97_varlane_002/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_mec97_varlane_002/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_mec97_varlane_002/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2537,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lingang_mec01_gating_002",
+      "role": "anchor",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "shanghai_lingang_mec01_mec11_corridor",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 181.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 128.0,
+        "max_nb_travel_time": 161.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.7427,
+      "s_star_heldout_j_global": 0.9478,
+      "s0_heldout_score": 0.165,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          6111,
+          6112,
+          6113,
+          6114,
+          6115,
+          6116,
+          6117,
+          6118
+        ],
+        "validation": [
+          6211,
+          6212,
+          6213,
+          6214,
+          6215,
+          6216,
+          6217,
+          6218
+        ],
+        "heldout": [
+          6311,
+          6312,
+          6313,
+          6314,
+          6315,
+          6316,
+          6317,
+          6318
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_mec01_gating_002/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_mec01_gating_002",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_mec01_gating_002/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_mec01_gating_002/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_mec01_gating_002/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1431,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S1",
+      "case_id": "bologna_joined_signal_b007",
+      "role": "synthesized",
+      "city": "Bologna_IT",
+      "split": "test_eval",
+      "network_id": "bologna_joined",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/bologna_joined.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 24.5,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.1905,
+      "s_star_heldout_j_global": 0.8893,
+      "s0_heldout_score": 0.747,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          110701,
+          110702,
+          110703,
+          110704,
+          110705,
+          110706,
+          110707,
+          110708
+        ],
+        "validation": [
+          110721,
+          110722,
+          110723,
+          110724,
+          110725,
+          110726,
+          110727,
+          110728
+        ],
+        "heldout": [
+          110741,
+          110742,
+          110743,
+          110744,
+          110745,
+          110746,
+          110747,
+          110748
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/bologna_joined_signal_b007/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/bologna_joined_signal_b007",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/bologna_joined_signal_b007/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/bologna_joined_signal_b007/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/bologna_joined_signal_b007/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.747,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "hamburg_tavf_signal_b001",
+      "role": "synthesized",
+      "city": "Hamburg_DE",
+      "split": "test_eval",
+      "network_id": "hamburg_tavf",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/hamburg_tavf.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 31.4,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2175,
+      "s_star_heldout_j_global": 0.9081,
+      "s0_heldout_score": 0.7459,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          110101,
+          110102,
+          110103,
+          110104,
+          110105,
+          110106,
+          110107,
+          110108
+        ],
+        "validation": [
+          110121,
+          110122,
+          110123,
+          110124,
+          110125,
+          110126,
+          110127,
+          110128
+        ],
+        "heldout": [
+          110141,
+          110142,
+          110143,
+          110144,
+          110145,
+          110146,
+          110147,
+          110148
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/hamburg_tavf_signal_b001/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/hamburg_tavf_signal_b001",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/hamburg_tavf_signal_b001/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/hamburg_tavf_signal_b001/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/hamburg_tavf_signal_b001/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7459,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "intas_ingolstadt_signal_b020",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 41.5,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2147,
+      "s_star_heldout_j_global": 0.8954,
+      "s0_heldout_score": 0.7371,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          112001,
+          112002,
+          112003,
+          112004,
+          112005,
+          112006,
+          112007,
+          112008
+        ],
+        "validation": [
+          112021,
+          112022,
+          112023,
+          112024,
+          112025,
+          112026,
+          112027,
+          112028
+        ],
+        "heldout": [
+          112041,
+          112042,
+          112043,
+          112044,
+          112045,
+          112046,
+          112047,
+          112048
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_signal_b020/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_signal_b020",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_signal_b020/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_signal_b020/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_signal_b020/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7371,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "bologna_pasubio_signal_b023",
+      "role": "synthesized",
+      "city": "Bologna_IT",
+      "split": "test_eval",
+      "network_id": "bologna_pasubio",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 39.9,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.9644,
+      "s_star_heldout_j_global": 0.8972,
+      "s0_heldout_score": 0.4567,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          112301,
+          112302,
+          112303,
+          112304,
+          112305,
+          112306,
+          112307,
+          112308
+        ],
+        "validation": [
+          112321,
+          112322,
+          112323,
+          112324,
+          112325,
+          112326,
+          112327,
+          112328
+        ],
+        "heldout": [
+          112341,
+          112342,
+          112343,
+          112344,
+          112345,
+          112346,
+          112347,
+          112348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/bologna_pasubio_signal_b023/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/bologna_pasubio_signal_b023",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/bologna_pasubio_signal_b023/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/bologna_pasubio_signal_b023/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/bologna_pasubio_signal_b023/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4568,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "rome_eur_signal_b024",
+      "role": "synthesized",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": "rome_eur",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/rome_eur_local.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 30.6,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.3213,
+      "s_star_heldout_j_global": 0.8884,
+      "s0_heldout_score": 0.6724,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          112401,
+          112402,
+          112403,
+          112404,
+          112405,
+          112406,
+          112407,
+          112408
+        ],
+        "validation": [
+          112421,
+          112422,
+          112423,
+          112424,
+          112425,
+          112426,
+          112427,
+          112428
+        ],
+        "heldout": [
+          112441,
+          112442,
+          112443,
+          112444,
+          112445,
+          112446,
+          112447,
+          112448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/rome_eur_signal_b024/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/rome_eur_signal_b024",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/rome_eur_signal_b024/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/rome_eur_signal_b024/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/rome_eur_signal_b024/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6724,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "lingang_shanghai_signal_b043",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 27.4,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2308,
+      "s_star_heldout_j_global": 0.8876,
+      "s0_heldout_score": 0.7212,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          114301,
+          114302,
+          114303,
+          114304,
+          114305,
+          114306,
+          114307,
+          114308
+        ],
+        "validation": [
+          114321,
+          114322,
+          114323,
+          114324,
+          114325,
+          114326,
+          114327,
+          114328
+        ],
+        "heldout": [
+          114341,
+          114342,
+          114343,
+          114344,
+          114345,
+          114346,
+          114347,
+          114348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_signal_b043/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_signal_b043",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_signal_b043/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_signal_b043/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_signal_b043/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7212,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "lust_luxembourg_signal_b044",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 29.9,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.275,
+      "s_star_heldout_j_global": 0.8799,
+      "s0_heldout_score": 0.6901,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          114401,
+          114402,
+          114403,
+          114404,
+          114405,
+          114406,
+          114407,
+          114408
+        ],
+        "validation": [
+          114421,
+          114422,
+          114423,
+          114424,
+          114425,
+          114426,
+          114427,
+          114428
+        ],
+        "heldout": [
+          114441,
+          114442,
+          114443,
+          114444,
+          114445,
+          114446,
+          114447,
+          114448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_signal_b044/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_signal_b044",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_signal_b044/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_signal_b044/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_signal_b044/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6901,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "rome_magliana_signal_b045",
+      "role": "synthesized",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": "rome_magliana",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/rome_magliana_local.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 56.9,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5863,
+      "s_star_heldout_j_global": 0.8901,
+      "s0_heldout_score": 0.5611,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          114501,
+          114502,
+          114503,
+          114504,
+          114505,
+          114506,
+          114507,
+          114508
+        ],
+        "validation": [
+          114521,
+          114522,
+          114523,
+          114524,
+          114525,
+          114526,
+          114527,
+          114528
+        ],
+        "heldout": [
+          114541,
+          114542,
+          114543,
+          114544,
+          114545,
+          114546,
+          114547,
+          114548
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/rome_magliana_signal_b045/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/rome_magliana_signal_b045",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/rome_magliana_signal_b045/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/rome_magliana_signal_b045/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/rome_magliana_signal_b045/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5611,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "lingang_shanghai_signal_b046",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 31.3,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2527,
+      "s_star_heldout_j_global": 0.895,
+      "s0_heldout_score": 0.7145,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          114601,
+          114602,
+          114603,
+          114604,
+          114605,
+          114606,
+          114607,
+          114608
+        ],
+        "validation": [
+          114621,
+          114622,
+          114623,
+          114624,
+          114625,
+          114626,
+          114627,
+          114628
+        ],
+        "heldout": [
+          114641,
+          114642,
+          114643,
+          114644,
+          114645,
+          114646,
+          114647,
+          114648
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_signal_b046/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_signal_b046",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_signal_b046/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_signal_b046/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_signal_b046/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7145,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "lust_luxembourg_signal_e90_01",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 92.7,
+        "min_arrival_ratio": 0.957
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2694,
+      "s_star_heldout_j_global": 0.9462,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          50000,
+          50001,
+          50002,
+          50003,
+          50004,
+          50005,
+          50006,
+          50007
+        ],
+        "validation": [
+          50100,
+          50101,
+          50102,
+          50103,
+          50104,
+          50105,
+          50106,
+          50107
+        ],
+        "heldout": [
+          50200,
+          50201,
+          50202,
+          50203,
+          50204,
+          50205,
+          50206,
+          50207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_signal_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_signal_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_signal_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_signal_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_signal_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7454,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "seoul_gangnam_signal_e90_01",
+      "role": "synthesized",
+      "city": "Seoul_KR",
+      "split": "test_eval",
+      "network_id": "seoul_gangnam",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/seoul_gangnam.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 27.4,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.9015,
+      "s_star_heldout_j_global": 0.8854,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          50300,
+          50301,
+          50302,
+          50303,
+          50304,
+          50305,
+          50306,
+          50307
+        ],
+        "validation": [
+          50400,
+          50401,
+          50402,
+          50403,
+          50404,
+          50405,
+          50406,
+          50407
+        ],
+        "heldout": [
+          50500,
+          50501,
+          50502,
+          50503,
+          50504,
+          50505,
+          50506,
+          50507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/seoul_gangnam_signal_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/seoul_gangnam_signal_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/seoul_gangnam_signal_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/seoul_gangnam_signal_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/seoul_gangnam_signal_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4656,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "madrid_salamanca_signal_e90_01",
+      "role": "synthesized",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 41.2,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.9845,
+      "s_star_heldout_j_global": 0.8977,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          51500,
+          51501,
+          51502,
+          51503,
+          51504,
+          51505,
+          51506,
+          51507
+        ],
+        "validation": [
+          51600,
+          51601,
+          51602,
+          51603,
+          51604,
+          51605,
+          51606,
+          51607
+        ],
+        "heldout": [
+          51700,
+          51701,
+          51702,
+          51703,
+          51704,
+          51705,
+          51706,
+          51707
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/madrid_salamanca_signal_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/madrid_salamanca_signal_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/madrid_salamanca_signal_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/madrid_salamanca_signal_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/madrid_salamanca_signal_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4524,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "phoenix_central_signal_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 62.2,
+        "min_arrival_ratio": 0.983
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.3168,
+      "s_star_heldout_j_global": 0.9119,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          52100,
+          52101,
+          52102,
+          52103,
+          52104,
+          52105,
+          52106,
+          52107
+        ],
+        "validation": [
+          52200,
+          52201,
+          52202,
+          52203,
+          52204,
+          52205,
+          52206,
+          52207
+        ],
+        "heldout": [
+          52300,
+          52301,
+          52302,
+          52303,
+          52304,
+          52305,
+          52306,
+          52307
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_signal_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_signal_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_signal_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_signal_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_signal_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6925,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S1",
+      "case_id": "taipei_xinyi_signal_e90_01",
+      "role": "synthesized",
+      "city": "Taipei_TW",
+      "split": "test_eval",
+      "network_id": "taipei_xinyi",
+      "template_id": "coordinated_arterial_fixed_time_split_offset",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/taipei_xinyi.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_cost_per_vehicle_seconds": 25.5,
+        "min_arrival_ratio": 0.985
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6951,
+      "s_star_heldout_j_global": 0.8738,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          53000,
+          53001,
+          53002,
+          53003,
+          53004,
+          53005,
+          53006,
+          53007
+        ],
+        "validation": [
+          53100,
+          53101,
+          53102,
+          53103,
+          53104,
+          53105,
+          53106,
+          53107
+        ],
+        "heldout": [
+          53200,
+          53201,
+          53202,
+          53203,
+          53204,
+          53205,
+          53206,
+          53207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/taipei_xinyi_signal_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/taipei_xinyi_signal_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/taipei_xinyi_signal_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/taipei_xinyi_signal_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/taipei_xinyi_signal_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5155,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "hamburg_tavf_borrow_b003",
+      "role": "synthesized",
+      "city": "Hamburg_DE",
+      "split": "test_eval",
+      "network_id": "hamburg_tavf",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/hamburg_tavf.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 178.0,
+        "max_northbound_travel_time": 202.0,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2044,
+      "s_star_heldout_j_global": 0.8799,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          120301,
+          120302,
+          120303,
+          120304,
+          120305,
+          120306,
+          120307,
+          120308
+        ],
+        "validation": [
+          120321,
+          120322,
+          120323,
+          120324,
+          120325,
+          120326,
+          120327,
+          120328
+        ],
+        "heldout": [
+          120341,
+          120342,
+          120343,
+          120344,
+          120345,
+          120346,
+          120347,
+          120348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/hamburg_tavf_borrow_b003/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/hamburg_tavf_borrow_b003",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/hamburg_tavf_borrow_b003/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/hamburg_tavf_borrow_b003/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/hamburg_tavf_borrow_b003/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7306,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "delmenhorst_de_borrow_b048",
+      "role": "synthesized",
+      "city": "Delmenhorst_DE",
+      "split": "test_eval",
+      "network_id": "delmenhorst_de",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/delmenhorst_de.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 64.1,
+        "max_northbound_travel_time": 205.1,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6822,
+      "s_star_heldout_j_global": 0.8181,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          124801,
+          124802,
+          124803,
+          124804,
+          124805,
+          124806,
+          124807,
+          124808
+        ],
+        "validation": [
+          124821,
+          124822,
+          124823,
+          124824,
+          124825,
+          124826,
+          124827,
+          124828
+        ],
+        "heldout": [
+          124841,
+          124842,
+          124843,
+          124844,
+          124845,
+          124846,
+          124847,
+          124848
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/delmenhorst_de_borrow_b048/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/delmenhorst_de_borrow_b048",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/delmenhorst_de_borrow_b048/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/delmenhorst_de_borrow_b048/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/delmenhorst_de_borrow_b048/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4863,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "delmenhorst_de_borrow_b054",
+      "role": "synthesized",
+      "city": "Delmenhorst_DE",
+      "split": "test_eval",
+      "network_id": "delmenhorst_de",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/delmenhorst_de.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 96.8,
+        "max_northbound_travel_time": 68.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.2413,
+      "s_star_heldout_j_global": 0.8168,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          125401,
+          125402,
+          125403,
+          125404,
+          125405,
+          125406,
+          125407,
+          125408
+        ],
+        "validation": [
+          125421,
+          125422,
+          125423,
+          125424,
+          125425,
+          125426,
+          125427,
+          125428
+        ],
+        "heldout": [
+          125441,
+          125442,
+          125443,
+          125444,
+          125445,
+          125446,
+          125447,
+          125448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/delmenhorst_de_borrow_b054/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/delmenhorst_de_borrow_b054",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/delmenhorst_de_borrow_b054/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/delmenhorst_de_borrow_b054/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/delmenhorst_de_borrow_b054/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.658,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "lingang_shanghai_borrow_b058",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 97.2,
+        "max_northbound_travel_time": 101.4,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.3176,
+      "s_star_heldout_j_global": 0.8245,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          125801,
+          125802,
+          125803,
+          125804,
+          125805,
+          125806,
+          125807,
+          125808
+        ],
+        "validation": [
+          125821,
+          125822,
+          125823,
+          125824,
+          125825,
+          125826,
+          125827,
+          125828
+        ],
+        "heldout": [
+          125841,
+          125842,
+          125843,
+          125844,
+          125845,
+          125846,
+          125847,
+          125848
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_borrow_b058/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_borrow_b058",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_borrow_b058/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_borrow_b058/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_borrow_b058/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6258,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "intas_ingolstadt_borrow_b121",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 65.5,
+        "max_northbound_travel_time": 81.8,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5214,
+      "s_star_heldout_j_global": 0.8056,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          132101,
+          132102,
+          132103,
+          132104,
+          132105,
+          132106,
+          132107,
+          132108
+        ],
+        "validation": [
+          132121,
+          132122,
+          132123,
+          132124,
+          132125,
+          132126,
+          132127,
+          132128
+        ],
+        "heldout": [
+          132141,
+          132142,
+          132143,
+          132144,
+          132145,
+          132146,
+          132147,
+          132148
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_borrow_b121/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_borrow_b121",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_borrow_b121/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_borrow_b121/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_borrow_b121/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5295,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "intas_ingolstadt_borrow_b124",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 77.9,
+        "max_northbound_travel_time": 86.9,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.443,
+      "s_star_heldout_j_global": 0.8233,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          132401,
+          132402,
+          132403,
+          132404,
+          132405,
+          132406,
+          132407,
+          132408
+        ],
+        "validation": [
+          132421,
+          132422,
+          132423,
+          132424,
+          132425,
+          132426,
+          132427,
+          132428
+        ],
+        "heldout": [
+          132441,
+          132442,
+          132443,
+          132444,
+          132445,
+          132446,
+          132447,
+          132448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_borrow_b124/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_borrow_b124",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_borrow_b124/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_borrow_b124/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_borrow_b124/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5705,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "intas_ingolstadt_borrow_b127",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 63.4,
+        "max_northbound_travel_time": 86.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5718,
+      "s_star_heldout_j_global": 0.8147,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          132701,
+          132702,
+          132703,
+          132704,
+          132705,
+          132706,
+          132707,
+          132708
+        ],
+        "validation": [
+          132721,
+          132722,
+          132723,
+          132724,
+          132725,
+          132726,
+          132727,
+          132728
+        ],
+        "heldout": [
+          132741,
+          132742,
+          132743,
+          132744,
+          132745,
+          132746,
+          132747,
+          132748
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_borrow_b127/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_borrow_b127",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_borrow_b127/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_borrow_b127/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_borrow_b127/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5183,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "delmenhorst_de_borrow_b131",
+      "role": "synthesized",
+      "city": "Delmenhorst_DE",
+      "split": "test_eval",
+      "network_id": "delmenhorst_de",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/delmenhorst_de.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 127.0,
+        "max_northbound_travel_time": 132.3,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.1408,
+      "s_star_heldout_j_global": 0.8274,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          133101,
+          133102,
+          133103,
+          133104,
+          133105,
+          133106,
+          133107,
+          133108
+        ],
+        "validation": [
+          133121,
+          133122,
+          133123,
+          133124,
+          133125,
+          133126,
+          133127,
+          133128
+        ],
+        "heldout": [
+          133141,
+          133142,
+          133143,
+          133144,
+          133145,
+          133146,
+          133147,
+          133148
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/delmenhorst_de_borrow_b131/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/delmenhorst_de_borrow_b131",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/delmenhorst_de_borrow_b131/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/delmenhorst_de_borrow_b131/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/delmenhorst_de_borrow_b131/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.7253,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "toronto_downtown_borrow_e90_01",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 110.8,
+        "max_northbound_travel_time": 132.3,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.3771,
+      "s_star_heldout_j_global": 0.8521,
+      "s0_heldout_score": 0.6188,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          70300,
+          70301,
+          70302,
+          70303,
+          70304,
+          70305,
+          70306,
+          70307
+        ],
+        "validation": [
+          70400,
+          70401,
+          70402,
+          70403,
+          70404,
+          70405,
+          70406,
+          70407
+        ],
+        "heldout": [
+          70500,
+          70501,
+          70502,
+          70503,
+          70504,
+          70505,
+          70506,
+          70507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6188,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "taipei_xinyi_borrow_e90_01",
+      "role": "synthesized",
+      "city": "Taipei_TW",
+      "split": "test_eval",
+      "network_id": "taipei_xinyi",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/taipei_xinyi.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 82.2,
+        "max_northbound_travel_time": 83.8,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5314,
+      "s_star_heldout_j_global": 0.8556,
+      "s0_heldout_score": 0.5587,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          70600,
+          70601,
+          70602,
+          70603,
+          70604,
+          70605,
+          70606,
+          70607
+        ],
+        "validation": [
+          70700,
+          70701,
+          70702,
+          70703,
+          70704,
+          70705,
+          70706,
+          70707
+        ],
+        "heldout": [
+          70800,
+          70801,
+          70802,
+          70803,
+          70804,
+          70805,
+          70806,
+          70807
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/taipei_xinyi_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/taipei_xinyi_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/taipei_xinyi_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/taipei_xinyi_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/taipei_xinyi_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5587,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "madrid_salamanca_borrow_e90_01",
+      "role": "synthesized",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 104.1,
+        "max_northbound_travel_time": 115.9,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.368,
+      "s_star_heldout_j_global": 0.8535,
+      "s0_heldout_score": 0.6239,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          70900,
+          70901,
+          70902,
+          70903,
+          70904,
+          70905,
+          70906,
+          70907
+        ],
+        "validation": [
+          71000,
+          71001,
+          71002,
+          71003,
+          71004,
+          71005,
+          71006,
+          71007
+        ],
+        "heldout": [
+          71100,
+          71101,
+          71102,
+          71103,
+          71104,
+          71105,
+          71106,
+          71107
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/madrid_salamanca_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.6239,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "berlin_mitte_borrow_e90_01",
+      "role": "synthesized",
+      "city": "Berlin_DE",
+      "split": "test_eval",
+      "network_id": "berlin_mitte",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/berlin_mitte.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 127.6,
+        "max_northbound_travel_time": 145.2,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6417,
+      "s_star_heldout_j_global": 0.851,
+      "s0_heldout_score": 0.5184,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          71200,
+          71201,
+          71202,
+          71203,
+          71204,
+          71205,
+          71206,
+          71207
+        ],
+        "validation": [
+          71300,
+          71301,
+          71302,
+          71303,
+          71304,
+          71305,
+          71306,
+          71307
+        ],
+        "heldout": [
+          71400,
+          71401,
+          71402,
+          71403,
+          71404,
+          71405,
+          71406,
+          71407
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/berlin_mitte_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/berlin_mitte_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/berlin_mitte_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/berlin_mitte_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/berlin_mitte_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5184,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "phoenix_central_borrow_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 53.4,
+        "max_northbound_travel_time": 67.4,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.907,
+      "s_star_heldout_j_global": 0.8454,
+      "s0_heldout_score": 0.4433,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          73000,
+          73001,
+          73002,
+          73003,
+          73004,
+          73005,
+          73006,
+          73007
+        ],
+        "validation": [
+          73100,
+          73101,
+          73102,
+          73103,
+          73104,
+          73105,
+          73106,
+          73107
+        ],
+        "heldout": [
+          73200,
+          73201,
+          73202,
+          73203,
+          73204,
+          73205,
+          73206,
+          73207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4433,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S2",
+      "case_id": "la_downtown_borrow_e90_01",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "workzone_lane_occupation",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+      "horizon_seconds": 900,
+      "thresholds": {
+        "max_southbound_travel_time": 54.7,
+        "max_northbound_travel_time": 68.8,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.8603,
+      "s_star_heldout_j_global": 0.8434,
+      "s0_heldout_score": 0.4534,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          74200,
+          74201,
+          74202,
+          74203,
+          74204,
+          74205,
+          74206,
+          74207
+        ],
+        "validation": [
+          74300,
+          74301,
+          74302,
+          74303,
+          74304,
+          74305,
+          74306,
+          74307
+        ],
+        "heldout": [
+          74400,
+          74401,
+          74402,
+          74403,
+          74404,
+          74405,
+          74406,
+          74407
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_borrow_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_borrow_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_borrow_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_borrow_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_borrow_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4534,
+      "max_s0_allowed": 0.75
+    },
+    {
+      "case_code": "S3",
+      "case_id": "barcelona_eixample_incident_mp01",
+      "role": "synthesized",
+      "city": "Barcelona_ES",
+      "split": "test_eval",
+      "network_id": "barcelona_eixample",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 240.0,
+        "max_post_clear_travel_time": 148.4,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.732,
+      "s_star_heldout_j_global": 0.876,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          33300,
+          33301,
+          33302,
+          33303,
+          33304,
+          33305,
+          33306,
+          33307
+        ],
+        "validation": [
+          33400,
+          33401,
+          33402,
+          33403,
+          33404,
+          33405,
+          33406,
+          33407
+        ],
+        "heldout": [
+          33500,
+          33501,
+          33502,
+          33503,
+          33504,
+          33505,
+          33506,
+          33507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/barcelona_eixample_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/barcelona_eixample_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/barcelona_eixample_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/barcelona_eixample_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/barcelona_eixample_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5058,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "delmenhorst_de_incident_mp01",
+      "role": "synthesized",
+      "city": "Delmenhorst_DE",
+      "split": "test_eval",
+      "network_id": "delmenhorst_de",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 228.6,
+        "max_post_clear_travel_time": 195.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5384,
+      "s_star_heldout_j_global": 0.8742,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          33900,
+          33901,
+          33902,
+          33903,
+          33904,
+          33905,
+          33906,
+          33907
+        ],
+        "validation": [
+          34000,
+          34001,
+          34002,
+          34003,
+          34004,
+          34005,
+          34006,
+          34007
+        ],
+        "heldout": [
+          34100,
+          34101,
+          34102,
+          34103,
+          34104,
+          34105,
+          34106,
+          34107
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/delmenhorst_de_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/delmenhorst_de_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/delmenhorst_de_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/delmenhorst_de_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/delmenhorst_de_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5683,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "intas_ingolstadt_incident_mp01",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 159.3,
+        "max_post_clear_travel_time": 109.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.7823,
+      "s_star_heldout_j_global": 0.8632,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          34500,
+          34501,
+          34502,
+          34503,
+          34504,
+          34505,
+          34506,
+          34507
+        ],
+        "validation": [
+          34600,
+          34601,
+          34602,
+          34603,
+          34604,
+          34605,
+          34606,
+          34607
+        ],
+        "heldout": [
+          34700,
+          34701,
+          34702,
+          34703,
+          34704,
+          34705,
+          34706,
+          34707
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4843,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "rome_magliana_incident_mp01",
+      "role": "synthesized",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": "rome_magliana",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 122.9,
+        "max_post_clear_travel_time": 112.4,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6222,
+      "s_star_heldout_j_global": 0.8825,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          36600,
+          36601,
+          36602,
+          36603,
+          36604,
+          36605,
+          36606,
+          36607
+        ],
+        "validation": [
+          36700,
+          36701,
+          36702,
+          36703,
+          36704,
+          36705,
+          36706,
+          36707
+        ],
+        "heldout": [
+          36800,
+          36801,
+          36802,
+          36803,
+          36804,
+          36805,
+          36806,
+          36807
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/rome_magliana_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/rome_magliana_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/rome_magliana_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/rome_magliana_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/rome_magliana_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.544,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "chicago_rivernorth_incident_mp01",
+      "role": "synthesized",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "network_id": "chicago_rivernorth",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 163.3,
+        "max_post_clear_travel_time": 137.5,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6361,
+      "s_star_heldout_j_global": 0.8731,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          37000,
+          37001,
+          37002,
+          37003,
+          37004,
+          37005,
+          37006,
+          37007
+        ],
+        "validation": [
+          37100,
+          37101,
+          37102,
+          37103,
+          37104,
+          37105,
+          37106,
+          37107
+        ],
+        "heldout": [
+          37200,
+          37201,
+          37202,
+          37203,
+          37204,
+          37205,
+          37206,
+          37207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/chicago_rivernorth_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/chicago_rivernorth_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/chicago_rivernorth_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/chicago_rivernorth_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/chicago_rivernorth_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5336,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "barcelona_eixample_incident_mp02",
+      "role": "synthesized",
+      "city": "Barcelona_ES",
+      "split": "test_eval",
+      "network_id": "barcelona_eixample",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 220.4,
+        "max_post_clear_travel_time": 195.6,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5576,
+      "s_star_heldout_j_global": 0.8766,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          39800,
+          39801,
+          39802,
+          39803,
+          39804,
+          39805,
+          39806,
+          39807
+        ],
+        "validation": [
+          39900,
+          39901,
+          39902,
+          39903,
+          39904,
+          39905,
+          39906,
+          39907
+        ],
+        "heldout": [
+          40000,
+          40001,
+          40002,
+          40003,
+          40004,
+          40005,
+          40006,
+          40007
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/barcelona_eixample_incident_mp02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/barcelona_eixample_incident_mp02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/barcelona_eixample_incident_mp02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/barcelona_eixample_incident_mp02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/barcelona_eixample_incident_mp02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5628,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "lust_luxembourg_incident_mp01",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 220.6,
+        "max_post_clear_travel_time": 134.9,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.819,
+      "s_star_heldout_j_global": 0.9125,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          42300,
+          42301,
+          42302,
+          42303,
+          42304,
+          42305,
+          42306,
+          42307
+        ],
+        "validation": [
+          42400,
+          42401,
+          42402,
+          42403,
+          42404,
+          42405,
+          42406,
+          42407
+        ],
+        "heldout": [
+          42500,
+          42501,
+          42502,
+          42503,
+          42504,
+          42505,
+          42506,
+          42507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_incident_mp01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_incident_mp01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_incident_mp01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_incident_mp01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_incident_mp01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5016,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "chicago_rivernorth_incident_mp02",
+      "role": "synthesized",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "network_id": "chicago_rivernorth",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 249.9,
+        "max_post_clear_travel_time": 177.3,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.5044,
+      "s_star_heldout_j_global": 0.8795,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          43300,
+          43301,
+          43302,
+          43303,
+          43304,
+          43305,
+          43306,
+          43307
+        ],
+        "validation": [
+          43400,
+          43401,
+          43402,
+          43403,
+          43404,
+          43405,
+          43406,
+          43407
+        ],
+        "heldout": [
+          43500,
+          43501,
+          43502,
+          43503,
+          43504,
+          43505,
+          43506,
+          43507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/chicago_rivernorth_incident_mp02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/chicago_rivernorth_incident_mp02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/chicago_rivernorth_incident_mp02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/chicago_rivernorth_incident_mp02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/chicago_rivernorth_incident_mp02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5846,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "chicago_rivernorth_incident_mp03",
+      "role": "synthesized",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "network_id": "chicago_rivernorth",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 277.5,
+        "max_post_clear_travel_time": 220.8,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.6525,
+      "s_star_heldout_j_global": 0.8135,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          46000,
+          46001,
+          46002,
+          46003,
+          46004,
+          46005,
+          46006,
+          46007
+        ],
+        "validation": [
+          46100,
+          46101,
+          46102,
+          46103,
+          46104,
+          46105,
+          46106,
+          46107
+        ],
+        "heldout": [
+          46200,
+          46201,
+          46202,
+          46203,
+          46204,
+          46205,
+          46206,
+          46207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/chicago_rivernorth_incident_mp03/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/chicago_rivernorth_incident_mp03",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/chicago_rivernorth_incident_mp03/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/chicago_rivernorth_incident_mp03/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/chicago_rivernorth_incident_mp03/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4923,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "toronto_downtown_incident_e90_01",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 394.6,
+        "max_post_clear_travel_time": 193.3,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.3286,
+      "s_star_heldout_j_global": 0.8745,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          76900,
+          76901,
+          76902,
+          76903,
+          76904,
+          76905,
+          76906,
+          76907
+        ],
+        "validation": [
+          77000,
+          77001,
+          77002,
+          77003,
+          77004,
+          77005,
+          77006,
+          77007
+        ],
+        "heldout": [
+          77100,
+          77101,
+          77102,
+          77103,
+          77104,
+          77105,
+          77106,
+          77107
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_incident_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_incident_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_incident_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_incident_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_incident_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2627,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "la_downtown_incident_e90_01",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 337.0,
+        "max_post_clear_travel_time": 221.6,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 9.1345,
+      "s_star_heldout_j_global": 0.8593,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          77800,
+          77801,
+          77802,
+          77803,
+          77804,
+          77805,
+          77806,
+          77807
+        ],
+        "validation": [
+          77900,
+          77901,
+          77902,
+          77903,
+          77904,
+          77905,
+          77906,
+          77907
+        ],
+        "heldout": [
+          78000,
+          78001,
+          78002,
+          78003,
+          78004,
+          78005,
+          78006,
+          78007
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_incident_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_incident_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_incident_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_incident_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_incident_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0941,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "phoenix_central_incident_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 277.8,
+        "max_post_clear_travel_time": 150.5,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.1451,
+      "s_star_heldout_j_global": 0.8771,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          78100,
+          78101,
+          78102,
+          78103,
+          78104,
+          78105,
+          78106,
+          78107
+        ],
+        "validation": [
+          78200,
+          78201,
+          78202,
+          78203,
+          78204,
+          78205,
+          78206,
+          78207
+        ],
+        "heldout": [
+          78300,
+          78301,
+          78302,
+          78303,
+          78304,
+          78305,
+          78306,
+          78307
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_incident_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_incident_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_incident_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_incident_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_incident_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2789,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "seoul_gangnam_incident_e90_01",
+      "role": "synthesized",
+      "city": "Seoul_KR",
+      "split": "test_eval",
+      "network_id": "seoul_gangnam",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 94.1,
+        "max_post_clear_travel_time": 80.7,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.3079,
+      "s_star_heldout_j_global": 0.8638,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          78400,
+          78401,
+          78402,
+          78403,
+          78404,
+          78405,
+          78406,
+          78407
+        ],
+        "validation": [
+          78500,
+          78501,
+          78502,
+          78503,
+          78504,
+          78505,
+          78506,
+          78507
+        ],
+        "heldout": [
+          78600,
+          78601,
+          78602,
+          78603,
+          78604,
+          78605,
+          78606,
+          78607
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/seoul_gangnam_incident_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/seoul_gangnam_incident_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/seoul_gangnam_incident_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/seoul_gangnam_incident_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/seoul_gangnam_incident_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1627,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S3",
+      "case_id": "intas_ingolstadt_incident_e90_01",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "incident_multipath_diversion_v2",
+      "template_version": "1.0.0",
+      "source_network_relative": null,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 155.7,
+        "max_post_clear_travel_time": 114.3,
+        "min_arrival_ratio": 0.99
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.5584,
+      "s_star_heldout_j_global": 0.905,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          80500,
+          80501,
+          80502,
+          80503,
+          80504,
+          80505,
+          80506,
+          80507
+        ],
+        "validation": [
+          80600,
+          80601,
+          80602,
+          80603,
+          80604,
+          80605,
+          80606,
+          80607
+        ],
+        "heldout": [
+          80700,
+          80701,
+          80702,
+          80703,
+          80704,
+          80705,
+          80706,
+          80707
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_incident_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1628,
+      "max_s0_allowed": 0.8
+    },
+    {
+      "case_code": "S4",
+      "case_id": "intas_ingolstadt_channel_b008",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 167.0,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 95.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.9211,
+      "s_star_heldout_j_global": 0.9184,
+      "s0_heldout_score": 0.1866,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          140801,
+          140802,
+          140803,
+          140804,
+          140805,
+          140806,
+          140807,
+          140808
+        ],
+        "validation": [
+          140821,
+          140822,
+          140823,
+          140824,
+          140825,
+          140826,
+          140827,
+          140828
+        ],
+        "heldout": [
+          140841,
+          140842,
+          140843,
+          140844,
+          140845,
+          140846,
+          140847,
+          140848
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_channel_b008/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_channel_b008",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_channel_b008/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_channel_b008/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_channel_b008/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4107,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "bologna_pasubio_channel_b020",
+      "role": "synthesized",
+      "city": "Bologna_IT",
+      "split": "test_eval",
+      "network_id": "bologna_pasubio",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 128.3,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 103.6
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.981,
+      "s_star_heldout_j_global": 0.8716,
+      "s0_heldout_score": 0.1249,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          142001,
+          142002,
+          142003,
+          142004,
+          142005,
+          142006,
+          142007,
+          142008
+        ],
+        "validation": [
+          142021,
+          142022,
+          142023,
+          142024,
+          142025,
+          142026,
+          142027,
+          142028
+        ],
+        "heldout": [
+          142041,
+          142042,
+          142043,
+          142044,
+          142045,
+          142046,
+          142047,
+          142048
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/bologna_pasubio_channel_b020/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/bologna_pasubio_channel_b020",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/bologna_pasubio_channel_b020/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/bologna_pasubio_channel_b020/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/bologna_pasubio_channel_b020/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1249,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lingang_shanghai_channel_b023",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 115.6,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 102.5
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.7248,
+      "s_star_heldout_j_global": 0.8671,
+      "s0_heldout_score": 0.2328,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          142301,
+          142302,
+          142303,
+          142304,
+          142305,
+          142306,
+          142307,
+          142308
+        ],
+        "validation": [
+          142321,
+          142322,
+          142323,
+          142324,
+          142325,
+          142326,
+          142327,
+          142328
+        ],
+        "heldout": [
+          142341,
+          142342,
+          142343,
+          142344,
+          142345,
+          142346,
+          142347,
+          142348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_channel_b023/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_channel_b023",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_channel_b023/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_channel_b023/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_channel_b023/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2328,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lust_luxembourg_channel_b024",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 180.5,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 226.4
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 8.2985,
+      "s_star_heldout_j_global": 0.8812,
+      "s0_heldout_score": 0.1062,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          142401,
+          142402,
+          142403,
+          142404,
+          142405,
+          142406,
+          142407,
+          142408
+        ],
+        "validation": [
+          142421,
+          142422,
+          142423,
+          142424,
+          142425,
+          142426,
+          142427,
+          142428
+        ],
+        "heldout": [
+          142441,
+          142442,
+          142443,
+          142444,
+          142445,
+          142446,
+          142447,
+          142448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_channel_b024/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_channel_b024",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_channel_b024/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_channel_b024/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_channel_b024/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1062,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lingang_shanghai_channel_b025",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 112.0,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 126.1
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.6111,
+      "s_star_heldout_j_global": 0.8678,
+      "s0_heldout_score": 0.2403,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          142501,
+          142502,
+          142503,
+          142504,
+          142505,
+          142506,
+          142507,
+          142508
+        ],
+        "validation": [
+          142521,
+          142522,
+          142523,
+          142524,
+          142525,
+          142526,
+          142527,
+          142528
+        ],
+        "heldout": [
+          142541,
+          142542,
+          142543,
+          142544,
+          142545,
+          142546,
+          142547,
+          142548
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_channel_b025/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_channel_b025",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_channel_b025/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_channel_b025/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_channel_b025/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2403,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lust_luxembourg_channel_b026",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 113.3,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 112.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.9049,
+      "s_star_heldout_j_global": 0.8624,
+      "s0_heldout_score": 0.146,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          142601,
+          142602,
+          142603,
+          142604,
+          142605,
+          142606,
+          142607,
+          142608
+        ],
+        "validation": [
+          142621,
+          142622,
+          142623,
+          142624,
+          142625,
+          142626,
+          142627,
+          142628
+        ],
+        "heldout": [
+          142641,
+          142642,
+          142643,
+          142644,
+          142645,
+          142646,
+          142647,
+          142648
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_channel_b026/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_channel_b026",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_channel_b026/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_channel_b026/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_channel_b026/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1461,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "lingang_shanghai_channel_b043",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 154.0,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 235.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.0092,
+      "s_star_heldout_j_global": 0.9322,
+      "s0_heldout_score": 0.1551,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          144301,
+          144302,
+          144303,
+          144304,
+          144305,
+          144306,
+          144307,
+          144308
+        ],
+        "validation": [
+          144321,
+          144322,
+          144323,
+          144324,
+          144325,
+          144326,
+          144327,
+          144328
+        ],
+        "heldout": [
+          144341,
+          144342,
+          144343,
+          144344,
+          144345,
+          144346,
+          144347,
+          144348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_channel_b043/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_channel_b043",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_channel_b043/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_channel_b043/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_channel_b043/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2829,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "phoenix_central_channel_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 238.7,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 118.6
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 9.3788,
+      "s_star_heldout_j_global": 0.8767,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          52600,
+          52601,
+          52602,
+          52603,
+          52604,
+          52605,
+          52606,
+          52607
+        ],
+        "validation": [
+          52700,
+          52701,
+          52702,
+          52703,
+          52704,
+          52705,
+          52706,
+          52707
+        ],
+        "heldout": [
+          52800,
+          52801,
+          52802,
+          52803,
+          52804,
+          52805,
+          52806,
+          52807
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_channel_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_channel_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_channel_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_channel_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_channel_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0935,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "toronto_downtown_channel_e90_01",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 184.6,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 205.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 8.9549,
+      "s_star_heldout_j_global": 0.89,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          54100,
+          54101,
+          54102,
+          54103,
+          54104,
+          54105,
+          54106,
+          54107
+        ],
+        "validation": [
+          54200,
+          54201,
+          54202,
+          54203,
+          54204,
+          54205,
+          54206,
+          54207
+        ],
+        "heldout": [
+          54300,
+          54301,
+          54302,
+          54303,
+          54304,
+          54305,
+          54306,
+          54307
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_channel_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_channel_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_channel_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_channel_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_channel_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0994,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "madrid_salamanca_channel_e90_01",
+      "role": "synthesized",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 153.1,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 165.6
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 7.207,
+      "s_star_heldout_j_global": 0.8814,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          91000,
+          91001,
+          91002,
+          91003,
+          91004,
+          91005,
+          91006,
+          91007
+        ],
+        "validation": [
+          91100,
+          91101,
+          91102,
+          91103,
+          91104,
+          91105,
+          91106,
+          91107
+        ],
+        "heldout": [
+          91200,
+          91201,
+          91202,
+          91203,
+          91204,
+          91205,
+          91206,
+          91207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/madrid_salamanca_channel_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/madrid_salamanca_channel_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/madrid_salamanca_channel_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/madrid_salamanca_channel_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/madrid_salamanca_channel_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1223,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "la_downtown_channel_e90_01",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 170.1,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 100.5
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.0537,
+      "s_star_heldout_j_global": 0.8671,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          56800,
+          56801,
+          56802,
+          56803,
+          56804,
+          56805,
+          56806,
+          56807
+        ],
+        "validation": [
+          56900,
+          56901,
+          56902,
+          56903,
+          56904,
+          56905,
+          56906,
+          56907
+        ],
+        "heldout": [
+          57000,
+          57001,
+          57002,
+          57003,
+          57004,
+          57005,
+          57006,
+          57007
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_channel_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_channel_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_channel_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_channel_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_channel_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1716,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "munich_central_channel_e90_01",
+      "role": "synthesized",
+      "city": "Munich_DE",
+      "split": "test_eval",
+      "network_id": "munich_central",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/munich_central.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 227.9,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 127.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.5656,
+      "s_star_heldout_j_global": 0.8812,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          59200,
+          59201,
+          59202,
+          59203,
+          59204,
+          59205,
+          59206,
+          59207
+        ],
+        "validation": [
+          59300,
+          59301,
+          59302,
+          59303,
+          59304,
+          59305,
+          59306,
+          59307
+        ],
+        "heldout": [
+          59400,
+          59401,
+          59402,
+          59403,
+          59404,
+          59405,
+          59406,
+          59407
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/munich_central_channel_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/munich_central_channel_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/munich_central_channel_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/munich_central_channel_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/munich_central_channel_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.193,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "phoenix_central_channel_e90_02",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 102.1,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 108.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.0362,
+      "s_star_heldout_j_global": 0.8401,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          54400,
+          54401,
+          54402,
+          54403,
+          54404,
+          54405,
+          54406,
+          54407
+        ],
+        "validation": [
+          54500,
+          54501,
+          54502,
+          54503,
+          54504,
+          54505,
+          54506,
+          54507
+        ],
+        "heldout": [
+          54600,
+          54601,
+          54602,
+          54603,
+          54604,
+          54605,
+          54606,
+          54607
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_channel_e90_02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_channel_e90_02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_channel_e90_02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_channel_e90_02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_channel_e90_02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1668,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S4",
+      "case_id": "toronto_downtown_channel_e90_02",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "intersection_channelization_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 3000,
+      "thresholds": {
+        "max_cohort_travel_time": 256.5,
+        "min_arrival_ratio": 0.99,
+        "max_ns_travel_time": 224.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.2129,
+      "s_star_heldout_j_global": 0.8836,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          56200,
+          56201,
+          56202,
+          56203,
+          56204,
+          56205,
+          56206,
+          56207
+        ],
+        "validation": [
+          56300,
+          56301,
+          56302,
+          56303,
+          56304,
+          56305,
+          56306,
+          56307
+        ],
+        "heldout": [
+          56400,
+          56401,
+          56402,
+          56403,
+          56404,
+          56405,
+          56406,
+          56407
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_channel_e90_02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_channel_e90_02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_channel_e90_02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_channel_e90_02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_channel_e90_02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1422,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "intas_ingolstadt_varlane_b003",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 112.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 95.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 28.8894,
+      "s_star_heldout_j_global": 0.9325,
+      "s0_heldout_score": 0.0323,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          150301,
+          150302,
+          150303,
+          150304,
+          150305,
+          150306,
+          150307,
+          150308
+        ],
+        "validation": [
+          150321,
+          150322,
+          150323,
+          150324,
+          150325,
+          150326,
+          150327,
+          150328
+        ],
+        "heldout": [
+          150341,
+          150342,
+          150343,
+          150344,
+          150345,
+          150346,
+          150347,
+          150348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_varlane_b003/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_varlane_b003",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_varlane_b003/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_varlane_b003/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_varlane_b003/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1667,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lingang_shanghai_varlane_b025",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 112.7,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 124.8
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 1.8703,
+      "s_star_heldout_j_global": 0.9299,
+      "s0_heldout_score": 0.4972,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          152501,
+          152502,
+          152503,
+          152504,
+          152505,
+          152506,
+          152507,
+          152508
+        ],
+        "validation": [
+          152521,
+          152522,
+          152523,
+          152524,
+          152525,
+          152526,
+          152527,
+          152528
+        ],
+        "heldout": [
+          152541,
+          152542,
+          152543,
+          152544,
+          152545,
+          152546,
+          152547,
+          152548
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_varlane_b025/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_varlane_b025",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_varlane_b025/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_varlane_b025/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_varlane_b025/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4972,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lust_luxembourg_varlane_b043",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 88.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 99.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 22.0307,
+      "s_star_heldout_j_global": 0.9218,
+      "s0_heldout_score": 0.0418,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          154301,
+          154302,
+          154303,
+          154304,
+          154305,
+          154306,
+          154307,
+          154308
+        ],
+        "validation": [
+          154321,
+          154322,
+          154323,
+          154324,
+          154325,
+          154326,
+          154327,
+          154328
+        ],
+        "heldout": [
+          154341,
+          154342,
+          154343,
+          154344,
+          154345,
+          154346,
+          154347,
+          154348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_varlane_b043/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_varlane_b043",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_varlane_b043/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_varlane_b043/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_varlane_b043/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0805,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lingang_shanghai_varlane_b044",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 175.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 103.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 16.9267,
+      "s_star_heldout_j_global": 0.9355,
+      "s0_heldout_score": 0.0553,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          154401,
+          154402,
+          154403,
+          154404,
+          154405,
+          154406,
+          154407,
+          154408
+        ],
+        "validation": [
+          154421,
+          154422,
+          154423,
+          154424,
+          154425,
+          154426,
+          154427,
+          154428
+        ],
+        "heldout": [
+          154441,
+          154442,
+          154443,
+          154444,
+          154445,
+          154446,
+          154447,
+          154448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_varlane_b044/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_varlane_b044",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_varlane_b044/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_varlane_b044/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_varlane_b044/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1599,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lust_luxembourg_varlane_b045",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 121.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 111.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 22.1017,
+      "s_star_heldout_j_global": 0.9299,
+      "s0_heldout_score": 0.0421,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          900001,
+          900002,
+          900003,
+          900004,
+          900005,
+          900006,
+          900007,
+          900008
+        ],
+        "validation": [
+          900021,
+          900022,
+          900023,
+          900024,
+          900025,
+          900026,
+          900027,
+          900028
+        ],
+        "heldout": [
+          900041,
+          900042,
+          900043,
+          900044,
+          900045,
+          900046,
+          900047,
+          900048
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_varlane_b045/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_varlane_b045",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_varlane_b045/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_varlane_b045/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_varlane_b045/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1221,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lingang_shanghai_varlane_b046",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 204.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 120.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 17.1016,
+      "s_star_heldout_j_global": 0.9379,
+      "s0_heldout_score": 0.0548,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          154601,
+          154602,
+          154603,
+          154604,
+          154605,
+          154606,
+          154607,
+          154608
+        ],
+        "validation": [
+          154621,
+          154622,
+          154623,
+          154624,
+          154625,
+          154626,
+          154627,
+          154628
+        ],
+        "heldout": [
+          154641,
+          154642,
+          154643,
+          154644,
+          154645,
+          154646,
+          154647,
+          154648
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_varlane_b046/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_varlane_b046",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_varlane_b046/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_varlane_b046/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_varlane_b046/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.21,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "lingang_shanghai_varlane_b048",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 180.1,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 189.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 10.1691,
+      "s_star_heldout_j_global": 0.8667,
+      "s0_heldout_score": 0.0852,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          154801,
+          154802,
+          154803,
+          154804,
+          154805,
+          154806,
+          154807,
+          154808
+        ],
+        "validation": [
+          154821,
+          154822,
+          154823,
+          154824,
+          154825,
+          154826,
+          154827,
+          154828
+        ],
+        "heldout": [
+          154841,
+          154842,
+          154843,
+          154844,
+          154845,
+          154846,
+          154847,
+          154848
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_varlane_b048/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_varlane_b048",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_varlane_b048/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_varlane_b048/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_varlane_b048/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0852,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "phoenix_central_varlane_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 226.4,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 93.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.1383,
+      "s_star_heldout_j_global": 0.8592,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          55000,
+          55001,
+          55002,
+          55003,
+          55004,
+          55005,
+          55006,
+          55007
+        ],
+        "validation": [
+          55100,
+          55101,
+          55102,
+          55103,
+          55104,
+          55105,
+          55106,
+          55107
+        ],
+        "heldout": [
+          55200,
+          55201,
+          55202,
+          55203,
+          55204,
+          55205,
+          55206,
+          55207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_varlane_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_varlane_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_varlane_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_varlane_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_varlane_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1672,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "toronto_downtown_varlane_e90_01",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 232.6,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 109.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.0805,
+      "s_star_heldout_j_global": 0.8636,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          55300,
+          55301,
+          55302,
+          55303,
+          55304,
+          55305,
+          55306,
+          55307
+        ],
+        "validation": [
+          55400,
+          55401,
+          55402,
+          55403,
+          55404,
+          55405,
+          55406,
+          55407
+        ],
+        "heldout": [
+          55500,
+          55501,
+          55502,
+          55503,
+          55504,
+          55505,
+          55506,
+          55507
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_varlane_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_varlane_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_varlane_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_varlane_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_varlane_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2116,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "madrid_salamanca_varlane_e90_01",
+      "role": "synthesized",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 170.2,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 100.8
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.7564,
+      "s_star_heldout_j_global": 0.86,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          55600,
+          55601,
+          55602,
+          55603,
+          55604,
+          55605,
+          55606,
+          55607
+        ],
+        "validation": [
+          55700,
+          55701,
+          55702,
+          55703,
+          55704,
+          55705,
+          55706,
+          55707
+        ],
+        "heldout": [
+          55800,
+          55801,
+          55802,
+          55803,
+          55804,
+          55805,
+          55806,
+          55807
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/madrid_salamanca_varlane_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/madrid_salamanca_varlane_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/madrid_salamanca_varlane_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/madrid_salamanca_varlane_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/madrid_salamanca_varlane_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1808,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "la_downtown_varlane_e90_01",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 117.4,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 96.3
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.0624,
+      "s_star_heldout_j_global": 0.8745,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          57100,
+          57101,
+          57102,
+          57103,
+          57104,
+          57105,
+          57106,
+          57107
+        ],
+        "validation": [
+          57200,
+          57201,
+          57202,
+          57203,
+          57204,
+          57205,
+          57206,
+          57207
+        ],
+        "heldout": [
+          57300,
+          57301,
+          57302,
+          57303,
+          57304,
+          57305,
+          57306,
+          57307
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_varlane_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_varlane_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_varlane_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_varlane_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_varlane_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1727,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "toronto_downtown_varlane_e90_02",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 134.6,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 119.2
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.8429,
+      "s_star_heldout_j_global": 0.8545,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          57700,
+          57701,
+          57702,
+          57703,
+          57704,
+          57705,
+          57706,
+          57707
+        ],
+        "validation": [
+          57800,
+          57801,
+          57802,
+          57803,
+          57804,
+          57805,
+          57806,
+          57807
+        ],
+        "heldout": [
+          57900,
+          57901,
+          57902,
+          57903,
+          57904,
+          57905,
+          57906,
+          57907
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_varlane_e90_02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_varlane_e90_02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_varlane_e90_02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_varlane_e90_02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_varlane_e90_02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1764,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "madrid_salamanca_varlane_e90_02",
+      "role": "synthesized",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 104.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 94.9
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.6161,
+      "s_star_heldout_j_global": 0.8643,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": 1.0,
+      "seeds": {
+        "calibration": [
+          59500,
+          59501,
+          59502,
+          59503,
+          59504,
+          59505,
+          59506,
+          59507
+        ],
+        "validation": [
+          59600,
+          59601,
+          59602,
+          59603,
+          59604,
+          59605,
+          59606,
+          59607
+        ],
+        "heldout": [
+          59700,
+          59701,
+          59702,
+          59703,
+          59704,
+          59705,
+          59706,
+          59707
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/madrid_salamanca_varlane_e90_02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1872,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S5",
+      "case_id": "la_downtown_varlane_e90_02",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "tidal_variable_lane_signal_plan",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+      "horizon_seconds": 3600,
+      "thresholds": {
+        "max_cohort_travel_time": 177.2,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 97.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.521,
+      "s_star_heldout_j_global": 0.8632,
+      "s0_heldout_score": null,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          92000,
+          92001,
+          92002,
+          92003,
+          92004,
+          92005,
+          92006,
+          92007
+        ],
+        "validation": [
+          92100,
+          92101,
+          92102,
+          92103,
+          92104,
+          92105,
+          92106,
+          92107
+        ],
+        "heldout": [
+          92200,
+          92201,
+          92202,
+          92203,
+          92204,
+          92205,
+          92206,
+          92207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_varlane_e90_02/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_varlane_e90_02",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_varlane_e90_02/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_varlane_e90_02/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_varlane_e90_02/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1909,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lingang_shanghai_gating_b022",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 223.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 87.0,
+        "max_nb_travel_time": 178.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 18.809,
+      "s_star_heldout_j_global": 0.9346,
+      "s0_heldout_score": 0.0497,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          162201,
+          162202,
+          162203,
+          162204,
+          162205,
+          162206,
+          162207,
+          162208
+        ],
+        "validation": [
+          162221,
+          162222,
+          162223,
+          162224,
+          162225,
+          162226,
+          162227,
+          162228
+        ],
+        "heldout": [
+          162241,
+          162242,
+          162243,
+          162244,
+          162245,
+          162246,
+          162247,
+          162248
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_gating_b022/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_gating_b022",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_gating_b022/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_gating_b022/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_gating_b022/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0808,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "intas_ingolstadt_gating_b023",
+      "role": "synthesized",
+      "city": "Ingolstadt_DE",
+      "split": "train_kb",
+      "network_id": "intas_ingolstadt",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 444.0,
+        "min_arrival_ratio": 0.96,
+        "max_ew_travel_time": 490.0,
+        "max_nb_travel_time": 119.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.0208,
+      "s_star_heldout_j_global": 0.9476,
+      "s0_heldout_score": 0.1887,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          162301,
+          162302,
+          162303,
+          162304,
+          162305,
+          162306,
+          162307,
+          162308
+        ],
+        "validation": [
+          162321,
+          162322,
+          162323,
+          162324,
+          162325,
+          162326,
+          162327,
+          162328
+        ],
+        "heldout": [
+          162341,
+          162342,
+          162343,
+          162344,
+          162345,
+          162346,
+          162347,
+          162348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/intas_ingolstadt_gating_b023/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/intas_ingolstadt_gating_b023",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/intas_ingolstadt_gating_b023/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/intas_ingolstadt_gating_b023/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/intas_ingolstadt_gating_b023/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2012,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "rome_eur_gating_b024",
+      "role": "synthesized",
+      "city": "Rome_IT",
+      "split": "test_eval",
+      "network_id": "rome_eur",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/rome_eur_local.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 300.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 345.0,
+        "max_nb_travel_time": 134.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 11.1168,
+      "s_star_heldout_j_global": 0.9109,
+      "s0_heldout_score": 0.0819,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          162401,
+          162402,
+          162403,
+          162404,
+          162405,
+          162406,
+          162407,
+          162408
+        ],
+        "validation": [
+          162421,
+          162422,
+          162423,
+          162424,
+          162425,
+          162426,
+          162427,
+          162428
+        ],
+        "heldout": [
+          162441,
+          162442,
+          162443,
+          162444,
+          162445,
+          162446,
+          162447,
+          162448
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/rome_eur_gating_b024/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/rome_eur_gating_b024",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/rome_eur_gating_b024/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/rome_eur_gating_b024/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/rome_eur_gating_b024/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0793,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lust_luxembourg_gating_b043",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 215.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 49.0,
+        "max_nb_travel_time": 126.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 7.0984,
+      "s_star_heldout_j_global": 0.9128,
+      "s0_heldout_score": 0.1286,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          164301,
+          164302,
+          164303,
+          164304,
+          164305,
+          164306,
+          164307,
+          164308
+        ],
+        "validation": [
+          164321,
+          164322,
+          164323,
+          164324,
+          164325,
+          164326,
+          164327,
+          164328
+        ],
+        "heldout": [
+          164341,
+          164342,
+          164343,
+          164344,
+          164345,
+          164346,
+          164347,
+          164348
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_gating_b043/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_gating_b043",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_gating_b043/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_gating_b043/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_gating_b043/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1555,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lust_luxembourg_gating_b045",
+      "role": "synthesized",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 314.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 68.0,
+        "max_nb_travel_time": 133.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.213,
+      "s_star_heldout_j_global": 0.9157,
+      "s0_heldout_score": 0.1474,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          164501,
+          164502,
+          164503,
+          164504,
+          164505,
+          164506,
+          164507,
+          164508
+        ],
+        "validation": [
+          164521,
+          164522,
+          164523,
+          164524,
+          164525,
+          164526,
+          164527,
+          164528
+        ],
+        "heldout": [
+          164541,
+          164542,
+          164543,
+          164544,
+          164545,
+          164546,
+          164547,
+          164548
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lust_luxembourg_gating_b045/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lust_luxembourg_gating_b045",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lust_luxembourg_gating_b045/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lust_luxembourg_gating_b045/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lust_luxembourg_gating_b045/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.3985,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lingang_shanghai_gating_b046",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 266.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 187.0,
+        "max_nb_travel_time": 542.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 9.3978,
+      "s_star_heldout_j_global": 0.944,
+      "s0_heldout_score": 0.1004,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          164601,
+          164602,
+          164603,
+          164604,
+          164605,
+          164606,
+          164607,
+          164608
+        ],
+        "validation": [
+          164621,
+          164622,
+          164623,
+          164624,
+          164625,
+          164626,
+          164627,
+          164628
+        ],
+        "heldout": [
+          164641,
+          164642,
+          164643,
+          164644,
+          164645,
+          164646,
+          164647,
+          164648
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_gating_b046/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_gating_b046",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_gating_b046/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_gating_b046/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_gating_b046/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.0976,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lingang_shanghai_gating_b048",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 243.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 132.0,
+        "max_nb_travel_time": 137.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.2498,
+      "s_star_heldout_j_global": 0.9057,
+      "s0_heldout_score": 0.2131,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          164801,
+          164802,
+          164803,
+          164804,
+          164805,
+          164806,
+          164807,
+          164808
+        ],
+        "validation": [
+          164821,
+          164822,
+          164823,
+          164824,
+          164825,
+          164826,
+          164827,
+          164828
+        ],
+        "heldout": [
+          164841,
+          164842,
+          164843,
+          164844,
+          164845,
+          164846,
+          164847,
+          164848
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_gating_b048/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_gating_b048",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_gating_b048/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_gating_b048/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_gating_b048/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.5458,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "lingang_shanghai_gating_b050",
+      "role": "synthesized",
+      "city": "Shanghai_Lingang_CN",
+      "split": "test_eval",
+      "network_id": "lingang_shanghai",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 319.0,
+        "min_arrival_ratio": 0.97,
+        "max_ew_travel_time": 130.0,
+        "max_nb_travel_time": 190.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 9.5462,
+      "s_star_heldout_j_global": 0.9513,
+      "s0_heldout_score": 0.0997,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          165001,
+          165002,
+          165003,
+          165004,
+          165005,
+          165006,
+          165007,
+          165008
+        ],
+        "validation": [
+          165021,
+          165022,
+          165023,
+          165024,
+          165025,
+          165026,
+          165027,
+          165028
+        ],
+        "heldout": [
+          165041,
+          165042,
+          165043,
+          165044,
+          165045,
+          165046,
+          165047,
+          165048
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/lingang_shanghai_gating_b050/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/lingang_shanghai_gating_b050",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/lingang_shanghai_gating_b050/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/lingang_shanghai_gating_b050/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/lingang_shanghai_gating_b050/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1828,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "seoul_gangnam_gating_e90_01",
+      "role": "synthesized",
+      "city": "Seoul_KR",
+      "split": "test_eval",
+      "network_id": "seoul_gangnam",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/seoul_gangnam.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 98.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 49.0,
+        "max_nb_travel_time": 80.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 4.1046,
+      "s_star_heldout_j_global": 0.936,
+      "s0_heldout_score": 0.228,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          58000,
+          58001,
+          58002,
+          58003,
+          58004,
+          58005,
+          58006,
+          58007
+        ],
+        "validation": [
+          58100,
+          58101,
+          58102,
+          58103,
+          58104,
+          58105,
+          58106,
+          58107
+        ],
+        "heldout": [
+          58200,
+          58201,
+          58202,
+          58203,
+          58204,
+          58205,
+          58206,
+          58207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/seoul_gangnam_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/seoul_gangnam_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/seoul_gangnam_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/seoul_gangnam_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/seoul_gangnam_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.228,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "toronto_downtown_gating_e90_01",
+      "role": "synthesized",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 289.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 73.0,
+        "max_nb_travel_time": 120.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 2.152,
+      "s_star_heldout_j_global": 0.8807,
+      "s0_heldout_score": 0.4092,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          58900,
+          58901,
+          58902,
+          58903,
+          58904,
+          58905,
+          58906,
+          58907
+        ],
+        "validation": [
+          59000,
+          59001,
+          59002,
+          59003,
+          59004,
+          59005,
+          59006,
+          59007
+        ],
+        "heldout": [
+          59100,
+          59101,
+          59102,
+          59103,
+          59104,
+          59105,
+          59106,
+          59107
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/toronto_downtown_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/toronto_downtown_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/toronto_downtown_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/toronto_downtown_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/toronto_downtown_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.4092,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "phoenix_central_gating_e90_01",
+      "role": "synthesized",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 167.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 60.0,
+        "max_nb_travel_time": 146.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.7163,
+      "s_star_heldout_j_global": 0.936,
+      "s0_heldout_score": 0.1394,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          60400,
+          60401,
+          60402,
+          60403,
+          60404,
+          60405,
+          60406,
+          60407
+        ],
+        "validation": [
+          60500,
+          60501,
+          60502,
+          60503,
+          60504,
+          60505,
+          60506,
+          60507
+        ],
+        "heldout": [
+          60600,
+          60601,
+          60602,
+          60603,
+          60604,
+          60605,
+          60606,
+          60607
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/phoenix_central_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/phoenix_central_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/phoenix_central_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/phoenix_central_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/phoenix_central_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1394,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "la_downtown_gating_e90_01",
+      "role": "synthesized",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 247.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 55.0,
+        "max_nb_travel_time": 176.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 5.3541,
+      "s_star_heldout_j_global": 0.8894,
+      "s0_heldout_score": 0.1661,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          61000,
+          61001,
+          61002,
+          61003,
+          61004,
+          61005,
+          61006,
+          61007
+        ],
+        "validation": [
+          61100,
+          61101,
+          61102,
+          61103,
+          61104,
+          61105,
+          61106,
+          61107
+        ],
+        "heldout": [
+          61200,
+          61201,
+          61202,
+          61203,
+          61204,
+          61205,
+          61206,
+          61207
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/la_downtown_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/la_downtown_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/la_downtown_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/la_downtown_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/la_downtown_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1661,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "berlin_mitte_gating_e90_01",
+      "role": "synthesized",
+      "city": "Berlin_DE",
+      "split": "test_eval",
+      "network_id": "berlin_mitte",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/berlin_mitte.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 298.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 64.0,
+        "max_nb_travel_time": 468.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 6.8702,
+      "s_star_heldout_j_global": 0.9496,
+      "s0_heldout_score": 0.1382,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          61600,
+          61601,
+          61602,
+          61603,
+          61604,
+          61605,
+          61606,
+          61607
+        ],
+        "validation": [
+          61700,
+          61701,
+          61702,
+          61703,
+          61704,
+          61705,
+          61706,
+          61707
+        ],
+        "heldout": [
+          61800,
+          61801,
+          61802,
+          61803,
+          61804,
+          61805,
+          61806,
+          61807
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/berlin_mitte_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/berlin_mitte_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/berlin_mitte_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/berlin_mitte_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/berlin_mitte_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.1382,
+      "max_s0_allowed": 0.72
+    },
+    {
+      "case_code": "S6",
+      "case_id": "munich_central_gating_e90_01",
+      "role": "synthesized",
+      "city": "Munich_DE",
+      "split": "test_eval",
+      "network_id": "munich_central",
+      "template_id": "oversaturated_arterial_queue_management",
+      "template_version": "1.0.0",
+      "source_network_relative": "traffic_opt/data/networks_pool/munich_central.net.xml",
+      "horizon_seconds": 2850,
+      "thresholds": {
+        "max_cohort_travel_time": 118.0,
+        "min_arrival_ratio": 0.99,
+        "max_ew_travel_time": 57.0,
+        "max_nb_travel_time": 108.0
+      },
+      "objective_version": "j_global_dimensionless/1.0",
+      "s0_heldout_j_global": 3.6962,
+      "s_star_heldout_j_global": 0.9403,
+      "s0_heldout_score": 0.2544,
+      "s_star_heldout_score": null,
+      "seeds": {
+        "calibration": [
+          61900,
+          61901,
+          61902,
+          61903,
+          61904,
+          61905,
+          61906,
+          61907
+        ],
+        "validation": [
+          62000,
+          62001,
+          62002,
+          62003,
+          62004,
+          62005,
+          62006,
+          62007
+        ],
+        "heldout": [
+          62100,
+          62101,
+          62102,
+          62103,
+          62104,
+          62105,
+          62106,
+          62107
+        ]
+      },
+      "accepted": true,
+      "acceptance_report": "traffic_opt/cases/munich_central_gating_e90_01/acceptance_report.json",
+      "case_dir": "traffic_opt/cases/munich_central_gating_e90_01",
+      "degradation_baselines": {
+        "S0_comp": "traffic_opt/cases/munich_central_gating_e90_01/degradation_baselines/S0_comp.py",
+        "S0_dom": "traffic_opt/cases/munich_central_gating_e90_01/degradation_baselines/S0_dom.py",
+        "S0_param": "traffic_opt/cases/munich_central_gating_e90_01/degradation_baselines/S0_param.py"
+      },
+      "s0_hold_score_verified": 0.2544,
+      "max_s0_allowed": 0.72
+    }
+  ]
+}

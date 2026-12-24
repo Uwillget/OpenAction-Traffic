@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_incident_e90_01__slot3",
+  "case_number": 72,
+  "blinded_case_id": "Case_72",
+  "case_code": "S3",
+  "case_id": "phoenix_central_incident_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_72",
+    "location": "Phoenix_US",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (220 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 5600967#6 (between approach 1055078823#0 and downstream exit 5600967#9) from t=120 s to t=600 s: lane 5600967#6_0 is closed to traffic and remaining lane 5600967#6_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "5600967#6_0",
+        "5600967#6_1"
+      ],
+      "upstream_corridor_prefix_edge": "1055078823#0",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '1055078823#0' must preserve their exact upstream route prefix up to '1055078823#0'; any route change applies only from '1055078823#0' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 616606,
+      "sha256": "09e7b79c69e8ea873962631620bc036f56459564365f2dd38525e608f1f053f9"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 176354,
+      "sha256": "b1b6c16180a3f70d0cad25ebe91ee23adfa6955412a42d1e5a65223014645732"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_incident_e90_01__slot3/C11.json",
+      "json_sha256": "00eb5c10f120b602a014a0efa5c7a2113b9f81bd98d379769704abc90ca68685",
+      "md": "prompts/phoenix_central_incident_e90_01__slot3/C11.md",
+      "md_sha256": "0215e14ddc9668652d0387b3d95294bbd1f80bb9e4dd517d808b0e4a67145b33"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_incident_e90_01__slot3/C10.json",
+      "json_sha256": "c3f9e400e088fa971c1d1a4b32dc817f10efb8d3910f6f358dfc5685cc3dddc0",
+      "md": "prompts/phoenix_central_incident_e90_01__slot3/C10.md",
+      "md_sha256": "609fac2b84db650e0f2796aeb1b5718ded57cc868a8b05c6bb7f8a803d5c0786"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_incident_e90_01__slot3/C01.json",
+      "json_sha256": "0ad767ab06a158fceb8c5eb74017e931183f2ad176418ad3cb62d362ff6a01a2",
+      "md": "prompts/phoenix_central_incident_e90_01__slot3/C01.md",
+      "md_sha256": "4b1e304ad1590fe8b9326f5b76a4d98d9ead0396033e6168d595af0177e3cca7"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_incident_e90_01__slot3/C00.json",
+      "json_sha256": "f1e07b9dab8fd177350cf447ff16252aa4afd6c978433d08c4dfc49c0be4c9da",
+      "md": "prompts/phoenix_central_incident_e90_01__slot3/C00.md",
+      "md_sha256": "223651757494088a0d5104e366623ad5cf3becc815bc18f9eef9caf395e63f4c"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_incident_e90_01__slot3/unmasked.json",
+      "json_sha256": "e072c6b7413322f5c58f12db13eb1468f66bc2e010fb487f2e1f605f7e683758",
+      "md": "prompts/phoenix_central_incident_e90_01__slot3/unmasked.md",
+      "md_sha256": "80c46093a5307d76c401e78fd2eb4d22349139b620bd11c00d2014e59a96d0c3"
+    }
+  }
+}

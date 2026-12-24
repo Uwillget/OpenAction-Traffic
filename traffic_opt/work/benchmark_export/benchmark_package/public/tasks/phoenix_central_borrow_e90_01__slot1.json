@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_borrow_e90_01__slot1",
+  "case_number": 13,
+  "blinded_case_id": "Case_13",
+  "case_code": "S2",
+  "case_id": "phoenix_central_borrow_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_13",
+    "location": "Phoenix_US",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (20 non-internal edges). On section -436947768#0~2 (part of chain -436947768#0~1 -> -436947768#0~2 -> -436947768#0~3), 1 left-side lane(s) (-436947768#0~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 436947768#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -436947768#0~1 directly to downstream of -436947768#0~3 (replacing the 3-edge chain -436947768#0~1 -> -436947768#0~2 -> -436947768#0~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-436947768#0~1",
+        "-436947768#0~2",
+        "-436947768#0~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-436947768#0~2_1"
+      ],
+      "opposing_section": "436947768#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 37681,
+      "sha256": "05b6565989bd08915d73fc532a5e25c2bd1bb6d08ed97368e89415bfb95dc426"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 171949,
+      "sha256": "c33d183097c5b70bfce6c013bb006264a2deda0aa0c4b3fdda07eaa59a726d98"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['-436947768#0~1', '-436947768#0~2', '-436947768#0~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '-436947768#0~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot1/C11.json",
+      "json_sha256": "0a49975d735c1499f7f89200a3cea8090c2325e0b4edfa5d2b0da169abbee900",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot1/C11.md",
+      "md_sha256": "279f584274c7e634ea32330a2b9018d5507f784e84050a4f994084c0fe502ad0"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot1/C10.json",
+      "json_sha256": "67a25d3fa4934a0e8a4206aed6b77df5572f6f87d1f8a206c663d21aa1b858d3",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot1/C10.md",
+      "md_sha256": "0aabb5206ed4ab650e3c3f82dc40e8c8c77afc7768fe69dd6d982b4073c1f211"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot1/C01.json",
+      "json_sha256": "a4bc4b50a7fdca38b271ceaaad0368a9a7caba610424419afee97f865584fc8b",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot1/C01.md",
+      "md_sha256": "bba39f95fecaf673ab7494c2f736f81d6af62d36a4bca233abfc8a10e92e557d"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot1/C00.json",
+      "json_sha256": "d345da2752676205cc937ef7a48034fcab0d97eb8bc5f015e186e1657e8f958b",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot1/C00.md",
+      "md_sha256": "2fb69f839c81124df14a5637e750d4dba83fd7eda0a08b5e49edbac56f68838b"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot1/unmasked.json",
+      "json_sha256": "a47e70e54c7cf7b5cd13955e03399b5e2b184a93c2feb81af382bebe97686e99",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot1/unmasked.md",
+      "md_sha256": "b3d0c1efa383bfd9ff6c0626c1cf980920501bd37aae120caa07e7aab5ebb6da"
+    }
+  }
+}

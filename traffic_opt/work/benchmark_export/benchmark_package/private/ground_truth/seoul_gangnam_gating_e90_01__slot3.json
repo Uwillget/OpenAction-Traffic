@@ -1,0 +1,66 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "seoul_gangnam_gating_e90_01__slot3",
+  "case_number": 70,
+  "blinded_case_id": "Case_70",
+  "case_code": "S6",
+  "case_id": "seoul_gangnam_gating_e90_01",
+  "role": "synthesized",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "late_window_after_1500",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/seoul_gangnam_gating_e90_01",
+  "starter_file_relative": "traffic_opt/cases/seoul_gangnam_gating_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/seoul_gangnam_gating_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "11898de642e710110e1d3d03c08cb0f20b6e19c0ca93ffeb0dc9008839e24325",
+  "seeds": {
+    "calibration": [
+      58000,
+      58001,
+      58002,
+      58003,
+      58004,
+      58005,
+      58006,
+      58007
+    ],
+    "validation": [
+      58100,
+      58101,
+      58102,
+      58103,
+      58104,
+      58105,
+      58106,
+      58107
+    ],
+    "heldout": [
+      58200,
+      58201,
+      58202,
+      58203,
+      58204,
+      58205,
+      58206,
+      58207
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 98.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 49.0,
+    "max_nb_travel_time": 80.0
+  },
+  "s_star_heldout_j_global": 0.936,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 2.9447,
+  "s0_heldout_score": 0.3179,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.5967,
+  "s0_cal_seeds": [
+    58000,
+    58001
+  ]
+}

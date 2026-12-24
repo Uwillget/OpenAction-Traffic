@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "toronto_downtown_borrow_e90_01__slot2",
+  "case_number": 38,
+  "blinded_case_id": "Case_38",
+  "case_code": "S2",
+  "case_id": "toronto_downtown_borrow_e90_01",
+  "role": "synthesized",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "under_share_05",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/toronto_downtown_borrow_e90_01",
+  "starter_file_relative": "traffic_opt/cases/toronto_downtown_borrow_e90_01/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/toronto_downtown_borrow_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "6bc9035a7b2c37ca536c85f81e9661ea5b6b4cfa819b61ff8c2e34659395ce77",
+  "seeds": {
+    "calibration": [
+      70300,
+      70301,
+      70302,
+      70303,
+      70304,
+      70305,
+      70306,
+      70307
+    ],
+    "validation": [
+      70400,
+      70401,
+      70402,
+      70403,
+      70404,
+      70405,
+      70406,
+      70407
+    ],
+    "heldout": [
+      70500,
+      70501,
+      70502,
+      70503,
+      70504,
+      70505,
+      70506,
+      70507
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 110.8,
+    "max_northbound_travel_time": 132.3,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8521,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.3594,
+  "s0_heldout_score": 0.6268,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.3501,
+  "s0_cal_seeds": [
+    70300,
+    70301
+  ]
+}

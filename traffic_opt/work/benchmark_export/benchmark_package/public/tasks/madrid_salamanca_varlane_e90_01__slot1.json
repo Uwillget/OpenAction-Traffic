@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "madrid_salamanca_varlane_e90_01__slot1",
+  "case_number": 75,
+  "blinded_case_id": "Case_75",
+  "case_code": "S5",
+  "case_id": "madrid_salamanca_varlane_e90_01",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_75",
+    "location": "Madrid_ES",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_1505106056_29802999"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'GS_cluster_1505106056_29802999' (16 non-internal edges). On NB/SB approaches, lane(s) 367214520#3_1, 934394519#0_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "367214520#3",
+          "num_lanes": 3,
+          "dual_connection_lane": "367214520#3_1"
+        },
+        "SB": {
+          "in_edge": "934394519#0",
+          "num_lanes": 3,
+          "dual_connection_lane": "934394519#0_1"
+        },
+        "EB": {
+          "in_edge": "-367214633#2",
+          "num_lanes": 3
+        },
+        "WB": {
+          "in_edge": "417988258#0",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 40183,
+      "sha256": "c7584402b7cae5536a03970e03c7e0319959f921acda0dc6c73c2eb562382b9e"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 817,
+      "sha256": "88d431e22e713bbe5a5fc6ab73bbdcbe9685b6eb1a247ebc1e99ca6ffa710188"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 441441,
+      "sha256": "7a480a36f97bfa5db34cbaaa22f02a7e3bb73f8df20b584144e51907723a2a4c"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/madrid_salamanca_varlane_e90_01__slot1/C11.json",
+      "json_sha256": "f60b925474c535e5ff21b1de3288cf440e04643d1debecaaff86913826963589",
+      "md": "prompts/madrid_salamanca_varlane_e90_01__slot1/C11.md",
+      "md_sha256": "4bb023879b138b0172c0133b48d137756cf28c93bc175b79b5f08a5ef8ad8e0b"
+    },
+    "C10": {
+      "json": "prompts/madrid_salamanca_varlane_e90_01__slot1/C10.json",
+      "json_sha256": "f0d721b6c6658c7cabc4f75e32ef42d59bbf99b2e9c55a06a3b6ea1e9b97e356",
+      "md": "prompts/madrid_salamanca_varlane_e90_01__slot1/C10.md",
+      "md_sha256": "cb6d60b5881e45e949dd72a796186637d2f975b2a68452ff8740915a37648af3"
+    },
+    "C01": {
+      "json": "prompts/madrid_salamanca_varlane_e90_01__slot1/C01.json",
+      "json_sha256": "8e0b46ee4bdeac65e50fb3b09eaab80c03c57296d0fc07d29ce6413652d118d9",
+      "md": "prompts/madrid_salamanca_varlane_e90_01__slot1/C01.md",
+      "md_sha256": "2dd32c63ec1eb9702dcecd17f693bed8f94ef0a835ed9e09d38af2602d2d4a56"
+    },
+    "C00": {
+      "json": "prompts/madrid_salamanca_varlane_e90_01__slot1/C00.json",
+      "json_sha256": "1ae4d9eda0ad4dc0d58e865ce6260fe3aa480b3ac1c06ecf0238f2665c84741e",
+      "md": "prompts/madrid_salamanca_varlane_e90_01__slot1/C00.md",
+      "md_sha256": "a7ea3a8f6bdac40b1af932f3323d7ff4f13a67a54e30045e7cdc6416e434b825"
+    },
+    "unmasked": {
+      "json": "prompts/madrid_salamanca_varlane_e90_01__slot1/unmasked.json",
+      "json_sha256": "13fd6cd9502e389df4661e8a207bcbe2fafbdfeb7287f4a83db096c9f2ca3daa",
+      "md": "prompts/madrid_salamanca_varlane_e90_01__slot1/unmasked.md",
+      "md_sha256": "a227b4c4f5b5e7515f02e22b02b7621f146725fc6e68c96a52314b51419172ef"
+    }
+  }
+}

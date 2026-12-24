@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_gating_e90_01__slot2",
+  "case_number": 50,
+  "blinded_case_id": "Case_50",
+  "case_code": "S6",
+  "case_id": "phoenix_central_gating_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_50",
+    "location": "Phoenix_US",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1307391566_41610835"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (22 non-internal edges): upstream junction 'cluster_1307391566_41610835' is controllable, while downstream junction 'cluster_1307391606_41610831' is exogenous and not controllable. Intermediate link '5600967#6' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction 'cluster_1307391606_41610831' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "cluster_1307391606_41610831",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 46513,
+      "sha256": "99d0515c2ba82d31f491a65a0b6fd85c4f2b59d1c6c8219942a1af9f6fe72063"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 450,
+      "sha256": "9640829313d8ef5c13aa26178187cfa5c6d94a0775698fc3622c033818b74701"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 412166,
+      "sha256": "98138b5230a7184f91db9bb73d7da229ac574f94f3461af5f06a7915194a4052"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_gating_e90_01__slot2/C11.json",
+      "json_sha256": "9b25c92dc18a28006f0ca833c0c7fc876cec7b4b1862b9858e6a0afedaf90eae",
+      "md": "prompts/phoenix_central_gating_e90_01__slot2/C11.md",
+      "md_sha256": "1186bde91ddea3e10e7b74a43f3266660824a1dc623980784973316cbd9befab"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_gating_e90_01__slot2/C10.json",
+      "json_sha256": "7073192c2f2f529d5fdc83ed2a7224f3c3eecbcd4ab06922cbcc19dea0c7562f",
+      "md": "prompts/phoenix_central_gating_e90_01__slot2/C10.md",
+      "md_sha256": "29e870faceae8a84dda139e7707690f52dac5cac27f064b736ec118c2c664fc4"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_gating_e90_01__slot2/C01.json",
+      "json_sha256": "c9739419183fec8d1d9ec1e1dfb8f883dfcc172cafc1cd61119ef411724c0156",
+      "md": "prompts/phoenix_central_gating_e90_01__slot2/C01.md",
+      "md_sha256": "5e91203d7200b2f6bb49158b939e645adb41b0023c21868298346046f482b163"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_gating_e90_01__slot2/C00.json",
+      "json_sha256": "df92c01b99c902a309fc455f8725f3cc142476faef19ade6b6c8da8692c030f5",
+      "md": "prompts/phoenix_central_gating_e90_01__slot2/C00.md",
+      "md_sha256": "e32b879ef7ed0093b677bef7a5cffadd8efca16fd2194ee663edf01a7ed89a83"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_gating_e90_01__slot2/unmasked.json",
+      "json_sha256": "3457f72874ddee821f2f384c59cd7a5819041b4b0a6f9317c36b3907a78d28b6",
+      "md": "prompts/phoenix_central_gating_e90_01__slot2/unmasked.md",
+      "md_sha256": "9fd4e7695cf8b9b7b5e75a4b4de89b5767c1302df2751fc0cc4e5bc56a47890c"
+    }
+  }
+}

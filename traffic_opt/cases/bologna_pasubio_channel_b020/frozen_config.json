@@ -1,0 +1,196 @@
+{
+  "case_id": "bologna_pasubio_channel_b020",
+  "template_id": "intersection_channelization_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "bologna_pasubio",
+  "city": "Bologna_IT",
+  "source_network_relative": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+  "source_network_sha256": "7f360e80943dbdd09aae2f6a737eba713975086d3562bc82f022ebad70e42aca",
+  "junction_id": "1",
+  "tls_id": "219",
+  "keep_edges": [
+    "1[1]",
+    "2[0]",
+    "38[0]",
+    "38[0]a",
+    "39[1][1][0]",
+    "39[1][1][1]",
+    "40[0]",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "81"
+  ],
+  "approaches": {
+    "eb": {
+      "in_edge": "81",
+      "right_edge": "40[0]",
+      "straight_edge": "38[0]",
+      "left_edge": "2[0]",
+      "num_lanes": 3
+    },
+    "wb": {
+      "in_edge": "45",
+      "right_edge": "2[0]",
+      "straight_edge": "44",
+      "left_edge": "40[0]",
+      "num_lanes": 3
+    },
+    "nb": {
+      "in_edge": "42",
+      "right_edge": "38[0]",
+      "straight_edge": "2[0]",
+      "left_edge": "44",
+      "num_lanes": 3
+    },
+    "sb": {
+      "in_edge": "1[1]",
+      "right_edge": "44",
+      "straight_edge": "40[0]",
+      "left_edge": "38[0]",
+      "num_lanes": 3
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    2400
+  ],
+  "demand_end_seconds": 2400,
+  "horizon_seconds": 3000,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "EW_L",
+      "EW_SR",
+      "NS_L",
+      "NS_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 128.3,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 103.6
+  },
+  "seeds": {
+    "calibration": [
+      142001,
+      142002,
+      142003,
+      142004,
+      142005,
+      142006,
+      142007,
+      142008
+    ],
+    "validation": [
+      142021,
+      142022,
+      142023,
+      142024,
+      142025,
+      142026,
+      142027,
+      142028
+    ],
+    "heldout": [
+      142041,
+      142042,
+      142043,
+      142044,
+      142045,
+      142046,
+      142047,
+      142048
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/128.3) + 0.25*(ns_travel_time/103.6)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 128.3
+      },
+      "ns_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 103.6
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ns_travel_time": {
+        "sense": "<=",
+        "threshold": 103.6,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ns_travel_time - 103.6) / 103.6)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "eb_layout": "dual_left",
+    "wb_layout": "dual_left",
+    "splits": {
+      "EW_L": 35,
+      "EW_SR": 26,
+      "NS_L": 14,
+      "NS_SR": 15
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "unchannelized_baseline",
+      "params": {
+        "apply_channelization": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "signal_only_no_channelization",
+      "params": {
+        "apply_channelization": false,
+        "splits": [
+          35,
+          26,
+          14,
+          15
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "starve_ewl_10",
+      "params": {
+        "splits": [
+          25,
+          26,
+          19,
+          20
+        ],
+        "apply_channelization": true
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

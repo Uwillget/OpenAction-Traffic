@@ -1,0 +1,420 @@
+{
+  "case_id": "lingang_mec97_varlane_002",
+  "template_id": "tidal_variable_lane_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "shanghai_lingang_mec00097_5lane",
+  "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+  "junction_id": "MEC00097",
+  "keep_edges": [
+    "E_MEC00096_MEC00097",
+    "E_MEC00098_MEC00097",
+    "X_F_MEC00097_02_MEC00097",
+    "E_MEC00109_MEC00097.307",
+    "E_MEC00097_MEC00098",
+    "E_MEC00097_MEC00096",
+    "E_MEC00097_MEC00109",
+    "X_MEC00097_F_MEC00097_01"
+  ],
+  "approaches": {
+    "nb": {
+      "in_edge": "E_MEC00096_MEC00097",
+      "var_lane": "E_MEC00096_MEC00097_3",
+      "right_edge": "E_MEC00097_MEC00109",
+      "straight_edge": "E_MEC00097_MEC00098",
+      "left_edge": "X_MEC00097_F_MEC00097_01",
+      "num_lanes": 5
+    },
+    "sb": {
+      "in_edge": "E_MEC00098_MEC00097",
+      "var_lane": "E_MEC00098_MEC00097_3",
+      "right_edge": "X_MEC00097_F_MEC00097_01",
+      "straight_edge": "E_MEC00097_MEC00096",
+      "left_edge": "E_MEC00097_MEC00109",
+      "num_lanes": 5
+    },
+    "eb": {
+      "in_edge": "X_F_MEC00097_02_MEC00097",
+      "right_edge": "E_MEC00097_MEC00096",
+      "straight_edge": "E_MEC00097_MEC00109",
+      "left_edge": "E_MEC00097_MEC00098",
+      "num_lanes": 5
+    },
+    "wb": {
+      "in_edge": "E_MEC00109_MEC00097.307",
+      "right_edge": "E_MEC00097_MEC00098",
+      "straight_edge": "X_MEC00097_F_MEC00097_01",
+      "left_edge": "E_MEC00097_MEC00096",
+      "num_lanes": 5
+    }
+  },
+  "am_movements": [
+    {
+      "id": "nb_l",
+      "from": "E_MEC00096_MEC00097",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "custom1",
+      "rate_vph": 1280.0
+    },
+    {
+      "id": "nb_s",
+      "from": "E_MEC00096_MEC00097",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "custom2",
+      "rate_vph": 860.0
+    },
+    {
+      "id": "nb_r",
+      "from": "E_MEC00096_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "passenger",
+      "rate_vph": 200.0
+    },
+    {
+      "id": "sb_l",
+      "from": "E_MEC00098_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "custom1",
+      "rate_vph": 1280.0
+    },
+    {
+      "id": "sb_s",
+      "from": "E_MEC00098_MEC00097",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "custom2",
+      "rate_vph": 860.0
+    },
+    {
+      "id": "sb_r",
+      "from": "E_MEC00098_MEC00097",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "passenger",
+      "rate_vph": 200.0
+    },
+    {
+      "id": "eb_l",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "passenger",
+      "rate_vph": 260.0
+    },
+    {
+      "id": "eb_s",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "passenger",
+      "rate_vph": 460.0
+    },
+    {
+      "id": "eb_r",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "passenger",
+      "rate_vph": 180.0
+    },
+    {
+      "id": "wb_l",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "passenger",
+      "rate_vph": 440.0
+    },
+    {
+      "id": "wb_s",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "passenger",
+      "rate_vph": 460.0
+    },
+    {
+      "id": "wb_r",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "passenger",
+      "rate_vph": 180.0
+    }
+  ],
+  "pm_movements": [
+    {
+      "id": "nb_l",
+      "from": "E_MEC00096_MEC00097",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "custom1",
+      "rate_vph": 520.0
+    },
+    {
+      "id": "nb_s",
+      "from": "E_MEC00096_MEC00097",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "custom2",
+      "rate_vph": 1980.0
+    },
+    {
+      "id": "nb_r",
+      "from": "E_MEC00096_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "passenger",
+      "rate_vph": 200.0
+    },
+    {
+      "id": "sb_l",
+      "from": "E_MEC00098_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "custom1",
+      "rate_vph": 520.0
+    },
+    {
+      "id": "sb_s",
+      "from": "E_MEC00098_MEC00097",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "custom2",
+      "rate_vph": 1980.0
+    },
+    {
+      "id": "sb_r",
+      "from": "E_MEC00098_MEC00097",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "passenger",
+      "rate_vph": 200.0
+    },
+    {
+      "id": "eb_l",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "passenger",
+      "rate_vph": 260.0
+    },
+    {
+      "id": "eb_s",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00109",
+      "vcls": "passenger",
+      "rate_vph": 460.0
+    },
+    {
+      "id": "eb_r",
+      "from": "X_F_MEC00097_02_MEC00097",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "passenger",
+      "rate_vph": 180.0
+    },
+    {
+      "id": "wb_l",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "E_MEC00097_MEC00096",
+      "vcls": "passenger",
+      "rate_vph": 440.0
+    },
+    {
+      "id": "wb_s",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "X_MEC00097_F_MEC00097_01",
+      "vcls": "passenger",
+      "rate_vph": 460.0
+    },
+    {
+      "id": "wb_r",
+      "from": "E_MEC00109_MEC00097.307",
+      "to": "E_MEC00097_MEC00098",
+      "vcls": "passenger",
+      "rate_vph": 180.0
+    }
+  ],
+  "warmup_seconds": 600,
+  "tidal_reversal_seconds": 1800,
+  "cohort_window": [
+    600,
+    3000
+  ],
+  "demand_end_seconds": 3000,
+  "horizon_seconds": 3600,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "NS_L",
+      "NS_SR",
+      "EW_L",
+      "EW_SR"
+    ],
+    "splits_am": {
+      "NS_L": 32,
+      "NS_SR": 28,
+      "EW_L": 15,
+      "EW_SR": 15
+    },
+    "splits_clear": {
+      "NS_L": 28,
+      "NS_SR": 32,
+      "EW_L": 15,
+      "EW_SR": 15
+    },
+    "splits_pm": {
+      "NS_L": 26,
+      "NS_SR": 34,
+      "EW_L": 15,
+      "EW_SR": 15
+    }
+  },
+  "reference": {
+    "initial_mode": "left",
+    "target_mode": "straight",
+    "active_approaches": [
+      "nb",
+      "sb"
+    ],
+    "t_switch": 1800,
+    "splits_am": {
+      "NS_L": 32,
+      "NS_SR": 28,
+      "EW_L": 15,
+      "EW_SR": 15
+    },
+    "splits_clear": {
+      "NS_L": 28,
+      "NS_SR": 32,
+      "EW_L": 15,
+      "EW_SR": 15
+    },
+    "splits_pm": {
+      "NS_L": 26,
+      "NS_SR": 34,
+      "EW_L": 15,
+      "EW_SR": 15
+    }
+  },
+  "demand_grid": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+  ],
+  "near_optimality_scan": {
+    "t_switch_grid": [
+      1620,
+      1740,
+      1860,
+      1920,
+      1980,
+      2040,
+      2160,
+      2280,
+      2400
+    ],
+    "max_gap_to_scanned_optimum_ratio": 0.02
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "static_baseline_no_varlane",
+      "params": {
+        "controller": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "permanent_pm_from_t0",
+      "params": {
+        "mode": "permanent_pm",
+        "t_switch": 0
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "bad_tswitch_400",
+      "params": {
+        "t_switch": 400,
+        "t_switch_ref": 1800
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 222.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 167.0
+  },
+  "seeds": {
+    "calibration": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128
+    ],
+    "validation": [
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228
+    ],
+    "heldout": [
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/222) + 0.25*(ew_travel_time/167)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 222.0
+      },
+      "ew_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 167.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 167.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 167) / 167)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "pm_hardening_multipliers": {
+    "pm_s_mult": 1.7,
+    "pm_l_mult": 1.0,
+    "pm_ew_mult": 1.4,
+    "s_star_pm_splits": [
+      16,
+      44,
+      15,
+      15
+    ]
+  }
+}

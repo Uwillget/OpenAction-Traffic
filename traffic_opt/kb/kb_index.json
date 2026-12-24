@@ -1,0 +1,145 @@
+{
+  "schema_version": "openaction-traffic-kb-index/1.0",
+  "source_split": "train_kb",
+  "allowed_source_cities": ["Ingolstadt_DE", "Luxembourg_LU"],
+  "cards": [
+    {
+      "kb_id": "KB-S1",
+      "scenario_family": "S1",
+      "title": "Multi-Intersection Arterial Signal Split & Offset Coordination",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_signal_b020",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S1_signal_coordination.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": true,
+        "has_detectors": false,
+        "has_base_network": false,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": false,
+        "has_variable_lanes": false
+      },
+      "keywords": [
+        "corridor", "signalized", "intersections", "junctions", "offsets",
+        "splits", "cycle", "phase", "arterial", "coordination", "starting.tll.xml",
+        "multiple", "controllable_signals"
+      ]
+    },
+    {
+      "kb_id": "KB-S2",
+      "scenario_family": "S2",
+      "title": "Work-Zone Static Contraflow Lane Borrowing",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_borrow_b121",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S2_contraflow_borrow.md",
+      "structural_signature": {
+        "has_controllable_tls": false,
+        "multi_tls": false,
+        "has_detectors": false,
+        "has_base_network": false,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": true,
+        "has_variable_lanes": false
+      },
+      "keywords": [
+        "work-zone", "workzone", "work zone", "construction", "carriageway",
+        "opposing", "lane", "removed", "closed", "bidirectional", "cross-section",
+        "contraflow", "borrow", "surviving"
+      ]
+    },
+    {
+      "kb_id": "KB-S3",
+      "scenario_family": "S3",
+      "title": "Incident Multi-Path Parallel Corridor Diversion",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_incident_mp01",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S3_multipath_diversion.md",
+      "structural_signature": {
+        "has_controllable_tls": false,
+        "multi_tls": false,
+        "has_detectors": false,
+        "has_base_network": false,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": true,
+        "has_variable_lanes": false
+      },
+      "keywords": [
+        "incident", "temporary", "lane-blocking", "closure", "onset", "clears",
+        "rejoin", "approach_edge", "diversion", "upstream", "parallel", "detour",
+        "reroute", "mainline", "reopens"
+      ]
+    },
+    {
+      "kb_id": "KB-S4",
+      "scenario_family": "S4",
+      "title": "Intersection Approach Re-Channelization & Protected-Phase Signal Co-Design",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_channel_b008",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S4_channelization_signal.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": false,
+        "has_detectors": false,
+        "has_base_network": true,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": false,
+        "has_variable_lanes": false
+      },
+      "keywords": [
+        "base_network.net.xml", "channelization", "approach", "left-turn",
+        "protected", "4-group", "4-leg", "turning", "connections", "exit_lane",
+        "single", "intersection"
+      ]
+    },
+    {
+      "kb_id": "KB-S5",
+      "scenario_family": "S5",
+      "title": "Single Continuous Tidal Variable-Lane Transition & Clearance State Machine",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_varlane_b003",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S5_tidal_varlane.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": false,
+        "has_detectors": false,
+        "has_base_network": false,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": false,
+        "has_variable_lanes": true
+      },
+      "keywords": [
+        "variable", "reversible", "tidal", "custom1", "custom2", "permissions",
+        "am", "pm", "all-red", "transition", "clearance", "lane_permissions",
+        "vclass"
+      ]
+    },
+    {
+      "kb_id": "KB-S6",
+      "scenario_family": "S6",
+      "title": "Oversaturated Arterial Closed-Loop Occupancy Hysteresis Gating",
+      "source_city": "Ingolstadt_DE",
+      "source_case_id": "intas_ingolstadt_gating_b023",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_S6_hysteresis_gating.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": false,
+        "has_detectors": true,
+        "has_base_network": false,
+        "has_exogenous_signal": true,
+        "has_workzone_or_incident": false,
+        "has_variable_lanes": false
+      },
+      "keywords": [
+        "downstream", "exogenous", "exogenous_signal", "detectors", "lane-area",
+        "occupancy", "intermediate", "bottleneck", "transient", "stochastically",
+        "upstream", "spillback", "two-junction"
+      ]
+    }
+  ]
+}

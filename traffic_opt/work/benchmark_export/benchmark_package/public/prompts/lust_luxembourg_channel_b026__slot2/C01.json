@@ -1,0 +1,304 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 54,
+  "blinded_case_id": "Case_54",
+  "case_code": "S4",
+  "case_id": "lust_luxembourg_channel_b026",
+  "condition": "C01",
+  "s_visible": false,
+  "m_visible": true,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_54",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-26640"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '-26640' (12 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "-31496#9",
+          "num_lanes": 3,
+          "right_edge": "-32776#9",
+          "straight_edge": "-31496#10",
+          "left_edge": "--32776#8"
+        },
+        "WB": {
+          "in_edge": "--31496#10",
+          "num_lanes": 3,
+          "right_edge": "--32776#8",
+          "straight_edge": "--31496#9",
+          "left_edge": "-32776#9"
+        },
+        "NB": {
+          "in_edge": "--32776#9",
+          "num_lanes": 2,
+          "right_edge": "-31496#10",
+          "straight_edge": "--32776#8",
+          "left_edge": "--31496#9"
+        },
+        "SB": {
+          "in_edge": "-32776#8",
+          "num_lanes": 2,
+          "right_edge": "--31496#9",
+          "straight_edge": "-32776#9",
+          "left_edge": "-31496#10"
+        }
+      },
+      "exit_lane_counts": {
+        "--31496#9": 3,
+        "--32776#8": 2,
+        "-31496#10": 3,
+        "-32776#9": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "strategy_context_S": null,
+  "objective_contract_M": {
+    "sense": "minimize",
+    "objective_metric": "J_global",
+    "primary_metric": "cohort_travel_time",
+    "cohort_window_seconds": [
+      600,
+      2400
+    ],
+    "metric_definitions": "Fixed cohort = vehicles departing in cohort_window [600, 2400]s. Per-vehicle travel_time = (duration + departDelay) if arrived else 3000s. cohort_travel_time = mean over full cohort; ns_travel_time = mean over NB/SB cohort vehicles; arrival_ratio = arrived_cohort / total_cohort.",
+    "global_objective": {
+      "name": "J_global",
+      "version": "j_global_dimensionless/1.0",
+      "sense": "minimize",
+      "units": "dimensionless",
+      "formula": "J_global(S) = (0.75*(cohort_travel_time/113.3) + 0.25*(ns_travel_time/112.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+      "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+      "efficiency_terms": {
+        "cohort_travel_time": {
+          "weight": 0.75,
+          "norm_threshold": 113.3
+        },
+        "ns_travel_time": {
+          "weight": 0.25,
+          "norm_threshold": 112.2
+        }
+      },
+      "companion_guardrail_penalties": {
+        "arrival_ratio": {
+          "sense": ">=",
+          "threshold": 0.99,
+          "alpha": 5.0,
+          "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+        },
+        "ns_travel_time": {
+          "sense": "<=",
+          "threshold": 112.2,
+          "alpha": 3.0,
+          "term": "3 * max(0, (ns_travel_time - 112.2) / 112.2)"
+        }
+      },
+      "safety_penalties_per_seed": {
+        "collisions": 4.0,
+        "teleports": 3.0,
+        "emergency_stops": 1.2,
+        "emergency_braking": 0.8
+      }
+    },
+    "engineering_thresholds": {
+      "max_cohort_travel_time": 113.3,
+      "min_arrival_ratio": 0.99,
+      "max_ns_travel_time": 112.2
+    },
+    "safety_gate": "teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0",
+    "feasibility_rule": "Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds."
+  },
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "j_global": 8.2738,
+    "j_global_breakdown": {
+      "j_global": 8.2738,
+      "j_eff": 7.0763,
+      "p_guard": 1.1975,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 6.8597,
+        "ns_travel_time": 0.2167
+      },
+      "guard_terms": {
+        "arrival_ratio_shortfall": 1.1975
+      },
+      "safe_terms": {},
+      "n_seeds": 2
+    },
+    "primary_metric": {
+      "name": "cohort_travel_time",
+      "value": 1036.268,
+      "threshold": 113.3
+    },
+    "metrics": {
+      "cohort_travel_time": 1036.268,
+      "ew_travel_time": 1386.133,
+      "ns_travel_time": 97.237,
+      "arrival_ratio": 0.7529
+    },
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 113.3": false,
+      "arrival_ratio >= 0.99": false,
+      "ns_travel_time <= 112.2": true
+    },
+    "thresholds_pass": false,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_pass": true,
+    "diagnostics": {
+      "by_time_slice": {
+        "600-900s": {
+          "count": 286,
+          "mean_tt_s": 454.63,
+          "p90_tt_s": 1031.45
+        },
+        "900-1200s": {
+          "count": 278,
+          "mean_tt_s": 603.86,
+          "p90_tt_s": 1323.95
+        },
+        "1200-1500s": {
+          "count": 286,
+          "mean_tt_s": 877.31,
+          "p90_tt_s": 3000.0
+        },
+        "1500-1800s": {
+          "count": 282,
+          "mean_tt_s": 1450.09,
+          "p90_tt_s": 3000.0
+        },
+        "1800-2100s": {
+          "count": 288,
+          "mean_tt_s": 1445.69,
+          "p90_tt_s": 3000.0
+        },
+        "2100-2400s": {
+          "count": 282,
+          "mean_tt_s": 1472.95,
+          "p90_tt_s": 3000.0
+        }
+      },
+      "by_movement_group": {
+        "eb_l": {
+          "count": 401,
+          "mean_tt_s": 2081.37,
+          "p90_tt_s": 3000.0,
+          "unarrived": 209
+        },
+        "eb_r": {
+          "count": 55,
+          "mean_tt_s": 69.62,
+          "p90_tt_s": 103.95,
+          "unarrived": 0
+        },
+        "eb_s": {
+          "count": 164,
+          "mean_tt_s": 83.66,
+          "p90_tt_s": 119.54,
+          "unarrived": 0
+        },
+        "nb_l": {
+          "count": 95,
+          "mean_tt_s": 96.56,
+          "p90_tt_s": 132.25,
+          "unarrived": 0
+        },
+        "nb_r": {
+          "count": 44,
+          "mean_tt_s": 96.32,
+          "p90_tt_s": 130.61,
+          "unarrived": 0
+        },
+        "nb_s": {
+          "count": 92,
+          "mean_tt_s": 98.66,
+          "p90_tt_s": 134.84,
+          "unarrived": 0
+        },
+        "sb_l": {
+          "count": 95,
+          "mean_tt_s": 88.94,
+          "p90_tt_s": 125.44,
+          "unarrived": 0
+        },
+        "sb_r": {
+          "count": 44,
+          "mean_tt_s": 106.42,
+          "p90_tt_s": 142.07,
+          "unarrived": 0
+        },
+        "sb_s": {
+          "count": 92,
+          "mean_tt_s": 96.64,
+          "p90_tt_s": 133.23,
+          "unarrived": 0
+        },
+        "wb_l": {
+          "count": 401,
+          "mean_tt_s": 2180.4,
+          "p90_tt_s": 3000.0,
+          "unarrived": 220
+        },
+        "wb_r": {
+          "count": 55,
+          "mean_tt_s": 74.16,
+          "p90_tt_s": 107.78,
+          "unarrived": 0
+        },
+        "wb_s": {
+          "count": 164,
+          "mean_tt_s": 87.53,
+          "p90_tt_s": 124.46,
+          "unarrived": 0
+        }
+      },
+      "mean_depart_delay_s": 219.81,
+      "mean_time_loss_s": 135.45
+    },
+    "wall_seconds": 6.72
+  },
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"-31496#9\" to=\"-32776#9\"/>\\n    <delete from=\"-31496#9\" to=\"-31496#10\"/>\\n    <delete from=\"-31496#9\" to=\"--32776#8\"/>\\n    <connection from=\"-31496#9\" to=\"-32776#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"-31496#10\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"--32776#8\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"--32776#8\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"--31496#10\" to=\"--32776#8\"/>\\n    <delete from=\"--31496#10\" to=\"--31496#9\"/>\\n    <delete from=\"--31496#10\" to=\"-32776#9\"/>\\n    <connection from=\"--31496#10\" to=\"--32776#8\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"--31496#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"-32776#9\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"-32776#9\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"--32776#9\" to=\"-31496#10\"/>\\n    <delete from=\"--32776#9\" to=\"--32776#8\"/>\\n    <delete from=\"--32776#9\" to=\"--31496#9\"/>\\n    <connection from=\"--32776#9\" to=\"-31496#10\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32776#9\" to=\"--32776#8\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32776#9\" to=\"--31496#9\" fromLane=\"1\" toLane=\"2\"/>\\n    <delete from=\"-32776#8\" to=\"--31496#9\"/>\\n    <delete from=\"-32776#8\" to=\"-32776#9\"/>\\n    <delete from=\"-32776#8\" to=\"-31496#10\"/>\\n    <connection from=\"-32776#8\" to=\"--31496#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32776#8\" to=\"-32776#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32776#8\" to=\"-31496#10\" fromLane=\"1\" toLane=\"2\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", '-26640')\n    n = len(links)\n    ew = set(['--31496#10', '-31496#9'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"-26640\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 27), (\"EW_SR\", 30), (\"NS_L\", 16), (\"NS_SR\", 17)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 54\n```json\n{\n  \"case_id\": \"Case_54\",\n  \"location\": \"Luxembourg_LU\",\n  \"horizon_seconds\": 3000,\n  \"public_inputs\": [\n    \"base_network.net.xml\",\n    \"starting.net.xml\",\n    \"starting.tll.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [\n    \"-26640\"\n  ],\n  \"detectors\": [],\n  \"physical_conditions\": \"Four-leg signalized urban intersection '-26640' (12 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.\",\n  \"intersection_topology\": {\n    \"approaches\": {\n      \"EB\": {\n        \"in_edge\": \"-31496#9\",\n        \"num_lanes\": 3,\n        \"right_edge\": \"-32776#9\",\n        \"straight_edge\": \"-31496#10\",\n        \"left_edge\": \"--32776#8\"\n      },\n      \"WB\": {\n        \"in_edge\": \"--31496#10\",\n        \"num_lanes\": 3,\n        \"right_edge\": \"--32776#8\",\n        \"straight_edge\": \"--31496#9\",\n        \"left_edge\": \"-32776#9\"\n      },\n      \"NB\": {\n        \"in_edge\": \"--32776#9\",\n        \"num_lanes\": 2,\n        \"right_edge\": \"-31496#10\",\n        \"straight_edge\": \"--32776#8\",\n        \"left_edge\": \"--31496#9\"\n      },\n      \"SB\": {\n        \"in_edge\": \"-32776#8\",\n        \"num_lanes\": 2,\n        \"right_edge\": \"--31496#9\",\n        \"straight_edge\": \"-32776#9\",\n        \"left_edge\": \"-31496#10\"\n      }\n    },\n    \"exit_lane_counts\": {\n      \"--31496#9\": 3,\n      \"--32776#8\": 2,\n      \"-31496#10\": 3,\n      \"-32776#9\": 2\n    }\n  },\n  \"fixed_engineering_conditions\": {\n    \"signal_constraints\": {\n      \"phase_groups\": 4,\n      \"phase_order\": [\n        \"EW_L\",\n        \"EW_SR\",\n        \"NS_L\",\n        \"NS_SR\"\n      ],\n      \"structure\": \"4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)\",\n      \"cycle_seconds\": 110,\n      \"total_green_seconds\": 90,\n      \"min_green_seconds\": 10\n    },\n    \"approach_connectivity_rules\": [\n      \"Approach physical lane counts are fixed (no road widening).\",\n      \"Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.\",\n      \"Left-turn approach lane count must not exceed the receiving exit edge's lane count.\",\n      \"Multiple left-turn lanes on an approach must connect to distinct receiving lanes.\"\n    ]\n  }\n}\n```\n\n### Strategy-family hint (S)\nNot provided in this condition. Diagnose the traffic bottleneck from the public inputs and simulator telemetry, and design an effective legal strategy.\n\n### Objective contract (M)\n```json\n{\n  \"sense\": \"minimize\",\n  \"objective_metric\": \"J_global\",\n  \"primary_metric\": \"cohort_travel_time\",\n  \"cohort_window_seconds\": [\n    600,\n    2400\n  ],\n  \"metric_definitions\": \"Fixed cohort = vehicles departing in cohort_window [600, 2400]s. Per-vehicle travel_time = (duration + departDelay) if arrived else 3000s. cohort_travel_time = mean over full cohort; ns_travel_time = mean over NB/SB cohort vehicles; arrival_ratio = arrived_cohort / total_cohort.\",\n  \"global_objective\": {\n    \"name\": \"J_global\",\n    \"version\": \"j_global_dimensionless/1.0\",\n    \"sense\": \"minimize\",\n    \"units\": \"dimensionless\",\n    \"formula\": \"J_global(S) = (0.75*(cohort_travel_time/113.3) + 0.25*(ns_travel_time/112.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.\",\n    \"score_formula\": \"Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)\",\n    \"efficiency_terms\": {\n      \"cohort_travel_time\": {\n        \"weight\": 0.75,\n        \"norm_threshold\": 113.3\n      },\n      \"ns_travel_time\": {\n        \"weight\": 0.25,\n        \"norm_threshold\": 112.2\n      }\n    },\n    \"companion_guardrail_penalties\": {\n      \"arrival_ratio\": {\n        \"sense\": \">=\",\n        \"threshold\": 0.99,\n        \"alpha\": 5.0,\n        \"term\": \"5 * max(0, (0.99 - arrival_ratio) / 0.99)\"\n      },\n      \"ns_travel_time\": {\n        \"sense\": \"<=\",\n        \"threshold\": 112.2,\n        \"alpha\": 3.0,\n        \"term\": \"3 * max(0, (ns_travel_time - 112.2) / 112.2)\"\n      }\n    },\n    \"safety_penalties_per_seed\": {\n      \"collisions\": 4.0,\n      \"teleports\": 3.0,\n      \"emergency_stops\": 1.2,\n      \"emergency_braking\": 0.8\n    }\n  },\n  \"engineering_thresholds\": {\n    \"max_cohort_travel_time\": 113.3,\n    \"min_arrival_ratio\": 0.99,\n    \"max_ns_travel_time\": 112.2\n  },\n  \"safety_gate\": \"teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0\",\n  \"feasibility_rule\": \"Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds.\"\n}\n```\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"j_global\": 8.2738,\n  \"j_global_breakdown\": {\n    \"j_global\": 8.2738,\n    \"j_eff\": 7.0763,\n    \"p_guard\": 1.1975,\n    \"p_safe\": 0.0,\n    \"eff_terms\": {\n      \"cohort_travel_time\": 6.8597,\n      \"ns_travel_time\": 0.2167\n    },\n    \"guard_terms\": {\n      \"arrival_ratio_shortfall\": 1.1975\n    },\n    \"safe_terms\": {},\n    \"n_seeds\": 2\n  },\n  \"primary_metric\": {\n    \"name\": \"cohort_travel_time\",\n    \"value\": 1036.268,\n    \"threshold\": 113.3\n  },\n  \"metrics\": {\n    \"cohort_travel_time\": 1036.268,\n    \"ew_travel_time\": 1386.133,\n    \"ns_travel_time\": 97.237,\n    \"arrival_ratio\": 0.7529\n  },\n  \"threshold_checks\": {\n    \"safety_zero\": true,\n    \"cohort_travel_time <= 113.3\": false,\n    \"arrival_ratio >= 0.99\": false,\n    \"ns_travel_time <= 112.2\": true\n  },\n  \"thresholds_pass\": false,\n  \"safety\": {\n    \"teleports\": 0,\n    \"collisions\": 0,\n    \"emergency_stops\": 0,\n    \"emergency_braking\": 0\n  },\n  \"safety_pass\": true,\n  \"diagnostics\": {\n    \"by_time_slice\": {\n      \"600-900s\": {\n        \"count\": 286,\n        \"mean_tt_s\": 454.63,\n        \"p90_tt_s\": 1031.45\n      },\n      \"900-1200s\": {\n        \"count\": 278,\n        \"mean_tt_s\": 603.86,\n        \"p90_tt_s\": 1323.95\n      },\n      \"1200-1500s\": {\n        \"count\": 286,\n        \"mean_tt_s\": 877.31,\n        \"p90_tt_s\": 3000.0\n      },\n      \"1500-1800s\": {\n        \"count\": 282,\n        \"mean_tt_s\": 1450.09,\n        \"p90_tt_s\": 3000.0\n      },\n      \"1800-2100s\": {\n        \"count\": 288,\n        \"mean_tt_s\": 1445.69,\n        \"p90_tt_s\": 3000.0\n      },\n      \"2100-2400s\": {\n        \"count\": 282,\n        \"mean_tt_s\": 1472.95,\n        \"p90_tt_s\": 3000.0\n      }\n    },\n    \"by_movement_group\": {\n      \"eb_l\": {\n        \"count\": 401,\n        \"mean_tt_s\": 2081.37,\n        \"p90_tt_s\": 3000.0,\n        \"unarrived\": 209\n      },\n      \"eb_r\": {\n        \"count\": 55,\n        \"mean_tt_s\": 69.62,\n        \"p90_tt_s\": 103.95,\n        \"unarrived\": 0\n      },\n      \"eb_s\": {\n        \"count\": 164,\n        \"mean_tt_s\": 83.66,\n        \"p90_tt_s\": 119.54,\n        \"unarrived\": 0\n      },\n      \"nb_l\": {\n        \"count\": 95,\n        \"mean_tt_s\": 96.56,\n        \"p90_tt_s\": 132.25,\n        \"unarrived\": 0\n      },\n      \"nb_r\": {\n        \"count\": 44,\n        \"mean_tt_s\": 96.32,\n        \"p90_tt_s\": 130.61,\n        \"unarrived\": 0\n      },\n      \"nb_s\": {\n        \"count\": 92,\n        \"mean_tt_s\": 98.66,\n        \"p90_tt_s\": 134.84,\n        \"unarrived\": 0\n      },\n      \"sb_l\": {\n        \"count\": 95,\n        \"mean_tt_s\": 88.94,\n        \"p90_tt_s\": 125.44,\n        \"unarrived\": 0\n      },\n      \"sb_r\": {\n        \"count\": 44,\n        \"mean_tt_s\": 106.42,\n        \"p90_tt_s\": 142.07,\n        \"unarrived\": 0\n      },\n      \"sb_s\": {\n        \"count\": 92,\n        \"mean_tt_s\": 96.64,\n        \"p90_tt_s\": 133.23,\n        \"unarrived\": 0\n      },\n      \"wb_l\": {\n        \"count\": 401,\n        \"mean_tt_s\": 2180.4,\n        \"p90_tt_s\": 3000.0,\n        \"unarrived\": 220\n      },\n      \"wb_r\": {\n        \"count\": 55,\n        \"mean_tt_s\": 74.16,\n        \"p90_tt_s\": 107.78,\n        \"unarrived\": 0\n      },\n      \"wb_s\": {\n        \"count\": 164,\n        \"mean_tt_s\": 87.53,\n        \"p90_tt_s\": 124.46,\n        \"unarrived\": 0\n      }\n    },\n    \"mean_depart_delay_s\": 219.81,\n    \"mean_time_loss_s\": 135.45\n  },\n  \"wall_seconds\": 6.72\n}\n```\n\n### Starting `strategy.py`\n```python\ndef build(ctx):\n    con = '<connections>\\n    <delete from=\"-31496#9\" to=\"-32776#9\"/>\\n    <delete from=\"-31496#9\" to=\"-31496#10\"/>\\n    <delete from=\"-31496#9\" to=\"--32776#8\"/>\\n    <connection from=\"-31496#9\" to=\"-32776#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"-31496#10\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"--32776#8\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-31496#9\" to=\"--32776#8\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"--31496#10\" to=\"--32776#8\"/>\\n    <delete from=\"--31496#10\" to=\"--31496#9\"/>\\n    <delete from=\"--31496#10\" to=\"-32776#9\"/>\\n    <connection from=\"--31496#10\" to=\"--32776#8\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"--31496#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"-32776#9\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"--31496#10\" to=\"-32776#9\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"--32776#9\" to=\"-31496#10\"/>\\n    <delete from=\"--32776#9\" to=\"--32776#8\"/>\\n    <delete from=\"--32776#9\" to=\"--31496#9\"/>\\n    <connection from=\"--32776#9\" to=\"-31496#10\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32776#9\" to=\"--32776#8\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"--32776#9\" to=\"--31496#9\" fromLane=\"1\" toLane=\"2\"/>\\n    <delete from=\"-32776#8\" to=\"--31496#9\"/>\\n    <delete from=\"-32776#8\" to=\"-32776#9\"/>\\n    <delete from=\"-32776#8\" to=\"-31496#10\"/>\\n    <connection from=\"-32776#8\" to=\"--31496#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32776#8\" to=\"-32776#9\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-32776#8\" to=\"-31496#10\" fromLane=\"1\" toLane=\"2\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", '-26640')\n    n = len(links)\n    ew = set(['--31496#10', '-31496#9'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"-26640\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 27), (\"EW_SR\", 30), (\"NS_L\", 16), (\"NS_SR\", 17)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "lust_luxembourg_channel_b026__slot2",
+  "city": "Luxembourg_LU",
+  "split": "train_kb"
+}

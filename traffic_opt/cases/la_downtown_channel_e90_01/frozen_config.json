@@ -1,0 +1,209 @@
+{
+  "case_id": "la_downtown_channel_e90_01",
+  "template_id": "intersection_channelization_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "la_downtown",
+  "city": "LosAngeles_US",
+  "source_network_relative": "traffic_opt/data/networks_pool/la_downtown.net.xml",
+  "source_network_sha256": "469c69ca084e79752e4b5168edf750fd506d84919a2031e46de1a2916c1886cb",
+  "junction_id": "268642905",
+  "tls_id": "268642905",
+  "keep_edges": [
+    "-1499979792#1",
+    "-161687872#1",
+    "-185948944#2",
+    "-290223781#1",
+    "-344355078#1",
+    "-381458682#1",
+    "-382426650#1",
+    "-399312997",
+    "-399312999#1",
+    "-399313003#2",
+    "-399313017#1",
+    "-399313018#1",
+    "-399313021#1",
+    "161687872#0",
+    "185948944#0",
+    "190478684",
+    "344355078#0",
+    "381458682#0",
+    "382426650#0",
+    "399312997",
+    "399312998#0",
+    "399312999#0",
+    "399313015",
+    "399313018#0",
+    "399313021#0",
+    "405170523"
+  ],
+  "approaches": {
+    "eb": {
+      "in_edge": "-344355078#1",
+      "right_edge": "-1499979792#1",
+      "straight_edge": "-399312999#1",
+      "left_edge": "-382426650#1",
+      "num_lanes": 4
+    },
+    "wb": {
+      "in_edge": "399312999#0",
+      "right_edge": "-382426650#1",
+      "straight_edge": "344355078#0",
+      "left_edge": "-1499979792#1",
+      "num_lanes": 4
+    },
+    "nb": {
+      "in_edge": "190478684",
+      "right_edge": "-399312999#1",
+      "straight_edge": "-382426650#1",
+      "left_edge": "344355078#0",
+      "num_lanes": 4
+    },
+    "sb": {
+      "in_edge": "382426650#0",
+      "right_edge": "344355078#0",
+      "straight_edge": "-1499979792#1",
+      "left_edge": "-399312999#1",
+      "num_lanes": 3
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    2400
+  ],
+  "demand_end_seconds": 2400,
+  "horizon_seconds": 3000,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "EW_L",
+      "EW_SR",
+      "NS_L",
+      "NS_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 170.1,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 100.5
+  },
+  "seeds": {
+    "calibration": [
+      56800,
+      56801,
+      56802,
+      56803,
+      56804,
+      56805,
+      56806,
+      56807
+    ],
+    "validation": [
+      56900,
+      56901,
+      56902,
+      56903,
+      56904,
+      56905,
+      56906,
+      56907
+    ],
+    "heldout": [
+      57000,
+      57001,
+      57002,
+      57003,
+      57004,
+      57005,
+      57006,
+      57007
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/170.1) + 0.25*(ns_travel_time/100.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 170.1
+      },
+      "ns_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 100.5
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ns_travel_time": {
+        "sense": "<=",
+        "threshold": 100.5,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ns_travel_time - 100.5) / 100.5)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "eb_layout": "dual_left",
+    "wb_layout": "dual_left",
+    "splits": {
+      "EW_L": 34,
+      "EW_SR": 23,
+      "NS_L": 17,
+      "NS_SR": 16
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "unchannelized_baseline",
+      "params": {
+        "apply_channelization": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "signal_only_no_channelization",
+      "params": {
+        "apply_channelization": false,
+        "splits": [
+          34,
+          23,
+          17,
+          16
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "starve_ewl_10",
+      "params": {
+        "splits": [
+          24,
+          23,
+          22,
+          21
+        ],
+        "apply_channelization": true
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

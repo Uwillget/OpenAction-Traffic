@@ -1,0 +1,209 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 59,
+  "blinded_case_id": "Case_59",
+  "case_code": "S4",
+  "case_id": "lingang_shanghai_channel_b025",
+  "condition": "C10",
+  "s_visible": true,
+  "m_visible": false,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_59",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00075"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00075' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "E_MEC00098_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00076",
+          "straight_edge": "E_MEC00075_MEC00099",
+          "left_edge": "X_MEC00075_F_MEC00075_01"
+        },
+        "WB": {
+          "in_edge": "E_MEC00099_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "X_MEC00075_F_MEC00075_01",
+          "straight_edge": "E_MEC00075_MEC00098",
+          "left_edge": "E_MEC00075_MEC00076"
+        },
+        "NB": {
+          "in_edge": "X_F_MEC00075_02_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00098",
+          "straight_edge": "E_MEC00075_MEC00076",
+          "left_edge": "E_MEC00075_MEC00099"
+        },
+        "SB": {
+          "in_edge": "E_MEC00076_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00099",
+          "straight_edge": "X_MEC00075_F_MEC00075_01",
+          "left_edge": "E_MEC00075_MEC00098"
+        }
+      },
+      "exit_lane_counts": {
+        "E_MEC00075_MEC00076": 4,
+        "E_MEC00075_MEC00098": 3,
+        "E_MEC00075_MEC00099": 3,
+        "X_MEC00075_F_MEC00075_01": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "strategy_context_S": "Target strategy family: Joint intersection approach lane re-channelization (via netconvert connection patching) coordinated with protected four-phase fixed-time signal retiming.",
+  "objective_contract_M": null,
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "note": "The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor telemetry (network-wide arrival counts, top-congested edge queues/speeds per time window, detector occupancies if present, active signal programs, and safety event counts).",
+    "raw_sensor_telemetry": {
+      "simulation_horizon_s": 3000,
+      "network_arrived_vehicles": 2715,
+      "network_unfinished_vehicles": 135,
+      "roadside_queue_and_speed_by_window": {
+        "0-600s": {
+          "E_MEC00099_MEC00075": {
+            "mean_halting_veh": 23.58,
+            "mean_speed_mps": 5.2
+          },
+          "E_MEC00098_MEC00075": {
+            "mean_halting_veh": 23.22,
+            "mean_speed_mps": 5.32
+          },
+          "X_F_MEC00075_02_MEC00075": {
+            "mean_halting_veh": 4.85,
+            "mean_speed_mps": 9.26
+          },
+          "E_MEC00076_MEC00075": {
+            "mean_halting_veh": 4.42,
+            "mean_speed_mps": 12.34
+          }
+        },
+        "600-1200s": {
+          "E_MEC00099_MEC00075": {
+            "mean_halting_veh": 48.9,
+            "mean_speed_mps": 2.03
+          },
+          "E_MEC00098_MEC00075": {
+            "mean_halting_veh": 47.65,
+            "mean_speed_mps": 2.16
+          },
+          "E_MEC00076_MEC00075": {
+            "mean_halting_veh": 5.77,
+            "mean_speed_mps": 10.55
+          },
+          "X_F_MEC00075_02_MEC00075": {
+            "mean_halting_veh": 5.72,
+            "mean_speed_mps": 7.98
+          }
+        },
+        "1200-1800s": {
+          "E_MEC00098_MEC00075": {
+            "mean_halting_veh": 66.88,
+            "mean_speed_mps": 1.29
+          },
+          "E_MEC00099_MEC00075": {
+            "mean_halting_veh": 63.83,
+            "mean_speed_mps": 1.39
+          },
+          "X_F_MEC00075_02_MEC00075": {
+            "mean_halting_veh": 5.48,
+            "mean_speed_mps": 8.21
+          },
+          "E_MEC00076_MEC00075": {
+            "mean_halting_veh": 5.38,
+            "mean_speed_mps": 11.01
+          }
+        },
+        "1800-2400s": {
+          "E_MEC00098_MEC00075": {
+            "mean_halting_veh": 64.47,
+            "mean_speed_mps": 1.33
+          },
+          "E_MEC00099_MEC00075": {
+            "mean_halting_veh": 61.9,
+            "mean_speed_mps": 1.43
+          },
+          "E_MEC00076_MEC00075": {
+            "mean_halting_veh": 5.95,
+            "mean_speed_mps": 10.38
+          },
+          "X_F_MEC00075_02_MEC00075": {
+            "mean_halting_veh": 5.77,
+            "mean_speed_mps": 7.82
+          }
+        },
+        "2400-3000s": {
+          "E_MEC00098_MEC00075": {
+            "mean_halting_veh": 63.02,
+            "mean_speed_mps": 1.44
+          },
+          "E_MEC00099_MEC00075": {
+            "mean_halting_veh": 57.12,
+            "mean_speed_mps": 1.58
+          },
+          "E_MEC00076_MEC00075": {
+            "mean_halting_veh": 0.67,
+            "mean_speed_mps": 24.51
+          },
+          "X_F_MEC00075_02_MEC00075": {
+            "mean_halting_veh": 0.23,
+            "mean_speed_mps": 26.45
+          }
+        }
+      },
+      "detector_occupancy_by_window": null,
+      "active_programs_at_10s_samples": {
+        "MEC00075": {
+          "s4_opt": 300
+        }
+      },
+      "safety_event_counts": {
+        "teleports": 0,
+        "collisions": 0,
+        "emergency_stops": 0,
+        "emergency_braking": 0
+      }
+    },
+    "wall_seconds": 6.75
+  },
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"3\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"4\" toLane=\"3\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"4\" toLane=\"2\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", 'MEC00075')\n    n = len(links)\n    ew = set(['E_MEC00098_MEC00075', 'E_MEC00099_MEC00075'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"MEC00075\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 24), (\"EW_SR\", 23), (\"NS_L\", 21), (\"NS_SR\", 22)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 59\n```json\n{\n  \"case_id\": \"Case_59\",\n  \"location\": \"Shanghai_Lingang_CN\",\n  \"horizon_seconds\": 3000,\n  \"public_inputs\": [\n    \"base_network.net.xml\",\n    \"starting.net.xml\",\n    \"starting.tll.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [\n    \"MEC00075\"\n  ],\n  \"detectors\": [],\n  \"physical_conditions\": \"Four-leg signalized urban intersection 'MEC00075' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.\",\n  \"intersection_topology\": {\n    \"approaches\": {\n      \"EB\": {\n        \"in_edge\": \"E_MEC00098_MEC00075\",\n        \"num_lanes\": 5,\n        \"right_edge\": \"E_MEC00075_MEC00076\",\n        \"straight_edge\": \"E_MEC00075_MEC00099\",\n        \"left_edge\": \"X_MEC00075_F_MEC00075_01\"\n      },\n      \"WB\": {\n        \"in_edge\": \"E_MEC00099_MEC00075\",\n        \"num_lanes\": 5,\n        \"right_edge\": \"X_MEC00075_F_MEC00075_01\",\n        \"straight_edge\": \"E_MEC00075_MEC00098\",\n        \"left_edge\": \"E_MEC00075_MEC00076\"\n      },\n      \"NB\": {\n        \"in_edge\": \"X_F_MEC00075_02_MEC00075\",\n        \"num_lanes\": 5,\n        \"right_edge\": \"E_MEC00075_MEC00098\",\n        \"straight_edge\": \"E_MEC00075_MEC00076\",\n        \"left_edge\": \"E_MEC00075_MEC00099\"\n      },\n      \"SB\": {\n        \"in_edge\": \"E_MEC00076_MEC00075\",\n        \"num_lanes\": 5,\n        \"right_edge\": \"E_MEC00075_MEC00099\",\n        \"straight_edge\": \"X_MEC00075_F_MEC00075_01\",\n        \"left_edge\": \"E_MEC00075_MEC00098\"\n      }\n    },\n    \"exit_lane_counts\": {\n      \"E_MEC00075_MEC00076\": 4,\n      \"E_MEC00075_MEC00098\": 3,\n      \"E_MEC00075_MEC00099\": 3,\n      \"X_MEC00075_F_MEC00075_01\": 3\n    }\n  },\n  \"fixed_engineering_conditions\": {\n    \"signal_constraints\": {\n      \"phase_groups\": 4,\n      \"phase_order\": [\n        \"EW_L\",\n        \"EW_SR\",\n        \"NS_L\",\n        \"NS_SR\"\n      ],\n      \"structure\": \"4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)\",\n      \"cycle_seconds\": 110,\n      \"total_green_seconds\": 90,\n      \"min_green_seconds\": 10\n    },\n    \"approach_connectivity_rules\": [\n      \"Approach physical lane counts are fixed (no road widening).\",\n      \"Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.\",\n      \"Left-turn approach lane count must not exceed the receiving exit edge's lane count.\",\n      \"Multiple left-turn lanes on an approach must connect to distinct receiving lanes.\"\n    ]\n  }\n}\n```\n\n### Strategy-family hint (S)\nTarget strategy family: Joint intersection approach lane re-channelization (via netconvert connection patching) coordinated with protected four-phase fixed-time signal retiming.\n\n### Objective contract (M)\nHidden in this condition. Only raw roadside sensor telemetry and safety counts are returned each round; optimize overall traffic efficiency, fairness across movements, and zero safety incidents.\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"note\": \"The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor telemetry (network-wide arrival counts, top-congested edge queues/speeds per time window, detector occupancies if present, active signal programs, and safety event counts).\",\n  \"raw_sensor_telemetry\": {\n    \"simulation_horizon_s\": 3000,\n    \"network_arrived_vehicles\": 2715,\n    \"network_unfinished_vehicles\": 135,\n    \"roadside_queue_and_speed_by_window\": {\n      \"0-600s\": {\n        \"E_MEC00099_MEC00075\": {\n          \"mean_halting_veh\": 23.58,\n          \"mean_speed_mps\": 5.2\n        },\n        \"E_MEC00098_MEC00075\": {\n          \"mean_halting_veh\": 23.22,\n          \"mean_speed_mps\": 5.32\n        },\n        \"X_F_MEC00075_02_MEC00075\": {\n          \"mean_halting_veh\": 4.85,\n          \"mean_speed_mps\": 9.26\n        },\n        \"E_MEC00076_MEC00075\": {\n          \"mean_halting_veh\": 4.42,\n          \"mean_speed_mps\": 12.34\n        }\n      },\n      \"600-1200s\": {\n        \"E_MEC00099_MEC00075\": {\n          \"mean_halting_veh\": 48.9,\n          \"mean_speed_mps\": 2.03\n        },\n        \"E_MEC00098_MEC00075\": {\n          \"mean_halting_veh\": 47.65,\n          \"mean_speed_mps\": 2.16\n        },\n        \"E_MEC00076_MEC00075\": {\n          \"mean_halting_veh\": 5.77,\n          \"mean_speed_mps\": 10.55\n        },\n        \"X_F_MEC00075_02_MEC00075\": {\n          \"mean_halting_veh\": 5.72,\n          \"mean_speed_mps\": 7.98\n        }\n      },\n      \"1200-1800s\": {\n        \"E_MEC00098_MEC00075\": {\n          \"mean_halting_veh\": 66.88,\n          \"mean_speed_mps\": 1.29\n        },\n        \"E_MEC00099_MEC00075\": {\n          \"mean_halting_veh\": 63.83,\n          \"mean_speed_mps\": 1.39\n        },\n        \"X_F_MEC00075_02_MEC00075\": {\n          \"mean_halting_veh\": 5.48,\n          \"mean_speed_mps\": 8.21\n        },\n        \"E_MEC00076_MEC00075\": {\n          \"mean_halting_veh\": 5.38,\n          \"mean_speed_mps\": 11.01\n        }\n      },\n      \"1800-2400s\": {\n        \"E_MEC00098_MEC00075\": {\n          \"mean_halting_veh\": 64.47,\n          \"mean_speed_mps\": 1.33\n        },\n        \"E_MEC00099_MEC00075\": {\n          \"mean_halting_veh\": 61.9,\n          \"mean_speed_mps\": 1.43\n        },\n        \"E_MEC00076_MEC00075\": {\n          \"mean_halting_veh\": 5.95,\n          \"mean_speed_mps\": 10.38\n        },\n        \"X_F_MEC00075_02_MEC00075\": {\n          \"mean_halting_veh\": 5.77,\n          \"mean_speed_mps\": 7.82\n        }\n      },\n      \"2400-3000s\": {\n        \"E_MEC00098_MEC00075\": {\n          \"mean_halting_veh\": 63.02,\n          \"mean_speed_mps\": 1.44\n        },\n        \"E_MEC00099_MEC00075\": {\n          \"mean_halting_veh\": 57.12,\n          \"mean_speed_mps\": 1.58\n        },\n        \"E_MEC00076_MEC00075\": {\n          \"mean_halting_veh\": 0.67,\n          \"mean_speed_mps\": 24.51\n        },\n        \"X_F_MEC00075_02_MEC00075\": {\n          \"mean_halting_veh\": 0.23,\n          \"mean_speed_mps\": 26.45\n        }\n      }\n    },\n    \"detector_occupancy_by_window\": null,\n    \"active_programs_at_10s_samples\": {\n      \"MEC00075\": {\n        \"s4_opt\": 300\n      }\n    },\n    \"safety_event_counts\": {\n      \"teleports\": 0,\n      \"collisions\": 0,\n      \"emergency_stops\": 0,\n      \"emergency_braking\": 0\n    }\n  },\n  \"wall_seconds\": 6.75\n}\n```\n\n### Starting `strategy.py`\n```python\ndef build(ctx):\n    con = '<connections>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <delete from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"3\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00098_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <delete from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00099_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"4\" toLane=\"3\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\"/>\\n    <delete from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00076\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"X_F_MEC00075_02_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00099\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\"/>\\n    <delete from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00098\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00099\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"X_MEC00075_F_MEC00075_01\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00076_MEC00075\" to=\"E_MEC00075_MEC00098\" fromLane=\"4\" toLane=\"2\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", 'MEC00075')\n    n = len(links)\n    ew = set(['E_MEC00098_MEC00075', 'E_MEC00099_MEC00075'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"MEC00075\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 24), (\"EW_SR\", 23), (\"NS_L\", 21), (\"NS_SR\", 22)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "lingang_shanghai_channel_b025__slot3",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval"
+}

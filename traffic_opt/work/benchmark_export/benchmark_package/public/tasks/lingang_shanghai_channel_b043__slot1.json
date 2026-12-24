@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_channel_b043__slot1",
+  "case_number": 6,
+  "blinded_case_id": "Case_06",
+  "case_code": "S4",
+  "case_id": "lingang_shanghai_channel_b043",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_06",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00097"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00097' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "E_MEC00096_MEC00097",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00097_MEC00109",
+          "straight_edge": "E_MEC00097_MEC00098",
+          "left_edge": "X_MEC00097_F_MEC00097_01"
+        },
+        "WB": {
+          "in_edge": "E_MEC00098_MEC00097",
+          "num_lanes": 5,
+          "right_edge": "X_MEC00097_F_MEC00097_01",
+          "straight_edge": "E_MEC00097_MEC00096",
+          "left_edge": "E_MEC00097_MEC00109"
+        },
+        "NB": {
+          "in_edge": "X_F_MEC00097_02_MEC00097",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00097_MEC00096",
+          "straight_edge": "E_MEC00097_MEC00109",
+          "left_edge": "E_MEC00097_MEC00098"
+        },
+        "SB": {
+          "in_edge": "E_MEC00109_MEC00097.307",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00097_MEC00098",
+          "straight_edge": "X_MEC00097_F_MEC00097_01",
+          "left_edge": "E_MEC00097_MEC00096"
+        }
+      },
+      "exit_lane_counts": {
+        "E_MEC00097_MEC00096": 4,
+        "E_MEC00097_MEC00098": 3,
+        "E_MEC00097_MEC00109": 4,
+        "X_MEC00097_F_MEC00097_01": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 28699,
+      "sha256": "bfe267e241769036aac416d150a754eaadbd4acfd274fd6ad3413b3ec5c88a19"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 24695,
+      "sha256": "2bdf82d5e7725a348e29f7f6b98921e9165e874b8242b16c021548f5822ef481"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 843,
+      "sha256": "44ee8c7c76abfec6f0a720ed4d5a44c845b5bc1249907a4ac232e9b51b941572"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 574364,
+      "sha256": "927b4a3463a4c7a4993655d9e96c1f836ee5e0a32c06fe697d777131043614ef"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"E_MEC00096_MEC00097\" to=\"E_MEC00097_MEC00109\"/>\\n    <delete from=\"E_MEC00096_MEC00097\" to=\"E_MEC00097_MEC00098\"/>\\n    <delete from=\"E_MEC00096_MEC00097\" to=\"X_MEC00097_F_MEC00097_01\"/>\\n    <connection from=\"E_MEC00096_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00096_MEC00097\" to=\"E_MEC00097_MEC00098\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00096_MEC00097\" to=\"E_MEC00097_MEC00098\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00096_MEC00097\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"3\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00096_MEC00097\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00098_MEC00097\" to=\"X_MEC00097_F_MEC00097_01\"/>\\n    <delete from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00096\"/>\\n    <delete from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00109\"/>\\n    <connection from=\"E_MEC00098_MEC00097\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00096\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00096\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00098_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"4\" toLane=\"3\"/>\\n    <delete from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00096\"/>\\n    <delete from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00109\"/>\\n    <delete from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00098\"/>\\n    <connection from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00096\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00109\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"X_F_MEC00097_02_MEC00097\" to=\"E_MEC00097_MEC00098\" fromLane=\"4\" toLane=\"2\"/>\\n    <delete from=\"E_MEC00109_MEC00097.307\" to=\"E_MEC00097_MEC00098\"/>\\n    <delete from=\"E_MEC00109_MEC00097.307\" to=\"X_MEC00097_F_MEC00097_01\"/>\\n    <delete from=\"E_MEC00109_MEC00097.307\" to=\"E_MEC00097_MEC00096\"/>\\n    <connection from=\"E_MEC00109_MEC00097.307\" to=\"E_MEC00097_MEC00098\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00109_MEC00097.307\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00109_MEC00097.307\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00109_MEC00097.307\" to=\"X_MEC00097_F_MEC00097_01\" fromLane=\"3\" toLane=\"2\"/>\\n    <connection from=\"E_MEC00109_MEC00097.307\" to=\"E_MEC00097_MEC00096\" fromLane=\"4\" toLane=\"3\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", 'MEC00097')\n    n = len(links)\n    ew = set(['E_MEC00096_MEC00097', 'E_MEC00098_MEC00097'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"MEC00097\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 34), (\"EW_SR\", 23), (\"NS_L\", 16), (\"NS_SR\", 17)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_channel_b043__slot1/C11.json",
+      "json_sha256": "3313c5f9183c2afeb6195b4d07b0c8d5b0debb964fabd1b953adb6bb080ed3c7",
+      "md": "prompts/lingang_shanghai_channel_b043__slot1/C11.md",
+      "md_sha256": "189dcccec53af5c3765f2a53b50cffbe3dfc26e83f1277ce045c40edc8d5986e"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_channel_b043__slot1/C10.json",
+      "json_sha256": "f0609e7ec5db00fba7ac464cd041b6fabaa826ed1ac5db9ffa494ae9273dba0c",
+      "md": "prompts/lingang_shanghai_channel_b043__slot1/C10.md",
+      "md_sha256": "29f89bce3c69dc910f40820e531e5ac32787cbaa3d9bf03145ed8b7351b3c69e"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_channel_b043__slot1/C01.json",
+      "json_sha256": "3a813fe608dfd3a72a900c63842bd0bfe075f69c056928865ea7d85bafdfdec8",
+      "md": "prompts/lingang_shanghai_channel_b043__slot1/C01.md",
+      "md_sha256": "e2e90214a229ca7ffc548e91a7bc4297acb704c0953d70f199cb07e04f8c3b20"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_channel_b043__slot1/C00.json",
+      "json_sha256": "00175c8b58634221f4f7c89253e29a1b5381e1b02f18e19f76cfec1928a77903",
+      "md": "prompts/lingang_shanghai_channel_b043__slot1/C00.md",
+      "md_sha256": "6bc8524bfee3cb6530eb9664aa83b735495b15b0c36b3cfe21fe5d7383fc7066"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_channel_b043__slot1/unmasked.json",
+      "json_sha256": "76436c83da3cd1df3700e7d03db68ded7c891a4a59925bc817ae3cb3975ddaf0",
+      "md": "prompts/lingang_shanghai_channel_b043__slot1/unmasked.md",
+      "md_sha256": "975cd803a3c4ba1d3bc9b3c366a09cdf371834a81dcbe7e08a48446adac7663f"
+    }
+  }
+}

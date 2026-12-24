@@ -1,0 +1,23 @@
+# Local secrets and environment files
+.env
+docker/.env
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+
+# Evaluation runtime outputs & archives
+gcp_runs/
+gcp_results/
+gcp_logs/
+traffic_opt/work/workspace_eval_runs/
+traffic_opt/work/verify_ws_harness/
+traffic_opt/work/cal_baseline_runs/
+traffic_opt/work/synthesis_runs/
+traffic_opt/results/
+*.tar.gz
+*.zip
+*.log

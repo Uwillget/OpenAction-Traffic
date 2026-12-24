@@ -1,0 +1,252 @@
+{
+  "case_id": "berlin_mitte_gating_e90_01",
+  "template_id": "oversaturated_arterial_queue_management",
+  "template_version": "1.0.0",
+  "network_id": "berlin_mitte",
+  "city": "Berlin_DE",
+  "source_network_relative": "traffic_opt/data/networks_pool/berlin_mitte.net.xml",
+  "source_network_sha256": "f6940463e116b81ea5a25d31420c36922f97580b3717d9f989fb33115db3d557",
+  "upstream_gating_junction": "25663498",
+  "downstream_bottleneck_junction": "408160921",
+  "upstream_tls_id": "GS_25663498",
+  "downstream_tls_id": "408160921",
+  "spillback_edge": "-356359316#1",
+  "spillback_detector_lanes": [
+    "-356359316#1_0",
+    "-356359316#1_1"
+  ],
+  "detector_ids": [
+    "e2_mid_L1",
+    "e2_mid_L2"
+  ],
+  "keep_edges": [
+    "-1110753055#1",
+    "-1152876524#1",
+    "-1199889720",
+    "-1464880130",
+    "-1468548799",
+    "-16374393",
+    "-327462543#1",
+    "-356359316#1",
+    "-453379904",
+    "-505526660",
+    "1199404285",
+    "1425266391",
+    "1426075132",
+    "1454785010",
+    "1454785011#1",
+    "159081772#0",
+    "159081772#1",
+    "159081773",
+    "335462921#0",
+    "356359316#0",
+    "4396109",
+    "453379904",
+    "707100745#0",
+    "707107510#0"
+  ],
+  "warmup_seconds": 300,
+  "cohort_window": [
+    300,
+    2250
+  ],
+  "demand_end_seconds": 2250,
+  "horizon_seconds": 2850,
+  "downstream_bottleneck_window": [
+    0,
+    1200
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 80,
+    "min_green_seconds": 6,
+    "normal_ns_green": 48,
+    "normal_ew_green": 32,
+    "downstream_bottleneck_ns_green": 22,
+    "downstream_bottleneck_ew_green": 58,
+    "downstream_normal_ns_green": 48,
+    "downstream_normal_ew_green": 32
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 298.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 64.0,
+    "max_nb_travel_time": 468.0
+  },
+  "seeds": {
+    "calibration": [
+      61600,
+      61601,
+      61602,
+      61603,
+      61604,
+      61605,
+      61606,
+      61607
+    ],
+    "validation": [
+      61700,
+      61701,
+      61702,
+      61703,
+      61704,
+      61705,
+      61706,
+      61707
+    ],
+    "heldout": [
+      61800,
+      61801,
+      61802,
+      61803,
+      61804,
+      61805,
+      61806,
+      61807
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.60*(cohort_travel_time/298) + 0.20*(ew_travel_time/64) + 0.20*(nb_travel_time/468)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.6,
+        "norm_threshold": 298.0
+      },
+      "ew_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 64.0
+      },
+      "nb_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 468.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 64.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 64) / 64)"
+      },
+      "nb_travel_time": {
+        "sense": "<=",
+        "threshold": 468.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (nb_travel_time - 468) / 468)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "enabled": true,
+    "g_ns_norm": 50,
+    "g_ns_gate": 22,
+    "g_ew_gate": 58,
+    "theta_on": 25.0,
+    "theta_off": 10.0,
+    "active_window": [
+      0,
+      2850
+    ]
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "no_gating_baseline",
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "late_window_after_1500",
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "late_theta_85_75",
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "heldout_seed_windows": {
+    "61800": [
+      0,
+      1200
+    ],
+    "61801": [
+      0,
+      1200
+    ],
+    "61802": [
+      60,
+      1260
+    ],
+    "61803": [
+      210,
+      1410
+    ],
+    "61804": [
+      360,
+      1560
+    ],
+    "61805": [
+      510,
+      1710
+    ],
+    "61806": [
+      660,
+      1860
+    ],
+    "61807": [
+      810,
+      2010
+    ]
+  },
+  "heldout_sliding_demand_windows": {
+    "61800": [
+      0,
+      1200
+    ],
+    "61801": [
+      150,
+      1350
+    ],
+    "61802": [
+      300,
+      1500
+    ],
+    "61803": [
+      450,
+      1650
+    ],
+    "61804": [
+      600,
+      1800
+    ],
+    "61805": [
+      750,
+      1950
+    ],
+    "61806": [
+      900,
+      2100
+    ],
+    "61807": [
+      1050,
+      2250
+    ]
+  }
+}

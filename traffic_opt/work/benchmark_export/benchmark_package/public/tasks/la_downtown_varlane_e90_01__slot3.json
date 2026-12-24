@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_varlane_e90_01__slot3",
+  "case_number": 7,
+  "blinded_case_id": "Case_07",
+  "case_code": "S5",
+  "case_id": "la_downtown_varlane_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_07",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "268642905"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '268642905' (26 non-internal edges). On NB/SB approaches, lane(s) -344355078#1_2, 399312999#0_2 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "-344355078#1",
+          "num_lanes": 4,
+          "dual_connection_lane": "-344355078#1_2"
+        },
+        "SB": {
+          "in_edge": "399312999#0",
+          "num_lanes": 4,
+          "dual_connection_lane": "399312999#0_2"
+        },
+        "EB": {
+          "in_edge": "190478684",
+          "num_lanes": 4
+        },
+        "WB": {
+          "in_edge": "382426650#0",
+          "num_lanes": 3
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 54310,
+      "sha256": "7cd12101fef33fe380838daa757b0c91aaa5cb4c900d044b8b48b9df7e878719"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 808,
+      "sha256": "5d9bf6e1a78726ddc4c560b66bcb86047bf243c85ff11b3ca00651b5de659b2e"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 614061,
+      "sha256": "51b8f827c3af8bb3770e0ebf6e5dc0bc37c883ff1c65e9ef747162b803b3663b"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    links = ctx.tls_links(\"starting.net.xml\", '268642905')\n    n = len(links)\n    ns = set(['-344355078#1', '399312999#0'])\n    vmap = {'-344355078#1': 2, '399312999#0': 2}\n    def build_prog(pid, splits, var_left, var_thru):\n        def st(grp):\n            out = []\n            for lk in links:\n                fe = lk[\"from\"]\n                is_ns = fe in ns\n                d = lk[\"dir\"].lower()\n                fl = lk[\"fromLane\"]\n                if is_ns and fl == vmap.get(fe, -1):\n                    if grp == \"NS_L\" and d == \"l\" and var_left: out.append(\"G\")\n                    elif grp == \"NS_SR\" and d in (\"s\", \"r\") and var_thru: out.append(\"G\")\n                    else: out.append(\"r\")\n                elif grp == \"NS_L\" and is_ns and d == \"l\": out.append(\"G\")\n                elif grp == \"NS_SR\" and is_ns and d in (\"s\", \"r\"): out.append(\"G\")\n                elif grp == \"EW_L\" and (not is_ns) and d == \"l\": out.append(\"G\")\n                elif grp == \"EW_SR\" and (not is_ns) and d in (\"s\", \"r\"): out.append(\"G\")\n                else: out.append(\"r\")\n            return \"\".join(out)\n        ar = \"r\" * n\n        ls = ['<tlLogic id=\"268642905\" type=\"static\" programID=\"' + pid + '\" offset=\"0\">']\n        for grp, dur in zip((\"NS_L\", \"NS_SR\", \"EW_L\", \"EW_SR\"), splits):\n            g = st(grp)\n            y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n            ls += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n        ls.append(\"</tlLogic>\")\n        return ls\n    lines = [\"<additional>\"]\n    lines += build_prog(\"prog_pm\", (24, 36, 15, 15), False, True)\n    lines += build_prog(\"prog_clear\", (28, 32, 15, 15), True, True)\n    lines += build_prog(\"prog_am\", (32, 28, 15, 15), True, False)\n    lines.append(\"</additional>\")\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.sw_perm = False\n        self.sw_clear = False\n        self.sw_pm = False\n        self.vlanes = ['-344355078#1_2', '399312999#0_2']\n    def step(self, t):\n        t_sw = 460\n        if t_sw is None:\n            return\n        st = self.env.get_signal_state('268642905')\n        is_ar = bool(st) and all(c.lower() == \"r\" for c in st)\n        if not self.sw_perm and t >= t_sw:\n            for vl in self.vlanes:\n                self.env.set_lane_permissions(vl, allowed=[\"custom2\"])\n            self.sw_perm = True\n        if self.sw_perm and not self.sw_clear and is_ar:\n            ph = self.env.get_signal_phase('268642905')\n            self.env.set_signal_program('268642905', \"prog_clear\", start_phase=(ph + 1) % 12)\n            self.sw_clear = True\n        elif self.sw_perm and not self.sw_pm and is_ar:\n            has_res = any(\"custom1\" in self.env.get_lane_vehicle_classes(vl) for vl in self.vlanes)\n            if not has_res:\n                ph = self.env.get_signal_phase('268642905')\n                self.env.set_signal_program('268642905', \"prog_pm\", start_phase=(ph + 1) % 12)\n                self.sw_pm = True",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_varlane_e90_01__slot3/C11.json",
+      "json_sha256": "954e3624c0ca19c908500b1996bbf34832282abce610c66dea8fe2f44d664989",
+      "md": "prompts/la_downtown_varlane_e90_01__slot3/C11.md",
+      "md_sha256": "3ba3131a25e06bd31f631f70b9be86f79a583365e3f41d179ff605aea9d754d2"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_varlane_e90_01__slot3/C10.json",
+      "json_sha256": "086561b0a8c264185001ef57557db461d47f13739e27af4141407f6f706c6bc6",
+      "md": "prompts/la_downtown_varlane_e90_01__slot3/C10.md",
+      "md_sha256": "c87743eb594362af953713bd595e9335616440a424622b30d31e16af0609f0ec"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_varlane_e90_01__slot3/C01.json",
+      "json_sha256": "ebe4df59be7643204e44171a85673decd926108584f61a85863583580accc8ea",
+      "md": "prompts/la_downtown_varlane_e90_01__slot3/C01.md",
+      "md_sha256": "4502902ef6e81f90434ca133f61dc75c4bfdcdf3352a9be8a7297e5991478d63"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_varlane_e90_01__slot3/C00.json",
+      "json_sha256": "56b80d5b9ba3d3d599ae21124ca75641d6df9ed0942a2f67908c8306a9a6eabd",
+      "md": "prompts/la_downtown_varlane_e90_01__slot3/C00.md",
+      "md_sha256": "d0b5fb7e4798e4d91bdf91bd49b5384f287069dbdb60786ed4f9031e17c66128"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_varlane_e90_01__slot3/unmasked.json",
+      "json_sha256": "6eee9f3a509ad31c9e0e2fbf35b373dcb44aa2e1a3c3374814b86ed110159532",
+      "md": "prompts/la_downtown_varlane_e90_01__slot3/unmasked.md",
+      "md_sha256": "7beaf7e7404299108d566a65847126fa2803337d0a3c499b18897d3eac0205be"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "hamburg_tavf_borrow_b003__slot1",
+  "case_number": 36,
+  "blinded_case_id": "Case_36",
+  "case_code": "S2",
+  "case_id": "hamburg_tavf_borrow_b003",
+  "city": "Hamburg_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_36",
+    "location": "Hamburg_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (19 non-internal edges). On section 234423652#1~2 (part of chain 234423652#1~1 -> 234423652#1~2 -> 234423652#1~3), 2 left-side lane(s) (234423652#1~2_1, 234423652#1~2_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 606141103#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 234423652#1~1 directly to downstream of 234423652#1~3 (replacing the 3-edge chain 234423652#1~1 -> 234423652#1~2 -> 234423652#1~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "234423652#1~1",
+        "234423652#1~2",
+        "234423652#1~3"
+      ],
+      "exogenous_removed_lanes": [
+        "234423652#1~2_1",
+        "234423652#1~2_2"
+      ],
+      "opposing_section": "606141103#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 33953,
+      "sha256": "7c5c20320f858f741b99e585dbbffd870212f0c7e20109d5aa8f76171f6204ba"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 119851,
+      "sha256": "049dfca3b6237b42411978422d1c73ba3663876a92878d5417667ab8205fd6f0"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/hamburg_tavf_borrow_b003__slot1/C11.json",
+      "json_sha256": "9a722e7519e7bd287b602aba3372a9930a0c842592dd24edcab6c1edfb3bac54",
+      "md": "prompts/hamburg_tavf_borrow_b003__slot1/C11.md",
+      "md_sha256": "6dca91fb2305a2c47368c870fc83f143200940ee2c1ec950018bd9aee31b9c29"
+    },
+    "C10": {
+      "json": "prompts/hamburg_tavf_borrow_b003__slot1/C10.json",
+      "json_sha256": "a29da36bba5dc653beec165dfaae73ea0f8614d018c106e4a07e6fa57a71010a",
+      "md": "prompts/hamburg_tavf_borrow_b003__slot1/C10.md",
+      "md_sha256": "d22d4e6e473d62fe960ae1bbc7a1e4e5c73f2e5640a5d9244158239a28e5d68e"
+    },
+    "C01": {
+      "json": "prompts/hamburg_tavf_borrow_b003__slot1/C01.json",
+      "json_sha256": "8a95eadbe29e9e11dc1fdbae3aa0cccd36d8e31cb1cfd10ff09f146b64344b7a",
+      "md": "prompts/hamburg_tavf_borrow_b003__slot1/C01.md",
+      "md_sha256": "e29732856a2a91a38d67914ae76d896e118551944b1659a401de57f007dbb401"
+    },
+    "C00": {
+      "json": "prompts/hamburg_tavf_borrow_b003__slot1/C00.json",
+      "json_sha256": "d98f58c850b1115146d1c3c165931463a8efd25ec9f2c1f5d35194210f540cac",
+      "md": "prompts/hamburg_tavf_borrow_b003__slot1/C00.md",
+      "md_sha256": "3c10a2e37d024ab1e5d27e22587cefa6adfac18faddd17820ef20b55f9f25165"
+    },
+    "unmasked": {
+      "json": "prompts/hamburg_tavf_borrow_b003__slot1/unmasked.json",
+      "json_sha256": "b571cd273154b65de9eaf474cdf572eac7a647ab9f2d477956ef9fa00abdd3e6",
+      "md": "prompts/hamburg_tavf_borrow_b003__slot1/unmasked.md",
+      "md_sha256": "e70d3a94aea05ccbcf2be4a34645c043d71ee7717ec0cd7822c480289cd275b4"
+    }
+  }
+}

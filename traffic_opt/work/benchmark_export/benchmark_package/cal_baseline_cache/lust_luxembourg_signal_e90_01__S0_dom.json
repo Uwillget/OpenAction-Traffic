@@ -1,0 +1,222 @@
+{
+  "status": "SIMULATED",
+  "valid": true,
+  "case_code": "S1",
+  "case_id": "lust_luxembourg_signal_e90_01",
+  "seeds": [
+    50000,
+    50001
+  ],
+  "primary_metric_name": "cost_per_vehicle_seconds",
+  "primary_metric_value": 251.3722,
+  "primary_threshold": 92.7,
+  "j_global": 3.323,
+  "j_global_breakdown": {
+    "j_global": 3.323,
+    "j_eff": 2.7117,
+    "p_guard": 0.6113,
+    "p_safe": 0.0,
+    "eff_terms": {
+      "cost_per_vehicle_seconds": 2.7117
+    },
+    "guard_terms": {
+      "arrival_ratio_shortfall": 0.6113
+    },
+    "safe_terms": {},
+    "n_seeds": 2
+  },
+  "metrics": {
+    "cost_per_vehicle_seconds": 251.372,
+    "arrival_ratio": 0.84
+  },
+  "safety": {
+    "teleports": 0,
+    "collisions": 0,
+    "emergency_stops": 0,
+    "emergency_braking": 0
+  },
+  "safety_pass": true,
+  "thresholds_pass": false,
+  "threshold_checks": {
+    "safety_zero": true,
+    "cost_per_vehicle_seconds <= 92.7": false,
+    "arrival_ratio >= 0.957": false
+  },
+  "diagnostics": {
+    "by_time_slice": {
+      "0-150s": {
+        "count": 281,
+        "mean_tt_s": 147.39,
+        "p90_tt_s": 277.46
+      },
+      "150-300s": {
+        "count": 286,
+        "mean_tt_s": 204.02,
+        "p90_tt_s": 442.0
+      },
+      "300-450s": {
+        "count": 281,
+        "mean_tt_s": 317.7,
+        "p90_tt_s": 900.0
+      },
+      "450-600s": {
+        "count": 286,
+        "mean_tt_s": 376.32,
+        "p90_tt_s": 900.0
+      },
+      "600-750s": {
+        "count": 113,
+        "mean_tt_s": 382.5,
+        "p90_tt_s": 900.0
+      }
+    },
+    "by_movement_group": {
+      "orig_--30620": {
+        "count": 187,
+        "mean_tt_s": 87.65,
+        "p90_tt_s": 106.82,
+        "unarrived": 0
+      },
+      "orig_--31504#1": {
+        "count": 187,
+        "mean_tt_s": 97.47,
+        "p90_tt_s": 114.94,
+        "unarrived": 0
+      },
+      "orig_-30752": {
+        "count": 231,
+        "mean_tt_s": 169.76,
+        "p90_tt_s": 200.71,
+        "unarrived": 0
+      },
+      "orig_-31544#1": {
+        "count": 213,
+        "mean_tt_s": 39.88,
+        "p90_tt_s": 54.31,
+        "unarrived": 0
+      },
+      "orig_-32652#8": {
+        "count": 429,
+        "mean_tt_s": 600.38,
+        "p90_tt_s": 900.0,
+        "unarrived": 197
+      }
+    },
+    "mean_depart_delay_s": 2.62,
+    "mean_time_loss_s": 94.07
+  },
+  "raw_sensor_telemetry": {
+    "simulation_horizon_s": 900,
+    "network_arrived_vehicles": 1050,
+    "network_unfinished_vehicles": 197,
+    "roadside_queue_and_speed_by_window": {
+      "0-200s": {
+        "-31780": {
+          "mean_halting_veh": 23.15,
+          "mean_speed_mps": 5.38
+        },
+        "-31068#1": {
+          "mean_halting_veh": 8.75,
+          "mean_speed_mps": 11.92
+        },
+        "-31068#0": {
+          "mean_halting_veh": 7.55,
+          "mean_speed_mps": 6.22
+        },
+        "--31068#1": {
+          "mean_halting_veh": 6.9,
+          "mean_speed_mps": 9.09
+        }
+      },
+      "200-400s": {
+        "-31780": {
+          "mean_halting_veh": 36.25,
+          "mean_speed_mps": 1.64
+        },
+        "-31068#1": {
+          "mean_halting_veh": 19.05,
+          "mean_speed_mps": 3.77
+        },
+        "--31068#1": {
+          "mean_halting_veh": 18.3,
+          "mean_speed_mps": 2.97
+        },
+        "-32652#9": {
+          "mean_halting_veh": 16.05,
+          "mean_speed_mps": 1.86
+        }
+      },
+      "400-600s": {
+        "-31780": {
+          "mean_halting_veh": 38.7,
+          "mean_speed_mps": 1.3
+        },
+        "-31068#1": {
+          "mean_halting_veh": 23.75,
+          "mean_speed_mps": 2.52
+        },
+        "--31068#1": {
+          "mean_halting_veh": 23.15,
+          "mean_speed_mps": 2.17
+        },
+        "-32652#9": {
+          "mean_halting_veh": 14.25,
+          "mean_speed_mps": 2.18
+        }
+      },
+      "600-800s": {
+        "-31780": {
+          "mean_halting_veh": 40.25,
+          "mean_speed_mps": 1.22
+        },
+        "--31068#1": {
+          "mean_halting_veh": 23.95,
+          "mean_speed_mps": 1.91
+        },
+        "-31068#1": {
+          "mean_halting_veh": 22.5,
+          "mean_speed_mps": 1.94
+        },
+        "-32652#9": {
+          "mean_halting_veh": 14.25,
+          "mean_speed_mps": 2.14
+        }
+      },
+      "800-900s": {
+        "-31780": {
+          "mean_halting_veh": 42.1,
+          "mean_speed_mps": 1.2
+        },
+        "--31068#1": {
+          "mean_halting_veh": 26.4,
+          "mean_speed_mps": 1.78
+        },
+        "-32652#9": {
+          "mean_halting_veh": 15.1,
+          "mean_speed_mps": 1.93
+        },
+        "-32652#8": {
+          "mean_halting_veh": 10.4,
+          "mean_speed_mps": 2.16
+        }
+      }
+    },
+    "detector_occupancy_by_window": null,
+    "active_programs_at_10s_samples": {
+      "-5236": {
+        "baseline_plan": 90
+      },
+      "-5554": {
+        "baseline_plan": 90
+      }
+    },
+    "safety_event_counts": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    }
+  },
+  "wall_seconds": 3.47,
+  "starting_variant": "default"
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "hamburg_tavf_signal_b001__slot3",
+  "case_number": 71,
+  "blinded_case_id": "Case_71",
+  "case_code": "S1",
+  "case_id": "hamburg_tavf_signal_b001",
+  "city": "Hamburg_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_71",
+    "location": "Hamburg_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster1",
+      "cluster_16"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 30 non-internal edges and 2 controllable signalized junctions (cluster1, cluster_16). 505 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster1": [
+          0,
+          3
+        ],
+        "cluster_16": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 63527,
+      "sha256": "5660ad8a6453f04597337c16448c2f98e6fa695e5a0d42ec2b9096c4d9c7dd9e"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 872,
+      "sha256": "90b231a87b93e3dee56a8973c90bead34ebe4c4e544d74d40d042fbbe654e42b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 88025,
+      "sha256": "62d04f098820764e9c9f29c83873b8dcf78b1b997daf562e0188802830280701"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'cluster1': -24, 'cluster_16': 24}\n    offs = {'cluster1': 0, 'cluster_16': 0}\n    idx_map = {'cluster1': (0, 3), 'cluster_16': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot3/C11.json",
+      "json_sha256": "58429b8921ca6abb8f0dd1c7c03d9a3739b39ccefcc90a442eb470a9982171f8",
+      "md": "prompts/hamburg_tavf_signal_b001__slot3/C11.md",
+      "md_sha256": "3ea99e122feb262b1d2471f3820a919c8b373166cbf3ea60431801a4bfeaa4a3"
+    },
+    "C10": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot3/C10.json",
+      "json_sha256": "1338061faad450666857c720030b4b365ff559d68782a18cfc834e110217b9ab",
+      "md": "prompts/hamburg_tavf_signal_b001__slot3/C10.md",
+      "md_sha256": "6919525ea41c71b31f42389a78060f84edb77d739a7a57300867a6110217625a"
+    },
+    "C01": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot3/C01.json",
+      "json_sha256": "44c39aa5bd9ce7c49107be4151b9252523e06eba58427f1b34193d9923038b22",
+      "md": "prompts/hamburg_tavf_signal_b001__slot3/C01.md",
+      "md_sha256": "c0415697fae578c05763d6b044152d0a0228e414e318539cbacd1027436127e9"
+    },
+    "C00": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot3/C00.json",
+      "json_sha256": "40e09baf3b4d644217f7c56d9c3883284054687fb35aefd852ba98f6dc5de213",
+      "md": "prompts/hamburg_tavf_signal_b001__slot3/C00.md",
+      "md_sha256": "3c09589ba23cb58427fa27458a4c6fefba3d402b843c0f47ac10319eca7b4837"
+    },
+    "unmasked": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot3/unmasked.json",
+      "json_sha256": "d8e14b1e028c69d82ea01a492aae9bf15a5dfc767e92976e76c01f8c6d99f70c",
+      "md": "prompts/hamburg_tavf_signal_b001__slot3/unmasked.md",
+      "md_sha256": "76eca80f88a55db0c8a75f01336ede6f9c6945062f8f1e9479c79a72eaf63ef4"
+    }
+  }
+}

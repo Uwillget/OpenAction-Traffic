@@ -1,0 +1,81 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "madrid_salamanca_borrow_e90_01__slot2",
+  "case_number": 33,
+  "blinded_case_id": "Case_33",
+  "case_code": "S2",
+  "case_id": "madrid_salamanca_borrow_e90_01",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_33",
+    "location": "Madrid_ES",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (16 non-internal edges). On section 106343219#0~2 (part of chain 106343219#0~1 -> 106343219#0~2 -> 106343219#0~3), 2 left-side lane(s) (106343219#0~2_1, 106343219#0~2_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 53321067#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 106343219#0~1 directly to downstream of 106343219#0~3 (replacing the 3-edge chain 106343219#0~1 -> 106343219#0~2 -> 106343219#0~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "106343219#0~1",
+        "106343219#0~2",
+        "106343219#0~3"
+      ],
+      "exogenous_removed_lanes": [
+        "106343219#0~2_1",
+        "106343219#0~2_2"
+      ],
+      "opposing_section": "53321067#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 32598,
+      "sha256": "f53b6d8e9c0439364ca07765cfa128bf9f29247ce1af089431b9206b25bc0a7a"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 150063,
+      "sha256": "b93606630630e0463fceabd0fc81c8de68552477e74e1b1b252bc13927072026"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/madrid_salamanca_borrow_e90_01__slot2/C11.json",
+      "json_sha256": "94c57c4e46984c5ad04395a77d0994070fb09e44ab59dca822fadca404045dea",
+      "md": "prompts/madrid_salamanca_borrow_e90_01__slot2/C11.md",
+      "md_sha256": "0d8043f368366f7809a18b5350872e2c1de429814d2c6bb4e1002eb1e837b1de"
+    },
+    "C10": {
+      "json": "prompts/madrid_salamanca_borrow_e90_01__slot2/C10.json",
+      "json_sha256": "2da5027d8954d76889e0dc58294cb65133fd7c09248ea30c055b1e84df6a7478",
+      "md": "prompts/madrid_salamanca_borrow_e90_01__slot2/C10.md",
+      "md_sha256": "e45c6f2e91e3d872560cd73a55a2946cefb5855b001dbeb13e0f1ab5e41759f9"
+    },
+    "C01": {
+      "json": "prompts/madrid_salamanca_borrow_e90_01__slot2/C01.json",
+      "json_sha256": "c6a52c803a5c401b4a96bddc6f3af5fe05e06b33d91702b88f8805c2d572cba1",
+      "md": "prompts/madrid_salamanca_borrow_e90_01__slot2/C01.md",
+      "md_sha256": "c0cdb78c38d242a8b2c59b9d94c35337c8dbb67ab7bf0a6e47ace96730d62add"
+    },
+    "C00": {
+      "json": "prompts/madrid_salamanca_borrow_e90_01__slot2/C00.json",
+      "json_sha256": "751e8cdbda878612a2b40368d8ca7694805ceec07fab72deb566a7b722d885d2",
+      "md": "prompts/madrid_salamanca_borrow_e90_01__slot2/C00.md",
+      "md_sha256": "b564386d8b7b7288f2fea6d6e8070bdc624bf4a601a07c3ce182b0b5dfdd5159"
+    },
+    "unmasked": {
+      "json": "prompts/madrid_salamanca_borrow_e90_01__slot2/unmasked.json",
+      "json_sha256": "0feec3965e579ee3cb91f3a863b5ced813b9ca59ddd9e9dc0ea880ed1147fc05",
+      "md": "prompts/madrid_salamanca_borrow_e90_01__slot2/unmasked.md",
+      "md_sha256": "af282e7bc59cd082c0b181c1e64be2916e551b88b727c8d4c4e1795da5f2f052"
+    }
+  }
+}

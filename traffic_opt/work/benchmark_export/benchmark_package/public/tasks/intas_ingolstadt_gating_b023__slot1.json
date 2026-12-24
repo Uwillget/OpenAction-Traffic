@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_gating_b023__slot1",
+  "case_number": 41,
+  "blinded_case_id": "Case_41",
+  "case_code": "S6",
+  "case_id": "intas_ingolstadt_gating_b023",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_41",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (34 non-internal edges): upstream junction 'cluster_25579770_2633530003_2633530004_2633530005' is controllable, while downstream junction 'gneJ205' is exogenous and not controllable. Intermediate link '305390325#0' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction 'gneJ205' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "gneJ205",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 75020,
+      "sha256": "7e4a834b3b1100cc873c5d5155c21ce13a296d08e4ddc0dd431e9783c8cc83ef"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 502,
+      "sha256": "0e4a2bc08903729c3387a371774c5292fe6cff8c0d9ac0987bf0e02edea1ab42"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 610352,
+      "sha256": "f34f36bfcd8910333b29af7e2db66d0927d4add2992511a3ae3c8711739409bd"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"46\")\n    nphs[3].set(\"duration\", \"34\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"40\")\n    gphs[3].set(\"duration\", \"40\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 25.0:\n            self.want = True\n        elif self.want and occ <= 10.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"cluster_25579770_2633530003_2633530004_2633530005\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"cluster_25579770_2633530003_2633530004_2633530005\")\n                self.env.set_signal_program(\"cluster_25579770_2633530003_2633530004_2633530005\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_gating_b023__slot1/C11.json",
+      "json_sha256": "c6997bec543ea998a21ac47504ca5e20182576d789a1ea77127542d0f00995a3",
+      "md": "prompts/intas_ingolstadt_gating_b023__slot1/C11.md",
+      "md_sha256": "c4dbb6dc7ed6a3ffd0c56a09d48297be9e63ef65a320ea3d4c971e1d556104f2"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_gating_b023__slot1/C10.json",
+      "json_sha256": "04931cf85b8e1ef374ef16444f4a5229a21195b5a3ac19f6606b5ad3d033d136",
+      "md": "prompts/intas_ingolstadt_gating_b023__slot1/C10.md",
+      "md_sha256": "dd41db9a25a7cf0cdd51820b44c9dc6d5203c3c7fc5fca7b392d284d23edc8ca"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_gating_b023__slot1/C01.json",
+      "json_sha256": "77fcc96dabe80d6f419ab69b0815d99b3277813b4dd4ef6435095574e6f330b7",
+      "md": "prompts/intas_ingolstadt_gating_b023__slot1/C01.md",
+      "md_sha256": "730c8715a8d63e8ea55053f26fe4d40efd8d0ce7dd6e116d1b088961d13b5dba"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_gating_b023__slot1/C00.json",
+      "json_sha256": "2234aaf2fd6ef4a4d2105c3b1532fca4093d9f356d3122d56da943af8266def8",
+      "md": "prompts/intas_ingolstadt_gating_b023__slot1/C00.md",
+      "md_sha256": "5dd9f1b442f78831d9249073443864c02738b718df4918066f56d2cffa9f3742"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_gating_b023__slot1/unmasked.json",
+      "json_sha256": "b855de7834e87eeb5b4bd5f3f82265ffb301c842c169ee43a397652caf539c42",
+      "md": "prompts/intas_ingolstadt_gating_b023__slot1/unmasked.md",
+      "md_sha256": "8fa180fc15c272543f2e5eb186ff6f9b81164872f806e306f985a8fdf317e738"
+    }
+  }
+}

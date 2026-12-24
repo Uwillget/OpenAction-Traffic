@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_channel_e90_02__slot2",
+  "case_number": 21,
+  "blinded_case_id": "Case_21",
+  "case_code": "S4",
+  "case_id": "toronto_downtown_channel_e90_02",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_21",
+    "location": "Toronto_CA",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_34600564_391169142_42606444"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_34600564_391169142_42606444' (21 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "223420013#0",
+          "num_lanes": 3,
+          "right_edge": "5686883#0",
+          "straight_edge": "5686885#0",
+          "left_edge": "-222151618#6"
+        },
+        "WB": {
+          "in_edge": "61760482#0",
+          "num_lanes": 3,
+          "right_edge": "-222151618#6",
+          "straight_edge": "5080129#0",
+          "left_edge": "5686883#0"
+        },
+        "NB": {
+          "in_edge": "222151618#5",
+          "num_lanes": 2,
+          "right_edge": "5080129#0",
+          "straight_edge": "5686883#0",
+          "left_edge": "5686885#0"
+        },
+        "SB": {
+          "in_edge": "-5686883#1",
+          "num_lanes": 2,
+          "right_edge": "5686885#0",
+          "straight_edge": "-222151618#6",
+          "left_edge": "5080129#0"
+        }
+      },
+      "exit_lane_counts": {
+        "-222151618#6": 2,
+        "5080129#0": 3,
+        "5686883#0": 2,
+        "5686885#0": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 45734,
+      "sha256": "f2e3c9e0ffc9d029d0c99bd29b0bce280b4c4b935c6d47605e2430d65da2a3ec"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 41356,
+      "sha256": "a87edeb2a8e1803492982058e4d2a1aeb16b091dd80e2581d8cda828c43a8fdc"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 774,
+      "sha256": "40a6f5df98eaa6b1b2dc9710a0379ddb340a1c37890cd9d3315f97b9a147b284"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 417326,
+      "sha256": "a532c9abd604c7b727740c025d8bd6f68b64e2596022b67e73980b0a24177d83"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot2/C11.json",
+      "json_sha256": "0589cf56cf22d4b708ca26853ed357726fe10e7c1bbbc70067a1c977b4380038",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot2/C11.md",
+      "md_sha256": "aaef50b3a0c08715f539c869cdf9185745101c24f55f893d7f4a258eb99577bf"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot2/C10.json",
+      "json_sha256": "feff13e5bc82f03b912cfad91e2b5081477698c4f854fcd9fe35ffc52869261d",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot2/C10.md",
+      "md_sha256": "b5bb756138c870a5865d9a64afcb2cd05cab312278d4459c4c08d8110cc202d8"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot2/C01.json",
+      "json_sha256": "045d60a60224c9cc08d35a60e65fbe803ff70111b654b3102254febad7ef80b0",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot2/C01.md",
+      "md_sha256": "8318e8a26dbe042e533bb6816c52809a262dd32250fa24e8f5e961b2fd1ad457"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot2/C00.json",
+      "json_sha256": "c65e8e1d32b8b1d6fdb620285613f367e92fd874e454f6e299c78dcc957c09f1",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot2/C00.md",
+      "md_sha256": "8d35f88a3e25f48bd60b53a151e27b950f13d34249a0a18b0c3429893712c910"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot2/unmasked.json",
+      "json_sha256": "eb471f95f74894dc3fd41ef810e35e1c0f75d960b807f0b4a9549a3f42b893ef",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot2/unmasked.md",
+      "md_sha256": "901567b3e81cfe4deafc3151e8ad5ac6e31cc1e81b8c013a6864b47dc730458c"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "madrid_salamanca_varlane_e90_02__slot1",
+  "case_number": 88,
+  "blinded_case_id": "Case_88",
+  "case_code": "S5",
+  "case_id": "madrid_salamanca_varlane_e90_02",
+  "role": "synthesized",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "bad_tswitch_460",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/madrid_salamanca_varlane_e90_02",
+  "starter_file_relative": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/madrid_salamanca_varlane_e90_02/reference_strategy.py",
+  "reference_strategy_sha256": "fbeb707db6869d1a5e951058ff11672f78220dd18995129acb522a0a632d6906",
+  "seeds": {
+    "calibration": [
+      59500,
+      59501,
+      59502,
+      59503,
+      59504,
+      59505,
+      59506,
+      59507
+    ],
+    "validation": [
+      59600,
+      59601,
+      59602,
+      59603,
+      59604,
+      59605,
+      59606,
+      59607
+    ],
+    "heldout": [
+      59700,
+      59701,
+      59702,
+      59703,
+      59704,
+      59705,
+      59706,
+      59707
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 104.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 94.9
+  },
+  "s_star_heldout_j_global": 0.8643,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.9117,
+  "s0_heldout_score": 0.4521,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.8905,
+  "s0_cal_seeds": [
+    59500,
+    59501
+  ]
+}

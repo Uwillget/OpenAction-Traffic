@@ -1,0 +1,143 @@
+{
+  "schema_version": "openaction-traffic-zero-leakage-audit/1.0",
+  "all_passed": true,
+  "checks_passed": 11,
+  "checks_total": 11,
+  "checks": {
+    "A1_counts_and_sha256": {
+      "pass": true,
+      "detail": {
+        "maps": 90,
+        "public_tasks": 270,
+        "private_gt": 270,
+        "prompt_packages": 1350,
+        "sha_failures": []
+      }
+    },
+    "A2_public_private_isolation_and_blinding": {
+      "pass": true,
+      "detail": {
+        "forbidden_key_leaks": [],
+        "forbidden_filename_leaks": [],
+        "slot_distribution": {
+          "S0_param": {
+            "slot1": 32,
+            "slot2": 27,
+            "slot3": 31
+          },
+          "S0_dom": {
+            "slot2": 32,
+            "slot1": 29,
+            "slot3": 29
+          },
+          "S0_comp": {
+            "slot3": 30,
+            "slot2": 31,
+            "slot1": 29
+          }
+        }
+      }
+    },
+    "A3_global_seed_disjointness_and_zero_leak": {
+      "pass": true,
+      "detail": {
+        "unique_seeds": 2160,
+        "expected_seeds": 2160,
+        "collisions": 0,
+        "prompt_seed_leaks": []
+      }
+    },
+    "A4_zero_host_path_and_internal_id_leak": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "A5_M0_strict_contract_masking": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "A6_M1_contract_complete_zero_Sstar": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "A7_S0_strict_strategy_masking": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "A8_S1_parameter_free_and_unmasked_neutral": {
+      "pass": true,
+      "detail": {
+        "s1_param_leaks": [],
+        "unmasked_leaks": []
+      }
+    },
+    "A9_cross_condition_invariance": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "A10_city_split_disjointness_and_coverage": {
+      "pass": true,
+      "detail": {
+        "train_kb_cities": [
+          "Ingolstadt_DE",
+          "Luxembourg_LU"
+        ],
+        "test_eval_cities": [
+          "Barcelona_ES",
+          "Berlin_DE",
+          "Bologna_IT",
+          "Chicago_US",
+          "Delmenhorst_DE",
+          "Hamburg_DE",
+          "LosAngeles_US",
+          "Madrid_ES",
+          "Munich_DE",
+          "Phoenix_US",
+          "Rome_IT",
+          "Seoul_KR",
+          "Shanghai_Lingang_CN",
+          "Taipei_TW",
+          "Toronto_CA"
+        ],
+        "city_overlap": [],
+        "train_kb_tasks_by_scenario": {
+          "S1": 9,
+          "S2": 9,
+          "S3": 9,
+          "S4": 9,
+          "S5": 9,
+          "S6": 9
+        },
+        "test_eval_tasks_by_scenario": {
+          "S1": 36,
+          "S2": 36,
+          "S3": 36,
+          "S4": 36,
+          "S5": 36,
+          "S6": 36
+        }
+      }
+    },
+    "A11_case_xml_and_metadata_hygiene": {
+      "pass": true,
+      "detail": {
+        "xml_comment_leaks": [],
+        "case_json_path_leaks": []
+      }
+    }
+  }
+}

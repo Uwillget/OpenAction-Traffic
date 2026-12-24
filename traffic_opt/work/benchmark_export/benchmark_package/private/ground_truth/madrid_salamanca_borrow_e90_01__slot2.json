@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "madrid_salamanca_borrow_e90_01__slot2",
+  "case_number": 33,
+  "blinded_case_id": "Case_33",
+  "case_code": "S2",
+  "case_id": "madrid_salamanca_borrow_e90_01",
+  "role": "synthesized",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "borrow_unused_0pct",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/madrid_salamanca_borrow_e90_01",
+  "starter_file_relative": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/madrid_salamanca_borrow_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "428a3fa4c5c8ff292f091eff05b95252232d15940560418deb42fa3639e63bcc",
+  "seeds": {
+    "calibration": [
+      70900,
+      70901,
+      70902,
+      70903,
+      70904,
+      70905,
+      70906,
+      70907
+    ],
+    "validation": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007
+    ],
+    "heldout": [
+      71100,
+      71101,
+      71102,
+      71103,
+      71104,
+      71105,
+      71106,
+      71107
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 104.1,
+    "max_northbound_travel_time": 115.9,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8535,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.4632,
+  "s0_heldout_score": 0.5833,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.4413,
+  "s0_cal_seeds": [
+    70900,
+    70901
+  ]
+}

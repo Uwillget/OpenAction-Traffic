@@ -1,0 +1,139 @@
+{
+  "case_id": "toronto_downtown_borrow_e90_01",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "toronto_downtown",
+  "city": "Toronto_CA",
+  "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+  "source_network_sha256": "e04d949b84c6d4b944ecea851e7a0139803b5cec95be2dd239a8e44eb5100719",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "-446996497~1",
+      "-446996497~2",
+      "-446996497~3"
+    ],
+    "workzone_edge": "-446996497~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "-446996497~2_1"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "35155498#0~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 1,
+    "workzone_side": "left",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 110.8,
+    "max_northbound_travel_time": 132.3,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      70300,
+      70301,
+      70302,
+      70303,
+      70304,
+      70305,
+      70306,
+      70307
+    ],
+    "validation": [
+      70400,
+      70401,
+      70402,
+      70403,
+      70404,
+      70405,
+      70406,
+      70407
+    ],
+    "heldout": [
+      70500,
+      70501,
+      70502,
+      70503,
+      70504,
+      70505,
+      70506,
+      70507
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/110.8) + 0.50*(northbound_travel_time/132.3)) + P_guard(S) + P_safe(S)",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 110.8
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 132.3
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 132.3,
+        "alpha": 3.0
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 125,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "under_share_05",
+      "params": {
+        "share": 0.05
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

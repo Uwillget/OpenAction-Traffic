@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_channel_b025__slot2",
+  "case_number": 59,
+  "blinded_case_id": "Case_59",
+  "case_code": "S4",
+  "case_id": "lingang_shanghai_channel_b025",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_59",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00075"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00075' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "E_MEC00098_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00076",
+          "straight_edge": "E_MEC00075_MEC00099",
+          "left_edge": "X_MEC00075_F_MEC00075_01"
+        },
+        "WB": {
+          "in_edge": "E_MEC00099_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "X_MEC00075_F_MEC00075_01",
+          "straight_edge": "E_MEC00075_MEC00098",
+          "left_edge": "E_MEC00075_MEC00076"
+        },
+        "NB": {
+          "in_edge": "X_F_MEC00075_02_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00098",
+          "straight_edge": "E_MEC00075_MEC00076",
+          "left_edge": "E_MEC00075_MEC00099"
+        },
+        "SB": {
+          "in_edge": "E_MEC00076_MEC00075",
+          "num_lanes": 5,
+          "right_edge": "E_MEC00075_MEC00099",
+          "straight_edge": "X_MEC00075_F_MEC00075_01",
+          "left_edge": "E_MEC00075_MEC00098"
+        }
+      },
+      "exit_lane_counts": {
+        "E_MEC00075_MEC00076": 4,
+        "E_MEC00075_MEC00098": 3,
+        "E_MEC00075_MEC00099": 3,
+        "X_MEC00075_F_MEC00075_01": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 25456,
+      "sha256": "7f8ff61ca6ab359a5527bc64d17f511b25bc68180a5ca12e9e0997af43125efd"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 22104,
+      "sha256": "192ec39890882767e4ddc2a94107786c6911d945f87dfe1e6cd0be5cecb5eb85"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 843,
+      "sha256": "25b7ae18e2accd8c70ffdc38f8f7157a3fa79887d6c2a80d6942cc5ec54c4dcd"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 461360,
+      "sha256": "60821815ec5746e5350633d9aeecc11514180a24cf19a12d3dd9e2b4aede3230"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_channel_b025__slot2/C11.json",
+      "json_sha256": "6a678d8772a4e552ba99b7591c09c3fcd7d0752dd6b83cb29d42cf29ae4e3968",
+      "md": "prompts/lingang_shanghai_channel_b025__slot2/C11.md",
+      "md_sha256": "ccb8abe50b4490705d414a2180fec17ea950b4dc5722137b76acffd92f98a6ed"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_channel_b025__slot2/C10.json",
+      "json_sha256": "d5e90502a62ae6b88ba8f456f583e92a0a663a699708f6a51d7c7b96716c8c00",
+      "md": "prompts/lingang_shanghai_channel_b025__slot2/C10.md",
+      "md_sha256": "e74e060adfeadaae7e437ed3fef21a27fe3be0f93bf0975c940ac35644740405"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_channel_b025__slot2/C01.json",
+      "json_sha256": "b6c79368fcd10b43f90feaaec5122e6ee0cd6a8988cfd3d01c1fcd9d56fe90dd",
+      "md": "prompts/lingang_shanghai_channel_b025__slot2/C01.md",
+      "md_sha256": "42082994f96a424de09442e76fcc52a9f967ad782c64d38ac3fa4c5fd3e30a8e"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_channel_b025__slot2/C00.json",
+      "json_sha256": "3bfbe8bc570208f2be3b377c224d9f20a637d718ac4a512c21b988bc3d221d1e",
+      "md": "prompts/lingang_shanghai_channel_b025__slot2/C00.md",
+      "md_sha256": "7190efe775aa6c47b458d3b396188fc72f14a2cf491bc257a048821abc54c921"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_channel_b025__slot2/unmasked.json",
+      "json_sha256": "5de1b145e9c82e07281335dcb8ace90dba8d51dcd8eacf6d3c34cbe317f4578e",
+      "md": "prompts/lingang_shanghai_channel_b025__slot2/unmasked.md",
+      "md_sha256": "9521103263fcc0155f035a309eb5a53523f7dc6bf2eaa008e0dce81426ab12df"
+    }
+  }
+}

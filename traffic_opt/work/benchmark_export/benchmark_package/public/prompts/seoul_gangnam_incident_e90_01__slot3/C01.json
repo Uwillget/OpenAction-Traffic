@@ -1,0 +1,153 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 46,
+  "blinded_case_id": "Case_46",
+  "case_code": "S3",
+  "case_id": "seoul_gangnam_incident_e90_01",
+  "condition": "C01",
+  "s_visible": false,
+  "m_visible": true,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_46",
+    "location": "Seoul_KR",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (219 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 525738547#3 (between approach 525738547#1 and downstream exit 1562434561#0) from t=120 s to t=600 s: lane 525738547#3_0 is closed to traffic and remaining lane 525738547#3_1 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "525738547#3_0",
+        "525738547#3_1"
+      ],
+      "upstream_corridor_prefix_edge": "525738547#1",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '525738547#1' must preserve their exact upstream route prefix up to '525738547#1'; any route change applies only from '525738547#1' onward."
+    }
+  },
+  "strategy_context_S": null,
+  "objective_contract_M": {
+    "sense": "minimize",
+    "objective_metric": "J_global",
+    "primary_metric": "cohort_travel_time",
+    "cohort_window_seconds": [
+      120,
+      960
+    ],
+    "metric_definitions": "Fixed cohort = original mainline vehicles departing in cohort_window [120, 960]s. Per-vehicle travel_time = (duration + departDelay) if arrived else 1800s. cohort_travel_time = mean over full cohort; post_clear_travel_time = mean over cohort vehicles departing at or after incident clear; arrival_ratio = arrived_cohort / total_cohort.",
+    "global_objective": {
+      "name": "J_global",
+      "version": "j_global_dimensionless/1.0",
+      "sense": "minimize",
+      "units": "dimensionless",
+      "formula": "J_global(S) = (0.70*(cohort_travel_time/94.1) + 0.30*(post_clear_travel_time/80.7)) + P_guard(S) + P_safe(S)",
+      "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)"
+    },
+    "engineering_thresholds": {
+      "max_cohort_travel_time": 94.1,
+      "max_post_clear_travel_time": 80.7,
+      "min_arrival_ratio": 0.99
+    },
+    "safety_gate": "teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0",
+    "feasibility_rule": "Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds."
+  },
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "j_global": 5.2799,
+    "j_global_breakdown": {
+      "j_global": 5.2799,
+      "j_eff": 1.9394,
+      "p_guard": 3.3405,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 1.3053,
+        "post_clear_travel_time": 0.634
+      },
+      "guard_terms": {
+        "post_clear_travel_time_excess": 3.3405
+      },
+      "safe_terms": {},
+      "n_seeds": 2
+    },
+    "primary_metric": {
+      "name": "cohort_travel_time",
+      "value": 175.475,
+      "threshold": 94.1
+    },
+    "metrics": {
+      "cohort_travel_time": 175.475,
+      "incident_travel_time": 179.3485,
+      "post_clear_travel_time": 170.5585,
+      "arrival_ratio": 1.0
+    },
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 94.1": false,
+      "post_clear_travel_time <= 80.7": false,
+      "arrival_ratio >= 0.99": true
+    },
+    "thresholds_pass": false,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_pass": true,
+    "diagnostics": {
+      "by_time_slice": {
+        "0-240s": {
+          "count": 103,
+          "mean_tt_s": 208.76,
+          "p90_tt_s": 458.92
+        },
+        "240-480s": {
+          "count": 209,
+          "mean_tt_s": 173.24,
+          "p90_tt_s": 348.27
+        },
+        "480-720s": {
+          "count": 212,
+          "mean_tt_s": 156.9,
+          "p90_tt_s": 301.24
+        },
+        "720-960s": {
+          "count": 218,
+          "mean_tt_s": 170.05,
+          "p90_tt_s": 324.25
+        }
+      },
+      "by_movement_group": {
+        "during_incident": {
+          "count": 415,
+          "mean_tt_s": 177.07,
+          "p90_tt_s": 449.23,
+          "unarrived": 0
+        },
+        "post_clear": {
+          "count": 327,
+          "mean_tt_s": 166.85,
+          "p90_tt_s": 322.34,
+          "unarrived": 0
+        }
+      },
+      "mean_depart_delay_s": 53.68,
+      "mean_time_loss_s": 62.89
+    },
+    "wall_seconds": 5.34
+  },
+  "starter_code": "def build(ctx):\n    pass",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 46\n```json\n{\n  \"case_id\": \"Case_46\",\n  \"location\": \"Seoul_KR\",\n  \"horizon_seconds\": 1800,\n  \"public_inputs\": [\n    \"starting.net.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [],\n  \"detectors\": [],\n  \"physical_conditions\": \"Real urban street district (219 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 525738547#3 (between approach 525738547#1 and downstream exit 1562434561#0) from t=120 s to t=600 s: lane 525738547#3_0 is closed to traffic and remaining lane 525738547#3_1 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.\",\n  \"fixed_engineering_conditions\": {\n    \"incident_window_seconds\": [\n      120,\n      600\n    ],\n    \"exogenous_event_lanes\": [\n      \"525738547#3_0\",\n      \"525738547#3_1\"\n    ],\n    \"upstream_corridor_prefix_edge\": \"525738547#1\",\n    \"rule\": \"Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '525738547#1' must preserve their exact upstream route prefix up to '525738547#1'; any route change applies only from '525738547#1' onward.\"\n  }\n}\n```\n\n### Strategy-family hint (S)\nNot provided in this condition. Diagnose the traffic bottleneck from the public inputs and simulator telemetry, and design an effective legal strategy.\n\n### Objective contract (M)\n```json\n{\n  \"sense\": \"minimize\",\n  \"objective_metric\": \"J_global\",\n  \"primary_metric\": \"cohort_travel_time\",\n  \"cohort_window_seconds\": [\n    120,\n    960\n  ],\n  \"metric_definitions\": \"Fixed cohort = original mainline vehicles departing in cohort_window [120, 960]s. Per-vehicle travel_time = (duration + departDelay) if arrived else 1800s. cohort_travel_time = mean over full cohort; post_clear_travel_time = mean over cohort vehicles departing at or after incident clear; arrival_ratio = arrived_cohort / total_cohort.\",\n  \"global_objective\": {\n    \"name\": \"J_global\",\n    \"version\": \"j_global_dimensionless/1.0\",\n    \"sense\": \"minimize\",\n    \"units\": \"dimensionless\",\n    \"formula\": \"J_global(S) = (0.70*(cohort_travel_time/94.1) + 0.30*(post_clear_travel_time/80.7)) + P_guard(S) + P_safe(S)\",\n    \"score_formula\": \"Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)\"\n  },\n  \"engineering_thresholds\": {\n    \"max_cohort_travel_time\": 94.1,\n    \"max_post_clear_travel_time\": 80.7,\n    \"min_arrival_ratio\": 0.99\n  },\n  \"safety_gate\": \"teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0\",\n  \"feasibility_rule\": \"Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds.\"\n}\n```\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"j_global\": 5.2799,\n  \"j_global_breakdown\": {\n    \"j_global\": 5.2799,\n    \"j_eff\": 1.9394,\n    \"p_guard\": 3.3405,\n    \"p_safe\": 0.0,\n    \"eff_terms\": {\n      \"cohort_travel_time\": 1.3053,\n      \"post_clear_travel_time\": 0.634\n    },\n    \"guard_terms\": {\n      \"post_clear_travel_time_excess\": 3.3405\n    },\n    \"safe_terms\": {},\n    \"n_seeds\": 2\n  },\n  \"primary_metric\": {\n    \"name\": \"cohort_travel_time\",\n    \"value\": 175.475,\n    \"threshold\": 94.1\n  },\n  \"metrics\": {\n    \"cohort_travel_time\": 175.475,\n    \"incident_travel_time\": 179.3485,\n    \"post_clear_travel_time\": 170.5585,\n    \"arrival_ratio\": 1.0\n  },\n  \"threshold_checks\": {\n    \"safety_zero\": true,\n    \"cohort_travel_time <= 94.1\": false,\n    \"post_clear_travel_time <= 80.7\": false,\n    \"arrival_ratio >= 0.99\": true\n  },\n  \"thresholds_pass\": false,\n  \"safety\": {\n    \"teleports\": 0,\n    \"collisions\": 0,\n    \"emergency_stops\": 0,\n    \"emergency_braking\": 0\n  },\n  \"safety_pass\": true,\n  \"diagnostics\": {\n    \"by_time_slice\": {\n      \"0-240s\": {\n        \"count\": 103,\n        \"mean_tt_s\": 208.76,\n        \"p90_tt_s\": 458.92\n      },\n      \"240-480s\": {\n        \"count\": 209,\n        \"mean_tt_s\": 173.24,\n        \"p90_tt_s\": 348.27\n      },\n      \"480-720s\": {\n        \"count\": 212,\n        \"mean_tt_s\": 156.9,\n        \"p90_tt_s\": 301.24\n      },\n      \"720-960s\": {\n        \"count\": 218,\n        \"mean_tt_s\": 170.05,\n        \"p90_tt_s\": 324.25\n      }\n    },\n    \"by_movement_group\": {\n      \"during_incident\": {\n        \"count\": 415,\n        \"mean_tt_s\": 177.07,\n        \"p90_tt_s\": 449.23,\n        \"unarrived\": 0\n      },\n      \"post_clear\": {\n        \"count\": 327,\n        \"mean_tt_s\": 166.85,\n        \"p90_tt_s\": 322.34,\n        \"unarrived\": 0\n      }\n    },\n    \"mean_depart_delay_s\": 53.68,\n    \"mean_time_loss_s\": 62.89\n  },\n  \"wall_seconds\": 5.34\n}\n```\n\n### Starting `strategy.py`\n```python\ndef build(ctx):\n    pass\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "seoul_gangnam_incident_e90_01__slot3",
+  "city": "Seoul_KR",
+  "split": "test_eval"
+}

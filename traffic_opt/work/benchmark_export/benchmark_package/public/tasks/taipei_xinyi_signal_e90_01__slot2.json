@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "taipei_xinyi_signal_e90_01__slot2",
+  "case_number": 81,
+  "blinded_case_id": "Case_81",
+  "case_code": "S1",
+  "case_id": "taipei_xinyi_signal_e90_01",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_81",
+    "location": "Taipei_TW",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_2407130764_2407130765",
+      "cluster_631989931_631989932"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 23 non-internal edges and 2 controllable signalized junctions (cluster_2407130764_2407130765, cluster_631989931_631989932). 947 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster_2407130764_2407130765": [
+          0,
+          3
+        ],
+        "cluster_631989931_631989932": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 46418,
+      "sha256": "87fb32430d765a44a4b7cd4b09e3cc631b2c78e77364a2cbc2b00769be3d15c9"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 940,
+      "sha256": "d178eac004180c797ea1acb8ece377d420a43f04293d231b56e1d25509d75091"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 160132,
+      "sha256": "5d1c1c13ab67c8e385aa53cb7cde4250246bf9721b5f5807d13cab9a9d336564"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/taipei_xinyi_signal_e90_01__slot2/C11.json",
+      "json_sha256": "74487a44d13de7b050443380f593e6e6fd58ef08ceedee1cc62e18465f3042e4",
+      "md": "prompts/taipei_xinyi_signal_e90_01__slot2/C11.md",
+      "md_sha256": "ef6f586b91e123111065d2da8b8855e3227d8f16b2d8cc9c677c79d2303f7a1b"
+    },
+    "C10": {
+      "json": "prompts/taipei_xinyi_signal_e90_01__slot2/C10.json",
+      "json_sha256": "c40742c543f7ee6c33f363ea78ed022ac9bc1eba43f3b94b4c1a6e3e9a79065c",
+      "md": "prompts/taipei_xinyi_signal_e90_01__slot2/C10.md",
+      "md_sha256": "43e123301e254daa0d4b474e6e017c895ed6013ff831f964036f2c15d6aa2128"
+    },
+    "C01": {
+      "json": "prompts/taipei_xinyi_signal_e90_01__slot2/C01.json",
+      "json_sha256": "682c8ff369fac6efba25fd49151a747880810903a3977fe9a105c433f7917850",
+      "md": "prompts/taipei_xinyi_signal_e90_01__slot2/C01.md",
+      "md_sha256": "ab6dcf27fb91372e14f7377b7f80bcf8a09a9fa0908944bc6423da701131b095"
+    },
+    "C00": {
+      "json": "prompts/taipei_xinyi_signal_e90_01__slot2/C00.json",
+      "json_sha256": "30050b2fa797e44dc4bda438d2ae84624a18940f66c04d3fa6c066978159b5fe",
+      "md": "prompts/taipei_xinyi_signal_e90_01__slot2/C00.md",
+      "md_sha256": "b8ef6b894b06c6babc51eafc87a2d08ab74b2bcb64c9d6be625acc2da18e7708"
+    },
+    "unmasked": {
+      "json": "prompts/taipei_xinyi_signal_e90_01__slot2/unmasked.json",
+      "json_sha256": "762db63eef6aa2e3832e424d8ea1f4a52d7dd4cdc9668561513ca7724799c157",
+      "md": "prompts/taipei_xinyi_signal_e90_01__slot2/unmasked.md",
+      "md_sha256": "346687379c93cc1b1d9cd24eeeb0a35c4075574c589583f3b355466bb9a355e9"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_mec76_channel_002__slot2",
+  "case_number": 64,
+  "blinded_case_id": "Case_64",
+  "case_code": "S4",
+  "case_id": "lingang_mec76_channel_002",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_64",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00076"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00076' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "E_MEC00075_MEC00076",
+          "num_lanes": 4,
+          "right_edge": "E_MEC00076_MEC00104",
+          "straight_edge": "E_MEC00076_C_76_1_S",
+          "left_edge": "E_MEC00076_MEC00119"
+        },
+        "WB": {
+          "in_edge": "E_C_76_1_N_MEC00076",
+          "num_lanes": 4,
+          "right_edge": "E_MEC00076_MEC00119",
+          "straight_edge": "E_MEC00076_MEC00075",
+          "left_edge": "E_MEC00076_MEC00104"
+        },
+        "NB": {
+          "in_edge": "E_MEC00104_MEC00076",
+          "num_lanes": 4,
+          "right_edge": "E_MEC00076_C_76_1_S",
+          "straight_edge": "E_MEC00076_MEC00119",
+          "left_edge": "E_MEC00076_MEC00075"
+        },
+        "SB": {
+          "in_edge": "E_MEC00119_MEC00076",
+          "num_lanes": 4,
+          "right_edge": "E_MEC00076_MEC00075",
+          "straight_edge": "E_MEC00076_MEC00104",
+          "left_edge": "E_MEC00076_C_76_1_S"
+        }
+      },
+      "exit_lane_counts": {
+        "E_MEC00076_C_76_1_S": 4,
+        "E_MEC00076_MEC00075": 5,
+        "E_MEC00076_MEC00104": 3,
+        "E_MEC00076_MEC00119": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 23935,
+      "sha256": "5f2d1ed6a5c1a627029284e642bf28688736ebdc1b13ef6654d1de3d76de102c"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 21101,
+      "sha256": "27e350699f324da659854be93adfbbe2f625e4adefc32603aaaf0f12dc5db7e3"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 795,
+      "sha256": "f7a5fcb41568ba719501827dd1fb7461022df5d0300a19877d5d0926f3e4de0b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 515138,
+      "sha256": "de36085e175c4d4cea4bcf9bf88c5e3d8a0444db3ebeee25a06d968c2efdf220"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_MEC00104\"/>\\n    <delete from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_C_76_1_S\"/>\\n    <delete from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_MEC00119\"/>\\n    <connection from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_MEC00104\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_C_76_1_S\" fromLane=\"1\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_MEC00119\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_MEC00075_MEC00076\" to=\"E_MEC00076_MEC00119\" fromLane=\"3\" toLane=\"2\"/>\\n    <delete from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00119\"/>\\n    <delete from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00075\"/>\\n    <delete from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00104\"/>\\n    <connection from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00119\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00075\" fromLane=\"1\" toLane=\"1\"/>\\n    <connection from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00104\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"E_C_76_1_N_MEC00076\" to=\"E_MEC00076_MEC00104\" fromLane=\"3\" toLane=\"2\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", \"MEC00076\")\n    n = len(links)\n    ew = {\"E_MEC00075_MEC00076\", \"E_C_76_1_N_MEC00076\"}\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"MEC00076\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 32), (\"EW_SR\", 17), (\"NS_L\", 20), (\"NS_SR\", 21)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", \"\\n\".join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_mec76_channel_002__slot2/C11.json",
+      "json_sha256": "f8c6b0a297149b7bdc2a009ee9dc59cfba29a1c5a6b95fa8245d45d9d35b404e",
+      "md": "prompts/lingang_mec76_channel_002__slot2/C11.md",
+      "md_sha256": "2a7711944a07f8ad1a28fab6a82ce4ab0bc88c1cbd1819b1aeee8aaef14198bf"
+    },
+    "C10": {
+      "json": "prompts/lingang_mec76_channel_002__slot2/C10.json",
+      "json_sha256": "0e2d6f8029ce8e385f3a14b1325b27cadc26c8c65628efbebbf79039505dc7ef",
+      "md": "prompts/lingang_mec76_channel_002__slot2/C10.md",
+      "md_sha256": "9286aa6c906561f9ebe7296119e8c5772b4b103bc53d33675bb8084b9bc85004"
+    },
+    "C01": {
+      "json": "prompts/lingang_mec76_channel_002__slot2/C01.json",
+      "json_sha256": "0c7794e78dc3039b26539dbbbeacf20c3c7704fd6fc057fac7fda70807016b6f",
+      "md": "prompts/lingang_mec76_channel_002__slot2/C01.md",
+      "md_sha256": "084e55c3b7c968bb98401633da1c5b749bc384c6db9cbbb44d420468ee77b158"
+    },
+    "C00": {
+      "json": "prompts/lingang_mec76_channel_002__slot2/C00.json",
+      "json_sha256": "2377911554080b644277fb504e8ef9a985a68ba41ea31a5ed71660afbe6ce471",
+      "md": "prompts/lingang_mec76_channel_002__slot2/C00.md",
+      "md_sha256": "9e95c9b3a23778d4c53c2604813e369c0327caaa9d5cb9404ac022029e04ef24"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_mec76_channel_002__slot2/unmasked.json",
+      "json_sha256": "680b6de6fbf240a219bb44676a6088006a997d18f80a23fea7cd7d6359376e46",
+      "md": "prompts/lingang_mec76_channel_002__slot2/unmasked.md",
+      "md_sha256": "a92613f179db9b7a4d115489bc550c518e2c544d23459f2195bab9f1f9730c7b"
+    }
+  }
+}

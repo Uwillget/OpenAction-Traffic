@@ -1,0 +1,181 @@
+{
+  "case_id": "lust_luxembourg_signal_e90_01",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "lust_luxembourg",
+  "city": "Luxembourg_LU",
+  "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+  "source_network_sha256": "6f5d76223cf14b797ae6267f13b23eb6c872d76adec1fb22a8569a806dc09341",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 1247,
+  "corridor": {
+    "j_up": "-5236",
+    "j_dn": "-5554",
+    "mid_chain": [
+      "--31068#1"
+    ],
+    "rev_chain": [
+      "-31068#1"
+    ]
+  },
+  "tls": [
+    {
+      "id": "-5236",
+      "node_id": "-5236",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "-5554",
+      "node_id": "-5554",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "-5236": 0,
+      "-5554": 0
+    },
+    "offset": {
+      "-5236": 0,
+      "-5554": 45
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 92.7,
+    "min_arrival_ratio": 0.957
+  },
+  "seeds": {
+    "calibration": [
+      50000,
+      50001,
+      50002,
+      50003,
+      50004,
+      50005,
+      50006,
+      50007
+    ],
+    "validation": [
+      50100,
+      50101,
+      50102,
+      50103,
+      50104,
+      50105,
+      50106,
+      50107
+    ],
+    "heldout": [
+      50200,
+      50201,
+      50202,
+      50203,
+      50204,
+      50205,
+      50206,
+      50207
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/92.7)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 92.7
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.957,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.957 - arrival_ratio) / 0.957)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "-5236": 10,
+      "-5554": 5
+    },
+    "offset": {
+      "-5236": 0,
+      "-5554": 0
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "-5236": 0,
+          "-5554": 0
+        },
+        "offset": {
+          "-5236": 0,
+          "-5554": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "opp_split_zero_off",
+      "params": {
+        "delta": {
+          "-5236": -20,
+          "-5554": -15
+        },
+        "offset": {
+          "-5236": 0,
+          "-5554": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_-20_antiphase",
+      "params": {
+        "delta": {
+          "-5236": 30,
+          "-5554": 25
+        },
+        "offset": {
+          "-5236": 0,
+          "-5554": 45
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

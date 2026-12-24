@@ -1,0 +1,82 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_borrow_b058__slot1",
+  "case_number": 58,
+  "blinded_case_id": "Case_58",
+  "case_code": "S2",
+  "case_id": "lingang_shanghai_borrow_b058",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_58",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (13 non-internal edges). On section E_MEC00001_MEC00011~2 (part of chain E_MEC00001_MEC00011~1 -> E_MEC00001_MEC00011~2 -> E_MEC00001_MEC00011~3), 3 right-side lane(s) (E_MEC00001_MEC00011~2_0, E_MEC00001_MEC00011~2_1, E_MEC00001_MEC00011~2_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section E_MEC00011_MEC00001~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of E_MEC00001_MEC00011~1 directly to downstream of E_MEC00001_MEC00011~3 (replacing the 3-edge chain E_MEC00001_MEC00011~1 -> E_MEC00001_MEC00011~2 -> E_MEC00001_MEC00011~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "E_MEC00001_MEC00011~1",
+        "E_MEC00001_MEC00011~2",
+        "E_MEC00001_MEC00011~3"
+      ],
+      "exogenous_removed_lanes": [
+        "E_MEC00001_MEC00011~2_0",
+        "E_MEC00001_MEC00011~2_1",
+        "E_MEC00001_MEC00011~2_2"
+      ],
+      "opposing_section": "E_MEC00011_MEC00001~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 30976,
+      "sha256": "06284c48e37ed8726ebcb110a2903670ada3ebc25a2b106263c3c457567cf44f"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 210281,
+      "sha256": "a8ffb88d133d3d3267ef223a451cfa8f3e686562fc79fd34202d4a3c524ec74c"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot1/C11.json",
+      "json_sha256": "ed9f87370b39ea368fbf7e47c0d6fed7dbdbdd8a001257a9f612a379bc7be336",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot1/C11.md",
+      "md_sha256": "bbcd2e13796a797ce62026bf90d425d75bb11688712e1026e1de68bbb1429a62"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot1/C10.json",
+      "json_sha256": "bdf578d8b3c7a9dadafdf7525c41b4ba92a5131a869c05936bcf2355b09f739c",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot1/C10.md",
+      "md_sha256": "dfe78abfabeda06a67a2c65cf75be2a0cb9d1bb260427827dea9c6e94cd8abd3"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot1/C01.json",
+      "json_sha256": "107f01ce071b714b7401e9baaa8924f6a17b615f0cefbc6726e4c28d18180d60",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot1/C01.md",
+      "md_sha256": "57773336a8db9c084024d5c38e19708f5fdc14ceefd872702c8a6fabf419e301"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot1/C00.json",
+      "json_sha256": "b6656b068c3674c0ac440f42b5a57fad744fbb8dde611c508ccce3052b09314b",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot1/C00.md",
+      "md_sha256": "19cc37cf7e369f7978a4bec36cde3e72289b732659e16333395a0a8eb908f67c"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot1/unmasked.json",
+      "json_sha256": "486bc30b688a5174d94417b82344dcd9f50d0c25ac72c910c7e3289beb2ef0a0",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot1/unmasked.md",
+      "md_sha256": "64bc0c8c09aad38c1024c243f03524c5f017aaa925cfad546498d786cf1293b0"
+    }
+  }
+}

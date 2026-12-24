@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_eur_signal_b024__slot2",
+  "case_number": 82,
+  "blinded_case_id": "Case_82",
+  "case_code": "S1",
+  "case_id": "rome_eur_signal_b024",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_82",
+    "location": "Rome_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_253708553",
+      "253708554"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 25 non-internal edges and 2 controllable signalized junctions (GS_253708553, 253708554). 784 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "GS_253708553": [
+          0,
+          3
+        ],
+        "253708554": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 46239,
+      "sha256": "077ff1743540bac59addb16f4261cde91fd517d0f1ee06c88cac9ad2fd2ffa68"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 857,
+      "sha256": "60cf83a63f6e47800952ac7b7c6a2c8561e134446d384bc5dee8d702b2e1c16f"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 143937,
+      "sha256": "11e894769b5bf43e8980504cead13b84a275fa52a5a4756847767931a4a4416c"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'GS_253708553': 36, '253708554': 24}\n    offs = {'GS_253708553': 0, '253708554': 0}\n    idx_map = {'GS_253708553': (0, 3), '253708554': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_eur_signal_b024__slot2/C11.json",
+      "json_sha256": "f4c77d26f72880dac6a90535c4f4cd89d34d42e66d96d9fcad332f65b4826050",
+      "md": "prompts/rome_eur_signal_b024__slot2/C11.md",
+      "md_sha256": "d762dde42519a8a721a655849f1dc2200fc88434f95c6dad8037e4f5ddc6f9bc"
+    },
+    "C10": {
+      "json": "prompts/rome_eur_signal_b024__slot2/C10.json",
+      "json_sha256": "70a15b2d65ab5d8b4406f0d481ace7b969ac99a37b6312e5f98400ee94b90002",
+      "md": "prompts/rome_eur_signal_b024__slot2/C10.md",
+      "md_sha256": "9426655199784df2dc2564d8d1c95b1f2dcb2fabbf279d3c1b0e7536f0354140"
+    },
+    "C01": {
+      "json": "prompts/rome_eur_signal_b024__slot2/C01.json",
+      "json_sha256": "3d25e3892024e6f16ec44ae5466d8acbe024fffe7270dba8dfebacacf00c3567",
+      "md": "prompts/rome_eur_signal_b024__slot2/C01.md",
+      "md_sha256": "13fab3c0e6e764abc9bb256fa121ca8aa45340e26cde991b241347cb42be6d30"
+    },
+    "C00": {
+      "json": "prompts/rome_eur_signal_b024__slot2/C00.json",
+      "json_sha256": "c341dab5affb85829ffd8cc7c9408cba23a55ed4125c7018193301678bb23717",
+      "md": "prompts/rome_eur_signal_b024__slot2/C00.md",
+      "md_sha256": "08f686e03832df2a0eea698f91ea051da70c9ab77fb87571f1f1f6d50a8b4224"
+    },
+    "unmasked": {
+      "json": "prompts/rome_eur_signal_b024__slot2/unmasked.json",
+      "json_sha256": "38ab1c015f3804b8fe223f38be1c4a8bb8ecb8b39f426ef1b4c046ab44597553",
+      "md": "prompts/rome_eur_signal_b024__slot2/unmasked.md",
+      "md_sha256": "2c79b855ea9c4b9a0caaca6c5c2a0d6b1224a6773127447978660c55948f4196"
+    }
+  }
+}

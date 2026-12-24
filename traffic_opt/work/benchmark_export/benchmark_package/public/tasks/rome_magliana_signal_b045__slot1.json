@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_magliana_signal_b045__slot1",
+  "case_number": 23,
+  "blinded_case_id": "Case_23",
+  "case_code": "S1",
+  "case_id": "rome_magliana_signal_b045",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_23",
+    "location": "Rome_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_250903498_252940228",
+      "GS_cluster_304452310_305085676"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 31 non-internal edges and 2 controllable signalized junctions (GS_cluster_250903498_252940228, GS_cluster_304452310_305085676). 1060 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "GS_cluster_250903498_252940228": [
+          0,
+          3
+        ],
+        "GS_cluster_304452310_305085676": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 61502,
+      "sha256": "7c32eb1071103fd0be5566740c088963ce9ddd8e0d95090ed73c27f462e5418f"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 920,
+      "sha256": "5eb9787c0d56dedb7360418a495e99c4c0f570f58ab9ff8970a4fca7637400ef"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 208254,
+      "sha256": "316f7861f9ee91f6f75ef0eaa2f7a7e70eb4768194c7f47c46d6e0bbc52970e6"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'GS_cluster_250903498_252940228': -10, 'GS_cluster_304452310_305085676': 10}\n    offs = {'GS_cluster_250903498_252940228': 0, 'GS_cluster_304452310_305085676': 60}\n    idx_map = {'GS_cluster_250903498_252940228': (0, 3), 'GS_cluster_304452310_305085676': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_magliana_signal_b045__slot1/C11.json",
+      "json_sha256": "a899a443d4f45e11adce28fce32cf0acf4a7641b259c3101d1ec480602e70109",
+      "md": "prompts/rome_magliana_signal_b045__slot1/C11.md",
+      "md_sha256": "fbc22f8d0e04c58748992d1337cd244720df514b7970d83f5517369bcb518208"
+    },
+    "C10": {
+      "json": "prompts/rome_magliana_signal_b045__slot1/C10.json",
+      "json_sha256": "b934b7c4f3ea1329e23f8aa389c2de3746840febe66658312ef0c7fdc5c100ce",
+      "md": "prompts/rome_magliana_signal_b045__slot1/C10.md",
+      "md_sha256": "22fc16d1dc1ef0f60e60144494d06ff0ef5e9545b96fae16ac0566369ab07bcc"
+    },
+    "C01": {
+      "json": "prompts/rome_magliana_signal_b045__slot1/C01.json",
+      "json_sha256": "39b505d125404f2fee361635eab6590608af153e64d23e2e46d80047fbe605d6",
+      "md": "prompts/rome_magliana_signal_b045__slot1/C01.md",
+      "md_sha256": "b8f0b18b124e07abfe262a99f0e78724c47819ec0748a09ded60968e001085e7"
+    },
+    "C00": {
+      "json": "prompts/rome_magliana_signal_b045__slot1/C00.json",
+      "json_sha256": "c2a65498fec54cc02036932062e381694e169663de54d3d01aad6d4049106232",
+      "md": "prompts/rome_magliana_signal_b045__slot1/C00.md",
+      "md_sha256": "8ff854e811bed6900cc221a403b72391598802fdbd67093593f39dc71bb35195"
+    },
+    "unmasked": {
+      "json": "prompts/rome_magliana_signal_b045__slot1/unmasked.json",
+      "json_sha256": "38fdb5d0a58075bf84737c16596ef3f5649f26cb8ba20ea60256bbc2582df053",
+      "md": "prompts/rome_magliana_signal_b045__slot1/unmasked.md",
+      "md_sha256": "4936ab27b40ab82602a69e3624bf7d2bc29e40266aa3fa9f3e409a40d0475f89"
+    }
+  }
+}

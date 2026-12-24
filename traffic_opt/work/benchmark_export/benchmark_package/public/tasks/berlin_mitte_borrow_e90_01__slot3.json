@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "berlin_mitte_borrow_e90_01__slot3",
+  "case_number": 42,
+  "blinded_case_id": "Case_42",
+  "case_code": "S2",
+  "case_id": "berlin_mitte_borrow_e90_01",
+  "city": "Berlin_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_42",
+    "location": "Berlin_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (19 non-internal edges). On section -356359316#1~2 (part of chain -356359316#1~1 -> -356359316#1~2 -> -356359316#1~3), 1 right-side lane(s) (-356359316#1~2_0) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 356359316#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -356359316#1~1 directly to downstream of -356359316#1~3 (replacing the 3-edge chain -356359316#1~1 -> -356359316#1~2 -> -356359316#1~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-356359316#1~1",
+        "-356359316#1~2",
+        "-356359316#1~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-356359316#1~2_0"
+      ],
+      "opposing_section": "356359316#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 29850,
+      "sha256": "77ed403707c309bd5a5ae7568688112f429e005bb0afc4c13921f57ea64c3a96"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 136314,
+      "sha256": "fdd59f54f5a5fa97e37bf652ab431d8b55d3e73de35b8797e768a649b1d3b95e"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/berlin_mitte_borrow_e90_01__slot3/C11.json",
+      "json_sha256": "d6ce6a8a02d4e0aade4e75bbf6c9faa2004367bd5d3a0f685b1749415819f8b6",
+      "md": "prompts/berlin_mitte_borrow_e90_01__slot3/C11.md",
+      "md_sha256": "f3e590cc9673fa08efd97e5f20371bc0dffa53d0d98b7c6356d667b7f507aef6"
+    },
+    "C10": {
+      "json": "prompts/berlin_mitte_borrow_e90_01__slot3/C10.json",
+      "json_sha256": "a11c996753926227986c2b2ea10990fb9b1a9b005a82a9dcc569fcff09dd9a01",
+      "md": "prompts/berlin_mitte_borrow_e90_01__slot3/C10.md",
+      "md_sha256": "a197b214c3ba9408fdd92bf668aa601f9b9e8ab8e81026da8aa10920fe5c62ae"
+    },
+    "C01": {
+      "json": "prompts/berlin_mitte_borrow_e90_01__slot3/C01.json",
+      "json_sha256": "6cb8c732852932f2e60db6ed866495453264db4782328ac194c96433d0a0d0db",
+      "md": "prompts/berlin_mitte_borrow_e90_01__slot3/C01.md",
+      "md_sha256": "aac8efd36ddf558e2d22e65d96461f5d44ae99ef04e93d6e8e4ea70c82cbc6de"
+    },
+    "C00": {
+      "json": "prompts/berlin_mitte_borrow_e90_01__slot3/C00.json",
+      "json_sha256": "1b4742b7ebafd16caacd6eea88a33cf73758e98b15f109a4e6c7f053488fe65e",
+      "md": "prompts/berlin_mitte_borrow_e90_01__slot3/C00.md",
+      "md_sha256": "0d06b0d01137b53953a924efd90cdda282764482b3f9c80f9d427c2f7a9dd2fd"
+    },
+    "unmasked": {
+      "json": "prompts/berlin_mitte_borrow_e90_01__slot3/unmasked.json",
+      "json_sha256": "509fe86133f1b7473208846621122bdfef9ab3ae5738ff8d65dd25aa70749f7b",
+      "md": "prompts/berlin_mitte_borrow_e90_01__slot3/unmasked.md",
+      "md_sha256": "0c57901ab7c3bbb05eb17a9e45b83c610c3cf6819f5902a9cf55f950b96530be"
+    }
+  }
+}

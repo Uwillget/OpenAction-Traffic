@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "seoul_gangnam_incident_e90_01__slot1",
+  "case_number": 46,
+  "blinded_case_id": "Case_46",
+  "case_code": "S3",
+  "case_id": "seoul_gangnam_incident_e90_01",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_46",
+    "location": "Seoul_KR",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (219 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 525738547#3 (between approach 525738547#1 and downstream exit 1562434561#0) from t=120 s to t=600 s: lane 525738547#3_0 is closed to traffic and remaining lane 525738547#3_1 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "525738547#3_0",
+        "525738547#3_1"
+      ],
+      "upstream_corridor_prefix_edge": "525738547#1",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '525738547#1' must preserve their exact upstream route prefix up to '525738547#1'; any route change applies only from '525738547#1' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 508201,
+      "sha256": "ae868768483ffe3c09f16348f0dc81948a216897c32b17a86a967653cb55298b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 204469,
+      "sha256": "3376f64f00a67a3f82cd5382c5f701498be3816f0931ba299f00195c46662e9e"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.70 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['525738547#3']\nDETOUR_EDGES = ['-239954367#2', '-239954371#1', '-239954371#0', '117790044#10']\nDIVERSION_SHARE = 0.7000\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/seoul_gangnam_incident_e90_01__slot1/C11.json",
+      "json_sha256": "783aa3d828b159a46ace1cd33a477594e1cd5b7898aa991720aad1a913d9c3c3",
+      "md": "prompts/seoul_gangnam_incident_e90_01__slot1/C11.md",
+      "md_sha256": "87e8385e1cdccc94718d453b745815c25f2cd2ac130f8b32aefa77debd6214a6"
+    },
+    "C10": {
+      "json": "prompts/seoul_gangnam_incident_e90_01__slot1/C10.json",
+      "json_sha256": "786d6af5a1bce56a3f97d33d00d3d93a19420316628c313444484e5bd150b823",
+      "md": "prompts/seoul_gangnam_incident_e90_01__slot1/C10.md",
+      "md_sha256": "7129e74b61e201f569b3c0b09e52d644b5f5ab54256eb4b9f7c0f177011b5517"
+    },
+    "C01": {
+      "json": "prompts/seoul_gangnam_incident_e90_01__slot1/C01.json",
+      "json_sha256": "85239f2fbb43ce6d54bfdcd8ab56f8a2ac6756384a4d816f5ab1aa892435f0f3",
+      "md": "prompts/seoul_gangnam_incident_e90_01__slot1/C01.md",
+      "md_sha256": "3ab46e00cfd060d73e711330a99d483dc43046d5ff4393673c94d7e9b1a546ce"
+    },
+    "C00": {
+      "json": "prompts/seoul_gangnam_incident_e90_01__slot1/C00.json",
+      "json_sha256": "192d9bd577115473358d1742b463f2981cb9829ff8cf70a30995f996e3103c54",
+      "md": "prompts/seoul_gangnam_incident_e90_01__slot1/C00.md",
+      "md_sha256": "57934122979bb6311fcd8e1d8ac39d87e580bd3b1b973e9b6a0467295348a093"
+    },
+    "unmasked": {
+      "json": "prompts/seoul_gangnam_incident_e90_01__slot1/unmasked.json",
+      "json_sha256": "b9d713b6f7e5cb229b5adff599c3a95f281ea99f0e0c86bf7e5b47b91b655202",
+      "md": "prompts/seoul_gangnam_incident_e90_01__slot1/unmasked.md",
+      "md_sha256": "b13b008fc81c29ea85341f27b6d13b77cd9935b1cd06a1239150b9e76fa8f9e1"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "chicago_rivernorth_incident_mp03__slot2",
+  "case_number": 20,
+  "blinded_case_id": "Case_20",
+  "case_code": "S3",
+  "case_id": "chicago_rivernorth_incident_mp03",
+  "role": "synthesized",
+  "city": "Chicago_US",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/chicago_rivernorth_incident_mp03",
+  "starter_file_relative": "traffic_opt/cases/chicago_rivernorth_incident_mp03/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/chicago_rivernorth_incident_mp03/reference_strategy.py",
+  "reference_strategy_sha256": "df42a321f0f89981c0ff767754bc8ac3aec8aa9d28ad67b174abccd2b9dbb8da",
+  "seeds": {
+    "calibration": [
+      46000,
+      46001,
+      46002,
+      46003,
+      46004,
+      46005,
+      46006,
+      46007
+    ],
+    "validation": [
+      46100,
+      46101,
+      46102,
+      46103,
+      46104,
+      46105,
+      46106,
+      46107
+    ],
+    "heldout": [
+      46200,
+      46201,
+      46202,
+      46203,
+      46204,
+      46205,
+      46206,
+      46207
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 277.5,
+    "max_post_clear_travel_time": 220.8,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8135,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 4.5226,
+  "s0_heldout_score": 0.1799,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.7973,
+  "s0_cal_seeds": [
+    46000,
+    46001
+  ]
+}

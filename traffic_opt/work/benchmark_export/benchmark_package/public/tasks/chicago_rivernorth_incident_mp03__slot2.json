@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "chicago_rivernorth_incident_mp03__slot2",
+  "case_number": 20,
+  "blinded_case_id": "Case_20",
+  "case_code": "S3",
+  "case_id": "chicago_rivernorth_incident_mp03",
+  "city": "Chicago_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_20",
+    "location": "Chicago_US",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (220 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 1028884660#0 (between approach 1285040200#0 and downstream exit 1028884660#2) from t=120 s to t=600 s: lane 1028884660#0_0 is closed to traffic and remaining lane 1028884660#0_1 is speed-restricted to 1.3 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "1028884660#0_0",
+        "1028884660#0_1"
+      ],
+      "upstream_corridor_prefix_edge": "1285040200#0",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '1285040200#0' must preserve their exact upstream route prefix up to '1285040200#0'; any route change applies only from '1285040200#0' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 603230,
+      "sha256": "ead2df4b43b629531845307fa6b4643c3a07192ae5910f412d3ae9951ccfd826"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 157283,
+      "sha256": "ac638fe92ac8d8fe55206e67229dda8f53bddd82e20ce5e8e3df125918ba9583"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.90 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['1028884660#0']\nDETOUR_EDGES = ['435555359#0', '435551670#0', '435551671', '435551668#0', '56720835#0', '-1330337197#2', '187127268#0']\nDIVERSION_SHARE = 0.9000\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/chicago_rivernorth_incident_mp03__slot2/C11.json",
+      "json_sha256": "e12fc1402c1ba969c5e0f02123fb5d283618f59416d5a4432494b636c5dbf14c",
+      "md": "prompts/chicago_rivernorth_incident_mp03__slot2/C11.md",
+      "md_sha256": "1ee6c7a5471a8a61bf395667237b8c1bc7bec76d7227c23b1020271f05aebeae"
+    },
+    "C10": {
+      "json": "prompts/chicago_rivernorth_incident_mp03__slot2/C10.json",
+      "json_sha256": "955fdcfce3984379fb6a839a6414d9d65cbda68d36d62523519ea3b99d638e87",
+      "md": "prompts/chicago_rivernorth_incident_mp03__slot2/C10.md",
+      "md_sha256": "0c1c8e4a8ffeed0ab4d4df1522d039e07444f9cd5da82c3936a6238c6e2b9aa4"
+    },
+    "C01": {
+      "json": "prompts/chicago_rivernorth_incident_mp03__slot2/C01.json",
+      "json_sha256": "157f75c2229bfb0a900e43875be6164ebddf2502570f278493f476b8ced3c6d3",
+      "md": "prompts/chicago_rivernorth_incident_mp03__slot2/C01.md",
+      "md_sha256": "79c4f37d647e86e6eb355845c0e8c9d4f537b85a74aaf6fcfcea9bc02baff218"
+    },
+    "C00": {
+      "json": "prompts/chicago_rivernorth_incident_mp03__slot2/C00.json",
+      "json_sha256": "3003a6023e07934227824f43aac9c76ce4069ce5649c6d3b84a457c95d53ddaf",
+      "md": "prompts/chicago_rivernorth_incident_mp03__slot2/C00.md",
+      "md_sha256": "0dd4255ff31e78d3a07d26ae38bfce2e75ddac8aab223a3b27f753d91ec1a980"
+    },
+    "unmasked": {
+      "json": "prompts/chicago_rivernorth_incident_mp03__slot2/unmasked.json",
+      "json_sha256": "cb9c79679eff72ae4e495b05b8c063651c724a3da78825dec8ae7c3c5171d1c9",
+      "md": "prompts/chicago_rivernorth_incident_mp03__slot2/unmasked.md",
+      "md_sha256": "2bc1dd32c080b92ad1194d21c897f95ef8ceb921b7d2122a58d8b2819e939130"
+    }
+  }
+}

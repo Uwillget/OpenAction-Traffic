@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_borrow_e90_01__slot3",
+  "case_number": 80,
+  "blinded_case_id": "Case_80",
+  "case_code": "S2",
+  "case_id": "la_downtown_borrow_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_80",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (13 non-internal edges). On section -438255394#3~2 (part of chain -438255394#3~1 -> -438255394#3~2 -> -438255394#3~3), 1 right-side lane(s) (-438255394#3~2_0) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 438255394#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -438255394#3~1 directly to downstream of -438255394#3~3 (replacing the 3-edge chain -438255394#3~1 -> -438255394#3~2 -> -438255394#3~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-438255394#3~1",
+        "-438255394#3~2",
+        "-438255394#3~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-438255394#3~2_0"
+      ],
+      "opposing_section": "438255394#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 18645,
+      "sha256": "f35e1c4916c9009d1778626f5f151bc26927a3f06db17f2171819e52fb268602"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 119254,
+      "sha256": "380e2a75b121b23191fc08651a50b639223ed60efcbcb3af61c5261278e2983e"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['-438255394#3~1', '-438255394#3~2', '-438255394#3~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '-438255394#3~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 125.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot3/C11.json",
+      "json_sha256": "6e60d97dd250d5132df54faee87629d2fe37840a1f684a30f70150f55b263ae7",
+      "md": "prompts/la_downtown_borrow_e90_01__slot3/C11.md",
+      "md_sha256": "61f05df1316c7b5a7d7211a66f016ecd5276490575038d6ae71883511c82b6a3"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot3/C10.json",
+      "json_sha256": "ec0b500e97c694bc8123995816f0e49e63f064df682ac02ef8a3ecbf79349c5f",
+      "md": "prompts/la_downtown_borrow_e90_01__slot3/C10.md",
+      "md_sha256": "e71facc29b62325e1420c782af08bf027225a7b9cdb7e747a49f7e8e86bd8e82"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot3/C01.json",
+      "json_sha256": "2ae30d2d6d12ceacc95002a4beef6c40e5847bdb7bed7a827d0920406bb4a8a8",
+      "md": "prompts/la_downtown_borrow_e90_01__slot3/C01.md",
+      "md_sha256": "06297fbcd27591e63d74131b350a1c0a37b3cd88c6a76b14757546cde7324635"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot3/C00.json",
+      "json_sha256": "2063bc73276aadaf89069cfac5bed1adc47796409fdd3c52e65160236a12628f",
+      "md": "prompts/la_downtown_borrow_e90_01__slot3/C00.md",
+      "md_sha256": "e6598b305bcc68e522a7f1b469b54787ca625f465e2cf7563963db9c6dac6e9e"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot3/unmasked.json",
+      "json_sha256": "abe94ecf91d32817d5bad3e615ddd1d84bf1aad7b890d2735c86e042e57eb01d",
+      "md": "prompts/la_downtown_borrow_e90_01__slot3/unmasked.md",
+      "md_sha256": "1f97cf5232dd06889ade9ea7e451803cc75957f9d477607995fa88723afe1141"
+    }
+  }
+}

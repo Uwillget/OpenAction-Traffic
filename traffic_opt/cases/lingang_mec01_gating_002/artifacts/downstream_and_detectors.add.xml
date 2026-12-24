@@ -1,0 +1,21 @@
+<additional>
+    <tlLogic id="MEC00011" type="static" programID="down_normal" offset="0">
+        <phase duration="48" state="rrrGGGGrrGGGG"/>
+        <phase duration="3" state="rrryyyyrryyyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrr"/>
+        <phase duration="32" state="GGGrrrrGGrrrr"/>
+        <phase duration="3" state="yyyrrrryyrrrr"/>
+        <phase duration="2" state="rrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="MEC00011" type="static" programID="down_bottleneck" offset="0">
+        <phase duration="22" state="rrrGGGGrrGGGG"/>
+        <phase duration="3" state="rrryyyyrryyyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrr"/>
+        <phase duration="58" state="GGGrrrrGGrrrr"/>
+        <phase duration="3" state="yyyrrrryyrrrr"/>
+        <phase duration="2" state="rrrrrrrrrrrrr"/>
+    </tlLogic>
+    <laneAreaDetector id="e2_mid_L1" lane="E_MEC00001_MEC00011_1" pos="5.0" length="100.0" freq="10" file="NUL"/>
+    <laneAreaDetector id="e2_mid_L2" lane="E_MEC00001_MEC00011_2" pos="5.0" length="100.0" freq="10" file="NUL"/>
+    <laneAreaDetector id="e2_mid_L3" lane="E_MEC00001_MEC00011_3" pos="5.0" length="100.0" freq="10" file="NUL"/>
+</additional>

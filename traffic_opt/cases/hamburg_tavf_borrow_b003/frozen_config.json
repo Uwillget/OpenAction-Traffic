@@ -1,0 +1,146 @@
+{
+  "case_id": "hamburg_tavf_borrow_b003",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "hamburg_tavf",
+  "city": "Hamburg_DE",
+  "source_network_relative": "traffic_opt/data/networks_pool/hamburg_tavf.net.xml",
+  "source_network_sha256": "b64178d62fe7dc5969fefc088db9a8a559aa5eba8663fe48e432306aa582d80a",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 60,
+  "topology": {
+    "workzone_chain": [
+      "234423652#1~1",
+      "234423652#1~2",
+      "234423652#1~3"
+    ],
+    "workzone_edge": "234423652#1~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "234423652#1~2_1",
+      "234423652#1~2_2"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "606141103#0~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 1,
+    "workzone_side": "left",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 178.0,
+    "max_northbound_travel_time": 202.0,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      120301,
+      120302,
+      120303,
+      120304,
+      120305,
+      120306,
+      120307,
+      120308
+    ],
+    "validation": [
+      120321,
+      120322,
+      120323,
+      120324,
+      120325,
+      120326,
+      120327,
+      120328
+    ],
+    "heldout": [
+      120341,
+      120342,
+      120343,
+      120344,
+      120345,
+      120346,
+      120347,
+      120348
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/178.0) + 0.50*(northbound_travel_time/202.0)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 178.0
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 202.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 202.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (northbound_travel_time - 202.0) / 202.0)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 120,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 60
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "allday_overload_100pct",
+      "params": {
+        "share": 1.0,
+        "window": [
+          0.0,
+          1200.0
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

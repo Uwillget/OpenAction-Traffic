@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "lingang_shanghai_varlane_b044__slot2",
+  "case_number": 67,
+  "blinded_case_id": "Case_67",
+  "case_code": "S5",
+  "case_id": "lingang_shanghai_varlane_b044",
+  "role": "synthesized",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "permanent_pm_from_t0",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/lingang_shanghai_varlane_b044",
+  "starter_file_relative": "traffic_opt/cases/lingang_shanghai_varlane_b044/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/lingang_shanghai_varlane_b044/reference_strategy.py",
+  "reference_strategy_sha256": "93d99aca166dd408c0a8bcc0a322e11a80d4523e41b51aa68b39a02fe3da294d",
+  "seeds": {
+    "calibration": [
+      154401,
+      154402,
+      154403,
+      154404,
+      154405,
+      154406,
+      154407,
+      154408
+    ],
+    "validation": [
+      154421,
+      154422,
+      154423,
+      154424,
+      154425,
+      154426,
+      154427,
+      154428
+    ],
+    "heldout": [
+      154441,
+      154442,
+      154443,
+      154444,
+      154445,
+      154446,
+      154447,
+      154448
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 175.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 103.0
+  },
+  "s_star_heldout_j_global": 0.9355,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 7.6757,
+  "s0_heldout_score": 0.1219,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 7.5108,
+  "s0_cal_seeds": [
+    154401,
+    154402
+  ]
+}

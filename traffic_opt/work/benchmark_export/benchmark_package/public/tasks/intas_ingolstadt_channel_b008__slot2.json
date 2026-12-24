@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_channel_b008__slot2",
+  "case_number": 9,
+  "blinded_case_id": "Case_09",
+  "case_code": "S4",
+  "case_id": "intas_ingolstadt_channel_b008",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_09",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_25579770_2633530003_2633530004_2633530005' (24 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "31342064#1.83",
+          "num_lanes": 3,
+          "right_edge": "31894763#0",
+          "straight_edge": "305495773#0",
+          "left_edge": "25902677#0"
+        },
+        "WB": {
+          "in_edge": "257907860#1.168",
+          "num_lanes": 3,
+          "right_edge": "25902677#0",
+          "straight_edge": "305390325#0",
+          "left_edge": "31894763#0"
+        },
+        "NB": {
+          "in_edge": "137463477#0",
+          "num_lanes": 3,
+          "right_edge": "305495773#0",
+          "straight_edge": "25902677#0",
+          "left_edge": "305390325#0"
+        },
+        "SB": {
+          "in_edge": "25796398#0",
+          "num_lanes": 3,
+          "right_edge": "305390325#0",
+          "straight_edge": "31894763#0",
+          "left_edge": "305495773#0"
+        }
+      },
+      "exit_lane_counts": {
+        "25902677#0": 2,
+        "305390325#0": 2,
+        "305495773#0": 2,
+        "31894763#0": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 52300,
+      "sha256": "296d9a89e265388d9d74821ba1aabb6ba0abe19f47c0608e0079366d045c194b"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48848,
+      "sha256": "5e00fb517bb497d45f9e6af3ffff4173688a19f0baee8ef7da47b23a5c8624a3"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 788,
+      "sha256": "c8c3a64018fe8cc9d6610ab7bd4dc472a510050699b9f8239d081791b633ad76"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 474545,
+      "sha256": "daaac176defcd41736369c5d0635cdc73a9734865b840d5d95faea76e63cb5b5"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_channel_b008__slot2/C11.json",
+      "json_sha256": "1fce408217385c9f9ea6d4286b29dea5c750612d1899b602f8bbc1b9162a5b27",
+      "md": "prompts/intas_ingolstadt_channel_b008__slot2/C11.md",
+      "md_sha256": "b7ca6cc4049386279f1921178621a36392c81e35940d5a0d93f4a7ca24dff712"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_channel_b008__slot2/C10.json",
+      "json_sha256": "d5ab70bda77e3d27eb17f43850f5e4871abab65d1a458b4b9935fa904a58a6b7",
+      "md": "prompts/intas_ingolstadt_channel_b008__slot2/C10.md",
+      "md_sha256": "70914441c95ab7c73e1de7b1909d1b5c593502b8049add815c488b7d2ab1eb1d"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_channel_b008__slot2/C01.json",
+      "json_sha256": "0b6175f3b7c536e0549683f098ce5d495a31152e550da18569b72ef642b92af8",
+      "md": "prompts/intas_ingolstadt_channel_b008__slot2/C01.md",
+      "md_sha256": "a97c5b5d2586c10fe57f1736e60ec8831743f97a4a050338a40b0d14358202c3"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_channel_b008__slot2/C00.json",
+      "json_sha256": "6fa679e1544507af28d61cbe34e50dcd33b2238838668d47498e6997556ea1ad",
+      "md": "prompts/intas_ingolstadt_channel_b008__slot2/C00.md",
+      "md_sha256": "c7e5a9742a76a240b40ce8f2359ae0c6c90d8f506d2f4cd48f3ee6f10eaea553"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_channel_b008__slot2/unmasked.json",
+      "json_sha256": "945944a9ba390035dbee58d603def9f188b90374b199c3e62b8007bced04b486",
+      "md": "prompts/intas_ingolstadt_channel_b008__slot2/unmasked.md",
+      "md_sha256": "6cdc36f0c5393a321b1bd29d31e39bd4b909d4057e1784d597423d556dd4c18b"
+    }
+  }
+}

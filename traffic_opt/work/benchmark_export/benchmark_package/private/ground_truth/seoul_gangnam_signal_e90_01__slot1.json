@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "seoul_gangnam_signal_e90_01__slot1",
+  "case_number": 26,
+  "blinded_case_id": "Case_26",
+  "case_code": "S1",
+  "case_id": "seoul_gangnam_signal_e90_01",
+  "role": "synthesized",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "max_split_zero_off",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/seoul_gangnam_signal_e90_01",
+  "starter_file_relative": "traffic_opt/cases/seoul_gangnam_signal_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/seoul_gangnam_signal_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "d7e641b4a39c04c5748c84b3c1b23bd5238f54f99b0967c09a468a1fa5e08190",
+  "seeds": {
+    "calibration": [
+      50300,
+      50301,
+      50302,
+      50303,
+      50304,
+      50305,
+      50306,
+      50307
+    ],
+    "validation": [
+      50400,
+      50401,
+      50402,
+      50403,
+      50404,
+      50405,
+      50406,
+      50407
+    ],
+    "heldout": [
+      50500,
+      50501,
+      50502,
+      50503,
+      50504,
+      50505,
+      50506,
+      50507
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 27.4,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8854,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 11.6675,
+  "s0_heldout_score": 0.0759,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 11.8254,
+  "s0_cal_seeds": [
+    50300,
+    50301
+  ]
+}

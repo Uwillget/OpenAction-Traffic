@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "hamburg_tavf_borrow_b003__slot1",
+  "case_number": 36,
+  "blinded_case_id": "Case_36",
+  "case_code": "S2",
+  "case_id": "hamburg_tavf_borrow_b003",
+  "role": "synthesized",
+  "city": "Hamburg_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "borrow_unused_0pct",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/hamburg_tavf_borrow_b003",
+  "starter_file_relative": "traffic_opt/cases/hamburg_tavf_borrow_b003/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/hamburg_tavf_borrow_b003/reference_strategy.py",
+  "reference_strategy_sha256": "4559838a271ce5f87f9b3991bb79519a79e3ade66f753faeb44363390eaed7a6",
+  "seeds": {
+    "calibration": [
+      120301,
+      120302,
+      120303,
+      120304,
+      120305,
+      120306,
+      120307,
+      120308
+    ],
+    "validation": [
+      120321,
+      120322,
+      120323,
+      120324,
+      120325,
+      120326,
+      120327,
+      120328
+    ],
+    "heldout": [
+      120341,
+      120342,
+      120343,
+      120344,
+      120345,
+      120346,
+      120347,
+      120348
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 178.0,
+    "max_northbound_travel_time": 202.0,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8799,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.2574,
+  "s0_heldout_score": 0.6998,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.3254,
+  "s0_cal_seeds": [
+    120301,
+    120302
+  ]
+}

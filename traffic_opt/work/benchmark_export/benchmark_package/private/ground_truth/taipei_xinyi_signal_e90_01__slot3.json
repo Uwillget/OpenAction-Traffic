@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "taipei_xinyi_signal_e90_01__slot3",
+  "case_number": 81,
+  "blinded_case_id": "Case_81",
+  "case_code": "S1",
+  "case_id": "taipei_xinyi_signal_e90_01",
+  "role": "synthesized",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "max_split_zero_off",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/taipei_xinyi_signal_e90_01",
+  "starter_file_relative": "traffic_opt/cases/taipei_xinyi_signal_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/taipei_xinyi_signal_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "cc7422f5a7e97de06ae54adfba8002be8ef1ba9983ca0af428d8ffaca951ac5d",
+  "seeds": {
+    "calibration": [
+      53000,
+      53001,
+      53002,
+      53003,
+      53004,
+      53005,
+      53006,
+      53007
+    ],
+    "validation": [
+      53100,
+      53101,
+      53102,
+      53103,
+      53104,
+      53105,
+      53106,
+      53107
+    ],
+    "heldout": [
+      53200,
+      53201,
+      53202,
+      53203,
+      53204,
+      53205,
+      53206,
+      53207
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 25.5,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8738,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 8.8652,
+  "s0_heldout_score": 0.0986,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 8.781,
+  "s0_cal_seeds": [
+    53000,
+    53001
+  ]
+}

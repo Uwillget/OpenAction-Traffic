@@ -1,0 +1,184 @@
+{
+  "case_id": "bologna_pasubio_signal_b023",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "bologna_pasubio",
+  "city": "Bologna_IT",
+  "source_network_relative": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+  "source_network_sha256": "7f360e80943dbdd09aae2f6a737eba713975086d3562bc82f022ebad70e42aca",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 945,
+  "corridor": {
+    "j_up": "0",
+    "j_dn": "1",
+    "mid_chain": [
+      "a1[1]",
+      "1[1]"
+    ],
+    "rev_chain": [
+      "2[0]",
+      "2[1][0]",
+      "2[1][1][0]"
+    ]
+  },
+  "tls": [
+    {
+      "id": "218",
+      "node_id": "0",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "219",
+      "node_id": "1",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "218": 0,
+      "219": 0
+    },
+    "offset": {
+      "218": 0,
+      "219": 60
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 39.9,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      112301,
+      112302,
+      112303,
+      112304,
+      112305,
+      112306,
+      112307,
+      112308
+    ],
+    "validation": [
+      112321,
+      112322,
+      112323,
+      112324,
+      112325,
+      112326,
+      112327,
+      112328
+    ],
+    "heldout": [
+      112341,
+      112342,
+      112343,
+      112344,
+      112345,
+      112346,
+      112347,
+      112348
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/39.9)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 39.9
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "218": -5,
+      "219": 5
+    },
+    "offset": {
+      "218": 0,
+      "219": 45
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "218": 0,
+          "219": 0
+        },
+        "offset": {
+          "218": 0,
+          "219": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "opp_split_zero_off",
+      "params": {
+        "delta": {
+          "218": 15,
+          "219": -15
+        },
+        "offset": {
+          "218": 0,
+          "219": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_-20_antiphase",
+      "params": {
+        "delta": {
+          "218": -25,
+          "219": 25
+        },
+        "offset": {
+          "218": 0,
+          "219": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

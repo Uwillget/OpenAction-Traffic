@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "phoenix_central_channel_e90_01__slot2",
+  "case_number": 25,
+  "blinded_case_id": "Case_25",
+  "case_code": "S4",
+  "case_id": "phoenix_central_channel_e90_01",
+  "role": "synthesized",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "unchannelized_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/phoenix_central_channel_e90_01",
+  "starter_file_relative": "traffic_opt/cases/phoenix_central_channel_e90_01/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/phoenix_central_channel_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "3be36c0a7877298e133f87fa58c1585cb20e9e8b6bbb19a9b6124871e47bf7ba",
+  "seeds": {
+    "calibration": [
+      52600,
+      52601,
+      52602,
+      52603,
+      52604,
+      52605,
+      52606,
+      52607
+    ],
+    "validation": [
+      52700,
+      52701,
+      52702,
+      52703,
+      52704,
+      52705,
+      52706,
+      52707
+    ],
+    "heldout": [
+      52800,
+      52801,
+      52802,
+      52803,
+      52804,
+      52805,
+      52806,
+      52807
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 238.7,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 118.6
+  },
+  "s_star_heldout_j_global": 0.8767,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 9.3788,
+  "s0_heldout_score": 0.0935,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 9.7226,
+  "s0_cal_seeds": [
+    52600,
+    52601
+  ]
+}

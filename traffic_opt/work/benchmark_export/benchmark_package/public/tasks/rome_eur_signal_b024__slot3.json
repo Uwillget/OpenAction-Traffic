@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_eur_signal_b024__slot3",
+  "case_number": 82,
+  "blinded_case_id": "Case_82",
+  "case_code": "S1",
+  "case_id": "rome_eur_signal_b024",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_82",
+    "location": "Rome_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_253708553",
+      "253708554"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 25 non-internal edges and 2 controllable signalized junctions (GS_253708553, 253708554). 784 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "GS_253708553": [
+          0,
+          3
+        ],
+        "253708554": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 46239,
+      "sha256": "077ff1743540bac59addb16f4261cde91fd517d0f1ee06c88cac9ad2fd2ffa68"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 857,
+      "sha256": "60cf83a63f6e47800952ac7b7c6a2c8561e134446d384bc5dee8d702b2e1c16f"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 143937,
+      "sha256": "11e894769b5bf43e8980504cead13b84a275fa52a5a4756847767931a4a4416c"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_eur_signal_b024__slot3/C11.json",
+      "json_sha256": "d22f3cfb60d4b2582ccf18ef9b95e414ee50557f666bef8ada186d359414fa0c",
+      "md": "prompts/rome_eur_signal_b024__slot3/C11.md",
+      "md_sha256": "d6552aff4228f7074d92c3ead25cc406ff2a2d4af488de3ec96e10c933a8ef68"
+    },
+    "C10": {
+      "json": "prompts/rome_eur_signal_b024__slot3/C10.json",
+      "json_sha256": "484ce5029d7b4fce43edbb822e864377be7797b5d2817d5bc85dcae96de28cfd",
+      "md": "prompts/rome_eur_signal_b024__slot3/C10.md",
+      "md_sha256": "4fa72b70ea1b20ddc018e451698838d7c031b7e239fd17711cbb633c05ba7c4a"
+    },
+    "C01": {
+      "json": "prompts/rome_eur_signal_b024__slot3/C01.json",
+      "json_sha256": "88085b4ea45c9114260343247ffbdace3fdd0ba7a7127db3fc43dde1b4e14557",
+      "md": "prompts/rome_eur_signal_b024__slot3/C01.md",
+      "md_sha256": "4f9729d1112838132dc1c44c497e7a746a72d043edaa0d57013802cec1bff75a"
+    },
+    "C00": {
+      "json": "prompts/rome_eur_signal_b024__slot3/C00.json",
+      "json_sha256": "80b125360bc7fc26fd483b18f0f5299b5c51b5c9188a2e53dedadc8fa2a66093",
+      "md": "prompts/rome_eur_signal_b024__slot3/C00.md",
+      "md_sha256": "0a353ec2fcd655cc1f055d2f6b839067832cf623f28e35ceb558e73262f676d9"
+    },
+    "unmasked": {
+      "json": "prompts/rome_eur_signal_b024__slot3/unmasked.json",
+      "json_sha256": "6ae068c6cf742480f73bf6ffdaebc82aa97162c78bf1ad6e067135a253718d0e",
+      "md": "prompts/rome_eur_signal_b024__slot3/unmasked.md",
+      "md_sha256": "36d5e0de1b4672dd26c1f5329d093a79807bb4a4190828c8638405817106fb0c"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<connections>
+    <delete from="81" to="40[0]"/>
+    <delete from="81" to="38[0]"/>
+    <delete from="81" to="2[0]"/>
+    <connection from="81" to="40[0]" fromLane="0" toLane="0"/>
+    <connection from="81" to="38[0]" fromLane="1" toLane="0"/>
+    <connection from="81" to="2[0]" fromLane="2" toLane="2"/>
+    <delete from="45" to="2[0]"/>
+    <delete from="45" to="44"/>
+    <delete from="45" to="40[0]"/>
+    <connection from="45" to="2[0]" fromLane="0" toLane="0"/>
+    <connection from="45" to="44" fromLane="1" toLane="0"/>
+    <connection from="45" to="40[0]" fromLane="2" toLane="1"/>
+    <delete from="42" to="38[0]"/>
+    <delete from="42" to="2[0]"/>
+    <delete from="42" to="44"/>
+    <connection from="42" to="38[0]" fromLane="0" toLane="0"/>
+    <connection from="42" to="2[0]" fromLane="1" toLane="0"/>
+    <connection from="42" to="44" fromLane="2" toLane="1"/>
+    <delete from="1[1]" to="44"/>
+    <delete from="1[1]" to="40[0]"/>
+    <delete from="1[1]" to="38[0]"/>
+    <connection from="1[1]" to="44" fromLane="0" toLane="0"/>
+    <connection from="1[1]" to="40[0]" fromLane="1" toLane="0"/>
+    <connection from="1[1]" to="38[0]" fromLane="2" toLane="0"/>
+</connections>

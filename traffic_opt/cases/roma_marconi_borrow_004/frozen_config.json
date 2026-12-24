@@ -1,0 +1,138 @@
+{
+  "case_id": "roma_marconi_borrow_004",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "997114670#4~0",
+      "997114670#4~1",
+      "997114670#4~2"
+    ],
+    "workzone_edge": "997114670#4~1",
+    "workzone_closed_lanes": [],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "23784996#2",
+    "opposing_closed_lane": null,
+    "workzone_side": "left",
+    "workzone_removed_lanes": [
+      "997114670#4~1_1",
+      "997114670#4~1_2"
+    ],
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 2,
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 120,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 55.0,
+    "max_northbound_travel_time": 58.5,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117,
+      8118
+    ],
+    "validation": [
+      8311,
+      8312,
+      8313,
+      8314,
+      8315,
+      8316,
+      8317,
+      8318
+    ],
+    "heldout": [
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/55.0) + 0.50*(northbound_travel_time/58.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 55.0
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 58.5
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 58.5,
+        "alpha": 3.0,
+        "term": "3 * max(0, (northbound_travel_time - 58.5) / 58.5)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "under_share_05",
+      "params": {
+        "share": 0.05
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

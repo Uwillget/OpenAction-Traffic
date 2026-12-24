@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "rome_magliana_incident_mp01__slot3",
+  "case_number": 79,
+  "blinded_case_id": "Case_79",
+  "case_code": "S3",
+  "case_id": "rome_magliana_incident_mp01",
+  "role": "synthesized",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/rome_magliana_incident_mp01",
+  "starter_file_relative": "traffic_opt/cases/rome_magliana_incident_mp01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/rome_magliana_incident_mp01/reference_strategy.py",
+  "reference_strategy_sha256": "80b0f861b5c7987b782e43799ed77692137db3b6a4c1d2bdfbfc1833f4d1750b",
+  "seeds": {
+    "calibration": [
+      36600,
+      36601,
+      36602,
+      36603,
+      36604,
+      36605,
+      36606,
+      36607
+    ],
+    "validation": [
+      36700,
+      36701,
+      36702,
+      36703,
+      36704,
+      36705,
+      36706,
+      36707
+    ],
+    "heldout": [
+      36800,
+      36801,
+      36802,
+      36803,
+      36804,
+      36805,
+      36806,
+      36807
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 122.9,
+    "max_post_clear_travel_time": 112.4,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8825,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 9.077,
+  "s0_heldout_score": 0.0972,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 7.9111,
+  "s0_cal_seeds": [
+    36600,
+    36601
+  ]
+}

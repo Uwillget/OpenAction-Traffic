@@ -1,0 +1,753 @@
+{
+  "case_id": "intas_ingolstadt_borrow_b121",
+  "case_code": "S2",
+  "workzone_side": "right",
+  "objective_version": "j_global_dimensionless/1.0",
+  "thresholds": {
+    "max_southbound_travel_time": 65.5,
+    "max_northbound_travel_time": 81.8,
+    "min_arrival_ratio": 0.99
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 120,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations_spec": {
+    "S0_param": {
+      "operator": "parameter_perturbation",
+      "network": "network.net.xml",
+      "borrow_ratio": 0.25,
+      "depart_window": [
+        120.0,
+        435.0
+      ]
+    },
+    "S0_dom": {
+      "operator": "temporal_domain_contraction",
+      "network": "network.net.xml",
+      "borrow_ratio": 0.5,
+      "depart_window": [
+        198.8,
+        356.2
+      ],
+      "frac_of_span": 0.5
+    },
+    "S0_comp": {
+      "operator": "component_ablation",
+      "network": "network_noborrow.net.xml",
+      "borrow_ratio": 0.0,
+      "opposing_restored": true,
+      "note": "Borrow lane removed and opposing carriageway restored to original full lane count."
+    }
+  },
+  "s_star_cal": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 50.0164,
+    "northbound_travel_time": 70.4859,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": true,
+    "j_global": 0.8126,
+    "score": 1.0,
+    "southbound_travel_time_mean": 50.0164,
+    "northbound_travel_time_mean": 70.4859,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 50.0164,
+      "northbound_travel_time": 70.4859,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_param_cal": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 90.3156,
+    "northbound_travel_time": 70.5244,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1205,
+    "score": 0.7252,
+    "southbound_travel_time_mean": 90.3156,
+    "northbound_travel_time_mean": 70.5244,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 90.3156,
+      "northbound_travel_time": 70.5244,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_dom_cal": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 88.5394,
+    "northbound_travel_time": 70.4859,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1067,
+    "score": 0.7343,
+    "southbound_travel_time_mean": 88.5394,
+    "northbound_travel_time_mean": 70.4859,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 88.5394,
+      "northbound_travel_time": 70.4859,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_comp_cal": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 165.7485,
+    "northbound_travel_time": 43.4913,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5311,
+    "score": 0.5307,
+    "southbound_travel_time_mean": 165.7485,
+    "northbound_travel_time_mean": 43.4913,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 165.7485,
+      "northbound_travel_time": 43.4913,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_cal": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 165.7485,
+    "northbound_travel_time": 43.4913,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5311,
+    "score": 0.5307,
+    "southbound_travel_time_mean": 165.7485,
+    "northbound_travel_time_mean": 43.4913,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 165.7485,
+      "northbound_travel_time": 43.4913,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s_star_val": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 49.6221,
+    "northbound_travel_time": 71.6732,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": true,
+    "j_global": 0.8169,
+    "score": 1.0,
+    "southbound_travel_time_mean": 49.6221,
+    "northbound_travel_time_mean": 71.6732,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 49.6221,
+      "northbound_travel_time": 71.6732,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_param_val": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 92.4439,
+    "northbound_travel_time": 71.6807,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1438,
+    "score": 0.7142,
+    "southbound_travel_time_mean": 92.4439,
+    "northbound_travel_time_mean": 71.6807,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 92.4439,
+      "northbound_travel_time": 71.6807,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_dom_val": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 90.1968,
+    "northbound_travel_time": 71.6889,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1267,
+    "score": 0.725,
+    "southbound_travel_time_mean": 90.1968,
+    "northbound_travel_time_mean": 71.6889,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 90.1968,
+      "northbound_travel_time": 71.6889,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_comp_val": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 167.8768,
+    "northbound_travel_time": 43.4924,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5473,
+    "score": 0.528,
+    "southbound_travel_time_mean": 167.8768,
+    "northbound_travel_time_mean": 43.4924,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 167.8768,
+      "northbound_travel_time": 43.4924,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_val": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 167.8768,
+    "northbound_travel_time": 43.4924,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5473,
+    "score": 0.528,
+    "southbound_travel_time_mean": 167.8768,
+    "northbound_travel_time_mean": 43.4924,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 167.8768,
+      "northbound_travel_time": 43.4924,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s_star_heldout": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 49.7077,
+    "northbound_travel_time": 69.7137,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": true,
+    "j_global": 0.8056,
+    "score": 1.0,
+    "southbound_travel_time_mean": 49.7077,
+    "northbound_travel_time_mean": 69.7137,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 49.7077,
+      "northbound_travel_time": 69.7137,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_param_heldout": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 89.934,
+    "northbound_travel_time": 69.6861,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1125,
+    "score": 0.7241,
+    "southbound_travel_time_mean": 89.934,
+    "northbound_travel_time_mean": 69.6861,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 89.934,
+      "northbound_travel_time": 69.6861,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_dom_heldout": {
+    "status": "SIMULATED",
+    "network": "network.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 88.4741,
+    "northbound_travel_time": 69.6834,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.1013,
+    "score": 0.7315,
+    "southbound_travel_time_mean": 88.4741,
+    "northbound_travel_time_mean": 69.6834,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 88.4741,
+      "northbound_travel_time": 69.6834,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_comp_heldout": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 164.6017,
+    "northbound_travel_time": 43.3425,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5214,
+    "score": 0.5295,
+    "southbound_travel_time_mean": 164.6017,
+    "northbound_travel_time_mean": 43.3425,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 164.6017,
+      "northbound_travel_time": 43.3425,
+      "arrival_ratio": 1.0
+    }
+  },
+  "s0_heldout": {
+    "status": "SIMULATED",
+    "network": "network_noborrow.net.xml",
+    "n_seeds": 8,
+    "southbound_travel_time": 164.6017,
+    "northbound_travel_time": 43.3425,
+    "arrival_ratio": 1.0,
+    "safety": {
+      "collisions": 0,
+      "teleports": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "thresholds_pass": false,
+    "j_global": 1.5214,
+    "score": 0.5295,
+    "southbound_travel_time_mean": 164.6017,
+    "northbound_travel_time_mean": 43.3425,
+    "arrival_ratio_mean": 1.0,
+    "metrics": {
+      "southbound_travel_time": 164.6017,
+      "northbound_travel_time": 43.3425,
+      "arrival_ratio": 1.0
+    }
+  },
+  "near_optimality_diagnostics": {
+    "gap_to_best_pct": 0.0,
+    "cal_gap_to_best_pct": 0.0,
+    "val_gap_to_best_pct": 0.0,
+    "ends_strictly_worse": true,
+    "cal_ratio_scan": [
+      {
+        "ratio": 0.0,
+        "sb": 165.57,
+        "nb": 70.51,
+        "arr": 1.0,
+        "j": 1.6949,
+        "ok": false,
+        "saf": 0
+      },
+      {
+        "ratio": 0.25,
+        "sb": 90.32,
+        "nb": 70.52,
+        "arr": 1.0,
+        "j": 1.1205,
+        "ok": false,
+        "saf": 0
+      },
+      {
+        "ratio": 0.4,
+        "sb": 60.5,
+        "nb": 70.48,
+        "arr": 1.0,
+        "j": 0.8926,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.45,
+        "sb": 52.14,
+        "nb": 70.5,
+        "arr": 1.0,
+        "j": 0.829,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.5,
+        "sb": 50.02,
+        "nb": 70.49,
+        "arr": 1.0,
+        "j": 0.8126,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.55,
+        "sb": 50.18,
+        "nb": 70.34,
+        "arr": 1.0,
+        "j": 0.813,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.6,
+        "sb": 55.35,
+        "nb": 70.48,
+        "arr": 1.0,
+        "j": 0.8533,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.75,
+        "sb": 73.7,
+        "nb": 70.49,
+        "arr": 1.0,
+        "j": 0.9935,
+        "ok": false,
+        "saf": 0
+      },
+      {
+        "ratio": 0.9,
+        "sb": 108.53,
+        "nb": 70.49,
+        "arr": 1.0,
+        "j": 1.2594,
+        "ok": false,
+        "saf": 0
+      }
+    ],
+    "val_ratio_scan": [
+      {
+        "ratio": 0.0,
+        "sb": 166.49,
+        "nb": 71.68,
+        "arr": 1.0,
+        "j": 1.709,
+        "ok": false,
+        "saf": 0
+      },
+      {
+        "ratio": 0.4,
+        "sb": 62.12,
+        "nb": 71.7,
+        "arr": 1.0,
+        "j": 0.9125,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.5,
+        "sb": 49.62,
+        "nb": 71.67,
+        "arr": 1.0,
+        "j": 0.8169,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.6,
+        "sb": 56.68,
+        "nb": 71.69,
+        "arr": 1.0,
+        "j": 0.8708,
+        "ok": true,
+        "saf": 0
+      },
+      {
+        "ratio": 0.9,
+        "sb": 109.41,
+        "nb": 71.69,
+        "arr": 1.0,
+        "j": 1.2734,
+        "ok": false,
+        "saf": 0
+      }
+    ]
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 167.8769,
+          "northbound_travel_time": 43.4924,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.5473,
+        "j_global_breakdown": {
+          "j_global": 1.5473,
+          "j_eff": 1.5473,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.2815,
+            "northbound_travel_time": 0.2658
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.528
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 164.6018,
+          "northbound_travel_time": 43.3424,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.5214,
+        "j_global_breakdown": {
+          "j_global": 1.5214,
+          "j_eff": 1.5214,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.2565,
+            "northbound_travel_time": 0.2649
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.5295
+      }
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 166.4854,
+          "northbound_travel_time": 71.6776,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.709,
+        "j_global_breakdown": {
+          "j_global": 1.709,
+          "j_eff": 1.709,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.2709,
+            "northbound_travel_time": 0.4381
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.478
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 166.3634,
+          "northbound_travel_time": 69.7024,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.696,
+        "j_global_breakdown": {
+          "j_global": 1.696,
+          "j_eff": 1.696,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.2699,
+            "northbound_travel_time": 0.4261
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.475
+      }
+    },
+    "S0_param": {
+      "preset": "under_share_05",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 147.5219,
+          "northbound_travel_time": 71.6813,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.5643,
+        "j_global_breakdown": {
+          "j_global": 1.5643,
+          "j_eff": 1.5643,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.1261,
+            "northbound_travel_time": 0.4381
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.5222
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "southbound_travel_time": 145.4427,
+          "northbound_travel_time": 69.6986,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.5363,
+        "j_global_breakdown": {
+          "j_global": 1.5363,
+          "j_eff": 1.5363,
+          "p_guard": 0.0,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "southbound_travel_time": 1.1102,
+            "northbound_travel_time": 0.426
+          },
+          "guard_terms": {},
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.5244
+      }
+    }
+  }
+}

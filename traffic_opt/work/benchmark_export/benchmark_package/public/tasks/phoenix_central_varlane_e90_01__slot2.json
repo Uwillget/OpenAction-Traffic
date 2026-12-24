@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_varlane_e90_01__slot2",
+  "case_number": 52,
+  "blinded_case_id": "Case_52",
+  "case_code": "S5",
+  "case_id": "phoenix_central_varlane_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_52",
+    "location": "Phoenix_US",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "41649612"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '41649612' (21 non-internal edges). On NB/SB approaches, lane(s) 537986767#0_2, -537986766#1_2 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "537986767#0",
+          "num_lanes": 4,
+          "dual_connection_lane": "537986767#0_2"
+        },
+        "SB": {
+          "in_edge": "-537986766#1",
+          "num_lanes": 4,
+          "dual_connection_lane": "-537986766#1_2"
+        },
+        "EB": {
+          "in_edge": "-436947769#1",
+          "num_lanes": 4
+        },
+        "WB": {
+          "in_edge": "436947767#0",
+          "num_lanes": 3
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 45070,
+      "sha256": "01792db9b17f9203a4047aae4ffe4fc78da300baf9b721d0ef7fe05d7fcc90ef"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 807,
+      "sha256": "495d20416d4d3381fe1e9ba209de23d89eb2822704a3cf4794326907fcca9c45"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 648691,
+      "sha256": "563af267cfd917dc04d24ed0a4a5c2c3fc940496738945807ef29417b34bc7bf"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_varlane_e90_01__slot2/C11.json",
+      "json_sha256": "f727eb95cc7a610dcbbabd5a2632387d3cffac041710817a111fc05087673bdd",
+      "md": "prompts/phoenix_central_varlane_e90_01__slot2/C11.md",
+      "md_sha256": "c5c75fc779e5b823805f2c4b1a831f64838964b0859a57d9469876b1f7136fbf"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_varlane_e90_01__slot2/C10.json",
+      "json_sha256": "15b33349bce3be7047792ceb8f3ae868838a1bace50f11079663e9e94ea01d21",
+      "md": "prompts/phoenix_central_varlane_e90_01__slot2/C10.md",
+      "md_sha256": "f9bacd8c1cafcb638b904301c7bad708d8cf118a30662a7c48ef94a674877716"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_varlane_e90_01__slot2/C01.json",
+      "json_sha256": "0c5f58e67d58b0d42bd96d9941a55b1f0635f83913c228cd32707240db4960b9",
+      "md": "prompts/phoenix_central_varlane_e90_01__slot2/C01.md",
+      "md_sha256": "d5126b5b12702440369f160e8669f4179a4994c35e2b043f5b30306705c678bd"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_varlane_e90_01__slot2/C00.json",
+      "json_sha256": "9bf12a56c72f1f85a9c84170c654eb03926e9378b6fe7af00e1287a331596a2d",
+      "md": "prompts/phoenix_central_varlane_e90_01__slot2/C00.md",
+      "md_sha256": "7e1f91bff208651f10621cf5e50c3556db5070fcebb0bad811aa2f11a0cca4c9"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_varlane_e90_01__slot2/unmasked.json",
+      "json_sha256": "bde50adc815de9a4e4bcc83b78de9843d0b081aa7a463d73dc26a79a6277c11f",
+      "md": "prompts/phoenix_central_varlane_e90_01__slot2/unmasked.md",
+      "md_sha256": "d1b189b5fe24e26caa416e3eade4b81a125264aab5876f47db0aaf221ea697e6"
+    }
+  }
+}

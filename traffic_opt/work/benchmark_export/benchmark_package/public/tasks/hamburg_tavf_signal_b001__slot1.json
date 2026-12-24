@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "hamburg_tavf_signal_b001__slot1",
+  "case_number": 71,
+  "blinded_case_id": "Case_71",
+  "case_code": "S1",
+  "case_id": "hamburg_tavf_signal_b001",
+  "city": "Hamburg_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_71",
+    "location": "Hamburg_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster1",
+      "cluster_16"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 30 non-internal edges and 2 controllable signalized junctions (cluster1, cluster_16). 505 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster1": [
+          0,
+          3
+        ],
+        "cluster_16": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 63527,
+      "sha256": "5660ad8a6453f04597337c16448c2f98e6fa695e5a0d42ec2b9096c4d9c7dd9e"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 872,
+      "sha256": "90b231a87b93e3dee56a8973c90bead34ebe4c4e544d74d40d042fbbe654e42b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 88025,
+      "sha256": "62d04f098820764e9c9f29c83873b8dcf78b1b997daf562e0188802830280701"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot1/C11.json",
+      "json_sha256": "09b250bc2e2cc10e15b5d176a69dcf4c64b1d06ac6a8a571c3c391ce52edb01c",
+      "md": "prompts/hamburg_tavf_signal_b001__slot1/C11.md",
+      "md_sha256": "c182875860fc0451cdc92121628b352770fb2874a5279c0ba41cdb85f4b65f18"
+    },
+    "C10": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot1/C10.json",
+      "json_sha256": "acb117955b70c640a57bb6f4f95ca3ad6a3e877a19643fa824ab489b2240b170",
+      "md": "prompts/hamburg_tavf_signal_b001__slot1/C10.md",
+      "md_sha256": "abcc8dee3fcd3b1b703b9849566062b58ddfb5ce40c4d58b6e85e704eaac4aa6"
+    },
+    "C01": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot1/C01.json",
+      "json_sha256": "bba4961f94c4fcf95418d97887e5e65c12a33f8ddb4097bf12f43b9ae302927a",
+      "md": "prompts/hamburg_tavf_signal_b001__slot1/C01.md",
+      "md_sha256": "5eda2d982d746b72cec5c26a1150cb7778982a5b5db940b1aebba8426e6f0344"
+    },
+    "C00": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot1/C00.json",
+      "json_sha256": "539fb967259bd5f147a76aadb0840f887fb03f400a64dec6b3a3b665175886b9",
+      "md": "prompts/hamburg_tavf_signal_b001__slot1/C00.md",
+      "md_sha256": "e31fe154d20ce8fa36b3e3a119c2902bcd7d5d61dc5bfc972b3d1d4a724b20cb"
+    },
+    "unmasked": {
+      "json": "prompts/hamburg_tavf_signal_b001__slot1/unmasked.json",
+      "json_sha256": "bea80465b6ce27d6d8960bd0b855511e6ecec77725eba36f403a6b99930f2eff",
+      "md": "prompts/hamburg_tavf_signal_b001__slot1/unmasked.md",
+      "md_sha256": "9d98c47fcf63b3257befc9733bdb12ab4c4e551e18d8c2df088a323ddbc19996"
+    }
+  }
+}

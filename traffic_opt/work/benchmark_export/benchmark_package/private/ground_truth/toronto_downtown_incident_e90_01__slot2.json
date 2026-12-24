@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "toronto_downtown_incident_e90_01__slot2",
+  "case_number": 28,
+  "blinded_case_id": "Case_28",
+  "case_code": "S3",
+  "case_id": "toronto_downtown_incident_e90_01",
+  "role": "synthesized",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/toronto_downtown_incident_e90_01",
+  "starter_file_relative": "traffic_opt/cases/toronto_downtown_incident_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/toronto_downtown_incident_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "4e7f280d71d277f493f3077fef035340244aeccd2f0adda902b607b80021a5ce",
+  "seeds": {
+    "calibration": [
+      76900,
+      76901,
+      76902,
+      76903,
+      76904,
+      76905,
+      76906,
+      76907
+    ],
+    "validation": [
+      77000,
+      77001,
+      77002,
+      77003,
+      77004,
+      77005,
+      77006,
+      77007
+    ],
+    "heldout": [
+      77100,
+      77101,
+      77102,
+      77103,
+      77104,
+      77105,
+      77106,
+      77107
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 394.6,
+    "max_post_clear_travel_time": 193.3,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8745,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 9.6588,
+  "s0_heldout_score": 0.0905,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 9.661,
+  "s0_cal_seeds": [
+    76900,
+    76901
+  ]
+}

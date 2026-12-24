@@ -1,0 +1,193 @@
+{
+  "status": "SIMULATED",
+  "valid": true,
+  "case_code": "S2",
+  "case_id": "delmenhorst_de_borrow_b048",
+  "seeds": [
+    124801,
+    124802
+  ],
+  "primary_metric_name": "southbound_travel_time",
+  "primary_metric_value": 165.8721,
+  "primary_threshold": 64.1,
+  "j_global": 1.7269,
+  "j_global_breakdown": {
+    "j_global": 1.7269,
+    "j_eff": 1.7269,
+    "p_guard": 0.0,
+    "p_safe": 0.0,
+    "eff_terms": {
+      "southbound_travel_time": 1.2939,
+      "northbound_travel_time": 0.433
+    },
+    "guard_terms": {},
+    "safe_terms": {},
+    "n_seeds": 2
+  },
+  "metrics": {
+    "southbound_travel_time": 165.8725,
+    "northbound_travel_time": 177.6255,
+    "arrival_ratio": 1.0
+  },
+  "safety": {
+    "teleports": 0,
+    "collisions": 0,
+    "emergency_stops": 0,
+    "emergency_braking": 0
+  },
+  "safety_pass": true,
+  "thresholds_pass": false,
+  "threshold_checks": {
+    "safety_zero": true,
+    "southbound_travel_time <= 64.1": false,
+    "northbound_travel_time <= 205.1": true,
+    "arrival_ratio >= 0.99": true
+  },
+  "diagnostics": {
+    "by_time_slice": {
+      "0-180s": {
+        "count": 149,
+        "mean_tt_s": 113.45,
+        "p90_tt_s": 186.29
+      },
+      "180-360s": {
+        "count": 173,
+        "mean_tt_s": 159.98,
+        "p90_tt_s": 212.52
+      },
+      "360-540s": {
+        "count": 144,
+        "mean_tt_s": 226.56,
+        "p90_tt_s": 284.03
+      },
+      "540-720s": {
+        "count": 113,
+        "mean_tt_s": 203.14,
+        "p90_tt_s": 224.67
+      }
+    },
+    "by_movement_group": {
+      "northbound": {
+        "count": 231,
+        "mean_tt_s": 176.52,
+        "p90_tt_s": 209.32,
+        "unarrived": 0
+      },
+      "southbound": {
+        "count": 348,
+        "mean_tt_s": 170.65,
+        "p90_tt_s": 270.56,
+        "unarrived": 0
+      }
+    },
+    "mean_depart_delay_s": 82.83,
+    "mean_time_loss_s": 5.67
+  },
+  "raw_sensor_telemetry": {
+    "simulation_horizon_s": 900,
+    "network_arrived_vehicles": 579,
+    "network_unfinished_vehicles": 0,
+    "roadside_queue_and_speed_by_window": {
+      "0-200s": {
+        "476722371-AddedOffRampEdge": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.4
+        },
+        "476722371": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 20.05
+        },
+        "476722369": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 26.81
+        },
+        "331907658~4": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 26.41
+        }
+      },
+      "200-400s": {
+        "476722371-AddedOffRampEdge": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 22.09
+        },
+        "476722371": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 15.93
+        },
+        "476722369": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 25.66
+        },
+        "331907658~4": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.04
+        }
+      },
+      "400-600s": {
+        "476722371-AddedOffRampEdge": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 22.18
+        },
+        "476722371": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 15.83
+        },
+        "476722369": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 26.6
+        },
+        "331907658~4": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.46
+        }
+      },
+      "600-800s": {
+        "476722371-AddedOffRampEdge": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 22.17
+        },
+        "476722371": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 15.9
+        },
+        "476722369": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.88
+        },
+        "331907658~4": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.15
+        }
+      },
+      "800-900s": {
+        "476722371-AddedOffRampEdge": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 26.13
+        },
+        "476722371": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 25.6
+        },
+        "476722369": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 24.78
+        },
+        "331907658~4": {
+          "mean_halting_veh": 0.0,
+          "mean_speed_mps": 26.59
+        }
+      }
+    },
+    "detector_occupancy_by_window": null,
+    "active_programs_at_10s_samples": null,
+    "safety_event_counts": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    }
+  },
+  "wall_seconds": 2.66,
+  "starting_variant": "default"
+}

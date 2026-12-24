@@ -1,0 +1,195 @@
+{
+  "case_id": "lust_luxembourg_channel_b026",
+  "template_id": "intersection_channelization_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "lust_luxembourg",
+  "city": "Luxembourg_LU",
+  "source_network_relative": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+  "source_network_sha256": "6f5d76223cf14b797ae6267f13b23eb6c872d76adec1fb22a8569a806dc09341",
+  "junction_id": "-26640",
+  "tls_id": "-26640",
+  "keep_edges": [
+    "--31496#10",
+    "--31496#11",
+    "--31496#9",
+    "--32776#10",
+    "--32776#8",
+    "--32776#9",
+    "-31496#10",
+    "-31496#8",
+    "-31496#9",
+    "-32776#7",
+    "-32776#8",
+    "-32776#9"
+  ],
+  "approaches": {
+    "eb": {
+      "in_edge": "-31496#9",
+      "right_edge": "-32776#9",
+      "straight_edge": "-31496#10",
+      "left_edge": "--32776#8",
+      "num_lanes": 3
+    },
+    "wb": {
+      "in_edge": "--31496#10",
+      "right_edge": "--32776#8",
+      "straight_edge": "--31496#9",
+      "left_edge": "-32776#9",
+      "num_lanes": 3
+    },
+    "nb": {
+      "in_edge": "--32776#9",
+      "right_edge": "-31496#10",
+      "straight_edge": "--32776#8",
+      "left_edge": "--31496#9",
+      "num_lanes": 2
+    },
+    "sb": {
+      "in_edge": "-32776#8",
+      "right_edge": "--31496#9",
+      "straight_edge": "-32776#9",
+      "left_edge": "-31496#10",
+      "num_lanes": 2
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    2400
+  ],
+  "demand_end_seconds": 2400,
+  "horizon_seconds": 3000,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "EW_L",
+      "EW_SR",
+      "NS_L",
+      "NS_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 113.3,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 112.2
+  },
+  "seeds": {
+    "calibration": [
+      142601,
+      142602,
+      142603,
+      142604,
+      142605,
+      142606,
+      142607,
+      142608
+    ],
+    "validation": [
+      142621,
+      142622,
+      142623,
+      142624,
+      142625,
+      142626,
+      142627,
+      142628
+    ],
+    "heldout": [
+      142641,
+      142642,
+      142643,
+      142644,
+      142645,
+      142646,
+      142647,
+      142648
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/113.3) + 0.25*(ns_travel_time/112.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 113.3
+      },
+      "ns_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 112.2
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ns_travel_time": {
+        "sense": "<=",
+        "threshold": 112.2,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ns_travel_time - 112.2) / 112.2)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "eb_layout": "dual_left",
+    "wb_layout": "dual_left",
+    "splits": {
+      "EW_L": 27,
+      "EW_SR": 30,
+      "NS_L": 16,
+      "NS_SR": 17
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "unchannelized_baseline",
+      "params": {
+        "apply_channelization": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "signal_only_no_channelization",
+      "params": {
+        "apply_channelization": false,
+        "splits": [
+          27,
+          30,
+          16,
+          17
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "starve_ewsr_10",
+      "params": {
+        "splits": [
+          27,
+          20,
+          21,
+          22
+        ],
+        "apply_channelization": true
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

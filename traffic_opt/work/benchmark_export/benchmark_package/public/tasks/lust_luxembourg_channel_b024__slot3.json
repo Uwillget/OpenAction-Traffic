@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_channel_b024__slot3",
+  "case_number": 73,
+  "blinded_case_id": "Case_73",
+  "case_code": "S4",
+  "case_id": "lust_luxembourg_channel_b024",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_73",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-11552"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '-11552' (8 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "--32278#6",
+          "num_lanes": 4,
+          "right_edge": "-32974#1",
+          "straight_edge": "--32278#5",
+          "left_edge": "--32974#0"
+        },
+        "WB": {
+          "in_edge": "-32278#5",
+          "num_lanes": 4,
+          "right_edge": "--32974#0",
+          "straight_edge": "-32278#6",
+          "left_edge": "-32974#1"
+        },
+        "NB": {
+          "in_edge": "--32974#1",
+          "num_lanes": 2,
+          "right_edge": "--32278#5",
+          "straight_edge": "--32974#0",
+          "left_edge": "-32278#6"
+        },
+        "SB": {
+          "in_edge": "-32974#0",
+          "num_lanes": 2,
+          "right_edge": "-32278#6",
+          "straight_edge": "-32974#1",
+          "left_edge": "--32278#5"
+        }
+      },
+      "exit_lane_counts": {
+        "--32278#5": 4,
+        "--32974#0": 2,
+        "-32278#6": 4,
+        "-32974#1": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 24035,
+      "sha256": "ce6a1c3a30de172dd6fd03a58087f1bac5822931e2f93361ca693c79a831c620"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 20885,
+      "sha256": "e3018e552cf68f9a8eb2fd60814e9644ae3af05677c3c47e8c4d9db869b837d5"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 769,
+      "sha256": "eccdd675a36746299fea4b7157e584233b48ee12c5486a0c9c402e20168e9637"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 321847,
+      "sha256": "01afd02430679c0597d66f0a2a16552a7fda0c480492b4f5a3ba2459a7e2a4c9"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot3/C11.json",
+      "json_sha256": "1d8558e706961bd0e5dc805483a69673e336485a32dfbadff2b238fbd8f0e061",
+      "md": "prompts/lust_luxembourg_channel_b024__slot3/C11.md",
+      "md_sha256": "9f4890cf4293cf6b9b2f56ce79bacdfe3f079484635d6dcd4f697034b767c408"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot3/C10.json",
+      "json_sha256": "78e14b1c07d3cf20cdd2af76f0580fba8971baa17743dcfc3b433c36a3d48307",
+      "md": "prompts/lust_luxembourg_channel_b024__slot3/C10.md",
+      "md_sha256": "39aa62f659d810bdeecc260fa95e84d85e27e548bd1c223ef8b06bc2d193b513"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot3/C01.json",
+      "json_sha256": "5198f9f36f95a22b27eab98ed80224a74c5be10ea68c35eaaf2eb1d34ac770c7",
+      "md": "prompts/lust_luxembourg_channel_b024__slot3/C01.md",
+      "md_sha256": "3ad3386a7ce923df09cd58c559974f074b8b7891ba81e01c31bf1febb4e1e971"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot3/C00.json",
+      "json_sha256": "2ec01b17df010177e4079444f202b5441ca7ca96bd95945a33ea8301f2d8b7c1",
+      "md": "prompts/lust_luxembourg_channel_b024__slot3/C00.md",
+      "md_sha256": "f411736688e39839a867d1cabda047bbee7a4fe9f33ea356ddf820f70350c83b"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_channel_b024__slot3/unmasked.json",
+      "json_sha256": "1ba44ea6ec4571570e7156c58659c8a94fa70562d621d09987978aa4b01f3c22",
+      "md": "prompts/lust_luxembourg_channel_b024__slot3/unmasked.md",
+      "md_sha256": "193a7b31b47c47697e15a80c31641b85a1d24a1bfec2541dbe7490fd90711e3c"
+    }
+  }
+}

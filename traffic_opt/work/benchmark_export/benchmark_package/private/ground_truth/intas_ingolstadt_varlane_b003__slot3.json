@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "intas_ingolstadt_varlane_b003__slot3",
+  "case_number": 55,
+  "blinded_case_id": "Case_55",
+  "case_code": "S5",
+  "case_id": "intas_ingolstadt_varlane_b003",
+  "role": "synthesized",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "degradation_type": "S0_param",
+  "degradation_preset": "starved_pm_tsw2700",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/intas_ingolstadt_varlane_b003",
+  "starter_file_relative": "traffic_opt/cases/intas_ingolstadt_varlane_b003/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/intas_ingolstadt_varlane_b003/reference_strategy.py",
+  "reference_strategy_sha256": "89e33713a8cf941c89b0c7b3a0ffaad0c496eb562befc7c6a54f43e9cd3994a5",
+  "seeds": {
+    "calibration": [
+      150301,
+      150302,
+      150303,
+      150304,
+      150305,
+      150306,
+      150307,
+      150308
+    ],
+    "validation": [
+      150321,
+      150322,
+      150323,
+      150324,
+      150325,
+      150326,
+      150327,
+      150328
+    ],
+    "heldout": [
+      150341,
+      150342,
+      150343,
+      150344,
+      150345,
+      150346,
+      150347,
+      150348
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 112.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 95.0
+  },
+  "s_star_heldout_j_global": 0.9325,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 14.4818,
+  "s0_heldout_score": 0.0644,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 14.8292,
+  "s0_cal_seeds": [
+    150301,
+    150302
+  ]
+}

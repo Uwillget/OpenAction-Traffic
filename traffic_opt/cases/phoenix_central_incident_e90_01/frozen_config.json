@@ -1,0 +1,260 @@
+{
+  "case_id": "phoenix_central_incident_e90_01",
+  "case_code": "S3",
+  "template_id": "incident_multipath_diversion_v2",
+  "template_version": "1.0.0",
+  "city": "Phoenix_US",
+  "network_id": "phoenix_central",
+  "horizon_seconds": 1800,
+  "cohort_window": [
+    120,
+    960
+  ],
+  "include_depart_delay": true,
+  "time_to_teleport": 900,
+  "merge_assist_seconds": 30,
+  "merge_assist_pre_seconds": 30,
+  "provenance": {
+    "source_network": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+    "source_network_sha256": "56bd8524b51db6a0ac944467d07e47d6c33384f21c8399f2d5c3d0c03da07669",
+    "extracted_edge_count": 220,
+    "interior_node_disjoint_detours": true,
+    "signature": "S3:Phoenix_US:5600967#6"
+  },
+  "event": {
+    "type": "incident_lane_blockage",
+    "description": "An incident blocks the right lane (5600967#6_0) of the 2-lane arterial section 5600967#6 and restricts the remaining lane (5600967#6_1) to 1.8 m/s from t=120 s to t=600 s. Two edge-disjoint parallel detour corridors exist in the surrounding urban street grid with heterogeneous background traffic.",
+    "onset": 120,
+    "clear": 600,
+    "closed_lane": "5600967#6_0",
+    "open_lane": "5600967#6_1",
+    "open_lane_speed": 1.8,
+    "feed_lane": "1055078823#0_0",
+    "merge_target_lane_index": 1,
+    "owner": "exogenous_event",
+    "mechanism": "TraCI lane.setDisallowed + lane.setMaxSpeed at onset, restored at clear"
+  },
+  "topology": {
+    "incident_edge": "5600967#6",
+    "incident_lane": "5600967#6_0",
+    "approach_edge": "1055078823#0",
+    "exit_edge": "5600967#9",
+    "main_mid_edges": [
+      "5600967#6"
+    ],
+    "main_route": [
+      "5685441#2",
+      "5685441#4",
+      "404824958#1",
+      "1055078823#0",
+      "5600967#6",
+      "5600967#9",
+      "5600967#11",
+      "5600967#12"
+    ],
+    "alternative_path": [
+      "1055078824#0",
+      "1055078825",
+      "1055078826#0",
+      "512612128#0",
+      "-436945138#1",
+      "-325641373#1",
+      "-325641373#0",
+      "-436945132#1",
+      "451476501#0",
+      "436946871",
+      "531234414#0",
+      "531234414#1",
+      "531234413#0",
+      "325641365#0",
+      "436946870#0",
+      "-404824954#1",
+      "-386749145#2"
+    ],
+    "decoy_path": [
+      "5602478#1",
+      "-5637963#0",
+      "519284988#4"
+    ],
+    "candidate_detours": [
+      {
+        "detour_id": "detour_1",
+        "edges": [
+          "5602478#1",
+          "-5637963#0",
+          "519284988#4"
+        ],
+        "length_m": 313.9,
+        "min_lanes": 1
+      },
+      {
+        "detour_id": "detour_2",
+        "edges": [
+          "1055078824#0",
+          "1055078825",
+          "1055078826#0",
+          "512612128#0",
+          "-436945138#1",
+          "-325641373#1",
+          "-325641373#0",
+          "-436945132#1",
+          "451476501#0",
+          "436946871",
+          "531234414#0",
+          "531234414#1",
+          "531234413#0",
+          "325641365#0",
+          "436946870#0",
+          "-404824954#1",
+          "-386749145#2"
+        ],
+        "length_m": 1139.9,
+        "min_lanes": 1
+      }
+    ],
+    "upstream_storage_m": 607.0
+  },
+  "demand": {
+    "main_pre_vph": 0.0,
+    "main_inc_vph": 1450,
+    "main_post_vph": 1595,
+    "main_tail_vph": 580,
+    "bg_decoy_vph": 1288.0,
+    "bg_good_vph": 175.0,
+    "counts": {
+      "main": 382,
+      "bg_decoy": 408,
+      "bg_good": 56,
+      "total": 846
+    }
+  },
+  "reference": {
+    "share": 0.5,
+    "response_begin": 100,
+    "response_end": 580,
+    "detour_id": "detour_2",
+    "detour_edges": [
+      "1055078824#0",
+      "1055078825",
+      "1055078826#0",
+      "512612128#0",
+      "-436945138#1",
+      "-325641373#1",
+      "-325641373#0",
+      "-436945132#1",
+      "451476501#0",
+      "436946871",
+      "531234414#0",
+      "531234414#1",
+      "531234413#0",
+      "325641365#0",
+      "436946870#0",
+      "-404824954#1",
+      "-386749145#2"
+    ]
+  },
+  "starting": {
+    "share": 0.0,
+    "response_begin": 120,
+    "response_end": 600
+  },
+  "degradations": {
+    "S0_comp": {
+      "type": "component_missing",
+      "description": "No incident diversion active (share=0.0); all main traffic queues behind the blocked lane.",
+      "share": 0.0,
+      "detour_id": null,
+      "response_begin": 120,
+      "response_end": 600,
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "type": "dominant_wrong_detour",
+      "description": "Naive shortest-path diversion sends incident traffic onto congested detour_1 (high exogenous background load).",
+      "share": 0.5,
+      "detour_id": "detour_1",
+      "detour_edges": [
+        "5602478#1",
+        "-5637963#0",
+        "519284988#4"
+      ],
+      "response_begin": 100,
+      "response_end": 580,
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "type": "parameter_misconfigured",
+      "description": "Uses low-load detour_2 but with misconfigured parameters (under_divert_15: share=0.15, window=[100,580)).",
+      "preset": "under_divert_15",
+      "share": 0.15,
+      "detour_id": "detour_2",
+      "detour_edges": [
+        "1055078824#0",
+        "1055078825",
+        "1055078826#0",
+        "512612128#0",
+        "-436945138#1",
+        "-325641373#1",
+        "-325641373#0",
+        "-436945132#1",
+        "451476501#0",
+        "436946871",
+        "531234414#0",
+        "531234414#1",
+        "531234413#0",
+        "325641365#0",
+        "436946870#0",
+        "-404824954#1",
+        "-386749145#2"
+      ],
+      "response_begin": 100,
+      "response_end": 580,
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 277.8,
+    "max_post_clear_travel_time": 150.5,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      78100,
+      78101,
+      78102,
+      78103,
+      78104,
+      78105,
+      78106,
+      78107
+    ],
+    "validation": [
+      78200,
+      78201,
+      78202,
+      78203,
+      78204,
+      78205,
+      78206,
+      78207
+    ],
+    "heldout": [
+      78300,
+      78301,
+      78302,
+      78303,
+      78304,
+      78305,
+      78306,
+      78307
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.70*(cohort_travel_time/277.8) + 0.30*(post_clear_travel_time/150.5)) + P_guard(S) + P_safe(S)",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "seoul_gangnam_gating_e90_01__slot2",
+  "case_number": 70,
+  "blinded_case_id": "Case_70",
+  "case_code": "S6",
+  "case_id": "seoul_gangnam_gating_e90_01",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_70",
+    "location": "Seoul_KR",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "4182374176"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (34 non-internal edges): upstream junction '4182374176' is controllable, while downstream junction '4182374177' is exogenous and not controllable. Intermediate link '-525738547#2' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '4182374177' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "4182374177",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 52853,
+      "sha256": "65afac7722427bc1df98da6daebe7628470d1b0f4764afdf903623e5e666e02f"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 451,
+      "sha256": "68c28b5072fd75855727b293a485f8079bc05184d72cb487cb0fb782c9ed2598"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 342428,
+      "sha256": "823f6ab20248d08509905887b15c47bbb83b7cc93304a29d0c0ca958114997cc"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot2/C11.json",
+      "json_sha256": "d4ef06e960de4d8a1ecf9f0ee521a973504e83f52d0b47e175dd22e090c2bb24",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot2/C11.md",
+      "md_sha256": "6b6235527d59ee771d9db597e79f5880ca57d524decc26a8dc29300272b9bc28"
+    },
+    "C10": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot2/C10.json",
+      "json_sha256": "009bfb3c40e6d8114d7d9aa8cfe0e04d003e7856333558eae59dc5323fa8fc76",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot2/C10.md",
+      "md_sha256": "279045f23190fc5b3e0467deafcd7d42a735a992930f38485c56799fb5f01cff"
+    },
+    "C01": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot2/C01.json",
+      "json_sha256": "f883b937b22c8de6379a75a0270abcadf6688b796c031e75b2d732c6eddff4d4",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot2/C01.md",
+      "md_sha256": "cf4ec7bef0bb34518d705203e3415c47f1fd600aea71cdef21d4bb53564c8adf"
+    },
+    "C00": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot2/C00.json",
+      "json_sha256": "52400b1069cc5e507b08066b83722d9812f594347d1a2e3211bc04808bcb606e",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot2/C00.md",
+      "md_sha256": "9a1052ea7d7c03233b4cac2296f49ad4fbbc48d961e50484f8837a3ad60bd1ab"
+    },
+    "unmasked": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot2/unmasked.json",
+      "json_sha256": "63ae48dded70ec1afff0e77dbe09f426a082931d568e518fb1ff38057c571a2f",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot2/unmasked.md",
+      "md_sha256": "91e3ff6839f2c44a1037d39bde1cf60e0f68c8ca21ccb1020b84449bb7ed8e5f"
+    }
+  }
+}

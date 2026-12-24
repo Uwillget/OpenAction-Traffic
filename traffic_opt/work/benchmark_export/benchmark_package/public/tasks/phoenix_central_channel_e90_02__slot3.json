@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_channel_e90_02__slot3",
+  "case_number": 18,
+  "blinded_case_id": "Case_18",
+  "case_code": "S4",
+  "case_id": "phoenix_central_channel_e90_02",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_18",
+    "location": "Phoenix_US",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1526072530_1675450191_331945398"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_1526072530_1675450191_331945398' (22 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "-436947777#1",
+          "num_lanes": 4,
+          "right_edge": "422264018#0",
+          "straight_edge": "436947770#0",
+          "left_edge": "422094710#0"
+        },
+        "WB": {
+          "in_edge": "-436947770#1",
+          "num_lanes": 4,
+          "right_edge": "422094710#0",
+          "straight_edge": "436947777#0",
+          "left_edge": "422264018#0"
+        },
+        "NB": {
+          "in_edge": "436946290#0",
+          "num_lanes": 3,
+          "right_edge": "436947770#0",
+          "straight_edge": "422094710#0",
+          "left_edge": "436947777#0"
+        },
+        "SB": {
+          "in_edge": "436946287#0",
+          "num_lanes": 4,
+          "right_edge": "436947777#0",
+          "straight_edge": "422264018#0",
+          "left_edge": "436947770#0"
+        }
+      },
+      "exit_lane_counts": {
+        "422094710#0": 2,
+        "422264018#0": 2,
+        "436947770#0": 2,
+        "436947777#0": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 53090,
+      "sha256": "8b85ac17c8f23bc985f4f65a18b7f4ada51fd29bf6e0ad6bcbb19be24fe6b69c"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 51453,
+      "sha256": "8e1f7d7335fd3e9b59a902bb97ad4aba44aa6269a11e24490e2aca1cdb13fde4"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 814,
+      "sha256": "2c2fa94d7341575116f30a9017193778d1ac8e5215a40cf37d82dbbda39f2ca5"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 499747,
+      "sha256": "5877e8f21c56351e9cbce1afbb5690c8fdb238228449875838c71d87904c6ecd"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot3/C11.json",
+      "json_sha256": "a6ddb900e23356590e71fad6429ca5b01849f3635ad48a664180b2f62935f0af",
+      "md": "prompts/phoenix_central_channel_e90_02__slot3/C11.md",
+      "md_sha256": "35b59aa39ad9da4284087fb77819ffc114cbab8049b34ddac7fc00db3bce6d1e"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot3/C10.json",
+      "json_sha256": "d5aebc276c558f4c2a6e8cbf8ba5b30d5802dc11848268db5ccfbd6ff271b786",
+      "md": "prompts/phoenix_central_channel_e90_02__slot3/C10.md",
+      "md_sha256": "776ba7dc5e3cef4526d930ace0523fe32d9fce51bfa9998cae01e5c51bce7e34"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot3/C01.json",
+      "json_sha256": "4c13253fb9e352e6f4e723255f04d26c5b3a710e30c7badc5fff5d46da25c656",
+      "md": "prompts/phoenix_central_channel_e90_02__slot3/C01.md",
+      "md_sha256": "d6946ed68e4fefd577d6362c7dfbb1d7eda3c936a4be002f030b28ed18f6921f"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot3/C00.json",
+      "json_sha256": "4dade38adf695ec839c890700b77723c921f6201c8a0afcafbd635f47ba4361d",
+      "md": "prompts/phoenix_central_channel_e90_02__slot3/C00.md",
+      "md_sha256": "342c430a63c6d5439bc6b34e7cee042eceb5700fda890b9f71cec1899aaf882e"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot3/unmasked.json",
+      "json_sha256": "8844f23370e0093e376e721bb77c1b3df2d21bedfc64526ea4fa7cc41f064443",
+      "md": "prompts/phoenix_central_channel_e90_02__slot3/unmasked.md",
+      "md_sha256": "d754339b781acc698d1e74c989267f60cfdfaa25ef6119832812cc8663a4528e"
+    }
+  }
+}

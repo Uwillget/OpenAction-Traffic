@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_varlane_b043__slot3",
+  "case_number": 3,
+  "blinded_case_id": "Case_03",
+  "case_code": "S5",
+  "case_id": "lust_luxembourg_varlane_b043",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_03",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-26640"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '-26640' (12 non-internal edges). On NB/SB approaches, lane(s) -31496#9_1, --31496#10_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "-31496#9",
+          "num_lanes": 3,
+          "dual_connection_lane": "-31496#9_1"
+        },
+        "SB": {
+          "in_edge": "--31496#10",
+          "num_lanes": 3,
+          "dual_connection_lane": "--31496#10_1"
+        },
+        "EB": {
+          "in_edge": "--32776#9",
+          "num_lanes": 2
+        },
+        "WB": {
+          "in_edge": "-32776#8",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 26735,
+      "sha256": "017f1a8805e9267b9420b204649eaa39f6cc3494fa11bcb447c7b0bd3ae8ad3d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 793,
+      "sha256": "5c39cf5b137aff8074a29b562d3e363a695c6f46fc7410fce24bed43f0e40aa9"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 344883,
+      "sha256": "25de16d983ad91461965718906188a49767c91ba89883345d643179a7576b419"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_varlane_b043__slot3/C11.json",
+      "json_sha256": "a51972adc0a3525fec8b7eb49a5bb2a0d6ab08e74b013bdbb294dc428c4038c2",
+      "md": "prompts/lust_luxembourg_varlane_b043__slot3/C11.md",
+      "md_sha256": "209881911e961d7be5b114b2ef2db8686f0bfa3bff0f67583799dc106f94d431"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_varlane_b043__slot3/C10.json",
+      "json_sha256": "2adde10b87a72fe08fe7cb40bc89ec0a4a737c3a8c777e2ae99b1aa5e05759f2",
+      "md": "prompts/lust_luxembourg_varlane_b043__slot3/C10.md",
+      "md_sha256": "9aabbe4692e49222e29ab0d0d8d4946ddae38c7da8e296400747d83ded2297c1"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_varlane_b043__slot3/C01.json",
+      "json_sha256": "7287968cec5013eef91aaf15fc9ebda212dc1187bb260d3634e0f31156fc2fb1",
+      "md": "prompts/lust_luxembourg_varlane_b043__slot3/C01.md",
+      "md_sha256": "001b45605e28fd68c57e94dad2939919098348ca126bc42b189431de3ae901e7"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_varlane_b043__slot3/C00.json",
+      "json_sha256": "2a537d3ac6420b271d273f2f439763181f9edf168067d9a09d4ea2bad6e0cd41",
+      "md": "prompts/lust_luxembourg_varlane_b043__slot3/C00.md",
+      "md_sha256": "73517b8b75762a28a322b9d59fd8cf85fb79d801dd8edb60d795ec802bf58526"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_varlane_b043__slot3/unmasked.json",
+      "json_sha256": "c37eeb695dd66f0af00f1c1d814de9b65e3751a87abc50b18f002264b914e619",
+      "md": "prompts/lust_luxembourg_varlane_b043__slot3/unmasked.md",
+      "md_sha256": "3c952ff6401936a6d74f371300f4553740952a83dabdf6212a168ed1a0c1a1a6"
+    }
+  }
+}

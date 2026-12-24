@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_borrow_b124__slot3",
+  "case_number": 69,
+  "blinded_case_id": "Case_69",
+  "case_code": "S2",
+  "case_id": "intas_ingolstadt_borrow_b124",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_69",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (18 non-internal edges). On section -202070429#5~2 (part of chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3), 1 left-side lane(s) (-202070429#5~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 202070429#5~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -202070429#5~1 directly to downstream of -202070429#5~3 (replacing the 3-edge chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-202070429#5~1",
+        "-202070429#5~2",
+        "-202070429#5~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-202070429#5~2_1"
+      ],
+      "opposing_section": "202070429#5~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 23800,
+      "sha256": "895f2cf3eb0ee5fd5e8881bfb01fe94e5cf21c2d330822faf605785829215cca"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 142156,
+      "sha256": "597a98af13d4ead91c8b3cac70f2ba2596a56bab48cd3d7995e9b78da5c9fdad"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_borrow_b124__slot3/C11.json",
+      "json_sha256": "7cd5c714c161f6f7f2451312f7fa7582c64a22f0b9de79378788ffe36ec8153a",
+      "md": "prompts/intas_ingolstadt_borrow_b124__slot3/C11.md",
+      "md_sha256": "aec610c30f02c3c00c725445b0571f5f9a13705098d28276c6cae61f2889083a"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_borrow_b124__slot3/C10.json",
+      "json_sha256": "fe37bf01640265f56c8793787115f78bca5c346182640fe511a8d6bc23175ac7",
+      "md": "prompts/intas_ingolstadt_borrow_b124__slot3/C10.md",
+      "md_sha256": "1f6d352204bfc6d891679562cd6efaefc812739e8fdde8e82281a00ce03e32e2"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_borrow_b124__slot3/C01.json",
+      "json_sha256": "61e336abdf4b9515506dfa5c61ff7534f782a9941ef3efb39451b5e6dafd0d51",
+      "md": "prompts/intas_ingolstadt_borrow_b124__slot3/C01.md",
+      "md_sha256": "bf75dfeebfff9de89b5e69b3564cfe31929c15640bc052fc324c4b3d978dae8d"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_borrow_b124__slot3/C00.json",
+      "json_sha256": "ca093e293735a49a3eec095ea01894153ea4f984d3a4700f6f9cccb171cd7b85",
+      "md": "prompts/intas_ingolstadt_borrow_b124__slot3/C00.md",
+      "md_sha256": "20fe48fb4aad5ac6230b3e78aa27979381a7fad3e1c11c7c2cf7dc26dea65472"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_borrow_b124__slot3/unmasked.json",
+      "json_sha256": "ae31094bb7fbb24ac9967ad53f335c7396a7381d2675d6f5a88155ab9beb3391",
+      "md": "prompts/intas_ingolstadt_borrow_b124__slot3/unmasked.md",
+      "md_sha256": "88abba84b89fad24669afcf34d6c82ec7cf14fffa5f6176c33e4047257353a28"
+    }
+  }
+}

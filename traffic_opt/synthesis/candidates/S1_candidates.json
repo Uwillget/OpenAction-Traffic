@@ -1,0 +1,2956 @@
+{
+  "scenario": "S1",
+  "count": 26,
+  "candidates": [
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00001",
+      "j_dn": "MEC00012",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00001_MEC00012"
+      ],
+      "mid_edge": "E_MEC00001_MEC00012",
+      "mid_lanes": 4,
+      "mid_length": 291.1,
+      "rev_chain": [
+        "E_MEC00012_MEC00001"
+      ],
+      "rev_lanes": 5,
+      "sb_in_chain": [
+        "E_MEC00010_MEC00011",
+        "E_MEC00011_MEC00001"
+      ],
+      "sb_in_len": 632.6,
+      "sb_out_chain": [
+        "X_MEC00012_F_MEC00012_02"
+      ],
+      "nb_in_chain": [
+        "X_F_MEC00012_01_MEC00012"
+      ],
+      "nb_in_len": 401.7,
+      "nb_out_chain": [
+        "E_MEC00001_MEC00011"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_C_76_1_S_MEC00001",
+          "in_chain": [
+            "E_MEC00076_C_76_1_S",
+            "E_C_76_1_S_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_len": 877.9,
+          "out_edge": "X_MEC00001_F_MEC00001_01",
+          "out_chain": [
+            "X_MEC00001_F_MEC00001_01"
+          ],
+          "out_lanes": 4,
+          "out_len": 471.4
+        },
+        {
+          "in_edge": "X_F_MEC00001_02_MEC00001",
+          "in_chain": [
+            "X_F_MEC00001_02_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_len": 474.9,
+          "out_edge": "E_MEC00001_C_76_1_N",
+          "out_chain": [
+            "E_MEC00001_C_76_1_N"
+          ],
+          "out_lanes": 4,
+          "out_len": 105.9
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E_MEC00120_MEC00012",
+          "in_chain": [
+            "E_MEC00119_MEC00120",
+            "E_MEC00120_MEC00012"
+          ],
+          "in_lanes": 2,
+          "in_len": 888.9,
+          "out_edge": "-E0",
+          "out_chain": [
+            "-E0"
+          ],
+          "out_lanes": 2,
+          "out_len": 268.0
+        },
+        {
+          "in_edge": "E0",
+          "in_chain": [
+            "E0"
+          ],
+          "in_lanes": 2,
+          "in_len": 268.0,
+          "out_edge": "E_MEC00012_MEC00120",
+          "out_chain": [
+            "E_MEC00012_MEC00120",
+            "E_MEC00120_MEC00119"
+          ],
+          "out_lanes": 2,
+          "out_len": 888.2
+        }
+      ],
+      "keep_edges": [
+        "-E0",
+        "E0",
+        "E_C_76_1_S_MEC00001",
+        "E_MEC00001_C_76_1_N",
+        "E_MEC00001_MEC00011",
+        "E_MEC00001_MEC00012",
+        "E_MEC00010_MEC00011",
+        "E_MEC00011_MEC00001",
+        "E_MEC00012_MEC00001",
+        "E_MEC00012_MEC00120",
+        "E_MEC00076_C_76_1_S",
+        "E_MEC00119_MEC00120",
+        "E_MEC00120_MEC00012",
+        "E_MEC00120_MEC00119",
+        "X_F_MEC00001_02_MEC00001",
+        "X_F_MEC00012_01_MEC00012",
+        "X_MEC00001_F_MEC00001_01",
+        "X_MEC00012_F_MEC00012_02"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00075",
+      "j_dn": "MEC00098",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00075_MEC00098"
+      ],
+      "mid_edge": "E_MEC00075_MEC00098",
+      "mid_lanes": 3,
+      "mid_length": 318.0,
+      "rev_chain": [
+        "E_MEC00098_MEC00075"
+      ],
+      "rev_lanes": 5,
+      "sb_in_chain": [
+        "X_F_MEC00099_02_MEC00099",
+        "E_MEC00099_MEC00075"
+      ],
+      "sb_in_len": 802.9,
+      "sb_out_chain": [
+        "E_MEC00098_MEC00097"
+      ],
+      "nb_in_chain": [
+        "E_MEC00097_MEC00098"
+      ],
+      "nb_in_len": 481.9,
+      "nb_out_chain": [
+        "E_MEC00075_MEC00099"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_MEC00076_MEC00075",
+          "in_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_len": 818.2,
+          "out_edge": "X_MEC00075_F_MEC00075_01",
+          "out_chain": [
+            "X_MEC00075_F_MEC00075_01"
+          ],
+          "out_lanes": 3,
+          "out_len": 257.3
+        },
+        {
+          "in_edge": "X_F_MEC00075_02_MEC00075",
+          "in_chain": [
+            "X_F_MEC00075_02_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_len": 274.2,
+          "out_edge": "E_MEC00075_MEC00076",
+          "out_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "out_lanes": 4,
+          "out_len": 812.8
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E_MEC00104_MEC00105",
+          "in_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "in_lanes": 2,
+          "in_len": 736.9,
+          "out_edge": "X_MEC00098_F_MEC00098_01",
+          "out_chain": [
+            "X_MEC00098_F_MEC00098_01"
+          ],
+          "out_lanes": 2,
+          "out_len": 338.4
+        },
+        {
+          "in_edge": "X_F_MEC00098_02_MEC00098",
+          "in_chain": [
+            "X_F_MEC00098_02_MEC00098"
+          ],
+          "in_lanes": 2,
+          "in_len": 339.6,
+          "out_edge": "E_MEC00105_MEC00104",
+          "out_chain": [
+            "E_MEC00105_MEC00104"
+          ],
+          "out_lanes": 2,
+          "out_len": 400.8
+        }
+      ],
+      "keep_edges": [
+        "E_MEC00075_MEC00076",
+        "E_MEC00075_MEC00098",
+        "E_MEC00075_MEC00099",
+        "E_MEC00076_MEC00075",
+        "E_MEC00097_MEC00098",
+        "E_MEC00098_MEC00075",
+        "E_MEC00098_MEC00097",
+        "E_MEC00099_MEC00075",
+        "E_MEC00104_MEC00105",
+        "E_MEC00105_MEC00104",
+        "X_F_MEC00075_02_MEC00075",
+        "X_F_MEC00098_02_MEC00098",
+        "X_F_MEC00099_02_MEC00099",
+        "X_MEC00075_F_MEC00075_01",
+        "X_MEC00098_F_MEC00098_01"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00097",
+      "j_dn": "MEC00098",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00097_MEC00098"
+      ],
+      "mid_edge": "E_MEC00097_MEC00098",
+      "mid_lanes": 3,
+      "mid_length": 481.9,
+      "rev_chain": [
+        "E_MEC00098_MEC00097"
+      ],
+      "rev_lanes": 5,
+      "sb_in_chain": [
+        "E_MEC00096_MEC00097"
+      ],
+      "sb_in_len": 801.2,
+      "sb_out_chain": [
+        "E_MEC00098_MEC00075"
+      ],
+      "nb_in_chain": [
+        "E_MEC00075_MEC00098"
+      ],
+      "nb_in_len": 318.0,
+      "nb_out_chain": [
+        "E_MEC00097_MEC00096"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "X_F_MEC00097_02_MEC00097",
+          "in_chain": [
+            "X_F_MEC00097_02_MEC00097"
+          ],
+          "in_lanes": 5,
+          "in_len": 395.9,
+          "out_edge": "E_MEC00097_MEC00109",
+          "out_chain": [
+            "E_MEC00097_MEC00109"
+          ],
+          "out_lanes": 4,
+          "out_len": 580.1
+        },
+        {
+          "in_edge": "E_MEC00109_MEC00097.307",
+          "in_chain": [
+            "E_MEC00109_MEC00097.307"
+          ],
+          "in_lanes": 5,
+          "in_len": 273.4,
+          "out_edge": "X_MEC00097_F_MEC00097_01",
+          "out_chain": [
+            "X_MEC00097_F_MEC00097_01"
+          ],
+          "out_lanes": 3,
+          "out_len": 413.7
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E_MEC00104_MEC00105",
+          "in_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "in_lanes": 2,
+          "in_len": 736.9,
+          "out_edge": "X_MEC00098_F_MEC00098_01",
+          "out_chain": [
+            "X_MEC00098_F_MEC00098_01"
+          ],
+          "out_lanes": 2,
+          "out_len": 338.4
+        },
+        {
+          "in_edge": "X_F_MEC00098_02_MEC00098",
+          "in_chain": [
+            "X_F_MEC00098_02_MEC00098"
+          ],
+          "in_lanes": 2,
+          "in_len": 339.6,
+          "out_edge": "E_MEC00105_MEC00104",
+          "out_chain": [
+            "E_MEC00105_MEC00104"
+          ],
+          "out_lanes": 2,
+          "out_len": 400.8
+        }
+      ],
+      "keep_edges": [
+        "E_MEC00075_MEC00098",
+        "E_MEC00096_MEC00097",
+        "E_MEC00097_MEC00096",
+        "E_MEC00097_MEC00098",
+        "E_MEC00097_MEC00109",
+        "E_MEC00098_MEC00075",
+        "E_MEC00098_MEC00097",
+        "E_MEC00104_MEC00105",
+        "E_MEC00105_MEC00104",
+        "E_MEC00109_MEC00097.307",
+        "X_F_MEC00097_02_MEC00097",
+        "X_F_MEC00098_02_MEC00098",
+        "X_MEC00097_F_MEC00097_01",
+        "X_MEC00098_F_MEC00098_01"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00001",
+      "j_dn": "MEC00011",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00001_MEC00011"
+      ],
+      "mid_edge": "E_MEC00001_MEC00011",
+      "mid_lanes": 4,
+      "mid_length": 283.4,
+      "rev_chain": [
+        "E_MEC00011_MEC00001"
+      ],
+      "rev_lanes": 4,
+      "sb_in_chain": [
+        "X_F_MEC00012_01_MEC00012",
+        "E_MEC00012_MEC00001"
+      ],
+      "sb_in_len": 699.4,
+      "sb_out_chain": [
+        "E_MEC00011_MEC00010"
+      ],
+      "nb_in_chain": [
+        "E_MEC00010_MEC00011"
+      ],
+      "nb_in_len": 349.4,
+      "nb_out_chain": [
+        "E_MEC00001_MEC00012"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_C_76_1_S_MEC00001",
+          "in_chain": [
+            "E_MEC00076_C_76_1_S",
+            "E_C_76_1_S_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_len": 877.9,
+          "out_edge": "X_MEC00001_F_MEC00001_01",
+          "out_chain": [
+            "X_MEC00001_F_MEC00001_01"
+          ],
+          "out_lanes": 4,
+          "out_len": 471.4
+        },
+        {
+          "in_edge": "X_F_MEC00001_02_MEC00001",
+          "in_chain": [
+            "X_F_MEC00001_02_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_len": 474.9,
+          "out_edge": "E_MEC00001_C_76_1_N",
+          "out_chain": [
+            "E_MEC00001_C_76_1_N"
+          ],
+          "out_lanes": 4,
+          "out_len": 105.9
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E1",
+          "in_chain": [
+            "E1"
+          ],
+          "in_lanes": 2,
+          "in_len": 171.5,
+          "out_edge": "E_MEC00011_MEC00103",
+          "out_chain": [
+            "E_MEC00011_MEC00103"
+          ],
+          "out_lanes": 2,
+          "out_len": 103.4
+        }
+      ],
+      "keep_edges": [
+        "E1",
+        "E_C_76_1_S_MEC00001",
+        "E_MEC00001_C_76_1_N",
+        "E_MEC00001_MEC00011",
+        "E_MEC00001_MEC00012",
+        "E_MEC00010_MEC00011",
+        "E_MEC00011_MEC00001",
+        "E_MEC00011_MEC00010",
+        "E_MEC00011_MEC00103",
+        "E_MEC00012_MEC00001",
+        "E_MEC00076_C_76_1_S",
+        "X_F_MEC00001_02_MEC00001",
+        "X_F_MEC00012_01_MEC00012",
+        "X_MEC00001_F_MEC00001_01"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00010",
+      "j_dn": "MEC00011",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00010_MEC00011"
+      ],
+      "mid_edge": "E_MEC00010_MEC00011",
+      "mid_lanes": 4,
+      "mid_length": 349.4,
+      "rev_chain": [
+        "E_MEC00011_MEC00010"
+      ],
+      "rev_lanes": 4,
+      "sb_in_chain": [
+        "X_MEC00009_F_MEC00009_01"
+      ],
+      "sb_in_len": 563.3,
+      "sb_out_chain": [
+        "E_MEC00011_MEC00001"
+      ],
+      "nb_in_chain": [
+        "E_MEC00001_MEC00011"
+      ],
+      "nb_in_len": 283.4,
+      "nb_out_chain": [
+        "X_F_MEC00009_03_MEC00009"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_MEC00109_MEC00010",
+          "in_chain": [
+            "E_MEC00109_MEC00010"
+          ],
+          "in_lanes": 4,
+          "in_len": 1037.4,
+          "out_edge": "-E2",
+          "out_chain": [
+            "-E2"
+          ],
+          "out_lanes": 2,
+          "out_len": 146.3
+        },
+        {
+          "in_edge": "E2",
+          "in_chain": [
+            "E2"
+          ],
+          "in_lanes": 2,
+          "in_len": 146.3,
+          "out_edge": "E_MEC00010_MEC00109",
+          "out_chain": [
+            "E_MEC00010_MEC00109"
+          ],
+          "out_lanes": 4,
+          "out_len": 1034.4
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E1",
+          "in_chain": [
+            "E1"
+          ],
+          "in_lanes": 2,
+          "in_len": 171.5,
+          "out_edge": "E_MEC00011_MEC00103",
+          "out_chain": [
+            "E_MEC00011_MEC00103"
+          ],
+          "out_lanes": 2,
+          "out_len": 103.4
+        }
+      ],
+      "keep_edges": [
+        "-E2",
+        "E1",
+        "E2",
+        "E_MEC00001_MEC00011",
+        "E_MEC00010_MEC00011",
+        "E_MEC00010_MEC00109",
+        "E_MEC00011_MEC00001",
+        "E_MEC00011_MEC00010",
+        "E_MEC00011_MEC00103",
+        "E_MEC00109_MEC00010",
+        "X_F_MEC00009_03_MEC00009",
+        "X_MEC00009_F_MEC00009_01"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00076",
+      "j_dn": "MEC00104",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00076_MEC00104"
+      ],
+      "mid_edge": "E_MEC00076_MEC00104",
+      "mid_lanes": 3,
+      "mid_length": 300.4,
+      "rev_chain": [
+        "E_MEC00104_MEC00076"
+      ],
+      "rev_lanes": 4,
+      "sb_in_chain": [
+        "X_F_MEC00119_02_MEC00119",
+        "E_MEC00119_MEC00076"
+      ],
+      "sb_in_len": 792.5,
+      "sb_out_chain": [
+        "E_MEC00104_MEC00109"
+      ],
+      "nb_in_chain": [
+        "E_MEC00109_MEC00104"
+      ],
+      "nb_in_len": 449.8,
+      "nb_out_chain": [
+        "E_MEC00076_MEC00119"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_MEC00075_MEC00076",
+          "in_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_len": 812.8,
+          "out_edge": "E_MEC00076_C_76_1_S",
+          "out_chain": [
+            "E_MEC00076_C_76_1_S"
+          ],
+          "out_lanes": 4,
+          "out_len": 772.0
+        },
+        {
+          "in_edge": "E_C_76_1_N_MEC00076",
+          "in_chain": [
+            "E_C_76_1_N_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_len": 773.0,
+          "out_edge": "E_MEC00076_MEC00075",
+          "out_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "out_lanes": 5,
+          "out_len": 818.2
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E_MEC00103_MEC00104",
+          "in_chain": [
+            "E_MEC00103_MEC00104"
+          ],
+          "in_lanes": 2,
+          "in_len": 798.2,
+          "out_edge": "E_MEC00104_MEC00105",
+          "out_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "out_lanes": 2,
+          "out_len": 736.9
+        },
+        {
+          "in_edge": "E_MEC00105_MEC00104.430",
+          "in_chain": [
+            "E_MEC00105_MEC00104.430"
+          ],
+          "in_lanes": 2,
+          "in_len": 315.2,
+          "out_edge": "E_MEC00104_MEC00103",
+          "out_chain": [
+            "E_MEC00104_MEC00103"
+          ],
+          "out_lanes": 2,
+          "out_len": 798.3
+        }
+      ],
+      "keep_edges": [
+        "E_C_76_1_N_MEC00076",
+        "E_MEC00075_MEC00076",
+        "E_MEC00076_C_76_1_S",
+        "E_MEC00076_MEC00075",
+        "E_MEC00076_MEC00104",
+        "E_MEC00076_MEC00119",
+        "E_MEC00103_MEC00104",
+        "E_MEC00104_MEC00076",
+        "E_MEC00104_MEC00103",
+        "E_MEC00104_MEC00105",
+        "E_MEC00104_MEC00109",
+        "E_MEC00105_MEC00104.430",
+        "E_MEC00109_MEC00104",
+        "E_MEC00119_MEC00076",
+        "X_F_MEC00119_02_MEC00119"
+      ]
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "j_up": "MEC00076",
+      "j_dn": "MEC00119",
+      "both_tls": false,
+      "mid_chain": [
+        "E_MEC00076_MEC00119"
+      ],
+      "mid_edge": "E_MEC00076_MEC00119",
+      "mid_lanes": 3,
+      "mid_length": 294.7,
+      "rev_chain": [
+        "E_MEC00119_MEC00076"
+      ],
+      "rev_lanes": 4,
+      "sb_in_chain": [
+        "E_MEC00109_MEC00104",
+        "E_MEC00104_MEC00076"
+      ],
+      "sb_in_len": 750.6,
+      "sb_out_chain": [
+        "X_MEC00119_F_MEC00119_01"
+      ],
+      "nb_in_chain": [
+        "X_F_MEC00119_02_MEC00119"
+      ],
+      "nb_in_len": 497.7,
+      "nb_out_chain": [
+        "E_MEC00076_MEC00104"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "E_MEC00075_MEC00076",
+          "in_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_len": 812.8,
+          "out_edge": "E_MEC00076_C_76_1_S",
+          "out_chain": [
+            "E_MEC00076_C_76_1_S"
+          ],
+          "out_lanes": 4,
+          "out_len": 772.0
+        },
+        {
+          "in_edge": "E_C_76_1_N_MEC00076",
+          "in_chain": [
+            "E_C_76_1_N_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_len": 773.0,
+          "out_edge": "E_MEC00076_MEC00075",
+          "out_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "out_lanes": 5,
+          "out_len": 818.2
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "E_MEC00099_MEC00119",
+          "in_chain": [
+            "E_MEC00099_MEC00119"
+          ],
+          "in_lanes": 2,
+          "in_len": 841.0,
+          "out_edge": "E_MEC00119_MEC00120",
+          "out_chain": [
+            "E_MEC00119_MEC00120"
+          ],
+          "out_lanes": 2,
+          "out_len": 803.8
+        },
+        {
+          "in_edge": "E_MEC00120_MEC00119",
+          "in_chain": [
+            "E_MEC00120_MEC00119"
+          ],
+          "in_lanes": 2,
+          "in_len": 802.0,
+          "out_edge": "E_MEC00119_MEC00099",
+          "out_chain": [
+            "E_MEC00119_MEC00099"
+          ],
+          "out_lanes": 2,
+          "out_len": 841.5
+        }
+      ],
+      "keep_edges": [
+        "E_C_76_1_N_MEC00076",
+        "E_MEC00075_MEC00076",
+        "E_MEC00076_C_76_1_S",
+        "E_MEC00076_MEC00075",
+        "E_MEC00076_MEC00104",
+        "E_MEC00076_MEC00119",
+        "E_MEC00099_MEC00119",
+        "E_MEC00104_MEC00076",
+        "E_MEC00109_MEC00104",
+        "E_MEC00119_MEC00076",
+        "E_MEC00119_MEC00099",
+        "E_MEC00119_MEC00120",
+        "E_MEC00120_MEC00119",
+        "X_F_MEC00119_02_MEC00119",
+        "X_MEC00119_F_MEC00119_01"
+      ]
+    },
+    {
+      "network_id": "bologna_pasubio",
+      "city": "Bologna_IT",
+      "network_path": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+      "j_up": "0",
+      "j_dn": "1",
+      "both_tls": false,
+      "mid_chain": [
+        "a1[1]",
+        "1[1]"
+      ],
+      "mid_edge": "a1[1]",
+      "mid_lanes": 3,
+      "mid_length": 482.9,
+      "rev_chain": [
+        "2[0]",
+        "2[1][0]",
+        "2[1][1][0]"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "1[0]"
+      ],
+      "sb_in_len": 404.0,
+      "sb_out_chain": [
+        "40[0]"
+      ],
+      "nb_in_chain": [
+        "41",
+        "42"
+      ],
+      "nb_in_len": 200.2,
+      "nb_out_chain": [
+        "2[1][1][1]",
+        "2[1][1][1]b"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "20+19a",
+          "in_chain": [
+            "18",
+            "20+19a"
+          ],
+          "in_lanes": 2,
+          "in_len": 176.6,
+          "out_edge": "21",
+          "out_chain": [
+            "21"
+          ],
+          "out_lanes": 2,
+          "out_len": 90.3
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "45",
+          "in_chain": [
+            "39[1][1][0]",
+            "39[1][1][1]",
+            "45"
+          ],
+          "in_lanes": 3,
+          "in_len": 321.7,
+          "out_edge": "44",
+          "out_chain": [
+            "44"
+          ],
+          "out_lanes": 2,
+          "out_len": 123.2
+        },
+        {
+          "in_edge": "81",
+          "in_chain": [
+            "43",
+            "81"
+          ],
+          "in_lanes": 3,
+          "in_len": 274.6,
+          "out_edge": "38[0]",
+          "out_chain": [
+            "38[0]",
+            "38[0]a"
+          ],
+          "out_lanes": 1,
+          "out_len": 125.2
+        }
+      ],
+      "keep_edges": [
+        "18",
+        "1[0]",
+        "1[1]",
+        "20+19a",
+        "21",
+        "2[0]",
+        "2[1][0]",
+        "2[1][1][0]",
+        "2[1][1][1]",
+        "2[1][1][1]b",
+        "38[0]",
+        "38[0]a",
+        "39[1][1][0]",
+        "39[1][1][1]",
+        "40[0]",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "81",
+        "a1[1]"
+      ]
+    },
+    {
+      "network_id": "bologna_joined",
+      "city": "Bologna_IT",
+      "network_path": "traffic_opt/data/networks_pool/bologna_joined.net.xml",
+      "j_up": "a9",
+      "j_dn": "b0",
+      "both_tls": false,
+      "mid_chain": [
+        "b2[0]",
+        "b2[1][0]",
+        "b2[1][1][0]"
+      ],
+      "mid_edge": "b2[0]",
+      "mid_lanes": 3,
+      "mid_length": 467.3,
+      "rev_chain": [
+        "ba1[1]",
+        "b1[1]"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "a17",
+        "a71"
+      ],
+      "sb_in_len": 196.4,
+      "sb_out_chain": [
+        "b2[1][1][1]",
+        "b2[1][1][1]b"
+      ],
+      "nb_in_chain": [
+        "b1[0]"
+      ],
+      "nb_in_len": 404.0,
+      "nb_out_chain": [
+        "a72[0]"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "b45",
+          "in_chain": [
+            "b39[1][1][0]",
+            "b39[1][1][1]",
+            "b45"
+          ],
+          "in_lanes": 3,
+          "in_len": 323.1,
+          "out_edge": "a67",
+          "out_chain": [
+            "a67"
+          ],
+          "out_lanes": 2,
+          "out_len": 111.3
+        },
+        {
+          "in_edge": "a11",
+          "in_chain": [
+            "a79",
+            "a68",
+            "a11"
+          ],
+          "in_lanes": 3,
+          "in_len": 254.2,
+          "out_edge": "b38[0]",
+          "out_chain": [
+            "b38[0]",
+            "b38[0]a"
+          ],
+          "out_lanes": 1,
+          "out_len": 126.6
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "b22[1]",
+          "in_chain": [
+            "b22[0]",
+            "b22[1]"
+          ],
+          "in_lanes": 2,
+          "in_len": 201.9,
+          "out_edge": "b25",
+          "out_chain": [
+            "b25",
+            "b23"
+          ],
+          "out_lanes": 2,
+          "out_len": 178.3
+        },
+        {
+          "in_edge": "b20+19a",
+          "in_chain": [
+            "b18",
+            "b20+19a"
+          ],
+          "in_lanes": 2,
+          "in_len": 176.6,
+          "out_edge": "b21",
+          "out_chain": [
+            "b21"
+          ],
+          "out_lanes": 2,
+          "out_len": 90.3
+        }
+      ],
+      "keep_edges": [
+        "a11",
+        "a17",
+        "a67",
+        "a68",
+        "a71",
+        "a72[0]",
+        "a79",
+        "b18",
+        "b1[0]",
+        "b1[1]",
+        "b20+19a",
+        "b21",
+        "b22[0]",
+        "b22[1]",
+        "b23",
+        "b25",
+        "b2[0]",
+        "b2[1][0]",
+        "b2[1][1][0]",
+        "b2[1][1][1]",
+        "b2[1][1][1]b",
+        "b38[0]",
+        "b38[0]a",
+        "b39[1][1][0]",
+        "b39[1][1][1]",
+        "b45",
+        "ba1[1]"
+      ]
+    },
+    {
+      "network_id": "rome_eur",
+      "city": "Rome_IT",
+      "network_path": "traffic_opt/data/networks_pool/rome_eur_local.net.xml",
+      "j_up": "253708553",
+      "j_dn": "253708554",
+      "both_tls": false,
+      "mid_chain": [
+        "1180459363#0"
+      ],
+      "mid_edge": "1180459363#0",
+      "mid_lanes": 2,
+      "mid_length": 163.3,
+      "rev_chain": [
+        "-121898324#1"
+      ],
+      "rev_lanes": 2,
+      "sb_in_chain": [
+        "-182796151#3",
+        "-111692873#0",
+        "-182796150#1",
+        "-182796150#0"
+      ],
+      "sb_in_len": 303.5,
+      "sb_out_chain": [
+        "123964327#0",
+        "123964327#2",
+        "123964327#3"
+      ],
+      "nb_in_chain": [
+        "-124243286#1",
+        "-123964327#4",
+        "-123964327#2",
+        "-123964327#1"
+      ],
+      "nb_in_len": 263.8,
+      "nb_out_chain": [
+        "111692880#0"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "161088941#0",
+          "in_chain": [
+            "161088941#0"
+          ],
+          "in_lanes": 4,
+          "in_len": 186.8,
+          "out_edge": "-115083301#1",
+          "out_chain": [
+            "-115083301#1",
+            "-27785341#2"
+          ],
+          "out_lanes": 2,
+          "out_len": 295.7
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "27720988#10",
+          "in_chain": [
+            "27720988#7",
+            "27720988#10"
+          ],
+          "in_lanes": 2,
+          "in_len": 216.5,
+          "out_edge": "27695457#0",
+          "out_chain": [
+            "27695457#0",
+            "146715453"
+          ],
+          "out_lanes": 2,
+          "out_len": 217.7
+        },
+        {
+          "in_edge": "-27695457#1",
+          "in_chain": [
+            "27695458",
+            "-27695457#1"
+          ],
+          "in_lanes": 2,
+          "in_len": 214.4,
+          "out_edge": "-27720988#11",
+          "out_chain": [
+            "-27720988#11",
+            "-27720988#9"
+          ],
+          "out_lanes": 2,
+          "out_len": 221.5
+        }
+      ],
+      "keep_edges": [
+        "-111692873#0",
+        "-115083301#1",
+        "-121898324#1",
+        "-123964327#1",
+        "-123964327#2",
+        "-123964327#4",
+        "-124243286#1",
+        "-182796150#0",
+        "-182796150#1",
+        "-182796151#3",
+        "-27695457#1",
+        "-27720988#11",
+        "-27720988#9",
+        "-27785341#2",
+        "111692880#0",
+        "1180459363#0",
+        "123964327#0",
+        "123964327#2",
+        "123964327#3",
+        "146715453",
+        "161088941#0",
+        "27695457#0",
+        "27695458",
+        "27720988#10",
+        "27720988#7"
+      ]
+    },
+    {
+      "network_id": "rome_magliana",
+      "city": "Rome_IT",
+      "network_path": "traffic_opt/data/networks_pool/rome_magliana_local.net.xml",
+      "j_up": "cluster_250903498_252940228",
+      "j_dn": "cluster_304452310_305085676",
+      "both_tls": false,
+      "mid_chain": [
+        "121897319#0"
+      ],
+      "mid_edge": "121897319#0",
+      "mid_lanes": 3,
+      "mid_length": 129.7,
+      "rev_chain": [
+        "171457674#0"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "128364001",
+        "122254006",
+        "185140327#0",
+        "185140327#2"
+      ],
+      "sb_in_len": 124.3,
+      "sb_out_chain": [
+        "171457677#0",
+        "30219352#0",
+        "30219352#1"
+      ],
+      "nb_in_chain": [
+        "51080357#0",
+        "51080357#1",
+        "51080357#2",
+        "23360168#0"
+      ],
+      "nb_in_len": 151.9,
+      "nb_out_chain": [
+        "122254005#0",
+        "122254005#2",
+        "36832464"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "171457702",
+          "in_chain": [
+            "121897332#0",
+            "171457702"
+          ],
+          "in_lanes": 2,
+          "in_len": 252.6,
+          "out_edge": "-127737774#1",
+          "out_chain": [
+            "-127737774#1",
+            "-121898328#1",
+            "-121898328#0"
+          ],
+          "out_lanes": 1,
+          "out_len": 165.4
+        },
+        {
+          "in_edge": "127737774#0",
+          "in_chain": [
+            "121898328#0",
+            "121898328#1",
+            "127737774#0"
+          ],
+          "in_lanes": 1,
+          "in_len": 165.3,
+          "out_edge": "-220186448#1",
+          "out_chain": [
+            "-220186448#1",
+            "-121897332#2"
+          ],
+          "out_lanes": 2,
+          "out_len": 252.4
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "171457697#0",
+          "in_chain": [
+            "-171457699#3",
+            "-171457699#1",
+            "171457697#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 179.9,
+          "out_edge": "171457696#0",
+          "out_chain": [
+            "171457696#0",
+            "163592566#0"
+          ],
+          "out_lanes": 2,
+          "out_len": 107.1
+        }
+      ],
+      "keep_edges": [
+        "-121897332#2",
+        "-121898328#0",
+        "-121898328#1",
+        "-127737774#1",
+        "-171457699#1",
+        "-171457699#3",
+        "-220186448#1",
+        "121897319#0",
+        "121897332#0",
+        "121898328#0",
+        "121898328#1",
+        "122254005#0",
+        "122254005#2",
+        "122254006",
+        "127737774#0",
+        "128364001",
+        "163592566#0",
+        "171457674#0",
+        "171457677#0",
+        "171457696#0",
+        "171457697#0",
+        "171457702",
+        "185140327#0",
+        "185140327#2",
+        "23360168#0",
+        "30219352#0",
+        "30219352#1",
+        "36832464",
+        "51080357#0",
+        "51080357#1",
+        "51080357#2"
+      ]
+    },
+    {
+      "network_id": "rome_magliana",
+      "city": "Rome_IT",
+      "network_path": "traffic_opt/data/networks_pool/rome_magliana_local.net.xml",
+      "j_up": "253708553",
+      "j_dn": "253708554",
+      "both_tls": false,
+      "mid_chain": [
+        "1180459363#0"
+      ],
+      "mid_edge": "1180459363#0",
+      "mid_lanes": 2,
+      "mid_length": 163.3,
+      "rev_chain": [
+        "-121898324#1"
+      ],
+      "rev_lanes": 2,
+      "sb_in_chain": [
+        "-182796151#3",
+        "-111692873#0",
+        "-182796150#1",
+        "-182796150#0"
+      ],
+      "sb_in_len": 303.6,
+      "sb_out_chain": [
+        "123964327#0",
+        "123964327#2",
+        "123964327#3"
+      ],
+      "nb_in_chain": [
+        "-124243286",
+        "-123964327#4",
+        "-123964327#2",
+        "-123964327#1"
+      ],
+      "nb_in_len": 263.7,
+      "nb_out_chain": [
+        "111692880#0"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "161088941#0",
+          "in_chain": [
+            "161088941#0"
+          ],
+          "in_lanes": 4,
+          "in_len": 186.8,
+          "out_edge": "-115083301#1",
+          "out_chain": [
+            "-115083301#1",
+            "-27785341#2"
+          ],
+          "out_lanes": 2,
+          "out_len": 295.6
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "27720988#10",
+          "in_chain": [
+            "27720988#7",
+            "27720988#10"
+          ],
+          "in_lanes": 2,
+          "in_len": 216.6,
+          "out_edge": "27695457#0",
+          "out_chain": [
+            "27695457#0",
+            "146715453"
+          ],
+          "out_lanes": 2,
+          "out_len": 217.7
+        },
+        {
+          "in_edge": "-27695457#1",
+          "in_chain": [
+            "27695458",
+            "-27695457#1"
+          ],
+          "in_lanes": 2,
+          "in_len": 214.4,
+          "out_edge": "-27720988#11",
+          "out_chain": [
+            "-27720988#11",
+            "-27720988#9"
+          ],
+          "out_lanes": 2,
+          "out_len": 221.4
+        }
+      ],
+      "keep_edges": [
+        "-111692873#0",
+        "-115083301#1",
+        "-121898324#1",
+        "-123964327#1",
+        "-123964327#2",
+        "-123964327#4",
+        "-124243286",
+        "-182796150#0",
+        "-182796150#1",
+        "-182796151#3",
+        "-27695457#1",
+        "-27720988#11",
+        "-27720988#9",
+        "-27785341#2",
+        "111692880#0",
+        "1180459363#0",
+        "123964327#0",
+        "123964327#2",
+        "123964327#3",
+        "146715453",
+        "161088941#0",
+        "27695457#0",
+        "27695458",
+        "27720988#10",
+        "27720988#7"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-27182",
+      "j_dn": "-28404",
+      "both_tls": true,
+      "mid_chain": [
+        "-31768#3"
+      ],
+      "mid_edge": "-31768#3",
+      "mid_lanes": 3,
+      "mid_length": 399.4,
+      "rev_chain": [
+        "--31768#3"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "-31768#1",
+        "-31768#2"
+      ],
+      "sb_in_len": 546.0,
+      "sb_out_chain": [
+        "-31768#4",
+        "-31768#5"
+      ],
+      "nb_in_chain": [
+        "--31768#5",
+        "--31768#4"
+      ],
+      "nb_in_len": 242.4,
+      "nb_out_chain": [
+        "--31768#2"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "--31096#2",
+          "in_chain": [
+            "-31532",
+            "--31096#2"
+          ],
+          "in_lanes": 1,
+          "in_len": 276.8,
+          "out_edge": "--31096#1",
+          "out_chain": [
+            "--31096#1"
+          ],
+          "out_lanes": 1,
+          "out_len": 234.6
+        },
+        {
+          "in_edge": "-31096#1",
+          "in_chain": [
+            "-31096#1"
+          ],
+          "in_lanes": 1,
+          "in_len": 234.6,
+          "out_edge": "-31096#2",
+          "out_chain": [
+            "-31096#2"
+          ],
+          "out_lanes": 1,
+          "out_len": 138.8
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "--32878#4",
+          "in_chain": [
+            "--32878#6",
+            "--32878#5",
+            "--32878#4"
+          ],
+          "in_lanes": 2,
+          "in_len": 749.9,
+          "out_edge": "--32878#3",
+          "out_chain": [
+            "--32878#3"
+          ],
+          "out_lanes": 2,
+          "out_len": 263.4
+        },
+        {
+          "in_edge": "-32878#3",
+          "in_chain": [
+            "-32878#3"
+          ],
+          "in_lanes": 2,
+          "in_len": 267.3,
+          "out_edge": "-32878#4",
+          "out_chain": [
+            "-32878#4"
+          ],
+          "out_lanes": 2,
+          "out_len": 120.0
+        }
+      ],
+      "keep_edges": [
+        "--31096#1",
+        "--31096#2",
+        "--31768#2",
+        "--31768#3",
+        "--31768#4",
+        "--31768#5",
+        "--32878#3",
+        "--32878#4",
+        "--32878#5",
+        "--32878#6",
+        "-31096#1",
+        "-31096#2",
+        "-31532",
+        "-31768#1",
+        "-31768#2",
+        "-31768#3",
+        "-31768#4",
+        "-31768#5",
+        "-32878#3",
+        "-32878#4"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-5236",
+      "j_dn": "-5554",
+      "both_tls": true,
+      "mid_chain": [
+        "--31068#1"
+      ],
+      "mid_edge": "--31068#1",
+      "mid_lanes": 3,
+      "mid_length": 253.0,
+      "rev_chain": [
+        "-31068#1"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "-32652#8",
+        "-32652#9",
+        "-31780"
+      ],
+      "sb_in_len": 386.1,
+      "sb_out_chain": [
+        "--31068#0",
+        "-32672"
+      ],
+      "nb_in_chain": [
+        "-30752",
+        "--32672",
+        "-31068#0"
+      ],
+      "nb_in_len": 307.7,
+      "nb_out_chain": [
+        "-32574"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "--30620",
+          "in_chain": [
+            "--30620"
+          ],
+          "in_lanes": 3,
+          "in_len": 905.4,
+          "out_edge": "-31504#0",
+          "out_chain": [
+            "-31504#0"
+          ],
+          "out_lanes": 3,
+          "out_len": 125.2
+        },
+        {
+          "in_edge": "--31504#0",
+          "in_chain": [
+            "--31504#1",
+            "--31504#0"
+          ],
+          "in_lanes": 3,
+          "in_len": 248.8,
+          "out_edge": "-30620",
+          "out_chain": [
+            "-30620"
+          ],
+          "out_lanes": 3,
+          "out_len": 905.2
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-31544#1",
+          "in_chain": [
+            "-31544#1"
+          ],
+          "in_lanes": 2,
+          "in_len": 169.7,
+          "out_edge": "-32682",
+          "out_chain": [
+            "-32682"
+          ],
+          "out_lanes": 1,
+          "out_len": 84.9
+        }
+      ],
+      "keep_edges": [
+        "--30620",
+        "--31068#0",
+        "--31068#1",
+        "--31504#0",
+        "--31504#1",
+        "--32672",
+        "-30620",
+        "-30752",
+        "-31068#0",
+        "-31068#1",
+        "-31504#0",
+        "-31544#1",
+        "-31780",
+        "-32574",
+        "-32652#8",
+        "-32652#9",
+        "-32672",
+        "-32682"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-27336",
+      "j_dn": "-4214",
+      "both_tls": true,
+      "mid_chain": [
+        "--30256#0"
+      ],
+      "mid_edge": "--30256#0",
+      "mid_lanes": 3,
+      "mid_length": 156.0,
+      "rev_chain": [
+        "-30256#0"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--30256#1"
+      ],
+      "sb_in_len": 357.8,
+      "sb_out_chain": [
+        "--31834#2",
+        "--31834#1"
+      ],
+      "nb_in_chain": [
+        "-31834#1",
+        "-31834#2"
+      ],
+      "nb_in_len": 303.1,
+      "nb_out_chain": [
+        "-30256#1"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-31952#18",
+          "in_chain": [
+            "-31952#17",
+            "-31952#18"
+          ],
+          "in_lanes": 3,
+          "in_len": 461.5,
+          "out_edge": "--31812",
+          "out_chain": [
+            "--31812"
+          ],
+          "out_lanes": 1,
+          "out_len": 286.6
+        },
+        {
+          "in_edge": "-31812",
+          "in_chain": [
+            "-31812"
+          ],
+          "in_lanes": 1,
+          "in_len": 290.9,
+          "out_edge": "--31952#18",
+          "out_chain": [
+            "--31952#18",
+            "--31952#17"
+          ],
+          "out_lanes": 3,
+          "out_len": 472.4
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-30962#2",
+          "in_chain": [
+            "-30962#1",
+            "-30962#2"
+          ],
+          "in_lanes": 3,
+          "in_len": 214.2,
+          "out_edge": "--30892",
+          "out_chain": [
+            "--30892"
+          ],
+          "out_lanes": 3,
+          "out_len": 121.6
+        }
+      ],
+      "keep_edges": [
+        "--30256#0",
+        "--30256#1",
+        "--30892",
+        "--31812",
+        "--31834#1",
+        "--31834#2",
+        "--31952#17",
+        "--31952#18",
+        "-30256#0",
+        "-30256#1",
+        "-30962#1",
+        "-30962#2",
+        "-31812",
+        "-31834#1",
+        "-31834#2",
+        "-31952#17",
+        "-31952#18"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-11222",
+      "j_dn": "-20740",
+      "both_tls": true,
+      "mid_chain": [
+        "-30528#7"
+      ],
+      "mid_edge": "-30528#7",
+      "mid_lanes": 3,
+      "mid_length": 237.6,
+      "rev_chain": [
+        "--30528#7"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "-30528#3",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6"
+      ],
+      "sb_in_len": 356.8,
+      "sb_out_chain": [
+        "-30528#8",
+        "-30528#9"
+      ],
+      "nb_in_chain": [
+        "--30528#10",
+        "--30528#9",
+        "--30528#8"
+      ],
+      "nb_in_len": 256.1,
+      "nb_out_chain": [
+        "--30528#6",
+        "--30528#5",
+        "--30528#4"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "--32924#5",
+          "in_chain": [
+            "--32924#6",
+            "--32924#5"
+          ],
+          "in_lanes": 3,
+          "in_len": 381.2,
+          "out_edge": "--32924#4",
+          "out_chain": [
+            "--32924#4",
+            "--32924#3"
+          ],
+          "out_lanes": 3,
+          "out_len": 104.4
+        },
+        {
+          "in_edge": "-32924#4",
+          "in_chain": [
+            "-32924#2",
+            "-32924#3",
+            "-32924#4"
+          ],
+          "in_lanes": 3,
+          "in_len": 203.0,
+          "out_edge": "-32924#5",
+          "out_chain": [
+            "-32924#5",
+            "-32924#6"
+          ],
+          "out_lanes": 3,
+          "out_len": 384.2
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-31380#2",
+          "in_chain": [
+            "-31380#1",
+            "-31380#2"
+          ],
+          "in_lanes": 3,
+          "in_len": 225.3,
+          "out_edge": "-31336#0",
+          "out_chain": [
+            "-31336#0",
+            "-31336#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 213.8
+        }
+      ],
+      "keep_edges": [
+        "--30528#10",
+        "--30528#4",
+        "--30528#5",
+        "--30528#6",
+        "--30528#7",
+        "--30528#8",
+        "--30528#9",
+        "--32924#3",
+        "--32924#4",
+        "--32924#5",
+        "--32924#6",
+        "-30528#3",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6",
+        "-30528#7",
+        "-30528#8",
+        "-30528#9",
+        "-31336#0",
+        "-31336#1",
+        "-31380#1",
+        "-31380#2",
+        "-32924#2",
+        "-32924#3",
+        "-32924#4",
+        "-32924#5",
+        "-32924#6"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-10438",
+      "j_dn": "-21042",
+      "both_tls": true,
+      "mid_chain": [
+        "-32750#12"
+      ],
+      "mid_edge": "-32750#12",
+      "mid_lanes": 3,
+      "mid_length": 110.2,
+      "rev_chain": [
+        "--32750#12"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "-32750#10",
+        "-32750#11"
+      ],
+      "sb_in_len": 345.0,
+      "sb_out_chain": [
+        "-31648#0",
+        "-31648#1"
+      ],
+      "nb_in_chain": [
+        "--31648#2",
+        "--31648#1",
+        "--31648#0"
+      ],
+      "nb_in_len": 372.1,
+      "nb_out_chain": [
+        "--32750#11"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-30644#0",
+          "in_chain": [
+            "-30644#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 132.7,
+          "out_edge": "-30644#1",
+          "out_chain": [
+            "-30644#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 204.3
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "--30528#5",
+          "in_chain": [
+            "--30528#7",
+            "--30528#6",
+            "--30528#5"
+          ],
+          "in_lanes": 3,
+          "in_len": 323.0,
+          "out_edge": "--30528#4",
+          "out_chain": [
+            "--30528#4"
+          ],
+          "out_lanes": 3,
+          "out_len": 169.5
+        },
+        {
+          "in_edge": "-30528#4",
+          "in_chain": [
+            "-30528#4"
+          ],
+          "in_lanes": 3,
+          "in_len": 169.5,
+          "out_edge": "-30528#5",
+          "out_chain": [
+            "-30528#5",
+            "-30528#6",
+            "-30528#7"
+          ],
+          "out_lanes": 3,
+          "out_len": 323.0
+        }
+      ],
+      "keep_edges": [
+        "--30528#4",
+        "--30528#5",
+        "--30528#6",
+        "--30528#7",
+        "--31648#0",
+        "--31648#1",
+        "--31648#2",
+        "--32750#11",
+        "--32750#12",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6",
+        "-30528#7",
+        "-30644#0",
+        "-30644#1",
+        "-31648#0",
+        "-31648#1",
+        "-32750#10",
+        "-32750#11",
+        "-32750#12"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-10438",
+      "j_dn": "-3120",
+      "both_tls": true,
+      "mid_chain": [
+        "--32750#11"
+      ],
+      "mid_edge": "--32750#11",
+      "mid_lanes": 3,
+      "mid_length": 273.4,
+      "rev_chain": [
+        "-32750#11"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--31648#2",
+        "--31648#1",
+        "--31648#0",
+        "--32750#12"
+      ],
+      "sb_in_len": 482.3,
+      "sb_out_chain": [
+        "--32750#10",
+        "--32750#9",
+        "--32750#8"
+      ],
+      "nb_in_chain": [
+        "-32750#7",
+        "-32750#8",
+        "-32750#9",
+        "-32750#10"
+      ],
+      "nb_in_len": 335.3,
+      "nb_out_chain": [
+        "-32750#12",
+        "-31648#0"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-30644#0",
+          "in_chain": [
+            "-30644#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 132.7,
+          "out_edge": "-30644#1",
+          "out_chain": [
+            "-30644#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 204.3
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-30384#1",
+          "in_chain": [
+            "-30384#0",
+            "-30384#1"
+          ],
+          "in_lanes": 2,
+          "in_len": 249.2,
+          "out_edge": "-30384#2",
+          "out_chain": [
+            "-30384#2"
+          ],
+          "out_lanes": 2,
+          "out_len": 142.9
+        }
+      ],
+      "keep_edges": [
+        "--31648#0",
+        "--31648#1",
+        "--31648#2",
+        "--32750#10",
+        "--32750#11",
+        "--32750#12",
+        "--32750#8",
+        "--32750#9",
+        "-30384#0",
+        "-30384#1",
+        "-30384#2",
+        "-30644#0",
+        "-30644#1",
+        "-31648#0",
+        "-32750#10",
+        "-32750#11",
+        "-32750#12",
+        "-32750#7",
+        "-32750#8",
+        "-32750#9"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-17684",
+      "j_dn": "-3976",
+      "both_tls": true,
+      "mid_chain": [
+        "-32410#0"
+      ],
+      "mid_edge": "-32410#0",
+      "mid_lanes": 3,
+      "mid_length": 135.0,
+      "rev_chain": [
+        "--32410#0"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--30528#19",
+        "--30528#18",
+        "--30528#17",
+        "--30528#16"
+      ],
+      "sb_in_len": 296.2,
+      "sb_out_chain": [
+        "-32410#1",
+        "-32410#2"
+      ],
+      "nb_in_chain": [
+        "--32410#3",
+        "--32410#2",
+        "--32410#1"
+      ],
+      "nb_in_len": 404.9,
+      "nb_out_chain": [
+        "-30528#16"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-31230#5",
+          "in_chain": [
+            "-31230#4",
+            "-31230#5"
+          ],
+          "in_lanes": 2,
+          "in_len": 277.1,
+          "out_edge": "-31376#0",
+          "out_chain": [
+            "-31376#0"
+          ],
+          "out_lanes": 1,
+          "out_len": 147.6
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-32850",
+          "in_chain": [
+            "-31754",
+            "-32850"
+          ],
+          "in_lanes": 2,
+          "in_len": 168.9,
+          "out_edge": "-31890",
+          "out_chain": [
+            "-31890",
+            "--32964#11",
+            "--32964#10"
+          ],
+          "out_lanes": 2,
+          "out_len": 163.6
+        }
+      ],
+      "keep_edges": [
+        "--30528#16",
+        "--30528#17",
+        "--30528#18",
+        "--30528#19",
+        "--32410#0",
+        "--32410#1",
+        "--32410#2",
+        "--32410#3",
+        "--32964#10",
+        "--32964#11",
+        "-30528#16",
+        "-31230#4",
+        "-31230#5",
+        "-31376#0",
+        "-31754",
+        "-31890",
+        "-32410#0",
+        "-32410#1",
+        "-32410#2",
+        "-32850"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-17472",
+      "j_dn": "-8670",
+      "both_tls": true,
+      "mid_chain": [
+        "-31834#1"
+      ],
+      "mid_edge": "-31834#1",
+      "mid_lanes": 3,
+      "mid_length": 240.4,
+      "rev_chain": [
+        "--31834#1"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--30812",
+        "-31834#0"
+      ],
+      "sb_in_len": 146.8,
+      "sb_out_chain": [
+        "-31834#2",
+        "-30256#0"
+      ],
+      "nb_in_chain": [
+        "--30256#1",
+        "--30256#0",
+        "--31834#2"
+      ],
+      "nb_in_len": 576.4,
+      "nb_out_chain": [
+        "--31834#0",
+        "-30812"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-30644#1",
+          "in_chain": [
+            "-30644#1"
+          ],
+          "in_lanes": 2,
+          "in_len": 204.3,
+          "out_edge": "-30662",
+          "out_chain": [
+            "-30662"
+          ],
+          "out_lanes": 2,
+          "out_len": 145.7
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-30384#5",
+          "in_chain": [
+            "-30384#3",
+            "-30384#4",
+            "-30384#5"
+          ],
+          "in_lanes": 2,
+          "in_len": 174.6,
+          "out_edge": "-30384#6",
+          "out_chain": [
+            "-30384#6"
+          ],
+          "out_lanes": 2,
+          "out_len": 116.6
+        }
+      ],
+      "keep_edges": [
+        "--30256#0",
+        "--30256#1",
+        "--30812",
+        "--31834#0",
+        "--31834#1",
+        "--31834#2",
+        "-30256#0",
+        "-30384#3",
+        "-30384#4",
+        "-30384#5",
+        "-30384#6",
+        "-30644#1",
+        "-30662",
+        "-30812",
+        "-31834#0",
+        "-31834#1",
+        "-31834#2"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-14384",
+      "j_dn": "-28692",
+      "both_tls": true,
+      "mid_chain": [
+        "--31070#8"
+      ],
+      "mid_edge": "--31070#8",
+      "mid_lanes": 2,
+      "mid_length": 309.6,
+      "rev_chain": [
+        "-31070#8"
+      ],
+      "rev_lanes": 2,
+      "sb_in_chain": [
+        "--31070#9"
+      ],
+      "sb_in_len": 513.8,
+      "sb_out_chain": [
+        "--31070#7"
+      ],
+      "nb_in_chain": [
+        "-31070#6",
+        "-31070#7"
+      ],
+      "nb_in_len": 467.1,
+      "nb_out_chain": [
+        "-31070#9"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "--31714#1",
+          "in_chain": [
+            "--31714#1"
+          ],
+          "in_lanes": 1,
+          "in_len": 234.0,
+          "out_edge": "--31714#0",
+          "out_chain": [
+            "--31714#0"
+          ],
+          "out_lanes": 1,
+          "out_len": 125.0
+        },
+        {
+          "in_edge": "-31714#0",
+          "in_chain": [
+            "-31714#0"
+          ],
+          "in_lanes": 1,
+          "in_len": 124.8,
+          "out_edge": "-31714#1",
+          "out_chain": [
+            "-31714#1"
+          ],
+          "out_lanes": 1,
+          "out_len": 235.8
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "--30444#0",
+          "in_chain": [
+            "--30444#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 261.0,
+          "out_edge": "--32010#1",
+          "out_chain": [
+            "--32010#1"
+          ],
+          "out_lanes": 1,
+          "out_len": 103.7
+        },
+        {
+          "in_edge": "-32010#1",
+          "in_chain": [
+            "-32010#0",
+            "-32010#1"
+          ],
+          "in_lanes": 1,
+          "in_len": 210.7,
+          "out_edge": "-30444#0",
+          "out_chain": [
+            "-30444#0"
+          ],
+          "out_lanes": 2,
+          "out_len": 260.4
+        }
+      ],
+      "keep_edges": [
+        "--30444#0",
+        "--31070#7",
+        "--31070#8",
+        "--31070#9",
+        "--31714#0",
+        "--31714#1",
+        "--32010#1",
+        "-30444#0",
+        "-31070#6",
+        "-31070#7",
+        "-31070#8",
+        "-31070#9",
+        "-31714#0",
+        "-31714#1",
+        "-32010#0",
+        "-32010#1"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-28012",
+      "j_dn": "-5428",
+      "both_tls": true,
+      "mid_chain": [
+        "--32750#1",
+        "--32750#0"
+      ],
+      "mid_edge": "--32750#1",
+      "mid_lanes": 3,
+      "mid_length": 194.0,
+      "rev_chain": [
+        "-32750#0",
+        "-32750#1"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--32750#5",
+        "--32750#4",
+        "--32750#3",
+        "--32750#2"
+      ],
+      "sb_in_len": 279.1,
+      "sb_out_chain": [
+        "--31496#14"
+      ],
+      "nb_in_chain": [
+        "-31496#12",
+        "-31496#13",
+        "-31496#14"
+      ],
+      "nb_in_len": 243.1,
+      "nb_out_chain": [
+        "-32750#2",
+        "-32750#3"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-30872#3",
+          "in_chain": [
+            "-30872#1",
+            "-30872#2",
+            "-30872#3"
+          ],
+          "in_lanes": 2,
+          "in_len": 242.8,
+          "out_edge": "-30872#4",
+          "out_chain": [
+            "-30872#4",
+            "-30872#5"
+          ],
+          "out_lanes": 2,
+          "out_len": 174.1
+        },
+        {
+          "in_edge": "--30872#4",
+          "in_chain": [
+            "--30872#5",
+            "--30872#4"
+          ],
+          "in_lanes": 2,
+          "in_len": 174.7,
+          "out_edge": "--30872#3",
+          "out_chain": [
+            "--30872#3"
+          ],
+          "out_lanes": 2,
+          "out_len": 144.5
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-31784#3",
+          "in_chain": [
+            "-31784#2",
+            "-31784#3"
+          ],
+          "in_lanes": 2,
+          "in_len": 322.2,
+          "out_edge": "--30784",
+          "out_chain": [
+            "--30784"
+          ],
+          "out_lanes": 2,
+          "out_len": 222.4
+        },
+        {
+          "in_edge": "-30784",
+          "in_chain": [
+            "-30784"
+          ],
+          "in_lanes": 2,
+          "in_len": 223.6,
+          "out_edge": "--31784#3",
+          "out_chain": [
+            "--31784#3",
+            "--31784#2"
+          ],
+          "out_lanes": 2,
+          "out_len": 308.9
+        }
+      ],
+      "keep_edges": [
+        "--30784",
+        "--30872#3",
+        "--30872#4",
+        "--30872#5",
+        "--31496#14",
+        "--31784#2",
+        "--31784#3",
+        "--32750#0",
+        "--32750#1",
+        "--32750#2",
+        "--32750#3",
+        "--32750#4",
+        "--32750#5",
+        "-30784",
+        "-30872#1",
+        "-30872#2",
+        "-30872#3",
+        "-30872#4",
+        "-30872#5",
+        "-31496#12",
+        "-31496#13",
+        "-31496#14",
+        "-31784#2",
+        "-31784#3",
+        "-32750#0",
+        "-32750#1",
+        "-32750#2",
+        "-32750#3"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-18996",
+      "j_dn": "-8782",
+      "both_tls": true,
+      "mid_chain": [
+        "--32924#10",
+        "--32924#9"
+      ],
+      "mid_edge": "--32924#10",
+      "mid_lanes": 3,
+      "mid_length": 115.5,
+      "rev_chain": [
+        "-32924#9",
+        "-32924#10"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "--32924#14",
+        "--32924#13",
+        "--32924#12",
+        "--32924#11"
+      ],
+      "sb_in_len": 403.5,
+      "sb_out_chain": [
+        "--32924#8",
+        "--32924#7",
+        "--32924#6"
+      ],
+      "nb_in_chain": [
+        "-32924#6",
+        "-32924#7",
+        "-32924#8"
+      ],
+      "nb_in_len": 427.5,
+      "nb_out_chain": [
+        "-32924#11",
+        "-32924#12",
+        "-32924#13"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-30520#0",
+          "in_chain": [
+            "-30520#0"
+          ],
+          "in_lanes": 1,
+          "in_len": 141.4,
+          "out_edge": "-30520#1",
+          "out_chain": [
+            "-30520#1",
+            "-30520#2"
+          ],
+          "out_lanes": 1,
+          "out_len": 268.3
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "--30892#10",
+          "in_chain": [
+            "--30892#11",
+            "--30892#10"
+          ],
+          "in_lanes": 3,
+          "in_len": 289.8,
+          "out_edge": "--30892#9",
+          "out_chain": [
+            "--30892#9",
+            "--30892#8"
+          ],
+          "out_lanes": 3,
+          "out_len": 102.8
+        },
+        {
+          "in_edge": "-30892#9",
+          "in_chain": [
+            "-30892#7",
+            "-30892#8",
+            "-30892#9"
+          ],
+          "in_lanes": 3,
+          "in_len": 161.9,
+          "out_edge": "-30892#10",
+          "out_chain": [
+            "-30892#10",
+            "-30892#11"
+          ],
+          "out_lanes": 3,
+          "out_len": 289.0
+        }
+      ],
+      "keep_edges": [
+        "--30892#10",
+        "--30892#11",
+        "--30892#8",
+        "--30892#9",
+        "--32924#10",
+        "--32924#11",
+        "--32924#12",
+        "--32924#13",
+        "--32924#14",
+        "--32924#6",
+        "--32924#7",
+        "--32924#8",
+        "--32924#9",
+        "-30520#0",
+        "-30520#1",
+        "-30520#2",
+        "-30892#10",
+        "-30892#11",
+        "-30892#7",
+        "-30892#8",
+        "-30892#9",
+        "-32924#10",
+        "-32924#11",
+        "-32924#12",
+        "-32924#13",
+        "-32924#6",
+        "-32924#7",
+        "-32924#8",
+        "-32924#9"
+      ]
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "j_up": "-21042",
+      "j_dn": "-20740",
+      "both_tls": true,
+      "mid_chain": [
+        "-30528#5",
+        "-30528#6",
+        "-30528#7"
+      ],
+      "mid_edge": "-30528#5",
+      "mid_lanes": 3,
+      "mid_length": 323.0,
+      "rev_chain": [
+        "--30528#7",
+        "--30528#6",
+        "--30528#5"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "-30528#2",
+        "-30528#3",
+        "-30528#4"
+      ],
+      "sb_in_len": 391.0,
+      "sb_out_chain": [
+        "-30528#8",
+        "-30528#9"
+      ],
+      "nb_in_chain": [
+        "--30528#10",
+        "--30528#9",
+        "--30528#8"
+      ],
+      "nb_in_len": 256.1,
+      "nb_out_chain": [
+        "--30528#4"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "-32750#12",
+          "in_chain": [
+            "-32750#11",
+            "-32750#12"
+          ],
+          "in_lanes": 3,
+          "in_len": 383.6,
+          "out_edge": "-31648#0",
+          "out_chain": [
+            "-31648#0",
+            "-31648#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 201.9
+        },
+        {
+          "in_edge": "--31648#0",
+          "in_chain": [
+            "--31648#1",
+            "--31648#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 195.7,
+          "out_edge": "--32750#12",
+          "out_chain": [
+            "--32750#12"
+          ],
+          "out_lanes": 3,
+          "out_len": 110.2
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "-31380#2",
+          "in_chain": [
+            "-31380#1",
+            "-31380#2"
+          ],
+          "in_lanes": 3,
+          "in_len": 225.3,
+          "out_edge": "-31336#0",
+          "out_chain": [
+            "-31336#0",
+            "-31336#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 213.8
+        }
+      ],
+      "keep_edges": [
+        "--30528#10",
+        "--30528#4",
+        "--30528#5",
+        "--30528#6",
+        "--30528#7",
+        "--30528#8",
+        "--30528#9",
+        "--31648#0",
+        "--31648#1",
+        "--32750#12",
+        "-30528#2",
+        "-30528#3",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6",
+        "-30528#7",
+        "-30528#8",
+        "-30528#9",
+        "-31336#0",
+        "-31336#1",
+        "-31380#1",
+        "-31380#2",
+        "-31648#0",
+        "-31648#1",
+        "-32750#11",
+        "-32750#12"
+      ]
+    },
+    {
+      "network_id": "intas_ingolstadt",
+      "city": "Ingolstadt_DE",
+      "network_path": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "j_up": "cluster_25579770_2633530003_2633530004_2633530005",
+      "j_dn": "cluster_3300416901_792810649_cluster_3300416888_3300416892_3300416903_cluster_307632375_3300416891_3300416896_335543933",
+      "both_tls": false,
+      "mid_chain": [
+        "305390325#0",
+        "305390325#3",
+        "266567304#0"
+      ],
+      "mid_edge": "305390325#0",
+      "mid_lanes": 2,
+      "mid_length": 149.3,
+      "rev_chain": [
+        "31342064#1",
+        "31342064#1.83"
+      ],
+      "rev_lanes": 2,
+      "sb_in_chain": [
+        "257907859#0",
+        "257907859#1",
+        "257907860#0",
+        "257907860#1.168"
+      ],
+      "sb_in_len": 237.4,
+      "sb_out_chain": [
+        "266567301#1",
+        "64464420",
+        "25955089"
+      ],
+      "nb_in_chain": [
+        "64464384#1",
+        "32009827",
+        "266567303",
+        "266567294#0"
+      ],
+      "nb_in_len": 136.5,
+      "nb_out_chain": [
+        "305495773#0"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "137463477#0",
+          "in_chain": [
+            "-137463475#1",
+            "137463477#0"
+          ],
+          "in_lanes": 3,
+          "in_len": 233.2,
+          "out_edge": "25902677#0",
+          "out_chain": [
+            "25902677#0",
+            "137463478#0",
+            "137463478#1"
+          ],
+          "out_lanes": 2,
+          "out_len": 201.5
+        },
+        {
+          "in_edge": "25796398#0",
+          "in_chain": [
+            "-137463478#1",
+            "-137463478#0",
+            "25796398#0"
+          ],
+          "in_lanes": 3,
+          "in_len": 199.5,
+          "out_edge": "31894763#0",
+          "out_chain": [
+            "31894763#0",
+            "137463475#0"
+          ],
+          "out_lanes": 2,
+          "out_len": 234.0
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "323248156#0",
+          "in_chain": [
+            "32199969#5",
+            "32199989#0",
+            "32199989#1",
+            "323248156#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 148.7,
+          "out_edge": "25797090#1",
+          "out_chain": [
+            "25797090#1",
+            "201444272#0",
+            "201444272#1"
+          ],
+          "out_lanes": 1,
+          "out_len": 164.3
+        }
+      ],
+      "keep_edges": [
+        "-137463475#1",
+        "-137463478#0",
+        "-137463478#1",
+        "137463475#0",
+        "137463477#0",
+        "137463478#0",
+        "137463478#1",
+        "201444272#0",
+        "201444272#1",
+        "257907859#0",
+        "257907859#1",
+        "257907860#0",
+        "257907860#1.168",
+        "25796398#0",
+        "25797090#1",
+        "25902677#0",
+        "25955089",
+        "266567294#0",
+        "266567301#1",
+        "266567303",
+        "266567304#0",
+        "305390325#0",
+        "305390325#3",
+        "305495773#0",
+        "31342064#1",
+        "31342064#1.83",
+        "31894763#0",
+        "32009827",
+        "32199969#5",
+        "32199989#0",
+        "32199989#1",
+        "323248156#0",
+        "64464384#1",
+        "64464420"
+      ]
+    },
+    {
+      "network_id": "hamburg_tavf",
+      "city": "Hamburg_DE",
+      "network_path": "traffic_opt/data/networks_pool/hamburg_tavf.net.xml",
+      "j_up": "cluster1",
+      "j_dn": "cluster_16",
+      "both_tls": true,
+      "mid_chain": [
+        "606141108",
+        "606141103#0",
+        "647842951"
+      ],
+      "mid_edge": "606141108",
+      "mid_lanes": 2,
+      "mid_length": 305.4,
+      "rev_chain": [
+        "234423652#0",
+        "234423652#1",
+        "538341584#0"
+      ],
+      "rev_lanes": 3,
+      "sb_in_chain": [
+        "538341579#0"
+      ],
+      "sb_in_len": 1417.4,
+      "sb_out_chain": [
+        "606141102",
+        "139083720"
+      ],
+      "nb_in_chain": [
+        "139083719#1",
+        "139083719#2",
+        "139083719#3",
+        "139083719#4"
+      ],
+      "nb_in_len": 308.0,
+      "nb_out_chain": [
+        "51214742#0"
+      ],
+      "cross_up": [
+        {
+          "in_edge": "22127007#0",
+          "in_chain": [
+            "45854492#1",
+            "521070807",
+            "220109544",
+            "22127007#0"
+          ],
+          "in_lanes": 3,
+          "in_len": 138.7,
+          "out_edge": "381750337",
+          "out_chain": [
+            "381750337"
+          ],
+          "out_lanes": 2,
+          "out_len": 216.4
+        },
+        {
+          "in_edge": "551319351#0",
+          "in_chain": [
+            "551319351#0"
+          ],
+          "in_lanes": 2,
+          "in_len": 220.6,
+          "out_edge": "251871702",
+          "out_chain": [
+            "251871702",
+            "31050642",
+            "521070806"
+          ],
+          "out_lanes": 2,
+          "out_len": 100.3
+        }
+      ],
+      "cross_dn": [
+        {
+          "in_edge": "139083723#0",
+          "in_chain": [
+            "139083714#0",
+            "139083714#2",
+            "139083714#3",
+            "139083723#0"
+          ],
+          "in_lanes": 4,
+          "in_len": 164.4,
+          "out_edge": "615482813#0",
+          "out_chain": [
+            "615482813#0",
+            "428947503",
+            "139056860#0"
+          ],
+          "out_lanes": 3,
+          "out_len": 100.4
+        }
+      ],
+      "keep_edges": [
+        "139056860#0",
+        "139083714#0",
+        "139083714#2",
+        "139083714#3",
+        "139083719#1",
+        "139083719#2",
+        "139083719#3",
+        "139083719#4",
+        "139083720",
+        "139083723#0",
+        "220109544",
+        "22127007#0",
+        "234423652#0",
+        "234423652#1",
+        "251871702",
+        "31050642",
+        "381750337",
+        "428947503",
+        "45854492#1",
+        "51214742#0",
+        "521070806",
+        "521070807",
+        "538341579#0",
+        "538341584#0",
+        "551319351#0",
+        "606141102",
+        "606141103#0",
+        "606141108",
+        "615482813#0",
+        "647842951"
+      ]
+    }
+  ]
+}

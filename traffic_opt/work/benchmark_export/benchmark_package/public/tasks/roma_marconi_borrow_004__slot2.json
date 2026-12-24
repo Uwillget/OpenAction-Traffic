@@ -1,0 +1,81 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "roma_marconi_borrow_004__slot2",
+  "case_number": 12,
+  "blinded_case_id": "Case_12",
+  "case_code": "S2",
+  "case_id": "roma_marconi_borrow_004",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_12",
+    "location": "Rome_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (142 non-internal edges). On section 997114670#4~1 (part of chain 997114670#4~0 -> 997114670#4~1 -> 997114670#4~2), 2 left-side lane(s) (997114670#4~1_1, 997114670#4~1_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 23784996#2 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 997114670#4~0 directly to downstream of 997114670#4~2 (replacing the 3-edge chain 997114670#4~0 -> 997114670#4~1 -> 997114670#4~2). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "997114670#4~0",
+        "997114670#4~1",
+        "997114670#4~2"
+      ],
+      "exogenous_removed_lanes": [
+        "997114670#4~1_1",
+        "997114670#4~1_2"
+      ],
+      "opposing_section": "23784996#2",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 288523,
+      "sha256": "149d96d61304fb79b936c0a00b500c7f800419ab6ae62158020bc38c5c91a360"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 111156,
+      "sha256": "1b87530f1020eda59124943664163164bffcef892c41c8c4095e4efe0be4d0bc"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/roma_marconi_borrow_004__slot2/C11.json",
+      "json_sha256": "2b321a24004f488b66aaa2412c6938ba058af6395af0284911a7f78c9bdf905b",
+      "md": "prompts/roma_marconi_borrow_004__slot2/C11.md",
+      "md_sha256": "1f4fd9e017aff9c8be9d4d2afc383157265f89f936eee9ba50e7e5f529880f94"
+    },
+    "C10": {
+      "json": "prompts/roma_marconi_borrow_004__slot2/C10.json",
+      "json_sha256": "98f5f8a3bba352f90c243a51ecf8293e31d4fe1a62c7429219745632a2412a14",
+      "md": "prompts/roma_marconi_borrow_004__slot2/C10.md",
+      "md_sha256": "e6c0f0dc3c53d51908f16efd8f51eed50be2f9682eaef1b23aed84868e7de228"
+    },
+    "C01": {
+      "json": "prompts/roma_marconi_borrow_004__slot2/C01.json",
+      "json_sha256": "18a810d296177bb37b2d941dd414beec4e6ffc31050220cc7ecbdd14b0dd0ae9",
+      "md": "prompts/roma_marconi_borrow_004__slot2/C01.md",
+      "md_sha256": "d8dfd9ce51d6c327747b068585401fe5ed59ac8a9b63a3b8200101c1f0f404a3"
+    },
+    "C00": {
+      "json": "prompts/roma_marconi_borrow_004__slot2/C00.json",
+      "json_sha256": "6fd838c887ffdeb8ccb766b1f15bd7a15bc898b7a76ae8b0e7e9fbb40311b2aa",
+      "md": "prompts/roma_marconi_borrow_004__slot2/C00.md",
+      "md_sha256": "7232f0b2683b0375520a09c361d0f555b7c1d3e5a9bb7c5ddfb122088729a440"
+    },
+    "unmasked": {
+      "json": "prompts/roma_marconi_borrow_004__slot2/unmasked.json",
+      "json_sha256": "5c9010f20ebe42678675952833cc11dc06229ab53629c58672e9962f37f4f4cb",
+      "md": "prompts/roma_marconi_borrow_004__slot2/unmasked.md",
+      "md_sha256": "3c992e850cf6d96f87b012027a182248771dfcd5f30bc29e7e0431886e91b089"
+    }
+  }
+}

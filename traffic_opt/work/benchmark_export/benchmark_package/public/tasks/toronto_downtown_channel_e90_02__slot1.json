@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_channel_e90_02__slot1",
+  "case_number": 21,
+  "blinded_case_id": "Case_21",
+  "case_code": "S4",
+  "case_id": "toronto_downtown_channel_e90_02",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_21",
+    "location": "Toronto_CA",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_34600564_391169142_42606444"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_34600564_391169142_42606444' (21 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "223420013#0",
+          "num_lanes": 3,
+          "right_edge": "5686883#0",
+          "straight_edge": "5686885#0",
+          "left_edge": "-222151618#6"
+        },
+        "WB": {
+          "in_edge": "61760482#0",
+          "num_lanes": 3,
+          "right_edge": "-222151618#6",
+          "straight_edge": "5080129#0",
+          "left_edge": "5686883#0"
+        },
+        "NB": {
+          "in_edge": "222151618#5",
+          "num_lanes": 2,
+          "right_edge": "5080129#0",
+          "straight_edge": "5686883#0",
+          "left_edge": "5686885#0"
+        },
+        "SB": {
+          "in_edge": "-5686883#1",
+          "num_lanes": 2,
+          "right_edge": "5686885#0",
+          "straight_edge": "-222151618#6",
+          "left_edge": "5080129#0"
+        }
+      },
+      "exit_lane_counts": {
+        "-222151618#6": 2,
+        "5080129#0": 3,
+        "5686883#0": 2,
+        "5686885#0": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 45734,
+      "sha256": "f2e3c9e0ffc9d029d0c99bd29b0bce280b4c4b935c6d47605e2430d65da2a3ec"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 41356,
+      "sha256": "a87edeb2a8e1803492982058e4d2a1aeb16b091dd80e2581d8cda828c43a8fdc"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 774,
+      "sha256": "40a6f5df98eaa6b1b2dc9710a0379ddb340a1c37890cd9d3315f97b9a147b284"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 417326,
+      "sha256": "a532c9abd604c7b727740c025d8bd6f68b64e2596022b67e73980b0a24177d83"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"223420013#0\" to=\"5686883#0\"/>\\n    <delete from=\"223420013#0\" to=\"5686885#0\"/>\\n    <delete from=\"223420013#0\" to=\"-222151618#6\"/>\\n    <connection from=\"223420013#0\" to=\"5686883#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"223420013#0\" to=\"5686885#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"223420013#0\" to=\"-222151618#6\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"223420013#0\" to=\"-222151618#6\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"61760482#0\" to=\"-222151618#6\"/>\\n    <delete from=\"61760482#0\" to=\"5080129#0\"/>\\n    <delete from=\"61760482#0\" to=\"5686883#0\"/>\\n    <connection from=\"61760482#0\" to=\"-222151618#6\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"61760482#0\" to=\"5080129#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"61760482#0\" to=\"5686883#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"61760482#0\" to=\"5686883#0\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"222151618#5\" to=\"5080129#0\"/>\\n    <delete from=\"222151618#5\" to=\"5686883#0\"/>\\n    <delete from=\"222151618#5\" to=\"5686885#0\"/>\\n    <connection from=\"222151618#5\" to=\"5080129#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"222151618#5\" to=\"5686883#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"222151618#5\" to=\"5686885#0\" fromLane=\"1\" toLane=\"2\"/>\\n    <delete from=\"-5686883#1\" to=\"5686885#0\"/>\\n    <delete from=\"-5686883#1\" to=\"-222151618#6\"/>\\n    <delete from=\"-5686883#1\" to=\"5080129#0\"/>\\n    <connection from=\"-5686883#1\" to=\"5686885#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-5686883#1\" to=\"-222151618#6\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-5686883#1\" to=\"5080129#0\" fromLane=\"1\" toLane=\"2\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", 'cluster_34600564_391169142_42606444')\n    n = len(links)\n    ew = set(['223420013#0', '61760482#0'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"cluster_34600564_391169142_42606444\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 21), (\"EW_SR\", 27), (\"NS_L\", 20), (\"NS_SR\", 22)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot1/C11.json",
+      "json_sha256": "1e8fefe14cc9f8d726b8b0216404a4e2a7293a925e39a46799909eb8ffeef0c2",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot1/C11.md",
+      "md_sha256": "a779a9dbc097c03d8ab07824f5a1f2837c87f6aca2952a08ec3a30131df03689"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot1/C10.json",
+      "json_sha256": "9ce7d0cfdf2e9782059a5df1c92f6c2667dabbb56c182d921b448694d21a9f09",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot1/C10.md",
+      "md_sha256": "d831b4e4442e4e87d498e26faff17c86b447103dd634a67d65a3817e1b17a538"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot1/C01.json",
+      "json_sha256": "6d1a8d12e445e787a87c0f3b19f11799650156e3860f980540ac6faa9375e05d",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot1/C01.md",
+      "md_sha256": "2f76f0865744be7d4703c2bc7f56830651b98ccad7f00345b76cfb2d11c43e7c"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot1/C00.json",
+      "json_sha256": "7430bb409410a1f71e0d1ae9dd09f6ed150342881561a1f4012345e92194cc9f",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot1/C00.md",
+      "md_sha256": "36fb0132503c3b09d0f29b63ed242626553fdbfb64a5ee567579e51fa0f1fdd9"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_channel_e90_02__slot1/unmasked.json",
+      "json_sha256": "f126e0802ca8d11219e8d2434261f40a20afe548d072a868a897aef2c4c201f6",
+      "md": "prompts/toronto_downtown_channel_e90_02__slot1/unmasked.md",
+      "md_sha256": "1d2639608bc6f68a778788c6546dddbe4f7bfbade25ed69b14242444979a981b"
+    }
+  }
+}

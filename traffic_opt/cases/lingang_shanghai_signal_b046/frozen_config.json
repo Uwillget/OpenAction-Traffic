@@ -1,0 +1,181 @@
+{
+  "case_id": "lingang_shanghai_signal_b046",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "lingang_shanghai",
+  "city": "Shanghai_Lingang_CN",
+  "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+  "source_network_sha256": "e0654d8b69ae5230b53ce48dc446f250cb851c9ebb6f24293624df1fb1faa745",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 1319,
+  "corridor": {
+    "j_up": "MEC00075",
+    "j_dn": "MEC00098",
+    "mid_chain": [
+      "E_MEC00075_MEC00098"
+    ],
+    "rev_chain": [
+      "E_MEC00098_MEC00075"
+    ]
+  },
+  "tls": [
+    {
+      "id": "MEC00075",
+      "node_id": "MEC00075",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "MEC00098",
+      "node_id": "MEC00098",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "MEC00075": 0,
+      "MEC00098": 0
+    },
+    "offset": {
+      "MEC00075": 0,
+      "MEC00098": 60
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 31.3,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      114601,
+      114602,
+      114603,
+      114604,
+      114605,
+      114606,
+      114607,
+      114608
+    ],
+    "validation": [
+      114621,
+      114622,
+      114623,
+      114624,
+      114625,
+      114626,
+      114627,
+      114628
+    ],
+    "heldout": [
+      114641,
+      114642,
+      114643,
+      114644,
+      114645,
+      114646,
+      114647,
+      114648
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/31.3)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 31.3
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "MEC00075": 15,
+      "MEC00098": 5
+    },
+    "offset": {
+      "MEC00075": 0,
+      "MEC00098": 0
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "MEC00075": 0,
+          "MEC00098": 0
+        },
+        "offset": {
+          "MEC00075": 0,
+          "MEC00098": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "max_split_zero_off",
+      "params": {
+        "delta": {
+          "MEC00075": 40,
+          "MEC00098": 20
+        },
+        "offset": {
+          "MEC00075": 0,
+          "MEC00098": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_20_antiphase",
+      "params": {
+        "delta": {
+          "MEC00075": -5,
+          "MEC00098": -15
+        },
+        "offset": {
+          "MEC00075": 0,
+          "MEC00098": 45
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

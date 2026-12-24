@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_borrow_e90_01__slot3",
+  "case_number": 38,
+  "blinded_case_id": "Case_38",
+  "case_code": "S2",
+  "case_id": "toronto_downtown_borrow_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_38",
+    "location": "Toronto_CA",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (13 non-internal edges). On section -446996497~2 (part of chain -446996497~1 -> -446996497~2 -> -446996497~3), 1 left-side lane(s) (-446996497~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 35155498#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -446996497~1 directly to downstream of -446996497~3 (replacing the 3-edge chain -446996497~1 -> -446996497~2 -> -446996497~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-446996497~1",
+        "-446996497~2",
+        "-446996497~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-446996497~2_1"
+      ],
+      "opposing_section": "35155498#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 18058,
+      "sha256": "735d6305884f3b3dfb0aadfe55bb8e834e60e2c88e934ac8f2731e4c41ffdd60"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 113634,
+      "sha256": "68647c1acd3e6f148f43c76bfc079be10be3606fa749262fd0aa7d8719e02b83"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_borrow_e90_01__slot3/C11.json",
+      "json_sha256": "b12c734fe503f4deaa783e69c1a893e51fe6344fc3ed4eb20a9bb50137cb95d2",
+      "md": "prompts/toronto_downtown_borrow_e90_01__slot3/C11.md",
+      "md_sha256": "3cb687ded0aa69ca823ef1711012cab2655284a0f7b55d3d0388ebaa43a7bdb1"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_borrow_e90_01__slot3/C10.json",
+      "json_sha256": "0947b1714178f2fac5d7ca9eb90029c5acda2180a8b9c4315e9331e6a8d5991c",
+      "md": "prompts/toronto_downtown_borrow_e90_01__slot3/C10.md",
+      "md_sha256": "ede41addd2b2d65b466f56cabb3743163c06a1c36bc5d7a5116cc8a2ac56b12e"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_borrow_e90_01__slot3/C01.json",
+      "json_sha256": "7afbb0d36070bcd1a2a66c2eddfb0a5a2085cc137559196d5c31cb6e28af7a9b",
+      "md": "prompts/toronto_downtown_borrow_e90_01__slot3/C01.md",
+      "md_sha256": "83f6ab0f7f5e168ddb745e90dfbf477e85dc7e2d33dad3eeb463b3509012feaf"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_borrow_e90_01__slot3/C00.json",
+      "json_sha256": "a6cf5d8242ef49f856ba46d8d07d28f2869ca3946f6c87bd7702779c8f0aa395",
+      "md": "prompts/toronto_downtown_borrow_e90_01__slot3/C00.md",
+      "md_sha256": "0ce9324fbd5525db21c3395075befef6559374c103db76d08c5f6f3b42449ac0"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_borrow_e90_01__slot3/unmasked.json",
+      "json_sha256": "97908313b53f3caf43b81d3a7639058a691dbb7108c3e52cc93a09be7469ff49",
+      "md": "prompts/toronto_downtown_borrow_e90_01__slot3/unmasked.md",
+      "md_sha256": "4826a017f217dcb57fcf932ce6c819f87fd9f74103fa644d67920cbf7d6b94b2"
+    }
+  }
+}

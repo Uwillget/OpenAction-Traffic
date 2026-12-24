@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "bologna_pasubio_signal_010__slot1",
+  "case_number": 30,
+  "blinded_case_id": "Case_30",
+  "case_code": "S1",
+  "case_id": "bologna_pasubio_signal_010",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_30",
+    "location": "Bologna_IT",
+    "horizon_seconds": 600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "232",
+      "233"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 23 non-internal edges and 2 controllable signalized junctions (232, 233). 552 vehicles travel through the network over the 600 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "232": [
+          0,
+          4
+        ],
+        "233": [
+          0,
+          4
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 31029,
+      "sha256": "b9b6007a1a6244496dcf804ba3f8df31812453fd069eed60540473aeb6adbab4"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 877,
+      "sha256": "a87494739e96caeac8e8fa06e750196418599ac2cb8ff923cbe38f9aadb1149a"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 77080,
+      "sha256": "f4e554dc4f35193657de4b893d630ee463fb76c7ee4bbba9b7d906294bf26ad1"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'232': 27, '233': -28}\n    offs = {'232': 0, '233': 45}\n    idx_map = {'232': (0, 4), '233': (0, 4)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/bologna_pasubio_signal_010__slot1/C11.json",
+      "json_sha256": "090493e4e9f912762281ac36c926f5fd6db659614110f0157e225e61a41a30d5",
+      "md": "prompts/bologna_pasubio_signal_010__slot1/C11.md",
+      "md_sha256": "a26974909b48b999ae7f37b24519450f269c70fc0aa9ed783f8b5ca105670a95"
+    },
+    "C10": {
+      "json": "prompts/bologna_pasubio_signal_010__slot1/C10.json",
+      "json_sha256": "ce58fb913dcf762ec05d3cb8ea304ee02193fe473edade5899120be9bea15a31",
+      "md": "prompts/bologna_pasubio_signal_010__slot1/C10.md",
+      "md_sha256": "a06db6c833fd23760668f8d9dfc8db360826b8a4cc48aeafc764cda18a404606"
+    },
+    "C01": {
+      "json": "prompts/bologna_pasubio_signal_010__slot1/C01.json",
+      "json_sha256": "dd4d4911dfab6cddca366fc23d9bf51b96122a69642bb5ada04dd3644cd5e940",
+      "md": "prompts/bologna_pasubio_signal_010__slot1/C01.md",
+      "md_sha256": "fe0a7208439a2885e226735d0ea027f83f2c84b1a60c580e843a586d412d87c7"
+    },
+    "C00": {
+      "json": "prompts/bologna_pasubio_signal_010__slot1/C00.json",
+      "json_sha256": "4be8af73843eb33c44cfe7af4d1fc25fdc9d087432ebd8183483dd97a7a0e59c",
+      "md": "prompts/bologna_pasubio_signal_010__slot1/C00.md",
+      "md_sha256": "77267cbba5d3c834d725e65554772a0dec4163465f248f5d91ed317729dad6ee"
+    },
+    "unmasked": {
+      "json": "prompts/bologna_pasubio_signal_010__slot1/unmasked.json",
+      "json_sha256": "07b5ec4335a5a4bd805b3e6995bba2f4c8cffb103b380d4316a992f9c059b538",
+      "md": "prompts/bologna_pasubio_signal_010__slot1/unmasked.md",
+      "md_sha256": "49033143aee61ec42d7fb43771dd03b0ca5e780c629a24eb40e982418dc723c2"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "delmenhorst_de_incident_mp01__slot3",
+  "case_number": 57,
+  "blinded_case_id": "Case_57",
+  "case_code": "S3",
+  "case_id": "delmenhorst_de_incident_mp01",
+  "city": "Delmenhorst_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_57",
+    "location": "Delmenhorst_DE",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (182 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 19802435#9 (between approach 19802435#6 and downstream exit 1201709261#0) from t=120 s to t=600 s: lane 19802435#9_0 is closed to traffic and remaining lane 19802435#9_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "19802435#9_0",
+        "19802435#9_1"
+      ],
+      "upstream_corridor_prefix_edge": "19802435#6",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '19802435#6' must preserve their exact upstream route prefix up to '19802435#6'; any route change applies only from '19802435#6' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 439768,
+      "sha256": "a70f1e925aec42c89a15ed5052cef5fac8c0af3c8f2ab3059d8541a1e5b2bd48"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 189843,
+      "sha256": "45491c0385cf72599cf9e92957036da0b52d2fe4b011a064ec35ba5949a45247"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot3/C11.json",
+      "json_sha256": "1efd47cd13edc6e05a58a2d609faef21edf79ae66bbeb851f9c3b9616a17a10a",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot3/C11.md",
+      "md_sha256": "f144e699dff0a07452efae4be8f8ae5ca0934be5089f2cdb1bed059928299c67"
+    },
+    "C10": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot3/C10.json",
+      "json_sha256": "6557f92b6aa5f63f3420a0128d57148a5f68e695cce78dbd53b774e697bc93a9",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot3/C10.md",
+      "md_sha256": "ac31ebd415fc028754664ed3c480d142caf2f4d773091b4d2e4da4d2acc42bd4"
+    },
+    "C01": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot3/C01.json",
+      "json_sha256": "634bd654b4f513e245e0c687e69e73928576e79f4ea3124f503e7798314cd4e4",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot3/C01.md",
+      "md_sha256": "fa378a6f0cbbefef8b69157fc8932d2b739f39b2bad9103a4d36ed58238a85c2"
+    },
+    "C00": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot3/C00.json",
+      "json_sha256": "20ec8de93d7af83adbfce46cb12545524cf7c17026920218557abb8ed0c648dd",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot3/C00.md",
+      "md_sha256": "541fa9af14635ff21b79dfb41be386d02ed6589cac079cdddb68cd29221b3523"
+    },
+    "unmasked": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot3/unmasked.json",
+      "json_sha256": "02d19279228d553dfbada5e216354e293ef7e910f67c5bac99d30d4e98cbceb4",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot3/unmasked.md",
+      "md_sha256": "a7fad4eccb6b872730f46ad6e0d37ebb26d1d5a1b96ec4c3735784a373961809"
+    }
+  }
+}

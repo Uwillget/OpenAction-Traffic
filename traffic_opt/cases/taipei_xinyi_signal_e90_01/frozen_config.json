@@ -1,0 +1,181 @@
+{
+  "case_id": "taipei_xinyi_signal_e90_01",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "taipei_xinyi",
+  "city": "Taipei_TW",
+  "source_network_relative": "traffic_opt/data/networks_pool/taipei_xinyi.net.xml",
+  "source_network_sha256": "a45d88ef25fac4234e995ab406e93c7dcd7b216a5c8f2550d16a33cb3235cadd",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 947,
+  "corridor": {
+    "j_up": "cluster_2407130764_2407130765",
+    "j_dn": "cluster_631989931_631989932",
+    "mid_chain": [
+      "268564481#3"
+    ],
+    "rev_chain": [
+      "25878628#3"
+    ]
+  },
+  "tls": [
+    {
+      "id": "cluster_2407130764_2407130765",
+      "node_id": "cluster_2407130764_2407130765",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "cluster_631989931_631989932",
+      "node_id": "cluster_631989931_631989932",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "cluster_2407130764_2407130765": 0,
+      "cluster_631989931_631989932": 0
+    },
+    "offset": {
+      "cluster_2407130764_2407130765": 0,
+      "cluster_631989931_631989932": 45
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 25.5,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      53000,
+      53001,
+      53002,
+      53003,
+      53004,
+      53005,
+      53006,
+      53007
+    ],
+    "validation": [
+      53100,
+      53101,
+      53102,
+      53103,
+      53104,
+      53105,
+      53106,
+      53107
+    ],
+    "heldout": [
+      53200,
+      53201,
+      53202,
+      53203,
+      53204,
+      53205,
+      53206,
+      53207
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/25.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 25.5
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "cluster_2407130764_2407130765": 15,
+      "cluster_631989931_631989932": 10
+    },
+    "offset": {
+      "cluster_2407130764_2407130765": 0,
+      "cluster_631989931_631989932": 15
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "cluster_2407130764_2407130765": 0,
+          "cluster_631989931_631989932": 0
+        },
+        "offset": {
+          "cluster_2407130764_2407130765": 0,
+          "cluster_631989931_631989932": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "max_split_zero_off",
+      "params": {
+        "delta": {
+          "cluster_2407130764_2407130765": 30,
+          "cluster_631989931_631989932": 30
+        },
+        "offset": {
+          "cluster_2407130764_2407130765": 0,
+          "cluster_631989931_631989932": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_15_antiphase",
+      "params": {
+        "delta": {
+          "cluster_2407130764_2407130765": 0,
+          "cluster_631989931_631989932": -5
+        },
+        "offset": {
+          "cluster_2407130764_2407130765": 0,
+          "cluster_631989931_631989932": 60
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

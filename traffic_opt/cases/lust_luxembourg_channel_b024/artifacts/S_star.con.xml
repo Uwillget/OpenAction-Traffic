@@ -1,0 +1,28 @@
+<connections>
+    <delete from="--32278#6" to="-32974#1"/>
+    <delete from="--32278#6" to="--32278#5"/>
+    <delete from="--32278#6" to="--32974#0"/>
+    <connection from="--32278#6" to="-32974#1" fromLane="0" toLane="0"/>
+    <connection from="--32278#6" to="--32278#5" fromLane="1" toLane="0"/>
+    <connection from="--32278#6" to="--32974#0" fromLane="2" toLane="0"/>
+    <connection from="--32278#6" to="--32974#0" fromLane="3" toLane="1"/>
+    <delete from="-32278#5" to="--32974#0"/>
+    <delete from="-32278#5" to="-32278#6"/>
+    <delete from="-32278#5" to="-32974#1"/>
+    <connection from="-32278#5" to="--32974#0" fromLane="0" toLane="0"/>
+    <connection from="-32278#5" to="-32278#6" fromLane="1" toLane="0"/>
+    <connection from="-32278#5" to="-32974#1" fromLane="2" toLane="0"/>
+    <connection from="-32278#5" to="-32974#1" fromLane="3" toLane="1"/>
+    <delete from="--32974#1" to="--32278#5"/>
+    <delete from="--32974#1" to="--32974#0"/>
+    <delete from="--32974#1" to="-32278#6"/>
+    <connection from="--32974#1" to="--32278#5" fromLane="0" toLane="0"/>
+    <connection from="--32974#1" to="--32974#0" fromLane="0" toLane="0"/>
+    <connection from="--32974#1" to="-32278#6" fromLane="1" toLane="3"/>
+    <delete from="-32974#0" to="-32278#6"/>
+    <delete from="-32974#0" to="-32974#1"/>
+    <delete from="-32974#0" to="--32278#5"/>
+    <connection from="-32974#0" to="-32278#6" fromLane="0" toLane="0"/>
+    <connection from="-32974#0" to="-32974#1" fromLane="0" toLane="0"/>
+    <connection from="-32974#0" to="--32278#5" fromLane="1" toLane="3"/>
+</connections>

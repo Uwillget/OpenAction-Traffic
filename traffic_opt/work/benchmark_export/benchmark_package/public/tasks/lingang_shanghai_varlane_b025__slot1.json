@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_varlane_b025__slot1",
+  "case_number": 65,
+  "blinded_case_id": "Case_65",
+  "case_code": "S5",
+  "case_id": "lingang_shanghai_varlane_b025",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_65",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00075"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00075' (8 non-internal edges). On NB/SB approaches, lane(s) E_MEC00098_MEC00075_3, E_MEC00099_MEC00075_3 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "E_MEC00098_MEC00075",
+          "num_lanes": 5,
+          "dual_connection_lane": "E_MEC00098_MEC00075_3"
+        },
+        "SB": {
+          "in_edge": "E_MEC00099_MEC00075",
+          "num_lanes": 5,
+          "dual_connection_lane": "E_MEC00099_MEC00075_3"
+        },
+        "EB": {
+          "in_edge": "X_F_MEC00075_02_MEC00075",
+          "num_lanes": 5
+        },
+        "WB": {
+          "in_edge": "E_MEC00076_MEC00075",
+          "num_lanes": 5
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 23290,
+      "sha256": "8c469db713a413f30d2a48d2b354fd78a110614529c8e7df46e0bdb62863dc60"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 867,
+      "sha256": "8f3a2622351d0b3bd42ad51027aaaa195011ca8011e9745e04b43abf8f89739c"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 739193,
+      "sha256": "f779e5d39f37573c0b589f196b4747c025c35d9b319f38d99030ec9a6efb4416"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    links = ctx.tls_links(\"starting.net.xml\", 'MEC00075')\n    n = len(links)\n    ns = set(['E_MEC00098_MEC00075', 'E_MEC00099_MEC00075'])\n    vmap = {'E_MEC00098_MEC00075': 3, 'E_MEC00099_MEC00075': 3}\n    def build_prog(pid, splits, var_left, var_thru):\n        def st(grp):\n            out = []\n            for lk in links:\n                fe = lk[\"from\"]\n                is_ns = fe in ns\n                d = lk[\"dir\"].lower()\n                fl = lk[\"fromLane\"]\n                if is_ns and fl == vmap.get(fe, -1):\n                    if grp == \"NS_L\" and d == \"l\" and var_left: out.append(\"G\")\n                    elif grp == \"NS_SR\" and d in (\"s\", \"r\") and var_thru: out.append(\"G\")\n                    else: out.append(\"r\")\n                elif grp == \"NS_L\" and is_ns and d == \"l\": out.append(\"G\")\n                elif grp == \"NS_SR\" and is_ns and d in (\"s\", \"r\"): out.append(\"G\")\n                elif grp == \"EW_L\" and (not is_ns) and d == \"l\": out.append(\"G\")\n                elif grp == \"EW_SR\" and (not is_ns) and d in (\"s\", \"r\"): out.append(\"G\")\n                else: out.append(\"r\")\n            return \"\".join(out)\n        ar = \"r\" * n\n        ls = ['<tlLogic id=\"MEC00075\" type=\"static\" programID=\"' + pid + '\" offset=\"0\">']\n        for grp, dur in zip((\"NS_L\", \"NS_SR\", \"EW_L\", \"EW_SR\"), splits):\n            g = st(grp)\n            y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n            ls += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n        ls.append(\"</tlLogic>\")\n        return ls\n    lines = [\"<additional>\"]\n    lines += build_prog(\"prog_pm\", (24, 32, 17, 17), False, True)\n    lines += build_prog(\"prog_clear\", (26, 30, 17, 17), True, True)\n    lines += build_prog(\"prog_am\", (30, 26, 17, 17), True, False)\n    lines.append(\"</additional>\")\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.sw_perm = False\n        self.sw_clear = False\n        self.sw_pm = False\n        self.vlanes = ['E_MEC00098_MEC00075_3', 'E_MEC00099_MEC00075_3']\n    def step(self, t):\n        t_sw = 430\n        if t_sw is None:\n            return\n        st = self.env.get_signal_state('MEC00075')\n        is_ar = bool(st) and all(c.lower() == \"r\" for c in st)\n        if not self.sw_perm and t >= t_sw:\n            for vl in self.vlanes:\n                self.env.set_lane_permissions(vl, allowed=[\"custom2\"])\n            self.sw_perm = True\n        if self.sw_perm and not self.sw_clear and is_ar:\n            ph = self.env.get_signal_phase('MEC00075')\n            self.env.set_signal_program('MEC00075', \"prog_clear\", start_phase=(ph + 1) % 12)\n            self.sw_clear = True\n        elif self.sw_perm and not self.sw_pm and is_ar:\n            has_res = any(\"custom1\" in self.env.get_lane_vehicle_classes(vl) for vl in self.vlanes)\n            if not has_res:\n                ph = self.env.get_signal_phase('MEC00075')\n                self.env.set_signal_program('MEC00075', \"prog_pm\", start_phase=(ph + 1) % 12)\n                self.sw_pm = True",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_varlane_b025__slot1/C11.json",
+      "json_sha256": "4db726e3422ecadac1b5b47c990f5cf51e155fe951193aea7b881e5e6218b686",
+      "md": "prompts/lingang_shanghai_varlane_b025__slot1/C11.md",
+      "md_sha256": "0373cd56f13c60f83bfa5643a5e2d359018a1cb2f994b7281054d29629d472e5"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_varlane_b025__slot1/C10.json",
+      "json_sha256": "9b4adc96a4c3a0c3990895e3b528f4c7449b4f1a5725f58f1aa20f13bf8bf7ab",
+      "md": "prompts/lingang_shanghai_varlane_b025__slot1/C10.md",
+      "md_sha256": "8a3816c70cd5e30e0c45ebc5c36739426e2b2c2013e8f8ded986548f6de54a9c"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_varlane_b025__slot1/C01.json",
+      "json_sha256": "df8649a339a8c936ce9937c43e5931455f711cf705db3336232070c4d9638014",
+      "md": "prompts/lingang_shanghai_varlane_b025__slot1/C01.md",
+      "md_sha256": "7f6cb8130a7884d712092151fa59c6544cfa177dd4985cfc6a75fbaacf956ade"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_varlane_b025__slot1/C00.json",
+      "json_sha256": "101f4968948b4cf3a1671d1d4953ba1dc6ea72bccd4649d453b5a0b490499c8b",
+      "md": "prompts/lingang_shanghai_varlane_b025__slot1/C00.md",
+      "md_sha256": "e75b6a75aa84692579109997711f7c8b8b424c5e796d69aec0c533791efd4cdd"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_varlane_b025__slot1/unmasked.json",
+      "json_sha256": "382eeeca7d5b7d2e39fe7d403f41d63415db8c8e9be6b23f4140a3f0702f4afd",
+      "md": "prompts/lingang_shanghai_varlane_b025__slot1/unmasked.md",
+      "md_sha256": "889a25852ed7d5ba15436143341953bf7c5efebe0de4ecf2556f7c047aaa635c"
+    }
+  }
+}

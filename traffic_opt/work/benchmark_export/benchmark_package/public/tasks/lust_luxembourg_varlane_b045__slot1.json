@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_varlane_b045__slot1",
+  "case_number": 60,
+  "blinded_case_id": "Case_60",
+  "case_code": "S5",
+  "case_id": "lust_luxembourg_varlane_b045",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_60",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-6574"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '-6574' (10 non-internal edges). On NB/SB approaches, lane(s) --31952#9_1, -31952#8_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "--31952#9",
+          "num_lanes": 3,
+          "dual_connection_lane": "--31952#9_1"
+        },
+        "SB": {
+          "in_edge": "-31952#8",
+          "num_lanes": 3,
+          "dual_connection_lane": "-31952#8_1"
+        },
+        "EB": {
+          "in_edge": "-30860#9",
+          "num_lanes": 2
+        },
+        "WB": {
+          "in_edge": "--30860#10",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 25443,
+      "sha256": "305ed5ae58fdbe534b43054cf3900230ec0e62ea4e52f49aa5db6c500e2fa12e"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 792,
+      "sha256": "d4c17205712baa369bb7abd9ff5b592e1e555d23e7bdefa618c7a9ce548f91a5"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 346303,
+      "sha256": "52bc68eabf9d77f135a822fb85220acf12a521299327710db3b374b21b69d750"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    links = ctx.tls_links(\"starting.net.xml\", '-6574')\n    n = len(links)\n    ns = set(['--31952#9', '-31952#8'])\n    vmap = {'--31952#9': 1, '-31952#8': 1}\n    def build_prog(pid, splits, var_left, var_thru):\n        def st(grp):\n            out = []\n            for lk in links:\n                fe = lk[\"from\"]\n                is_ns = fe in ns\n                d = lk[\"dir\"].lower()\n                fl = lk[\"fromLane\"]\n                if is_ns and fl == vmap.get(fe, -1):\n                    if grp == \"NS_L\" and d == \"l\" and var_left: out.append(\"G\")\n                    elif grp == \"NS_SR\" and d in (\"s\", \"r\") and var_thru: out.append(\"G\")\n                    else: out.append(\"r\")\n                elif grp == \"NS_L\" and is_ns and d == \"l\": out.append(\"G\")\n                elif grp == \"NS_SR\" and is_ns and d in (\"s\", \"r\"): out.append(\"G\")\n                elif grp == \"EW_L\" and (not is_ns) and d == \"l\": out.append(\"G\")\n                elif grp == \"EW_SR\" and (not is_ns) and d in (\"s\", \"r\"): out.append(\"G\")\n                else: out.append(\"r\")\n            return \"\".join(out)\n        ar = \"r\" * n\n        ls = ['<tlLogic id=\"-6574\" type=\"static\" programID=\"' + pid + '\" offset=\"0\">']\n        for grp, dur in zip((\"NS_L\", \"NS_SR\", \"EW_L\", \"EW_SR\"), splits):\n            g = st(grp)\n            y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n            ls += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n        ls.append(\"</tlLogic>\")\n        return ls\n    lines = [\"<additional>\"]\n    lines += build_prog(\"prog_pm\", (24, 32, 17, 17), False, True)\n    lines += build_prog(\"prog_clear\", (26, 30, 17, 17), True, True)\n    lines += build_prog(\"prog_am\", (35, 35, 10, 10), True, False)\n    lines.append(\"</additional>\")\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_varlane_b045__slot1/C11.json",
+      "json_sha256": "f91806f26013b0164b98b51d6db109abb4af0ad6be592737206525440663ae5f",
+      "md": "prompts/lust_luxembourg_varlane_b045__slot1/C11.md",
+      "md_sha256": "1d4c4be052ec4709740dcd478076d069826ad69065edfe31d33b3011c12da7a4"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_varlane_b045__slot1/C10.json",
+      "json_sha256": "3f7bea52c13c119ad5062d9ff60e3605ac1d487f9de624cbab6aea5c8372208d",
+      "md": "prompts/lust_luxembourg_varlane_b045__slot1/C10.md",
+      "md_sha256": "23ec6da991223a9abc8cc2fea813b64c7fea8cf49eaf9bb757a34075ae24b074"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_varlane_b045__slot1/C01.json",
+      "json_sha256": "95c012306414bd434276cce3704a924619a607df32c5e9a8475a16dec1c2433b",
+      "md": "prompts/lust_luxembourg_varlane_b045__slot1/C01.md",
+      "md_sha256": "a474dbb41ea5218f6bbbffd00e0b66ed187fa631bbc3a93c5c8442831a5c373e"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_varlane_b045__slot1/C00.json",
+      "json_sha256": "6a93829e9e403b0470998c798fb93c4eecac1c63d38e02bb0cd6e471da41cc7d",
+      "md": "prompts/lust_luxembourg_varlane_b045__slot1/C00.md",
+      "md_sha256": "e159b4195bf7a32e2507436565e492db74501f17f83737eefe301a2745cc1f6c"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_varlane_b045__slot1/unmasked.json",
+      "json_sha256": "e866e0ba7b4a85db33be8b45b37ee86bade30e7d191ece7444430f76ef6103cf",
+      "md": "prompts/lust_luxembourg_varlane_b045__slot1/unmasked.md",
+      "md_sha256": "f1c089c3969667360fce77989ed3d7d4c78b0af302ee283714204cc7193b4afe"
+    }
+  }
+}

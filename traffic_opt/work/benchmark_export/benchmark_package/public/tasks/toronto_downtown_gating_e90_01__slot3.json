@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_gating_e90_01__slot3",
+  "case_number": 78,
+  "blinded_case_id": "Case_78",
+  "case_code": "S6",
+  "case_id": "toronto_downtown_gating_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_78",
+    "location": "Toronto_CA",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_29687984_29687985"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (21 non-internal edges): upstream junction 'GS_cluster_29687984_29687985' is controllable, while downstream junction '26240563' is exogenous and not controllable. Intermediate link '1415443036#0' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '26240563' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "26240563",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 49692,
+      "sha256": "4d862bd6611d84524476bd1ec4facc7407f4283299997bdfa39ac0107a54faba"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 469,
+      "sha256": "a6d79a7efb569bb65382eaca4a85e6362fabe846c9c9c72dad4eba6e6f636a5d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 387268,
+      "sha256": "b9d45643103712f37e13325206f7644cddc99f90a2c33117d6635552d3469fa2"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot3/C11.json",
+      "json_sha256": "1f326fb1bc5671648843f1fde302f555ede17c27f64e1338bc58253c46c07cc9",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot3/C11.md",
+      "md_sha256": "c845a20333581ccf1b256e7af4a4331d8e0279adb8590c46c8da07cc523a53bd"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot3/C10.json",
+      "json_sha256": "40cff585b922599839bedd69db91ec6a115ce38efe563728effbaf3077c67143",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot3/C10.md",
+      "md_sha256": "8ecca2f698ee893447b1a4ae07e003afc55605430cade9924780e4662946f1e1"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot3/C01.json",
+      "json_sha256": "ebd7fca0b05c44e9ab145ce2dfcba26dc57997bae1f06b84ffa220661580ecc0",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot3/C01.md",
+      "md_sha256": "8d602fcdcc0a0c332f9c82309432299a306cfde2e61c6faf3da4681a24787e51"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot3/C00.json",
+      "json_sha256": "9f9afba4f0c4fe474285f211e079ec367065ed2e7db92e61057977f3757cc999",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot3/C00.md",
+      "md_sha256": "9d331c77725936f7264eadeb7219fad434831e4b431142f46a6f837e1db017d0"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot3/unmasked.json",
+      "json_sha256": "1a852cc01ab0d1300b073ab7e93abe19e034bda10bd6529f4773ca67deae0ac6",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot3/unmasked.md",
+      "md_sha256": "7d94238dd75d0eef8b6df0a136270e567d550f717c3f81c1281819b9b72db61c"
+    }
+  }
+}

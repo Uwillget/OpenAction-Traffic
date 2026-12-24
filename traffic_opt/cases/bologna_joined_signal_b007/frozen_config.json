@@ -1,0 +1,182 @@
+{
+  "case_id": "bologna_joined_signal_b007",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "bologna_joined",
+  "city": "Bologna_IT",
+  "source_network_relative": "traffic_opt/data/networks_pool/bologna_joined.net.xml",
+  "source_network_sha256": "9f75c393e1f45d2e7acdc29e5b70f7e4028a0434140abcc41e73ac512c09402d",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 645,
+  "corridor": {
+    "j_up": "a9",
+    "j_dn": "b0",
+    "mid_chain": [
+      "b2[0]",
+      "b2[1][0]",
+      "b2[1][1][0]"
+    ],
+    "rev_chain": [
+      "ba1[1]",
+      "b1[1]"
+    ]
+  },
+  "tls": [
+    {
+      "id": "a9",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "b0",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "a9": 0,
+      "b0": 0
+    },
+    "offset": {
+      "a9": 0,
+      "b0": 55
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 24.5,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      110701,
+      110702,
+      110703,
+      110704,
+      110705,
+      110706,
+      110707,
+      110708
+    ],
+    "validation": [
+      110721,
+      110722,
+      110723,
+      110724,
+      110725,
+      110726,
+      110727,
+      110728
+    ],
+    "heldout": [
+      110741,
+      110742,
+      110743,
+      110744,
+      110745,
+      110746,
+      110747,
+      110748
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/24.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 24.5
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "a9": 20,
+      "b0": 10
+    },
+    "offset": {
+      "a9": 0,
+      "b0": 45
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "a9": 0,
+          "b0": 0
+        },
+        "offset": {
+          "a9": 0,
+          "b0": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "max_split_zero_off",
+      "params": {
+        "delta": {
+          "a9": 36,
+          "b0": 24
+        },
+        "offset": {
+          "a9": 0,
+          "b0": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_-15_antiphase",
+      "params": {
+        "delta": {
+          "a9": 35,
+          "b0": 24
+        },
+        "offset": {
+          "a9": 0,
+          "b0": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_gating_e90_01__slot2",
+  "case_number": 76,
+  "blinded_case_id": "Case_76",
+  "case_code": "S6",
+  "case_id": "la_downtown_gating_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_76",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "123396141"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (21 non-internal edges): upstream junction '123396141' is controllable, while downstream junction '68214664' is exogenous and not controllable. Intermediate link '382238064#0' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '68214664' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "68214664",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48686,
+      "sha256": "801d9aa63b4f705d0ba95c63a7f7ac4946698436801239d373e3784b449f96fb"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 450,
+      "sha256": "848574bdf60b338e10fad75cb5536a3aeb8c9b2a4e70da333fbeb6d6cce982f1"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 469959,
+      "sha256": "73c5b7ab481931ce7a9c3c9005d428044e43e352a1e7b9efa20cbd8687e88f44"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_gating_e90_01__slot2/C11.json",
+      "json_sha256": "f1fceddbbb7a6815134eccc632b797744218eaaf1fd9f34093918ae24d5f6153",
+      "md": "prompts/la_downtown_gating_e90_01__slot2/C11.md",
+      "md_sha256": "09589f89cee7989a02cc3d102e3c4f5f9a0be73e8c48e1a393de952729b73b78"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_gating_e90_01__slot2/C10.json",
+      "json_sha256": "6ce3dfc8720cf6ded0ad6237a7ec3dbefe9b7f97cc8426849670fc5511bb7273",
+      "md": "prompts/la_downtown_gating_e90_01__slot2/C10.md",
+      "md_sha256": "9720911dec5b292179ea09b9965831cb64d9091574d9940f60c62410b812fca7"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_gating_e90_01__slot2/C01.json",
+      "json_sha256": "157b85d90dcb6c13747e072143ead49291f3eb7becd9bcf5683c0349c1e104ce",
+      "md": "prompts/la_downtown_gating_e90_01__slot2/C01.md",
+      "md_sha256": "a6315f3d4c3a8d3733016fa82bcb13f208a8eb8f20e192c3c850be6c2819dbd5"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_gating_e90_01__slot2/C00.json",
+      "json_sha256": "5bb8df8df651d1215b2ee72f14c5fe7877d5068a4a48495150eb5965921a154f",
+      "md": "prompts/la_downtown_gating_e90_01__slot2/C00.md",
+      "md_sha256": "d5be6653b0dd9723cffea07a00a1e1bf7e8b8807f71a0254e50e20b4c0c324f9"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_gating_e90_01__slot2/unmasked.json",
+      "json_sha256": "1027f28a815a0f327544a8aab402f815d97c33810762e0fb2e4cf3bf429f09b2",
+      "md": "prompts/la_downtown_gating_e90_01__slot2/unmasked.md",
+      "md_sha256": "7838d2f6fae4aea8ef957148cbb81539b79ef7f9d7b3d69c91d729d70ec855b9"
+    }
+  }
+}

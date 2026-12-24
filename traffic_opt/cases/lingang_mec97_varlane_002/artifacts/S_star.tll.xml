@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+    <tlLogic id="MEC00097" type="static" programID="prog_am" offset="0">
+        <phase duration="32" state="rrrrrrrrrrGGrrrrrrrrrGG" />
+        <phase duration="3" state="rrrrrrrrrryyrrrrrrrrryy" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="28" state="rrrrrrGGGrrrrrrrrGGGrrr" />
+        <phase duration="3" state="rrrrrryyyrrrrrrrryyyrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="rrrGGGrrrrrrrrrrGrrrrrr" />
+        <phase duration="3" state="rrryyyrrrrrrrrrryrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="GGGrrrrrrrrrGGGGrrrrrrr" />
+        <phase duration="3" state="yyyrrrrrrrrryyyyrrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+    </tlLogic>
+    <tlLogic id="MEC00097" type="static" programID="prog_clear" offset="0">
+        <phase duration="28" state="rrrrrrrrrrGGrrrrrrrrrGG" />
+        <phase duration="3" state="rrrrrrrrrryyrrrrrrrrryy" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="32" state="rrrrrrGGGGrrrrrrrGGGGrr" />
+        <phase duration="3" state="rrrrrryyyyrrrrrrryyyyrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="rrrGGGrrrrrrrrrrGrrrrrr" />
+        <phase duration="3" state="rrryyyrrrrrrrrrryrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="GGGrrrrrrrrrGGGGrrrrrrr" />
+        <phase duration="3" state="yyyrrrrrrrrryyyyrrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+    </tlLogic>
+    <tlLogic id="MEC00097" type="static" programID="prog_pm" offset="0">
+        <phase duration="26" state="rrrrrrrrrrrGrrrrrrrrrrG" />
+        <phase duration="3" state="rrrrrrrrrrryrrrrrrrrrry" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="34" state="rrrrrrGGGGrrrrrrrGGGGrr" />
+        <phase duration="3" state="rrrrrryyyyrrrrrrryyyyrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="rrrGGGrrrrrrrrrrGrrrrrr" />
+        <phase duration="3" state="rrryyyrrrrrrrrrryrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+        <phase duration="15" state="GGGrrrrrrrrrGGGGrrrrrrr" />
+        <phase duration="3" state="yyyrrrrrrrrryyyyrrrrrrr" />
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrr" />
+    </tlLogic>
+</additional>

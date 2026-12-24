@@ -1,0 +1,141 @@
+{
+  "case_id": "intas_ingolstadt_borrow_b121",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "intas_ingolstadt",
+  "city": "Ingolstadt_DE",
+  "source_network_relative": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+  "source_network_sha256": "dbd0d7a5949daf336e6ac95737b64d05fb303bfb3a0be53bf0dea2036cb1e942",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "-266887589#2~1",
+      "-266887589#2~2",
+      "-266887589#2~3"
+    ],
+    "workzone_edge": "-266887589#2~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "-266887589#2~2_0"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "266887589#0~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 1,
+    "workzone_side": "right",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 65.5,
+    "max_northbound_travel_time": 81.8,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      132101,
+      132102,
+      132103,
+      132104,
+      132105,
+      132106,
+      132107,
+      132108
+    ],
+    "validation": [
+      132121,
+      132122,
+      132123,
+      132124,
+      132125,
+      132126,
+      132127,
+      132128
+    ],
+    "heldout": [
+      132141,
+      132142,
+      132143,
+      132144,
+      132145,
+      132146,
+      132147,
+      132148
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/65.5) + 0.50*(northbound_travel_time/81.8)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 65.5
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 81.8
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 81.8,
+        "alpha": 3.0,
+        "term": "3 * max(0, (northbound_travel_time - 81.8) / 81.8)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 120,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "under_share_05",
+      "params": {
+        "share": 0.05
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

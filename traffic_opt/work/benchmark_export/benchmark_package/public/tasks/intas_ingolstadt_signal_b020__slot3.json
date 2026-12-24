@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_signal_b020__slot3",
+  "case_number": 56,
+  "blinded_case_id": "Case_56",
+  "case_code": "S1",
+  "case_id": "intas_ingolstadt_signal_b020",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_56",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005",
+      "gneJ205"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 34 non-internal edges and 2 controllable signalized junctions (cluster_25579770_2633530003_2633530004_2633530005, gneJ205). 701 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster_25579770_2633530003_2633530004_2633530005": [
+          0,
+          3
+        ],
+        "gneJ205": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 68414,
+      "sha256": "99edd812a5265752e384ea1b80ee6d1bddf9cc57f83c832a70361e54ec90740e"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 886,
+      "sha256": "6ad7af1df375f5109ef9f59cccaa2888b0debde57e902f32561780c1daf69b2a"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 141465,
+      "sha256": "ff2d9391852a2d7e657ca7daa0995345193084b7903359cf27c01ac163a50f95"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_signal_b020__slot3/C11.json",
+      "json_sha256": "7979bbb236570acd80a9eb11e72496b72e34f9f042b7170f4f70a185ddb6cff1",
+      "md": "prompts/intas_ingolstadt_signal_b020__slot3/C11.md",
+      "md_sha256": "d636a15ef2796d4e4b24545cbe08d0729ccc6553b7215e32ddee95463066e7ad"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_signal_b020__slot3/C10.json",
+      "json_sha256": "9a8595b5559a3c0e55f3c0ac2f91a18924a9d166324034dd67183e12ab00b9f8",
+      "md": "prompts/intas_ingolstadt_signal_b020__slot3/C10.md",
+      "md_sha256": "17e366957cd70a12db6143364e938138f04ae91f8fb0688385403e890eec58f7"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_signal_b020__slot3/C01.json",
+      "json_sha256": "eae424d7892c58e6e4f63fdf29b0082ea8b9d467f6eb0d631170b3607c3df8a1",
+      "md": "prompts/intas_ingolstadt_signal_b020__slot3/C01.md",
+      "md_sha256": "3f820fdbb6e22e0f43037ff6d5387719ca976344e4c0f591b9f5e76e881cedd7"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_signal_b020__slot3/C00.json",
+      "json_sha256": "791e43c251371a6ca28ec8632397608287c699a01580c91bbd890e171a06d4bd",
+      "md": "prompts/intas_ingolstadt_signal_b020__slot3/C00.md",
+      "md_sha256": "358aa1c751fecf3947fc683e74470bff514e5911f8a2eb3a7188501697327d67"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_signal_b020__slot3/unmasked.json",
+      "json_sha256": "6d4c48824d5a2225d784b7b2edb135700d377c373ccaa08ba20f7f4e6402f622",
+      "md": "prompts/intas_ingolstadt_signal_b020__slot3/unmasked.md",
+      "md_sha256": "a2455f5d912a5d2bbefd3ea082a231cd41c71ef18fd4d8ad818c8bb1ab370ee8"
+    }
+  }
+}

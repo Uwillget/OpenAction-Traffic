@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_incident_e90_01__slot2",
+  "case_number": 28,
+  "blinded_case_id": "Case_28",
+  "case_code": "S3",
+  "case_id": "toronto_downtown_incident_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_28",
+    "location": "Toronto_CA",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (153 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 446996496 (between approach 30979603 and downstream exit 34551388#0) from t=120 s to t=600 s: lane 446996496_0 is closed to traffic and remaining lane 446996496_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "446996496_0",
+        "446996496_1"
+      ],
+      "upstream_corridor_prefix_edge": "30979603",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '30979603' must preserve their exact upstream route prefix up to '30979603'; any route change applies only from '30979603' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 382995,
+      "sha256": "3e4596098046399d2d5ccfbabd415742eb8015f3fda0700187065a4c6450ffdf"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 175716,
+      "sha256": "9d9d4fdd9d49b9210e61c28e44d4229e375c041f95b2ab8c245507637557723d"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.70 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['446996496']\nDETOUR_EDGES = ['-446996495', '42965996', '1262466662', '1262466663#0']\nDIVERSION_SHARE = 0.7000\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot2/C11.json",
+      "json_sha256": "2d9346b6b6fd31652a0bde0862fba8c638a4ac47de8b53bd44f1400839ac8b9a",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot2/C11.md",
+      "md_sha256": "53a6ff820df7341a2c333bab8c86c63fb90d979bde1f1968996896b396eb62ab"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot2/C10.json",
+      "json_sha256": "3d03b07d6f9a335a039a3709a1e7b86aaf74702005696e2e13eb59ab802fc199",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot2/C10.md",
+      "md_sha256": "00b6977d9b2bb2527d85dd710e83eb03655a452d10462c18e2c08fb568c2c20d"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot2/C01.json",
+      "json_sha256": "07f35829c2a9f0574ba19779ebea65493f999b9a972e0f9d37f8349af86e4481",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot2/C01.md",
+      "md_sha256": "0a429818f42b162a8cc7373e67fb64b954f4716ad1a9f462bde30a2125507ed1"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot2/C00.json",
+      "json_sha256": "ff00f43c5f7bdb9e4f622c25a278eac99ecc860068ec0e84b9c8d3f6bbb70ce8",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot2/C00.md",
+      "md_sha256": "14f73ddf8f8845d22e174c1657ba29e9d7186ff333b9a90bbe591ddd213044d9"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot2/unmasked.json",
+      "json_sha256": "75ad189b7044d3c401cc8df58f2354d1e835163affa3b05361a0c06e3cfcb145",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot2/unmasked.md",
+      "md_sha256": "e2d7b99958644be3e70f092816e3c14b51893f42941577fb19c24c1e78cf1452"
+    }
+  }
+}

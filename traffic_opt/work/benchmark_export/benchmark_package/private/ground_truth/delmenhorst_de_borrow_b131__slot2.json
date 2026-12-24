@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "delmenhorst_de_borrow_b131__slot2",
+  "case_number": 86,
+  "blinded_case_id": "Case_86",
+  "case_code": "S2",
+  "case_id": "delmenhorst_de_borrow_b131",
+  "role": "synthesized",
+  "city": "Delmenhorst_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "noborrow_restored_net",
+  "starting_variant": "S0_comp",
+  "case_dir_relative": "traffic_opt/cases/delmenhorst_de_borrow_b131",
+  "starter_file_relative": "traffic_opt/cases/delmenhorst_de_borrow_b131/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/delmenhorst_de_borrow_b131/reference_strategy.py",
+  "reference_strategy_sha256": "3b07b1dfb311edeee89f2eeb5e210c8f048df14791cd9fc741e8c9b49c46a852",
+  "seeds": {
+    "calibration": [
+      133101,
+      133102,
+      133103,
+      133104,
+      133105,
+      133106,
+      133107,
+      133108
+    ],
+    "validation": [
+      133121,
+      133122,
+      133123,
+      133124,
+      133125,
+      133126,
+      133127,
+      133128
+    ],
+    "heldout": [
+      133141,
+      133142,
+      133143,
+      133144,
+      133145,
+      133146,
+      133147,
+      133148
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 127.0,
+    "max_northbound_travel_time": 132.3,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8274,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.1408,
+  "s0_heldout_score": 0.7253,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.1518,
+  "s0_cal_seeds": [
+    133101,
+    133102
+  ]
+}

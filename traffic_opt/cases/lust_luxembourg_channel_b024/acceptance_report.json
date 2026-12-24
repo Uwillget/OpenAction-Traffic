@@ -1,0 +1,86 @@
+{
+  "case_code": "S4",
+  "case_id": "lust_luxembourg_channel_b024",
+  "case_dir": "traffic_opt/cases/lust_luxembourg_channel_b024",
+  "objective_version": "j_global_dimensionless/1.0",
+  "strict_batch": true,
+  "accepted": true,
+  "gates": {
+    "G1_artifacts": {
+      "pass": true,
+      "case_id": "lust_luxembourg_channel_b024",
+      "source_network": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "objective_version": "j_global_dimensionless/1.0"
+    },
+    "G2_disjoint_seeds": {
+      "pass": true,
+      "errors": []
+    },
+    "G3_s_star_pass_zero_safety": {
+      "pass": true,
+      "summary": {
+        "s_star_cal": {
+          "pass": true,
+          "j_global": 0.8776,
+          "safety_total": 0
+        },
+        "s_star_val": {
+          "pass": true,
+          "j_global": 0.885,
+          "safety_total": 0
+        },
+        "s_star_heldout": {
+          "pass": true,
+          "j_global": 0.8812,
+          "safety_total": 0
+        }
+      },
+      "errors": []
+    },
+    "G4_interior_near_optimal": {
+      "pass": true,
+      "has_diagnostics": true,
+      "errors": []
+    },
+    "G5_s0_failure_and_gap": {
+      "pass": true,
+      "s0_scores": {
+        "s0_val": 0.1032,
+        "s0_heldout": 0.1062
+      },
+      "max_allowed": 0.72,
+      "errors": []
+    },
+    "G6_anti_shortcut": {
+      "pass": true,
+      "errors": []
+    },
+    "G7_sumo_worker_e2e": {
+      "pass": true,
+      "info": {
+        "s0_heldout0": {
+          "status": "SIMULATED",
+          "j_global": 7.0933,
+          "pass": false
+        },
+        "sstar_cal0": {
+          "status": "SIMULATED",
+          "j_global": 0.8845,
+          "pass": true,
+          "safety_total": 0
+        },
+        "sstar_hold0": {
+          "status": "SIMULATED",
+          "j_global": 0.8808,
+          "pass": true,
+          "safety_total": 0
+        }
+      },
+      "errors": []
+    },
+    "G8_zero_leakage": {
+      "pass": true,
+      "errors": []
+    }
+  }
+}

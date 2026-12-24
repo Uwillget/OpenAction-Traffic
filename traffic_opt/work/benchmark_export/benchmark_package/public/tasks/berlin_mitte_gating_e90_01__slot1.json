@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "berlin_mitte_gating_e90_01__slot1",
+  "case_number": 68,
+  "blinded_case_id": "Case_68",
+  "case_code": "S6",
+  "case_id": "berlin_mitte_gating_e90_01",
+  "city": "Berlin_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_68",
+    "location": "Berlin_DE",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_25663498"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (24 non-internal edges): upstream junction 'GS_25663498' is controllable, while downstream junction '408160921' is exogenous and not controllable. Intermediate link '-356359316#1' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '408160921' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "408160921",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 49441,
+      "sha256": "42dce490eebf90d4ed4fdebd0cd23bd67973a8f4cef42ef3511bbfe997698b47"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 452,
+      "sha256": "f38fb4f60e9de7ac08de715b1ca88c865460d7d59c98ab5b705526ef6872e528"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 375642,
+      "sha256": "a2dbfaa9cc1e8a82fc8eb6b49cba7e5515011f3fa4ae9e5711bae7bb74b20eaf"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot1/C11.json",
+      "json_sha256": "1f24db4a145df058f68c4a93fc086a8c1c657add76abe11ab87e645d20281c7e",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot1/C11.md",
+      "md_sha256": "d72c71fa4f1127ca783ff39c0b0ba3c4a265f8958ca32a7968d3254cb2addcb9"
+    },
+    "C10": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot1/C10.json",
+      "json_sha256": "e8d3a34a1f167d45ecb5a9bbc9cbdb454253c7caecad6836c352bd17de52cfe1",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot1/C10.md",
+      "md_sha256": "062cf814e74cc9bc40d8d59860547e6e801908218b1ce00b7187ee2bdd945802"
+    },
+    "C01": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot1/C01.json",
+      "json_sha256": "2d3ebddd0917665e21b036deb3465075b3923df6884f1bafaa39516b942ace8b",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot1/C01.md",
+      "md_sha256": "310de92d20555574b02149f08979f6a46a04629b5003352c1e9ee0cfad3a4454"
+    },
+    "C00": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot1/C00.json",
+      "json_sha256": "820a188a5b1b30fb99d5b27a732a6f5d207936af732d2e29a06a01b300c2fd16",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot1/C00.md",
+      "md_sha256": "e47abfeaa566c68c6370ee8b7d7e18ae158c6c184333455a71924df93096deed"
+    },
+    "unmasked": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot1/unmasked.json",
+      "json_sha256": "70bc2df0b989c4a5d05ebac16522beefa4ee9e3be69cb894b9038ea0ca02ce74",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot1/unmasked.md",
+      "md_sha256": "98031d996f04c302e863b36481a9d331df24cc3b42fb17d8f3b5be8f242eafe9"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_channel_e90_01__slot1",
+  "case_number": 63,
+  "blinded_case_id": "Case_63",
+  "case_code": "S4",
+  "case_id": "la_downtown_channel_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_63",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "268642905"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '268642905' (26 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "-344355078#1",
+          "num_lanes": 4,
+          "right_edge": "-1499979792#1",
+          "straight_edge": "-399312999#1",
+          "left_edge": "-382426650#1"
+        },
+        "WB": {
+          "in_edge": "399312999#0",
+          "num_lanes": 4,
+          "right_edge": "-382426650#1",
+          "straight_edge": "344355078#0",
+          "left_edge": "-1499979792#1"
+        },
+        "NB": {
+          "in_edge": "190478684",
+          "num_lanes": 4,
+          "right_edge": "-399312999#1",
+          "straight_edge": "-382426650#1",
+          "left_edge": "344355078#0"
+        },
+        "SB": {
+          "in_edge": "382426650#0",
+          "num_lanes": 3,
+          "right_edge": "344355078#0",
+          "straight_edge": "-1499979792#1",
+          "left_edge": "-399312999#1"
+        }
+      },
+      "exit_lane_counts": {
+        "-1499979792#1": 2,
+        "-382426650#1": 2,
+        "-399312999#1": 2,
+        "344355078#0": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 53739,
+      "sha256": "8b269157099b22d8b5246233a5ec95b588a3bef8c1b11fa3237aa6ed50de1d44"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 52617,
+      "sha256": "1cd1e797f9556d9c8885b2b361b109fd1a484b45013e724a96d86cd51c7811fd"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 784,
+      "sha256": "c6a0d75db0549381855193787f007dc5155bf8201270dea44ec7e1ac84b2dfd9"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 526773,
+      "sha256": "de254c7d58d902ef71e2fa12a0a4488e3f77b907878f5822b9805a14bbadbc52"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"-344355078#1\" to=\"-1499979792#1\"/>\\n    <delete from=\"-344355078#1\" to=\"-399312999#1\"/>\\n    <delete from=\"-344355078#1\" to=\"-382426650#1\"/>\\n    <connection from=\"-344355078#1\" to=\"-1499979792#1\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-344355078#1\" to=\"-399312999#1\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-344355078#1\" to=\"-382426650#1\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"-344355078#1\" to=\"-382426650#1\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"399312999#0\" to=\"-382426650#1\"/>\\n    <delete from=\"399312999#0\" to=\"344355078#0\"/>\\n    <delete from=\"399312999#0\" to=\"-1499979792#1\"/>\\n    <connection from=\"399312999#0\" to=\"-382426650#1\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"399312999#0\" to=\"344355078#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"399312999#0\" to=\"-1499979792#1\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"399312999#0\" to=\"-1499979792#1\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"190478684\" to=\"-399312999#1\"/>\\n    <delete from=\"190478684\" to=\"-382426650#1\"/>\\n    <delete from=\"190478684\" to=\"344355078#0\"/>\\n    <connection from=\"190478684\" to=\"-399312999#1\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"190478684\" to=\"-382426650#1\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"190478684\" to=\"-382426650#1\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"190478684\" to=\"344355078#0\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"382426650#0\" to=\"344355078#0\"/>\\n    <delete from=\"382426650#0\" to=\"-1499979792#1\"/>\\n    <delete from=\"382426650#0\" to=\"-399312999#1\"/>\\n    <connection from=\"382426650#0\" to=\"344355078#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"382426650#0\" to=\"-1499979792#1\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"382426650#0\" to=\"-399312999#1\" fromLane=\"2\" toLane=\"1\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", '268642905')\n    n = len(links)\n    ew = set(['-344355078#1', '399312999#0'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"268642905\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 34), (\"EW_SR\", 23), (\"NS_L\", 17), (\"NS_SR\", 16)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_channel_e90_01__slot1/C11.json",
+      "json_sha256": "2aba20b2c6de23703c4eb865900a36d7001ad6e778ceec5d0bdafcaa018ddb1f",
+      "md": "prompts/la_downtown_channel_e90_01__slot1/C11.md",
+      "md_sha256": "45463c31613ca2cce168ed8a5883e8616db10f91e1fce9b0d3a6cf0603cd3967"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_channel_e90_01__slot1/C10.json",
+      "json_sha256": "d7551ee19f3b8fc2a8b62d748bc6f406ab2bd92cc0fe90c10c6c5993452746ad",
+      "md": "prompts/la_downtown_channel_e90_01__slot1/C10.md",
+      "md_sha256": "82c050cf60bd457215552de726af46762b3447469c245f400f5f05e1c2660b53"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_channel_e90_01__slot1/C01.json",
+      "json_sha256": "784e82bd39440d3a9b54f6711d5295a91232afae0bf6c345de032cf522f6b715",
+      "md": "prompts/la_downtown_channel_e90_01__slot1/C01.md",
+      "md_sha256": "d635e42f7bd9cd19b033ab1823c44355a93361c442c1d6d0fc0fcc0b5d1ead83"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_channel_e90_01__slot1/C00.json",
+      "json_sha256": "2d36947ec74cafe3580549e8c09217027fb3b996796e908a0e5224cc7c460ba0",
+      "md": "prompts/la_downtown_channel_e90_01__slot1/C00.md",
+      "md_sha256": "dbdc8219763e52b8265cabf3e3a114c80bc816c8e4e9699ffd39dbc232f39435"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_channel_e90_01__slot1/unmasked.json",
+      "json_sha256": "75a8c5f98bdf7bd511118854f4f65c89c6893b6004ea641c562238b85da76909",
+      "md": "prompts/la_downtown_channel_e90_01__slot1/unmasked.md",
+      "md_sha256": "8cdb7cdfac2604ab6c1f27ec2b1f06e9f7a14b763b0bc2eb55b619360637a90c"
+    }
+  }
+}

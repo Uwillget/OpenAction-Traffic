@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "bologna_joined_signal_b007__slot3",
+  "case_number": 10,
+  "blinded_case_id": "Case_10",
+  "case_code": "S1",
+  "case_id": "bologna_joined_signal_b007",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_10",
+    "location": "Bologna_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "a9",
+      "b0"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 27 non-internal edges and 2 controllable signalized junctions (a9, b0). 645 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "a9": [
+          0,
+          3
+        ],
+        "b0": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48023,
+      "sha256": "e8d172b38fdbd9b58469ee63e7dec27518bb7e160868cf335a060b996037641d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 894,
+      "sha256": "e72513dd5ef32bf5e55b8aa140c0c6458d2ba4573f21534de4bad1ac8ee54176"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 89978,
+      "sha256": "03c15a261bc72a69f185173c2c4959a1ca18002199307b4c1c1a0cc679710123"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'a9': 35, 'b0': 24}\n    offs = {'a9': 0, 'b0': 0}\n    idx_map = {'a9': (0, 3), 'b0': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/bologna_joined_signal_b007__slot3/C11.json",
+      "json_sha256": "9bcf4d5245a340f2d1a8e5ac42982479b2aea611d205e9f10a6972042954c997",
+      "md": "prompts/bologna_joined_signal_b007__slot3/C11.md",
+      "md_sha256": "67fe68f3b773788ce53307f73d6c295b895fdf328ae2df6d9a17887f6a36a9e1"
+    },
+    "C10": {
+      "json": "prompts/bologna_joined_signal_b007__slot3/C10.json",
+      "json_sha256": "f5b6130a6a765961db1cdb4857a90c1ce2d66f3e3570e20d242ef469d3321b62",
+      "md": "prompts/bologna_joined_signal_b007__slot3/C10.md",
+      "md_sha256": "d9faef94175711bd1fbb5170ed1b1481d25867b2062b65532c0b81a0dfb7c7ac"
+    },
+    "C01": {
+      "json": "prompts/bologna_joined_signal_b007__slot3/C01.json",
+      "json_sha256": "71dc06046b3b13caabb94f1b8e6e3f6f059aa017c45d2e05edd126858b7e6829",
+      "md": "prompts/bologna_joined_signal_b007__slot3/C01.md",
+      "md_sha256": "4c0426a10ad8d2ae773bf69e7c93fe47292a4f272c0202bb5471e5ee720f9da4"
+    },
+    "C00": {
+      "json": "prompts/bologna_joined_signal_b007__slot3/C00.json",
+      "json_sha256": "408ea3bdc46a9ab2311424773adbf9dcc19dadf9467d75d1f5e967a10e5956b7",
+      "md": "prompts/bologna_joined_signal_b007__slot3/C00.md",
+      "md_sha256": "8c4e8d89f5605dad4a1c88c934536a3d15cc018443616de8fd06000089a9d259"
+    },
+    "unmasked": {
+      "json": "prompts/bologna_joined_signal_b007__slot3/unmasked.json",
+      "json_sha256": "97c8fc466b0de7b07ea871d0578772fe7d485668bb1af93e7ffcacc6da7fd18c",
+      "md": "prompts/bologna_joined_signal_b007__slot3/unmasked.md",
+      "md_sha256": "33e12c4c92dd087c41cdbeceb67974f4c7be0d220c2109148af77390650f163a"
+    }
+  }
+}

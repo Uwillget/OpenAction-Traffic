@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "bologna_pasubio_channel_b020__slot2",
+  "case_number": 34,
+  "blinded_case_id": "Case_34",
+  "case_code": "S4",
+  "case_id": "bologna_pasubio_channel_b020",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_34",
+    "location": "Bologna_IT",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "219"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '219' (13 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "81",
+          "num_lanes": 3,
+          "right_edge": "40[0]",
+          "straight_edge": "38[0]",
+          "left_edge": "2[0]"
+        },
+        "WB": {
+          "in_edge": "45",
+          "num_lanes": 3,
+          "right_edge": "2[0]",
+          "straight_edge": "44",
+          "left_edge": "40[0]"
+        },
+        "NB": {
+          "in_edge": "42",
+          "num_lanes": 3,
+          "right_edge": "38[0]",
+          "straight_edge": "2[0]",
+          "left_edge": "44"
+        },
+        "SB": {
+          "in_edge": "1[1]",
+          "num_lanes": 3,
+          "right_edge": "44",
+          "straight_edge": "40[0]",
+          "left_edge": "38[0]"
+        }
+      },
+      "exit_lane_counts": {
+        "2[0]": 3,
+        "38[0]": 1,
+        "40[0]": 2,
+        "44": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 22997,
+      "sha256": "28677113b5d53a9d8ab55ff36d66ce90cb090af636e3450060a075737d4f9264"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 21237,
+      "sha256": "11e85477c18b7290fceff29098e3129f8412d1146e9a5d8f13ae146139c8a1eb"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 742,
+      "sha256": "fc4ea154e1ff4c64510bc8423981d78fe8e7463d5f0e1f961a9a611c6eadc89b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 318440,
+      "sha256": "555d493c8acb4a74321982d426dd7a866042cb123ea81856066b3cfb2e58e003"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot2/C11.json",
+      "json_sha256": "0b11645ab75588fce7523a7ff9f8a980897082d89fdd5b0a6bfa0eeeac9aa4af",
+      "md": "prompts/bologna_pasubio_channel_b020__slot2/C11.md",
+      "md_sha256": "2c98162ef0c582243917bb2dbf6f20e6772eba2b650b35f5fc56f232486b6060"
+    },
+    "C10": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot2/C10.json",
+      "json_sha256": "94cdf9c5a6a3c61a05140475b1e8f24a7eae64848c3c438e0020b6dff04a1346",
+      "md": "prompts/bologna_pasubio_channel_b020__slot2/C10.md",
+      "md_sha256": "08156a0a335a3564fefb507ec2827f90d684e06af217838a21a764afaddbca6f"
+    },
+    "C01": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot2/C01.json",
+      "json_sha256": "ea3d3a383001abfec2041fbcfb9922aaa69cda9f421fa47ed4ed7b50e2013c36",
+      "md": "prompts/bologna_pasubio_channel_b020__slot2/C01.md",
+      "md_sha256": "e49ec0c41dbf89a43a06df9f62abbcf98d537017b8d55fb959179645c25a4c93"
+    },
+    "C00": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot2/C00.json",
+      "json_sha256": "0003ddd7badb628c1e91cd51c2f6918841efdf89a664e751ac7802796d6a36fc",
+      "md": "prompts/bologna_pasubio_channel_b020__slot2/C00.md",
+      "md_sha256": "8a22c4dc38339d52b28d7473c19d8dd684f7c43a856d6b6fb90bfe96005485c8"
+    },
+    "unmasked": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot2/unmasked.json",
+      "json_sha256": "5eef632bbd46a6c67b81de49202b663efd693d25add6fb33de710d4ca261ad47",
+      "md": "prompts/bologna_pasubio_channel_b020__slot2/unmasked.md",
+      "md_sha256": "a369e7f77fce9c3061ab87d864b1e74b800d0cf4a5480ee884efa265ed9f3561"
+    }
+  }
+}

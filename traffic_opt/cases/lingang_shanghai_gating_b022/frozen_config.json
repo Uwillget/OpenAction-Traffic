@@ -1,0 +1,246 @@
+{
+  "case_id": "lingang_shanghai_gating_b022",
+  "template_id": "oversaturated_arterial_queue_management",
+  "template_version": "1.0.0",
+  "network_id": "lingang_shanghai",
+  "city": "Shanghai_Lingang_CN",
+  "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+  "source_network_sha256": "e0654d8b69ae5230b53ce48dc446f250cb851c9ebb6f24293624df1fb1faa745",
+  "upstream_gating_junction": "MEC00001",
+  "downstream_bottleneck_junction": "MEC00012",
+  "spillback_edge": "E_MEC00001_MEC00012",
+  "spillback_detector_lanes": [
+    "E_MEC00001_MEC00012_1",
+    "E_MEC00001_MEC00012_2",
+    "E_MEC00001_MEC00012_3"
+  ],
+  "detector_ids": [
+    "e2_mid_L1",
+    "e2_mid_L2",
+    "e2_mid_L3"
+  ],
+  "keep_edges": [
+    "-E0",
+    "E0",
+    "E_C_76_1_S_MEC00001",
+    "E_MEC00001_C_76_1_N",
+    "E_MEC00001_MEC00011",
+    "E_MEC00001_MEC00012",
+    "E_MEC00010_MEC00011",
+    "E_MEC00011_MEC00001",
+    "E_MEC00012_MEC00001",
+    "E_MEC00012_MEC00120",
+    "E_MEC00076_C_76_1_S",
+    "E_MEC00119_MEC00120",
+    "E_MEC00120_MEC00012",
+    "E_MEC00120_MEC00119",
+    "X_F_MEC00001_02_MEC00001",
+    "X_F_MEC00012_01_MEC00012",
+    "X_MEC00001_F_MEC00001_01",
+    "X_MEC00012_F_MEC00012_02"
+  ],
+  "warmup_seconds": 300,
+  "cohort_window": [
+    300,
+    2250
+  ],
+  "demand_end_seconds": 2250,
+  "horizon_seconds": 2850,
+  "downstream_bottleneck_window": [
+    0,
+    1200
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 80,
+    "min_green_seconds": 6,
+    "normal_ns_green": 48,
+    "normal_ew_green": 32,
+    "downstream_bottleneck_ns_green": 22,
+    "downstream_bottleneck_ew_green": 58,
+    "downstream_normal_ns_green": 48,
+    "downstream_normal_ew_green": 32
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 223.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 87.0,
+    "max_nb_travel_time": 178.0
+  },
+  "seeds": {
+    "calibration": [
+      162201,
+      162202,
+      162203,
+      162204,
+      162205,
+      162206,
+      162207,
+      162208
+    ],
+    "validation": [
+      162221,
+      162222,
+      162223,
+      162224,
+      162225,
+      162226,
+      162227,
+      162228
+    ],
+    "heldout": [
+      162241,
+      162242,
+      162243,
+      162244,
+      162245,
+      162246,
+      162247,
+      162248
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.60*(cohort_travel_time/223) + 0.20*(ew_travel_time/87) + 0.20*(nb_travel_time/178)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.6,
+        "norm_threshold": 223.0
+      },
+      "ew_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 87.0
+      },
+      "nb_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 178.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 87.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 87) / 87)"
+      },
+      "nb_travel_time": {
+        "sense": "<=",
+        "threshold": 178.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (nb_travel_time - 178) / 178)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "enabled": true,
+    "g_ns_norm": 46,
+    "g_ns_gate": 20,
+    "g_ew_gate": 60,
+    "theta_on": 25.0,
+    "theta_off": 10.0,
+    "active_window": [
+      0,
+      2850
+    ]
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "no_gating_baseline",
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "late_window_after_1500",
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "over_theta_5_2",
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "heldout_seed_windows": {
+    "162241": [
+      0,
+      1200
+    ],
+    "162242": [
+      0,
+      1200
+    ],
+    "162243": [
+      60,
+      1260
+    ],
+    "162244": [
+      210,
+      1410
+    ],
+    "162245": [
+      360,
+      1560
+    ],
+    "162246": [
+      510,
+      1710
+    ],
+    "162247": [
+      660,
+      1860
+    ],
+    "162248": [
+      810,
+      2010
+    ]
+  },
+  "heldout_sliding_demand_windows": {
+    "162241": [
+      0,
+      1200
+    ],
+    "162242": [
+      150,
+      1350
+    ],
+    "162243": [
+      300,
+      1500
+    ],
+    "162244": [
+      450,
+      1650
+    ],
+    "162245": [
+      600,
+      1800
+    ],
+    "162246": [
+      750,
+      1950
+    ],
+    "162247": [
+      900,
+      2100
+    ],
+    "162248": [
+      1050,
+      2250
+    ]
+  }
+}

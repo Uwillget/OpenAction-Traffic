@@ -1,0 +1,91 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_gating_b043__slot1",
+  "case_number": 2,
+  "blinded_case_id": "Case_02",
+  "case_code": "S6",
+  "case_id": "lust_luxembourg_gating_b043",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_02",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-15812"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2",
+      "e2_mid_L3"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (22 non-internal edges): upstream junction '-15812' is controllable, while downstream junction '-17290' is exogenous and not controllable. Intermediate link '--32278#1' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2, e2_mid_L3) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '-17290' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "-17290",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 42455,
+      "sha256": "58e502b19769e3883aaf444e7d4046f7d698178eed0f9245453e827fab160e72"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 471,
+      "sha256": "64fe092030a4b085b3e30bcf558b380d5594be73fa8fcd049d8357299789b204"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 504737,
+      "sha256": "6189172f570c69ddce5fb14942966dfb142ec6722870f96ff334fcd2fc7c920a"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_gating_b043__slot1/C11.json",
+      "json_sha256": "d39e9ff255c7517d06aa4e246fe8fe24ef419af5524510e8998e6dce0a61b2c8",
+      "md": "prompts/lust_luxembourg_gating_b043__slot1/C11.md",
+      "md_sha256": "6cb32054eb0869c45ffbc104ffd1c32f76a93d210fc226cda48faedfd2c338fb"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_gating_b043__slot1/C10.json",
+      "json_sha256": "952cbca4581864603fb0e4c46d6068232fd309c63315542da88219f58245ddfe",
+      "md": "prompts/lust_luxembourg_gating_b043__slot1/C10.md",
+      "md_sha256": "62ba994c03d38ed5aa8caa81f3aec9316ef3581f78df939a0fca9fd334a01c37"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_gating_b043__slot1/C01.json",
+      "json_sha256": "253cef6b8ddc36b94206be925801d072da487b199bb580c712726fb53c0c4131",
+      "md": "prompts/lust_luxembourg_gating_b043__slot1/C01.md",
+      "md_sha256": "5183b623c6373b4c783b5f7d3c36a7b61a1115ee5a30b6d8f49f380e5686dab7"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_gating_b043__slot1/C00.json",
+      "json_sha256": "db8814831b8ed00cf2238835346e006230f8723f123d52067b42badec986f26f",
+      "md": "prompts/lust_luxembourg_gating_b043__slot1/C00.md",
+      "md_sha256": "a6bbd7e756252fb8de50f080b2c6e5e89b2a8a8dbaa486ffe8b8ac21d6f930da"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_gating_b043__slot1/unmasked.json",
+      "json_sha256": "f93d5674ef5201a2d6b66ab45ea7379aa5729b29407b108f484b52dc1eb89585",
+      "md": "prompts/lust_luxembourg_gating_b043__slot1/unmasked.md",
+      "md_sha256": "74e464457b4ca0d8b8bef3e9643ca198cc5c2f48d1f7db99c4a004d863f050f8"
+    }
+  }
+}

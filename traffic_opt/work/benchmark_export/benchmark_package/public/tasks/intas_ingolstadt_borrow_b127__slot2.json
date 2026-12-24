@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_borrow_b127__slot2",
+  "case_number": 11,
+  "blinded_case_id": "Case_11",
+  "case_code": "S2",
+  "case_id": "intas_ingolstadt_borrow_b127",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_11",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (18 non-internal edges). On section -266887593#6~2 (part of chain -266887593#6~1 -> -266887593#6~2 -> -266887593#6~3), 1 right-side lane(s) (-266887593#6~2_0) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 266887593#4~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -266887593#6~1 directly to downstream of -266887593#6~3 (replacing the 3-edge chain -266887593#6~1 -> -266887593#6~2 -> -266887593#6~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-266887593#6~1",
+        "-266887593#6~2",
+        "-266887593#6~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-266887593#6~2_0"
+      ],
+      "opposing_section": "266887593#4~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 26644,
+      "sha256": "34803f493e8a600f0a64846bfcdfdc1879201902dd56722f4655d76005c98218"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 139047,
+      "sha256": "3e6692b05c8106cc91ed4db417a2eb5b6d5fb7d83230747386c76ca4bc97ee94"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['-266887593#6~1', '-266887593#6~2', '-266887593#6~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '-266887593#6~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_borrow_b127__slot2/C11.json",
+      "json_sha256": "7eb4d4c7c611ff70f31c9b68a05017b4b5a19d096f9d509f8bb727617126d5e5",
+      "md": "prompts/intas_ingolstadt_borrow_b127__slot2/C11.md",
+      "md_sha256": "f5839e6bcb02b87f8500f246f57dd290df4f6b73a64265881058ad7557f2991d"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_borrow_b127__slot2/C10.json",
+      "json_sha256": "8f5e42c256175a142e18c117443ef8ea978a9a43af00ac580868b074c89149ab",
+      "md": "prompts/intas_ingolstadt_borrow_b127__slot2/C10.md",
+      "md_sha256": "4f40509a3a98b8d7e95169305c72e6266ed186bc8f7bb068ee179f2bb1b912d9"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_borrow_b127__slot2/C01.json",
+      "json_sha256": "3d65c684dcd7bdd6eaa43281ce35cfdb25848aa8f75488c2fdb44fcec69ac88d",
+      "md": "prompts/intas_ingolstadt_borrow_b127__slot2/C01.md",
+      "md_sha256": "a6335e5e65014c29e88327e82dd03b89b5cc56a3743d20f16385f5fc39b7d701"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_borrow_b127__slot2/C00.json",
+      "json_sha256": "3e58f79bc59c5eb00438fc5a9713c30203a7b6da8413f838b8cbe5f0bc1ab6d3",
+      "md": "prompts/intas_ingolstadt_borrow_b127__slot2/C00.md",
+      "md_sha256": "a5e37d86e7bc987bf27d60fdaf52f6039ad557a4dc7935a54701c82fd304d737"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_borrow_b127__slot2/unmasked.json",
+      "json_sha256": "69d6c78003b7c5c3cddda09bf92862911023817c23ada0ee8a0d6ba0b8e28a1e",
+      "md": "prompts/intas_ingolstadt_borrow_b127__slot2/unmasked.md",
+      "md_sha256": "6af0174a89554cc009c35a0447fe317eb610878c8c7a093670e9f38be6c7f198"
+    }
+  }
+}

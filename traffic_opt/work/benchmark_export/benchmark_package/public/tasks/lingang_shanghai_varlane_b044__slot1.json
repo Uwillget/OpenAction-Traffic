@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_varlane_b044__slot1",
+  "case_number": 67,
+  "blinded_case_id": "Case_67",
+  "case_code": "S5",
+  "case_id": "lingang_shanghai_varlane_b044",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_67",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00009"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00009' (10 non-internal edges). On NB/SB approaches, lane(s) X_F_MEC00009_04_MEC00009_3, X_F_MEC00009_03_MEC00009_3 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "X_F_MEC00009_04_MEC00009",
+          "num_lanes": 5,
+          "dual_connection_lane": "X_F_MEC00009_04_MEC00009_3"
+        },
+        "SB": {
+          "in_edge": "X_F_MEC00009_03_MEC00009",
+          "num_lanes": 5,
+          "dual_connection_lane": "X_F_MEC00009_03_MEC00009_3"
+        },
+        "EB": {
+          "in_edge": "E_MEC00113_MEC00009",
+          "num_lanes": 3
+        },
+        "WB": {
+          "in_edge": "E3",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 24450,
+      "sha256": "9282b590a865c9e5fe19f23d01a30b3d5619ca92b5f8a9e47203e3552b968442"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 819,
+      "sha256": "efc3fcf2f62e6b952bcd432b11d521c4fb1d10349c9667a57d02cf4916fc0033"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 746216,
+      "sha256": "6f8a7e77ca884aede16ba182b02593bb494c06a425237b02c5a86b8d760773bf"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_varlane_b044__slot1/C11.json",
+      "json_sha256": "0f44dd1d28c9c4364a4043c8c2a41297262821a3b427f513f3886716ad3e053d",
+      "md": "prompts/lingang_shanghai_varlane_b044__slot1/C11.md",
+      "md_sha256": "a80c68dc0b0e87d80bfe9ef99065ecaa80fc51f20a67dd3ffd0a3e0c730898b8"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_varlane_b044__slot1/C10.json",
+      "json_sha256": "ba56ff92058ff8e0ccda1048057f6edbf13cffd003717fe670143dada4b384de",
+      "md": "prompts/lingang_shanghai_varlane_b044__slot1/C10.md",
+      "md_sha256": "4a4abb54b7ab66c6043a8f1455c3c0a4c7c6b2ddaf0a1ae99984a75fb6607fcf"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_varlane_b044__slot1/C01.json",
+      "json_sha256": "3499230ea212853d4cec2dbe06e8ec9b4751da3dbdac00df9a73845ca4adf501",
+      "md": "prompts/lingang_shanghai_varlane_b044__slot1/C01.md",
+      "md_sha256": "c8cef56441cd88a6b165c5df9178c8fff398de253af2a3e946d7b7e2b5e87859"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_varlane_b044__slot1/C00.json",
+      "json_sha256": "3b9bc1c2c79ca12114b22ce6947dad6f7a7eff8c34d385c95109d1d280890646",
+      "md": "prompts/lingang_shanghai_varlane_b044__slot1/C00.md",
+      "md_sha256": "569bbf3683dbe2667fb55460ee09f8a9228dbd335a051858bbae5aa2f71bd06c"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_varlane_b044__slot1/unmasked.json",
+      "json_sha256": "5bb9c129c9b632858919f27550c61c9e2b7869d47f3ef9d35d92c45b78bfaa00",
+      "md": "prompts/lingang_shanghai_varlane_b044__slot1/unmasked.md",
+      "md_sha256": "2f450d585d181fe6f4f1531baabf8fe3230f010a065ba04823e983f2278349d4"
+    }
+  }
+}

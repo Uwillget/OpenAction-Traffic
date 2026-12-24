@@ -1,0 +1,193 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 56,
+  "blinded_case_id": "Case_56",
+  "case_code": "S1",
+  "case_id": "intas_ingolstadt_signal_b020",
+  "condition": "C01",
+  "s_visible": false,
+  "m_visible": true,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_56",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005",
+      "gneJ205"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 34 non-internal edges and 2 controllable signalized junctions (cluster_25579770_2633530003_2633530004_2633530005, gneJ205). 701 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster_25579770_2633530003_2633530004_2633530005": [
+          0,
+          3
+        ],
+        "gneJ205": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "strategy_context_S": null,
+  "objective_contract_M": {
+    "sense": "minimize",
+    "objective_metric": "J_global",
+    "primary_metric": "cost_per_vehicle_seconds",
+    "cohort_window_seconds": null,
+    "metric_definitions": "Over ALL vehicles in demand_qcrit.rou.xml (horizon=900s): cost_per_vehicle_seconds = (sum_arrived(timeLoss) + 900 * num_unarrived) / total_vehicles; arrival_ratio = num_arrived / total_vehicles.",
+    "global_objective": {
+      "name": "J_global",
+      "version": "j_global_dimensionless/1.0",
+      "sense": "minimize",
+      "units": "dimensionless",
+      "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/41.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+      "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+      "efficiency_terms": {
+        "cost_per_vehicle_seconds": {
+          "weight": 1.0,
+          "norm_threshold": 41.5
+        }
+      },
+      "companion_guardrail_penalties": {
+        "arrival_ratio": {
+          "sense": ">=",
+          "threshold": 0.985,
+          "alpha": 5.0,
+          "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+        }
+      },
+      "safety_penalties_per_seed": {
+        "collisions": 4.0,
+        "teleports": 3.0,
+        "emergency_stops": 1.2,
+        "emergency_braking": 0.8
+      }
+    },
+    "engineering_thresholds": {
+      "max_cost_per_vehicle_seconds": 41.5,
+      "min_arrival_ratio": 0.985
+    },
+    "safety_gate": "teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0",
+    "feasibility_rule": "Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds."
+  },
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "j_global": 1.2423,
+    "j_global_breakdown": {
+      "j_global": 1.2423,
+      "j_eff": 1.2423,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cost_per_vehicle_seconds": 1.2423
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 2
+    },
+    "primary_metric": {
+      "name": "cost_per_vehicle_seconds",
+      "value": 51.556,
+      "threshold": 41.5
+    },
+    "metrics": {
+      "cost_per_vehicle_seconds": 51.556,
+      "arrival_ratio": 1.0
+    },
+    "threshold_checks": {
+      "safety_zero": true,
+      "cost_per_vehicle_seconds <= 41.5": false,
+      "arrival_ratio >= 0.985": true
+    },
+    "thresholds_pass": false,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_pass": true,
+    "diagnostics": {
+      "by_time_slice": {
+        "0-150s": {
+          "count": 159,
+          "mean_tt_s": 77.38,
+          "p90_tt_s": 125.19
+        },
+        "150-300s": {
+          "count": 159,
+          "mean_tt_s": 90.19,
+          "p90_tt_s": 149.76
+        },
+        "300-450s": {
+          "count": 161,
+          "mean_tt_s": 94.47,
+          "p90_tt_s": 171.1
+        },
+        "450-600s": {
+          "count": 159,
+          "mean_tt_s": 95.16,
+          "p90_tt_s": 181.43
+        },
+        "600-750s": {
+          "count": 63,
+          "mean_tt_s": 98.8,
+          "p90_tt_s": 171.2
+        }
+      },
+      "by_movement_group": {
+        "orig_-137463475#1": {
+          "count": 124,
+          "mean_tt_s": 72.6,
+          "p90_tt_s": 96.89,
+          "unarrived": 0
+        },
+        "orig_-137463478#1": {
+          "count": 124,
+          "mean_tt_s": 62.5,
+          "p90_tt_s": 88.89,
+          "unarrived": 0
+        },
+        "orig_257907859#0": {
+          "count": 211,
+          "mean_tt_s": 143.3,
+          "p90_tt_s": 186.58,
+          "unarrived": 0
+        },
+        "orig_32199969#5": {
+          "count": 128,
+          "mean_tt_s": 47.98,
+          "p90_tt_s": 70.23,
+          "unarrived": 0
+        },
+        "orig_64464384#1": {
+          "count": 114,
+          "mean_tt_s": 88.39,
+          "p90_tt_s": 116.74,
+          "unarrived": 0
+        }
+      },
+      "mean_depart_delay_s": 0.49,
+      "mean_time_loss_s": 50.44
+    },
+    "wall_seconds": 4.0
+  },
+  "starter_code": "def build(ctx):\n    pass",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 56\n```json\n{\n  \"case_id\": \"Case_56\",\n  \"location\": \"Ingolstadt_DE\",\n  \"horizon_seconds\": 900,\n  \"public_inputs\": [\n    \"starting.net.xml\",\n    \"starting.tll.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [\n    \"cluster_25579770_2633530003_2633530004_2633530005\",\n    \"gneJ205\"\n  ],\n  \"detectors\": [],\n  \"physical_conditions\": \"Real urban arterial subnetwork with 34 non-internal edges and 2 controllable signalized junctions (cluster_25579770_2633530003_2633530004_2633530005, gneJ205). 701 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.\",\n  \"fixed_engineering_conditions\": {\n    \"cycle_seconds\": 90,\n    \"min_green_seconds\": 10,\n    \"adjustable_phase_indices_by_tls\": {\n      \"cluster_25579770_2633530003_2633530004_2633530005\": [\n        0,\n        3\n      ],\n      \"gneJ205\": [\n        0,\n        3\n      ]\n    },\n    \"rule\": \"Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s.\"\n  }\n}\n```\n\n### Strategy-family hint (S)\nNot provided in this condition. Diagnose the traffic bottleneck from the public inputs and simulator telemetry, and design an effective legal strategy.\n\n### Objective contract (M)\n```json\n{\n  \"sense\": \"minimize\",\n  \"objective_metric\": \"J_global\",\n  \"primary_metric\": \"cost_per_vehicle_seconds\",\n  \"cohort_window_seconds\": null,\n  \"metric_definitions\": \"Over ALL vehicles in demand_qcrit.rou.xml (horizon=900s): cost_per_vehicle_seconds = (sum_arrived(timeLoss) + 900 * num_unarrived) / total_vehicles; arrival_ratio = num_arrived / total_vehicles.\",\n  \"global_objective\": {\n    \"name\": \"J_global\",\n    \"version\": \"j_global_dimensionless/1.0\",\n    \"sense\": \"minimize\",\n    \"units\": \"dimensionless\",\n    \"formula\": \"J_global(S) = (1.00*(cost_per_vehicle_seconds/41.5)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.\",\n    \"score_formula\": \"Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)\",\n    \"efficiency_terms\": {\n      \"cost_per_vehicle_seconds\": {\n        \"weight\": 1.0,\n        \"norm_threshold\": 41.5\n      }\n    },\n    \"companion_guardrail_penalties\": {\n      \"arrival_ratio\": {\n        \"sense\": \">=\",\n        \"threshold\": 0.985,\n        \"alpha\": 5.0,\n        \"term\": \"5 * max(0, (0.985 - arrival_ratio) / 0.985)\"\n      }\n    },\n    \"safety_penalties_per_seed\": {\n      \"collisions\": 4.0,\n      \"teleports\": 3.0,\n      \"emergency_stops\": 1.2,\n      \"emergency_braking\": 0.8\n    }\n  },\n  \"engineering_thresholds\": {\n    \"max_cost_per_vehicle_seconds\": 41.5,\n    \"min_arrival_ratio\": 0.985\n  },\n  \"safety_gate\": \"teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0\",\n  \"feasibility_rule\": \"Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds.\"\n}\n```\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"j_global\": 1.2423,\n  \"j_global_breakdown\": {\n    \"j_global\": 1.2423,\n    \"j_eff\": 1.2423,\n    \"p_guard\": 0.0,\n    \"p_safe\": 0.0,\n    \"eff_terms\": {\n      \"cost_per_vehicle_seconds\": 1.2423\n    },\n    \"guard_terms\": {},\n    \"safe_terms\": {},\n    \"n_seeds\": 2\n  },\n  \"primary_metric\": {\n    \"name\": \"cost_per_vehicle_seconds\",\n    \"value\": 51.556,\n    \"threshold\": 41.5\n  },\n  \"metrics\": {\n    \"cost_per_vehicle_seconds\": 51.556,\n    \"arrival_ratio\": 1.0\n  },\n  \"threshold_checks\": {\n    \"safety_zero\": true,\n    \"cost_per_vehicle_seconds <= 41.5\": false,\n    \"arrival_ratio >= 0.985\": true\n  },\n  \"thresholds_pass\": false,\n  \"safety\": {\n    \"teleports\": 0,\n    \"collisions\": 0,\n    \"emergency_stops\": 0,\n    \"emergency_braking\": 0\n  },\n  \"safety_pass\": true,\n  \"diagnostics\": {\n    \"by_time_slice\": {\n      \"0-150s\": {\n        \"count\": 159,\n        \"mean_tt_s\": 77.38,\n        \"p90_tt_s\": 125.19\n      },\n      \"150-300s\": {\n        \"count\": 159,\n        \"mean_tt_s\": 90.19,\n        \"p90_tt_s\": 149.76\n      },\n      \"300-450s\": {\n        \"count\": 161,\n        \"mean_tt_s\": 94.47,\n        \"p90_tt_s\": 171.1\n      },\n      \"450-600s\": {\n        \"count\": 159,\n        \"mean_tt_s\": 95.16,\n        \"p90_tt_s\": 181.43\n      },\n      \"600-750s\": {\n        \"count\": 63,\n        \"mean_tt_s\": 98.8,\n        \"p90_tt_s\": 171.2\n      }\n    },\n    \"by_movement_group\": {\n      \"orig_-137463475#1\": {\n        \"count\": 124,\n        \"mean_tt_s\": 72.6,\n        \"p90_tt_s\": 96.89,\n        \"unarrived\": 0\n      },\n      \"orig_-137463478#1\": {\n        \"count\": 124,\n        \"mean_tt_s\": 62.5,\n        \"p90_tt_s\": 88.89,\n        \"unarrived\": 0\n      },\n      \"orig_257907859#0\": {\n        \"count\": 211,\n        \"mean_tt_s\": 143.3,\n        \"p90_tt_s\": 186.58,\n        \"unarrived\": 0\n      },\n      \"orig_32199969#5\": {\n        \"count\": 128,\n        \"mean_tt_s\": 47.98,\n        \"p90_tt_s\": 70.23,\n        \"unarrived\": 0\n      },\n      \"orig_64464384#1\": {\n        \"count\": 114,\n        \"mean_tt_s\": 88.39,\n        \"p90_tt_s\": 116.74,\n        \"unarrived\": 0\n      }\n    },\n    \"mean_depart_delay_s\": 0.49,\n    \"mean_time_loss_s\": 50.44\n  },\n  \"wall_seconds\": 4.0\n}\n```\n\n### Starting `strategy.py`\n```python\ndef build(ctx):\n    pass\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "intas_ingolstadt_signal_b020__slot3",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb"
+}

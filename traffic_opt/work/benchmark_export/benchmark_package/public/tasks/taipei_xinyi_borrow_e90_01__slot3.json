@@ -1,0 +1,82 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "taipei_xinyi_borrow_e90_01__slot3",
+  "case_number": 85,
+  "blinded_case_id": "Case_85",
+  "case_code": "S2",
+  "case_id": "taipei_xinyi_borrow_e90_01",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_85",
+    "location": "Taipei_TW",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (16 non-internal edges). On section 297603932#0~2 (part of chain 297603932#0~1 -> 297603932#0~2 -> 297603932#0~3), 3 right-side lane(s) (297603932#0~2_0, 297603932#0~2_1, 297603932#0~2_2) are removed due to a day-long work zone. Opposing traffic travels along adjacent corridor section 304408986#0~1. Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "297603932#0~1",
+        "297603932#0~2",
+        "297603932#0~3"
+      ],
+      "exogenous_removed_lanes": [
+        "297603932#0~2_0",
+        "297603932#0~2_1",
+        "297603932#0~2_2"
+      ],
+      "opposing_section": "304408986#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 40783,
+      "sha256": "214a321da8dae2545793708abb4b7405e31a1fd1108da970040e2d71a8030de9"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 183677,
+      "sha256": "1c57131536167735271dd68b90493a0c4bb1ad61e39cefa1f4522bd62ae016b4"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot3/C11.json",
+      "json_sha256": "646a9eecf9fa3dd74020f1a6095238c62e23ed13ee97dfef5dbe4b02dc884d71",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot3/C11.md",
+      "md_sha256": "6f619c5126d8605d7f5816b360b1faeb041d887debfdc3c2dfae10bf6e5aa9ed"
+    },
+    "C10": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot3/C10.json",
+      "json_sha256": "7cecc3e5da2091402705ab6be05b43bf79ad0c7ccb3755ff027f4e89e6b64de6",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot3/C10.md",
+      "md_sha256": "dd9ce155d3954de79413201d4f7da9c6f9d05a9ab3fc914aa1afbbe81e408a37"
+    },
+    "C01": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot3/C01.json",
+      "json_sha256": "6aee0aa1f27a2988c9cf3d37cc303ddb2bf5a4dfdec783a756ff9418929072e5",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot3/C01.md",
+      "md_sha256": "1560b01b48d31224359e0e7795dce058db915a506b8a97715ced030ca224b49f"
+    },
+    "C00": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot3/C00.json",
+      "json_sha256": "bd65b6a7fe770bf674f74cd9b7ab3c7e1cf11bdce82db25f4397764379915067",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot3/C00.md",
+      "md_sha256": "cdac44d396d9e27f68de112ca3f0e6a8eaa422af2b4ea1e2d561aa795e850cb4"
+    },
+    "unmasked": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot3/unmasked.json",
+      "json_sha256": "673ba9330af3ace4774c098a1369e73fb995f3f5eec89db54c0f94d8958c5e27",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot3/unmasked.md",
+      "md_sha256": "0ba1be8d5f01f6f98d246eca23e86993cb56f3825ef8aa3268f3ef0c39c55fb5"
+    }
+  }
+}

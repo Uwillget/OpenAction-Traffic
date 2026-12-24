@@ -1,0 +1,279 @@
+{
+  "status": "SIMULATED",
+  "valid": true,
+  "case_code": "S6",
+  "case_id": "berlin_mitte_gating_e90_01",
+  "seeds": [
+    61600,
+    61601
+  ],
+  "primary_metric_name": "cohort_travel_time",
+  "primary_metric_value": 286.4002,
+  "primary_threshold": 298.0,
+  "j_global": 5.1325,
+  "j_global_breakdown": {
+    "j_global": 5.1325,
+    "j_eff": 1.1933,
+    "p_guard": 3.9393,
+    "p_safe": 0.0,
+    "eff_terms": {
+      "cohort_travel_time": 0.5766,
+      "ew_travel_time": 0.4626,
+      "nb_travel_time": 0.154
+    },
+    "guard_terms": {
+      "ew_travel_time_excess": 3.9393
+    },
+    "safe_terms": {},
+    "n_seeds": 2
+  },
+  "metrics": {
+    "cohort_travel_time": 286.4,
+    "sb_travel_time": 401.5145,
+    "nb_travel_time": 360.4165,
+    "ew_travel_time": 148.0375,
+    "arrival_ratio": 0.9991
+  },
+  "safety": {
+    "teleports": 0,
+    "collisions": 0,
+    "emergency_stops": 0,
+    "emergency_braking": 0
+  },
+  "safety_pass": true,
+  "thresholds_pass": false,
+  "threshold_checks": {
+    "safety_zero": true,
+    "cohort_travel_time <= 298.0": true,
+    "arrival_ratio >= 0.99": true,
+    "ew_travel_time <= 64.0": false,
+    "nb_travel_time <= 468.0": true
+  },
+  "diagnostics": {
+    "by_time_slice": {
+      "300-600s": {
+        "count": 267,
+        "mean_tt_s": 243.64,
+        "p90_tt_s": 494.36
+      },
+      "600-900s": {
+        "count": 270,
+        "mean_tt_s": 303.84,
+        "p90_tt_s": 584.21
+      },
+      "900-1200s": {
+        "count": 270,
+        "mean_tt_s": 299.95,
+        "p90_tt_s": 525.2
+      },
+      "1200-1500s": {
+        "count": 245,
+        "mean_tt_s": 252.17,
+        "p90_tt_s": 436.76
+      },
+      "1500-1800s": {
+        "count": 246,
+        "mean_tt_s": 266.06,
+        "p90_tt_s": 380.89
+      },
+      "1800-2100s": {
+        "count": 245,
+        "mean_tt_s": 291.48,
+        "p90_tt_s": 509.05
+      },
+      "2100-2400s": {
+        "count": 123,
+        "mean_tt_s": 331.07,
+        "p90_tt_s": 598.37
+      }
+    },
+    "by_movement_group": {
+      "dc": {
+        "count": 154,
+        "mean_tt_s": 50.58,
+        "p90_tt_s": 78.8,
+        "unarrived": 0
+      },
+      "eb": {
+        "count": 235,
+        "mean_tt_s": 141.78,
+        "p90_tt_s": 206.73,
+        "unarrived": 0
+      },
+      "nb": {
+        "count": 456,
+        "mean_tt_s": 348.99,
+        "p90_tt_s": 565.58,
+        "unarrived": 0
+      },
+      "sb": {
+        "count": 586,
+        "mean_tt_s": 397.51,
+        "p90_tt_s": 564.1,
+        "unarrived": 0
+      },
+      "wb": {
+        "count": 235,
+        "mean_tt_s": 145.78,
+        "p90_tt_s": 208.32,
+        "unarrived": 0
+      }
+    },
+    "mean_depart_delay_s": 63.36,
+    "mean_time_loss_s": 143.29,
+    "detector_occupancy_by_window": {
+      "0-600s": {
+        "mean_max_occ_pct": 26.1,
+        "peak_occ_pct": 66.1
+      },
+      "600-1200s": {
+        "mean_max_occ_pct": 52.8,
+        "peak_occ_pct": 66.1
+      },
+      "1200-1800s": {
+        "mean_max_occ_pct": 26.0,
+        "peak_occ_pct": 66.1
+      },
+      "1800-2400s": {
+        "mean_max_occ_pct": 12.4,
+        "peak_occ_pct": 37.5
+      },
+      "2400-2850s": {
+        "mean_max_occ_pct": 0.0,
+        "peak_occ_pct": 0.0
+      }
+    }
+  },
+  "raw_sensor_telemetry": {
+    "simulation_horizon_s": 2850,
+    "network_arrived_vehicles": 1936,
+    "network_unfinished_vehicles": 0,
+    "roadside_queue_and_speed_by_window": {
+      "0-600s": {
+        "-356359316#1": {
+          "mean_halting_veh": 24.62,
+          "mean_speed_mps": 3.14
+        },
+        "-1152876524#1": {
+          "mean_halting_veh": 7.98,
+          "mean_speed_mps": 5.17
+        },
+        "335462921#0": {
+          "mean_halting_veh": 7.82,
+          "mean_speed_mps": 4.07
+        },
+        "-1199889720": {
+          "mean_halting_veh": 5.93,
+          "mean_speed_mps": 4.8
+        }
+      },
+      "600-1200s": {
+        "-356359316#1": {
+          "mean_halting_veh": 45.25,
+          "mean_speed_mps": 0.92
+        },
+        "-1199889720": {
+          "mean_halting_veh": 25.6,
+          "mean_speed_mps": 1.32
+        },
+        "-1152876524#1": {
+          "mean_halting_veh": 17.38,
+          "mean_speed_mps": 2.22
+        },
+        "-1464880130": {
+          "mean_halting_veh": 12.3,
+          "mean_speed_mps": 2.83
+        }
+      },
+      "1200-1800s": {
+        "-356359316#1": {
+          "mean_halting_veh": 19.92,
+          "mean_speed_mps": 2.81
+        },
+        "-1199889720": {
+          "mean_halting_veh": 17.13,
+          "mean_speed_mps": 2.66
+        },
+        "-1464880130": {
+          "mean_halting_veh": 11.28,
+          "mean_speed_mps": 2.45
+        },
+        "-16374393": {
+          "mean_halting_veh": 6.75,
+          "mean_speed_mps": 2.64
+        }
+      },
+      "1800-2400s": {
+        "-356359316#1": {
+          "mean_halting_veh": 10.6,
+          "mean_speed_mps": 3.81
+        },
+        "-1199889720": {
+          "mean_halting_veh": 4.82,
+          "mean_speed_mps": 5.26
+        },
+        "1199404285": {
+          "mean_halting_veh": 3.25,
+          "mean_speed_mps": 4.72
+        },
+        "453379904": {
+          "mean_halting_veh": 2.45,
+          "mean_speed_mps": 4.93
+        }
+      },
+      "2400-2850s": {
+        "1199404285": {
+          "mean_halting_veh": 3.27,
+          "mean_speed_mps": 4.72
+        },
+        "453379904": {
+          "mean_halting_veh": 2.0,
+          "mean_speed_mps": 5.6
+        },
+        "356359316#0": {
+          "mean_halting_veh": 1.64,
+          "mean_speed_mps": 5.23
+        },
+        "4396109": {
+          "mean_halting_veh": 1.51,
+          "mean_speed_mps": 5.56
+        }
+      }
+    },
+    "detector_occupancy_by_window": {
+      "0-600s": {
+        "mean_max_occ_pct": 26.1,
+        "peak_occ_pct": 66.1
+      },
+      "600-1200s": {
+        "mean_max_occ_pct": 52.8,
+        "peak_occ_pct": 66.1
+      },
+      "1200-1800s": {
+        "mean_max_occ_pct": 26.0,
+        "peak_occ_pct": 66.1
+      },
+      "1800-2400s": {
+        "mean_max_occ_pct": 12.4,
+        "peak_occ_pct": 37.5
+      },
+      "2400-2850s": {
+        "mean_max_occ_pct": 0.0,
+        "peak_occ_pct": 0.0
+      }
+    },
+    "active_programs_at_10s_samples": {
+      "GS_25663498": {
+        "p_ns48_ew32": 285
+      }
+    },
+    "safety_event_counts": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    }
+  },
+  "wall_seconds": 15.59,
+  "starting_variant": "default"
+}

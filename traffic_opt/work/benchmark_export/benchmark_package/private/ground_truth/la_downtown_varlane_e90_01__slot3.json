@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "la_downtown_varlane_e90_01__slot3",
+  "case_number": 7,
+  "blinded_case_id": "Case_07",
+  "case_code": "S5",
+  "case_id": "la_downtown_varlane_e90_01",
+  "role": "synthesized",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "bad_tswitch_460",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/la_downtown_varlane_e90_01",
+  "starter_file_relative": "traffic_opt/cases/la_downtown_varlane_e90_01/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/la_downtown_varlane_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "5208f262881a914ed8708806e8b1331be51d0e14729e3a5400ec902adca0ee2d",
+  "seeds": {
+    "calibration": [
+      57100,
+      57101,
+      57102,
+      57103,
+      57104,
+      57105,
+      57106,
+      57107
+    ],
+    "validation": [
+      57200,
+      57201,
+      57202,
+      57203,
+      57204,
+      57205,
+      57206,
+      57207
+    ],
+    "heldout": [
+      57300,
+      57301,
+      57302,
+      57303,
+      57304,
+      57305,
+      57306,
+      57307
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 117.4,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 96.3
+  },
+  "s_star_heldout_j_global": 0.8745,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.7081,
+  "s0_heldout_score": 0.2358,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 3.4287,
+  "s0_cal_seeds": [
+    57100,
+    57101
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_signal_e90_01__slot3",
+  "case_number": 31,
+  "blinded_case_id": "Case_31",
+  "case_code": "S1",
+  "case_id": "phoenix_central_signal_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_31",
+    "location": "Phoenix_US",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1307391566_41610835",
+      "cluster_1307391606_41610831"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 22 non-internal edges and 2 controllable signalized junctions (cluster_1307391566_41610835, cluster_1307391606_41610831). 1116 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "cluster_1307391566_41610835": [
+          0,
+          3
+        ],
+        "cluster_1307391606_41610831": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 45115,
+      "sha256": "f9a5ef3cec18b6344212cbf7bef6ea8d4df99cb5fa23c89eefe61868d23ff6b0"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 860,
+      "sha256": "9515a94c89a23f77a7da202d3dc64793fc44ac6751f3669fae285cfeed85291d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 199213,
+      "sha256": "1bc946f86de403f5cca883466a9c7abfd06e7b380a39af2e8bdffffedc89d1ab"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_signal_e90_01__slot3/C11.json",
+      "json_sha256": "cbc19cf2a4d72f424095bb5918821060785d48f9c03d69cd70019c5e43b6434f",
+      "md": "prompts/phoenix_central_signal_e90_01__slot3/C11.md",
+      "md_sha256": "50f3e0ec398839c1ba702caa9938cea1ea8a0793f6b56cc7cc527ad2a00898a2"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_signal_e90_01__slot3/C10.json",
+      "json_sha256": "6f4c2e0a8a1f98cbc07e3c7ac284dfb554409feca3562809acb45f2d7c8eed32",
+      "md": "prompts/phoenix_central_signal_e90_01__slot3/C10.md",
+      "md_sha256": "e02f85db650e94cbf1e0ce1253879e7bb83baf2628d21874309d69e4575c6f9f"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_signal_e90_01__slot3/C01.json",
+      "json_sha256": "e2518230550ead5c4c09aeb84b9c44395d9b2bdfb19ed3015ae5bc4babf8248d",
+      "md": "prompts/phoenix_central_signal_e90_01__slot3/C01.md",
+      "md_sha256": "7ee0401f230fa2ddaa7bd2ea6038d4fe5e5b60a8cd33dbd4005ac64a7391043e"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_signal_e90_01__slot3/C00.json",
+      "json_sha256": "826b6d1b4547c960085fe064f5797f408e2c4a2488a46ecc51e2f1601952012a",
+      "md": "prompts/phoenix_central_signal_e90_01__slot3/C00.md",
+      "md_sha256": "12bda8e0c28d469cb0f408398240d9f93b3e58cff51bba1d04c3a02191c9deaa"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_signal_e90_01__slot3/unmasked.json",
+      "json_sha256": "0e475d387150fd5538312d51153d3a74b7fdee5509f6c9921f8cbd781e7e9c4e",
+      "md": "prompts/phoenix_central_signal_e90_01__slot3/unmasked.md",
+      "md_sha256": "dafdc2dece47433bf6af347b1c1cd4354a98cb29fd54dc90a9b5dfc58c79e53b"
+    }
+  }
+}

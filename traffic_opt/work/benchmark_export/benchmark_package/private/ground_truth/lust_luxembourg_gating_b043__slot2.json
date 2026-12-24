@@ -1,0 +1,66 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "lust_luxembourg_gating_b043__slot2",
+  "case_number": 2,
+  "blinded_case_id": "Case_02",
+  "case_code": "S6",
+  "case_id": "lust_luxembourg_gating_b043",
+  "role": "synthesized",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "late_window_after_1500",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/lust_luxembourg_gating_b043",
+  "starter_file_relative": "traffic_opt/cases/lust_luxembourg_gating_b043/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/lust_luxembourg_gating_b043/reference_strategy.py",
+  "reference_strategy_sha256": "bb3628f74b21840f624dc453779d83f1be959e4098d717a360a785c2564112ca",
+  "seeds": {
+    "calibration": [
+      164301,
+      164302,
+      164303,
+      164304,
+      164305,
+      164306,
+      164307,
+      164308
+    ],
+    "validation": [
+      164321,
+      164322,
+      164323,
+      164324,
+      164325,
+      164326,
+      164327,
+      164328
+    ],
+    "heldout": [
+      164341,
+      164342,
+      164343,
+      164344,
+      164345,
+      164346,
+      164347,
+      164348
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 215.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 49.0,
+    "max_nb_travel_time": 126.0
+  },
+  "s_star_heldout_j_global": 0.9128,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 5.6617,
+  "s0_heldout_score": 0.1612,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 5.525,
+  "s0_cal_seeds": [
+    164301,
+    164302
+  ]
+}

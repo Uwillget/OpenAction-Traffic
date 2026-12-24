@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "barcelona_eixample_incident_mp01__slot3",
+  "case_number": 27,
+  "blinded_case_id": "Case_27",
+  "case_code": "S3",
+  "case_id": "barcelona_eixample_incident_mp01",
+  "role": "synthesized",
+  "city": "Barcelona_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/barcelona_eixample_incident_mp01",
+  "starter_file_relative": "traffic_opt/cases/barcelona_eixample_incident_mp01/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/barcelona_eixample_incident_mp01/reference_strategy.py",
+  "reference_strategy_sha256": "41438d73e857b35d27d84b0cf03d1559e8b9528f689d1426e7265d5d11fd9884",
+  "seeds": {
+    "calibration": [
+      33300,
+      33301,
+      33302,
+      33303,
+      33304,
+      33305,
+      33306,
+      33307
+    ],
+    "validation": [
+      33400,
+      33401,
+      33402,
+      33403,
+      33404,
+      33405,
+      33406,
+      33407
+    ],
+    "heldout": [
+      33500,
+      33501,
+      33502,
+      33503,
+      33504,
+      33505,
+      33506,
+      33507
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 240.0,
+    "max_post_clear_travel_time": 148.4,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.876,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.732,
+  "s0_heldout_score": 0.5058,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.7601,
+  "s0_cal_seeds": [
+    33300,
+    33301
+  ]
+}

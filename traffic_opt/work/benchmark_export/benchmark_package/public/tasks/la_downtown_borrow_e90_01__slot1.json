@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_borrow_e90_01__slot1",
+  "case_number": 80,
+  "blinded_case_id": "Case_80",
+  "case_code": "S2",
+  "case_id": "la_downtown_borrow_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_80",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (13 non-internal edges). On section -438255394#3~2 (part of chain -438255394#3~1 -> -438255394#3~2 -> -438255394#3~3), 1 right-side lane(s) (-438255394#3~2_0) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 438255394#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -438255394#3~1 directly to downstream of -438255394#3~3 (replacing the 3-edge chain -438255394#3~1 -> -438255394#3~2 -> -438255394#3~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-438255394#3~1",
+        "-438255394#3~2",
+        "-438255394#3~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-438255394#3~2_0"
+      ],
+      "opposing_section": "438255394#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 18645,
+      "sha256": "f35e1c4916c9009d1778626f5f151bc26927a3f06db17f2171819e52fb268602"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 119254,
+      "sha256": "380e2a75b121b23191fc08651a50b639223ed60efcbcb3af61c5261278e2983e"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot1/C11.json",
+      "json_sha256": "335782b8c0d6aafb8c3eab0356855c84d990a82bf974c21dd9ba237c450a0f94",
+      "md": "prompts/la_downtown_borrow_e90_01__slot1/C11.md",
+      "md_sha256": "37017ab7e90a4078f5f237057ec19c7ae759e9d9454f3c926ccdc24422593a7c"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot1/C10.json",
+      "json_sha256": "2c30e7319edde36ca99d5dc27c597e94013f873909dc5aff4e2b17f4ed3862dd",
+      "md": "prompts/la_downtown_borrow_e90_01__slot1/C10.md",
+      "md_sha256": "9d3496bfd64317700c11659b572224c5c269d595edc995d2cd006c014f09ba53"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot1/C01.json",
+      "json_sha256": "ee356aac576164ea14b3e87b2496d391356ac3c659b0482233cf71dd37843311",
+      "md": "prompts/la_downtown_borrow_e90_01__slot1/C01.md",
+      "md_sha256": "f3bc547793a155292ce8abde1fdf2c30928d51f66abec240208f3feae48d6bc3"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot1/C00.json",
+      "json_sha256": "5b6b53dc51c0e03a4cfaaa0c55ced85fa87327d13b26f3e357d487670c38372a",
+      "md": "prompts/la_downtown_borrow_e90_01__slot1/C00.md",
+      "md_sha256": "6d7c2a8ece39dc2c44d5bd45b82cfc4341ed15b1ed007877362ff46d5597949d"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_borrow_e90_01__slot1/unmasked.json",
+      "json_sha256": "0e72a94145ba70ae8d73481fe16a1962ad78fddf2b1f8ca2bc435e7170c757c0",
+      "md": "prompts/la_downtown_borrow_e90_01__slot1/unmasked.md",
+      "md_sha256": "20aab23dcad630a2860c9600c71c21c5cedadf113a8bc5f12f2cbbff679d9a8d"
+    }
+  }
+}

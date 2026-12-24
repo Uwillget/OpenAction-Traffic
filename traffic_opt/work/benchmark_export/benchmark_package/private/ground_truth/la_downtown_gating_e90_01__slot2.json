@@ -1,0 +1,66 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "la_downtown_gating_e90_01__slot2",
+  "case_number": 76,
+  "blinded_case_id": "Case_76",
+  "case_code": "S6",
+  "case_id": "la_downtown_gating_e90_01",
+  "role": "synthesized",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "no_gating_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/la_downtown_gating_e90_01",
+  "starter_file_relative": "traffic_opt/cases/la_downtown_gating_e90_01/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/la_downtown_gating_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "d094bd09c0fc766a8c4aa6eec47b5e0020338e3be62712e0a370f493bd56039a",
+  "seeds": {
+    "calibration": [
+      61000,
+      61001,
+      61002,
+      61003,
+      61004,
+      61005,
+      61006,
+      61007
+    ],
+    "validation": [
+      61100,
+      61101,
+      61102,
+      61103,
+      61104,
+      61105,
+      61106,
+      61107
+    ],
+    "heldout": [
+      61200,
+      61201,
+      61202,
+      61203,
+      61204,
+      61205,
+      61206,
+      61207
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 247.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 55.0,
+    "max_nb_travel_time": 176.0
+  },
+  "s_star_heldout_j_global": 0.8894,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 5.3541,
+  "s0_heldout_score": 0.1661,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 5.4044,
+  "s0_cal_seeds": [
+    61000,
+    61001
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "case_id": "toronto_downtown_channel_e90_01",
+  "template_id": "intersection_channelization_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "toronto_downtown",
+  "city": "Toronto_CA",
+  "source_network_relative": "traffic_opt/data/networks_pool/toronto_downtown.net.xml",
+  "source_network_sha256": "e04d949b84c6d4b944ecea851e7a0139803b5cec95be2dd239a8e44eb5100719",
+  "junction_id": "cluster_1895180032_32547297_32547299",
+  "tls_id": "cluster_1895180032_32547297_32547299",
+  "keep_edges": [
+    "-141693460#2",
+    "-446810242#1",
+    "-446810243",
+    "-62058057#2",
+    "-64370254#4",
+    "1262439338#0",
+    "1262439339",
+    "1415443036#0",
+    "21674222#0",
+    "220917994",
+    "25822593#0",
+    "35565361#0",
+    "35565362#0",
+    "5080129#0",
+    "62058056",
+    "62058057#0",
+    "64370254#0",
+    "64370254#2"
+  ],
+  "approaches": {
+    "eb": {
+      "in_edge": "21674222#0",
+      "right_edge": "62058057#0",
+      "straight_edge": "35565361#0",
+      "left_edge": "-64370254#4",
+      "num_lanes": 3
+    },
+    "wb": {
+      "in_edge": "62058056",
+      "right_edge": "-64370254#4",
+      "straight_edge": "35565362#0",
+      "left_edge": "62058057#0",
+      "num_lanes": 3
+    },
+    "nb": {
+      "in_edge": "64370254#2",
+      "right_edge": "35565362#0",
+      "straight_edge": "62058057#0",
+      "left_edge": "35565361#0",
+      "num_lanes": 2
+    },
+    "sb": {
+      "in_edge": "-62058057#2",
+      "right_edge": "35565361#0",
+      "straight_edge": "-64370254#4",
+      "left_edge": "35565362#0",
+      "num_lanes": 2
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    2400
+  ],
+  "demand_end_seconds": 2400,
+  "horizon_seconds": 3000,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "EW_L",
+      "EW_SR",
+      "NS_L",
+      "NS_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 184.6,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 205.0
+  },
+  "seeds": {
+    "calibration": [
+      54100,
+      54101,
+      54102,
+      54103,
+      54104,
+      54105,
+      54106,
+      54107
+    ],
+    "validation": [
+      54200,
+      54201,
+      54202,
+      54203,
+      54204,
+      54205,
+      54206,
+      54207
+    ],
+    "heldout": [
+      54300,
+      54301,
+      54302,
+      54303,
+      54304,
+      54305,
+      54306,
+      54307
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/184.6) + 0.25*(ns_travel_time/205)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 184.6
+      },
+      "ns_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 205.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ns_travel_time": {
+        "sense": "<=",
+        "threshold": 205.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ns_travel_time - 205) / 205)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "eb_layout": "dual_left",
+    "wb_layout": "dual_left",
+    "splits": {
+      "EW_L": 29,
+      "EW_SR": 26,
+      "NS_L": 17,
+      "NS_SR": 18
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "unchannelized_baseline",
+      "params": {
+        "apply_channelization": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "signal_only_no_channelization",
+      "params": {
+        "apply_channelization": false,
+        "splits": [
+          29,
+          26,
+          17,
+          18
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "starve_ewl_10",
+      "params": {
+        "splits": [
+          19,
+          26,
+          22,
+          23
+        ],
+        "apply_channelization": true
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

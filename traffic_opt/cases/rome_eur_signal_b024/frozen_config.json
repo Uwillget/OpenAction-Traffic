@@ -1,0 +1,181 @@
+{
+  "case_id": "rome_eur_signal_b024",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "rome_eur",
+  "city": "Rome_IT",
+  "source_network_relative": "traffic_opt/data/networks_pool/rome_eur_local.net.xml",
+  "source_network_sha256": "247a7beab504b9d372d4120215b6549e88ae37ca51dc68b5e8b9cd04e1d2a98f",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 784,
+  "corridor": {
+    "j_up": "253708553",
+    "j_dn": "253708554",
+    "mid_chain": [
+      "1180459363#0"
+    ],
+    "rev_chain": [
+      "-121898324#1"
+    ]
+  },
+  "tls": [
+    {
+      "id": "GS_253708553",
+      "node_id": "253708553",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "253708554",
+      "node_id": "253708554",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "GS_253708553": 0,
+      "253708554": 0
+    },
+    "offset": {
+      "GS_253708553": 0,
+      "253708554": 55
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 30.6,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      112401,
+      112402,
+      112403,
+      112404,
+      112405,
+      112406,
+      112407,
+      112408
+    ],
+    "validation": [
+      112421,
+      112422,
+      112423,
+      112424,
+      112425,
+      112426,
+      112427,
+      112428
+    ],
+    "heldout": [
+      112441,
+      112442,
+      112443,
+      112444,
+      112445,
+      112446,
+      112447,
+      112448
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/30.6)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 30.6
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "GS_253708553": 15,
+      "253708554": 0
+    },
+    "offset": {
+      "GS_253708553": 0,
+      "253708554": 15
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "GS_253708553": 0,
+          "253708554": 0
+        },
+        "offset": {
+          "GS_253708553": 0,
+          "253708554": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "max_split_zero_off",
+      "params": {
+        "delta": {
+          "GS_253708553": 36,
+          "253708554": 24
+        },
+        "offset": {
+          "GS_253708553": 0,
+          "253708554": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_-15_antiphase",
+      "params": {
+        "delta": {
+          "GS_253708553": 30,
+          "253708554": -15
+        },
+        "offset": {
+          "GS_253708553": 0,
+          "253708554": 60
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

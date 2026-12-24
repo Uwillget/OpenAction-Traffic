@@ -1,0 +1,32 @@
+<connections>
+    <delete from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00119"/>
+    <delete from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00075"/>
+    <delete from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00104"/>
+    <connection from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00119" fromLane="0" toLane="0"/>
+    <connection from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00075" fromLane="1" toLane="0"/>
+    <connection from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00075" fromLane="2" toLane="1"/>
+    <connection from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00104" fromLane="2" toLane="1"/>
+    <connection from="E_C_76_1_N_MEC00076" to="E_MEC00076_MEC00104" fromLane="3" toLane="2"/>
+    <delete from="E_MEC00075_MEC00076" to="E_MEC00076_MEC00104"/>
+    <delete from="E_MEC00075_MEC00076" to="E_MEC00076_C_76_1_S"/>
+    <delete from="E_MEC00075_MEC00076" to="E_MEC00076_MEC00119"/>
+    <connection from="E_MEC00075_MEC00076" to="E_MEC00076_MEC00104" fromLane="0" toLane="0"/>
+    <connection from="E_MEC00075_MEC00076" to="E_MEC00076_C_76_1_S" fromLane="1" toLane="0"/>
+    <connection from="E_MEC00075_MEC00076" to="E_MEC00076_C_76_1_S" fromLane="2" toLane="1"/>
+    <connection from="E_MEC00075_MEC00076" to="E_MEC00076_MEC00119" fromLane="2" toLane="1"/>
+    <connection from="E_MEC00075_MEC00076" to="E_MEC00076_MEC00119" fromLane="3" toLane="2"/>
+    <delete from="E_MEC00104_MEC00076" to="E_MEC00076_C_76_1_S"/>
+    <delete from="E_MEC00104_MEC00076" to="E_MEC00076_MEC00119"/>
+    <delete from="E_MEC00104_MEC00076" to="E_MEC00076_MEC00075"/>
+    <connection from="E_MEC00104_MEC00076" to="E_MEC00076_C_76_1_S" fromLane="0" toLane="0"/>
+    <connection from="E_MEC00104_MEC00076" to="E_MEC00076_MEC00119" fromLane="1" toLane="0"/>
+    <connection from="E_MEC00104_MEC00076" to="E_MEC00076_MEC00119" fromLane="2" toLane="1"/>
+    <connection from="E_MEC00104_MEC00076" to="E_MEC00076_MEC00075" fromLane="3" toLane="4"/>
+    <delete from="E_MEC00119_MEC00076" to="E_MEC00076_MEC00075"/>
+    <delete from="E_MEC00119_MEC00076" to="E_MEC00076_MEC00104"/>
+    <delete from="E_MEC00119_MEC00076" to="E_MEC00076_C_76_1_S"/>
+    <connection from="E_MEC00119_MEC00076" to="E_MEC00076_MEC00075" fromLane="0" toLane="0"/>
+    <connection from="E_MEC00119_MEC00076" to="E_MEC00076_MEC00104" fromLane="1" toLane="0"/>
+    <connection from="E_MEC00119_MEC00076" to="E_MEC00076_MEC00104" fromLane="2" toLane="1"/>
+    <connection from="E_MEC00119_MEC00076" to="E_MEC00076_C_76_1_S" fromLane="3" toLane="3"/>
+</connections>

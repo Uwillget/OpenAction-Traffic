@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "seoul_gangnam_incident_e90_01__slot1",
+  "case_number": 46,
+  "blinded_case_id": "Case_46",
+  "case_code": "S3",
+  "case_id": "seoul_gangnam_incident_e90_01",
+  "role": "synthesized",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/seoul_gangnam_incident_e90_01",
+  "starter_file_relative": "traffic_opt/cases/seoul_gangnam_incident_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/seoul_gangnam_incident_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "512aa10910bd1c640a971eea64359b63496e807faefe84f4ebafa5279892a214",
+  "seeds": {
+    "calibration": [
+      78400,
+      78401,
+      78402,
+      78403,
+      78404,
+      78405,
+      78406,
+      78407
+    ],
+    "validation": [
+      78500,
+      78501,
+      78502,
+      78503,
+      78504,
+      78505,
+      78506,
+      78507
+    ],
+    "heldout": [
+      78600,
+      78601,
+      78602,
+      78603,
+      78604,
+      78605,
+      78606,
+      78607
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 94.1,
+    "max_post_clear_travel_time": 80.7,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8638,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 21.4515,
+  "s0_heldout_score": 0.0403,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 21.0113,
+  "s0_cal_seeds": [
+    78400,
+    78401
+  ]
+}

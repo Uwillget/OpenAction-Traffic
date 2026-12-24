@@ -1,0 +1,21 @@
+<additional>
+    <tlLogic id="-17290" type="static" programID="down_normal" offset="0">
+        <phase duration="48" state="GGGGGGrrrGGGGGGrrr"/>
+        <phase duration="3" state="yyyyyyrrryyyyyyrrr"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrr"/>
+        <phase duration="32" state="rrrrrrGGGrrrrrrGGG"/>
+        <phase duration="3" state="rrrrrryyyrrrrrryyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="-17290" type="static" programID="down_bottleneck" offset="0">
+        <phase duration="22" state="GGGGGGrrrGGGGGGrrr"/>
+        <phase duration="3" state="yyyyyyrrryyyyyyrrr"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrr"/>
+        <phase duration="58" state="rrrrrrGGGrrrrrrGGG"/>
+        <phase duration="3" state="rrrrrryyyrrrrrryyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <laneAreaDetector id="e2_mid_L1" lane="--32278#1_1" pos="5.0" length="100.0" freq="10" file="NUL"/>
+    <laneAreaDetector id="e2_mid_L2" lane="--32278#1_2" pos="5.0" length="100.0" freq="10" file="NUL"/>
+    <laneAreaDetector id="e2_mid_L3" lane="--32278#1_3" pos="5.0" length="100.0" freq="10" file="NUL"/>
+</additional>

@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "intas_ingolstadt_incident_e90_01__slot2",
+  "case_number": 32,
+  "blinded_case_id": "Case_32",
+  "case_code": "S3",
+  "case_id": "intas_ingolstadt_incident_e90_01",
+  "role": "synthesized",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "degradation_type": "S0_dom",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/intas_ingolstadt_incident_e90_01",
+  "starter_file_relative": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/intas_ingolstadt_incident_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "981f6dcf264f398f72b0d0d247f6ae34d0e6c4e6016e7ba252b935e2b4248a7e",
+  "seeds": {
+    "calibration": [
+      80500,
+      80501,
+      80502,
+      80503,
+      80504,
+      80505,
+      80506,
+      80507
+    ],
+    "validation": [
+      80600,
+      80601,
+      80602,
+      80603,
+      80604,
+      80605,
+      80606,
+      80607
+    ],
+    "heldout": [
+      80700,
+      80701,
+      80702,
+      80703,
+      80704,
+      80705,
+      80706,
+      80707
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 155.7,
+    "max_post_clear_travel_time": 114.3,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.905,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 16.6416,
+  "s0_heldout_score": 0.0544,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 17.1655,
+  "s0_cal_seeds": [
+    80500,
+    80501
+  ]
+}

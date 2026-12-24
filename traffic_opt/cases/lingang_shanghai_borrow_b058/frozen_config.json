@@ -1,0 +1,147 @@
+{
+  "case_id": "lingang_shanghai_borrow_b058",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "lingang_shanghai",
+  "city": "Shanghai_Lingang_CN",
+  "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+  "source_network_sha256": "e0654d8b69ae5230b53ce48dc446f250cb851c9ebb6f24293624df1fb1faa745",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "E_MEC00001_MEC00011~1",
+      "E_MEC00001_MEC00011~2",
+      "E_MEC00001_MEC00011~3"
+    ],
+    "workzone_edge": "E_MEC00001_MEC00011~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "E_MEC00001_MEC00011~2_0",
+      "E_MEC00001_MEC00011~2_1",
+      "E_MEC00001_MEC00011~2_2"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "E_MEC00011_MEC00001~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 3,
+    "workzone_side": "right",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 97.2,
+    "max_northbound_travel_time": 101.4,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      125801,
+      125802,
+      125803,
+      125804,
+      125805,
+      125806,
+      125807,
+      125808
+    ],
+    "validation": [
+      125821,
+      125822,
+      125823,
+      125824,
+      125825,
+      125826,
+      125827,
+      125828
+    ],
+    "heldout": [
+      125841,
+      125842,
+      125843,
+      125844,
+      125845,
+      125846,
+      125847,
+      125848
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/97.2) + 0.50*(northbound_travel_time/101.4)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 97.2
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 101.4
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 101.4,
+        "alpha": 3.0,
+        "term": "3 * max(0, (northbound_travel_time - 101.4) / 101.4)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 125,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "allday_overload_100pct",
+      "params": {
+        "share": 1.0,
+        "window": [
+          0.0,
+          1200.0
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

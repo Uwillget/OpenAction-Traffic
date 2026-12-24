@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "delmenhorst_de_incident_mp01__slot1",
+  "case_number": 57,
+  "blinded_case_id": "Case_57",
+  "case_code": "S3",
+  "case_id": "delmenhorst_de_incident_mp01",
+  "city": "Delmenhorst_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_57",
+    "location": "Delmenhorst_DE",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (182 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 19802435#9 (between approach 19802435#6 and downstream exit 1201709261#0) from t=120 s to t=600 s: lane 19802435#9_0 is closed to traffic and remaining lane 19802435#9_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "19802435#9_0",
+        "19802435#9_1"
+      ],
+      "upstream_corridor_prefix_edge": "19802435#6",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '19802435#6' must preserve their exact upstream route prefix up to '19802435#6'; any route change applies only from '19802435#6' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 439768,
+      "sha256": "a70f1e925aec42c89a15ed5052cef5fac8c0af3c8f2ab3059d8541a1e5b2bd48"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 189843,
+      "sha256": "45491c0385cf72599cf9e92957036da0b52d2fe4b011a064ec35ba5949a45247"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.15 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['19802435#9']\nDETOUR_EDGES = ['205807250#0', '205807252#0', '25979335#0', '205807238#0']\nDIVERSION_SHARE = 0.1500\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot1/C11.json",
+      "json_sha256": "c7b23f867e35c16a8fcb802188f2fc5062cb9cecab1f52e4045fa9264d586cb7",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot1/C11.md",
+      "md_sha256": "8fa38aef61669b08905aea93a3a54543c2b7fc92a8ef0e5698ee7cc8619aa1c3"
+    },
+    "C10": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot1/C10.json",
+      "json_sha256": "c5d07f2ce28006c083e2e385eb3a3f104ac803ae0de588fca59279338810cf22",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot1/C10.md",
+      "md_sha256": "a414c4c2108f8c1490ef4d6591087eb477f1d1555089bce77ccf2cc3d805f8fe"
+    },
+    "C01": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot1/C01.json",
+      "json_sha256": "ddd9560f158b5ea559969dd1c187e8b6b59be79749d3687914c782a113e665c2",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot1/C01.md",
+      "md_sha256": "553539b779cdd5e67e98ba9b8087a57fda98ada7bc5dd34c1c22e5cd559ba2c7"
+    },
+    "C00": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot1/C00.json",
+      "json_sha256": "8cd9e2a8e7323c94b30e4ae26bb21eb6a0794814c96e6d9ced7fec7f3a7e1990",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot1/C00.md",
+      "md_sha256": "214eb10067685d7ef9e323f5e880b41d16e9dd5a25760c00c5ea430ff0f43e74"
+    },
+    "unmasked": {
+      "json": "prompts/delmenhorst_de_incident_mp01__slot1/unmasked.json",
+      "json_sha256": "77ddb4537dbf83455f2ae7dfd5fa402676a630d3112ad94de53532853a22f42b",
+      "md": "prompts/delmenhorst_de_incident_mp01__slot1/unmasked.md",
+      "md_sha256": "b2fa2d79aee586a4e63468a0d2827b4d446c9f0b1fd5745256b49e0120837df1"
+    }
+  }
+}

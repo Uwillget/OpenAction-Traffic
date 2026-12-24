@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "intas_ingolstadt_borrow_b121__slot1",
+  "case_number": 14,
+  "blinded_case_id": "Case_14",
+  "case_code": "S2",
+  "case_id": "intas_ingolstadt_borrow_b121",
+  "role": "synthesized",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "noborrow_restored_net",
+  "starting_variant": "S0_comp",
+  "case_dir_relative": "traffic_opt/cases/intas_ingolstadt_borrow_b121",
+  "starter_file_relative": "traffic_opt/cases/intas_ingolstadt_borrow_b121/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/intas_ingolstadt_borrow_b121/reference_strategy.py",
+  "reference_strategy_sha256": "449dded81b774bf2b69133baa7d548950c8f059b4e915a4ce756a747dcb99b40",
+  "seeds": {
+    "calibration": [
+      132101,
+      132102,
+      132103,
+      132104,
+      132105,
+      132106,
+      132107,
+      132108
+    ],
+    "validation": [
+      132121,
+      132122,
+      132123,
+      132124,
+      132125,
+      132126,
+      132127,
+      132128
+    ],
+    "heldout": [
+      132141,
+      132142,
+      132143,
+      132144,
+      132145,
+      132146,
+      132147,
+      132148
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 65.5,
+    "max_northbound_travel_time": 81.8,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8056,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.5214,
+  "s0_heldout_score": 0.5295,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.5463,
+  "s0_cal_seeds": [
+    132101,
+    132102
+  ]
+}

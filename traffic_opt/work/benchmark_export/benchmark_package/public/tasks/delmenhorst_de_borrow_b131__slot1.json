@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "delmenhorst_de_borrow_b131__slot1",
+  "case_number": 86,
+  "blinded_case_id": "Case_86",
+  "case_code": "S2",
+  "case_id": "delmenhorst_de_borrow_b131",
+  "city": "Delmenhorst_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_86",
+    "location": "Delmenhorst_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (16 non-internal edges). On section 17273255~2 (part of chain 17273255~1 -> 17273255~2 -> 17273255~3), 1 left-side lane(s) (17273255~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 4276611#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 17273255~1 directly to downstream of 17273255~3 (replacing the 3-edge chain 17273255~1 -> 17273255~2 -> 17273255~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "17273255~1",
+        "17273255~2",
+        "17273255~3"
+      ],
+      "exogenous_removed_lanes": [
+        "17273255~2_1"
+      ],
+      "opposing_section": "4276611#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 28626,
+      "sha256": "04e2b88338043befe20727089ba8d117c259b541afcbe62005943eda1b7a24e4"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 113758,
+      "sha256": "04b419fd4b2d4ce3f5711c2154c90100b3d8b834a8cf6ef9f90ee8353e104488"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['17273255~1', '17273255~2', '17273255~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '17273255~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 0.0 <= dep < 1200.0 and _h(v.get(\"id\")) < 1.0000:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/delmenhorst_de_borrow_b131__slot1/C11.json",
+      "json_sha256": "6750d58b3f083bb0f7aeff515158042c6e39b06df44378ccd448366e857e30b5",
+      "md": "prompts/delmenhorst_de_borrow_b131__slot1/C11.md",
+      "md_sha256": "3d7ee014aad2ab740bbe30c152201037b7fdda05cdddc5af9ab6391025af8903"
+    },
+    "C10": {
+      "json": "prompts/delmenhorst_de_borrow_b131__slot1/C10.json",
+      "json_sha256": "d892a2c59bc7f6580dfbf61e4d0d33b2b9fe12db466c6359bbbb991a66fe6aa8",
+      "md": "prompts/delmenhorst_de_borrow_b131__slot1/C10.md",
+      "md_sha256": "e9250f908e85f76a9561920040e098ab4db6b1452c00b949339812b4d3f2d936"
+    },
+    "C01": {
+      "json": "prompts/delmenhorst_de_borrow_b131__slot1/C01.json",
+      "json_sha256": "686b1fe2109079528943f096e5a492f1ae82c65b473e57740b7683292085aae9",
+      "md": "prompts/delmenhorst_de_borrow_b131__slot1/C01.md",
+      "md_sha256": "92f5af842d999336a00174acc8bfa500f0429dd882186b287a37c613b3f64df8"
+    },
+    "C00": {
+      "json": "prompts/delmenhorst_de_borrow_b131__slot1/C00.json",
+      "json_sha256": "5c32556db22d2da69192d0cb5a921128e4bf92d5f61763eee23c1aa988801b78",
+      "md": "prompts/delmenhorst_de_borrow_b131__slot1/C00.md",
+      "md_sha256": "892a3e5ed500f1914ef5007d013137920236b38e366f0f2f7d704568c7a84ceb"
+    },
+    "unmasked": {
+      "json": "prompts/delmenhorst_de_borrow_b131__slot1/unmasked.json",
+      "json_sha256": "d3231894833f7c99310c7b2a60899887f908a595d8ec7104194701e0413ebc61",
+      "md": "prompts/delmenhorst_de_borrow_b131__slot1/unmasked.md",
+      "md_sha256": "1e1b0afa4a9011b4df2d3ca81136f5ec910130d657d7d63b2abc4b661319fcd2"
+    }
+  }
+}

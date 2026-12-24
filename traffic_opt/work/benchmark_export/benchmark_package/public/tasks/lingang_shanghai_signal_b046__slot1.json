@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_signal_b046__slot1",
+  "case_number": 53,
+  "blinded_case_id": "Case_53",
+  "case_code": "S1",
+  "case_id": "lingang_shanghai_signal_b046",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_53",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00075",
+      "MEC00098"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 15 non-internal edges and 2 controllable signalized junctions (MEC00075, MEC00098). 1319 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "MEC00075": [
+          0,
+          3
+        ],
+        "MEC00098": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 47631,
+      "sha256": "172857a7b0e1d0bda5bb2f8101f8088e84277606a2feeff77176978e70f3e81d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 978,
+      "sha256": "3bb9828fa8b5abd3b844c31593eca95faeac10b75a30b03f3f8166106d26b5b3"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 232776,
+      "sha256": "a307f057ea059ab25c10fe8d24e9c051a4746401b11847226f0f578615b0f54f"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'MEC00075': -5, 'MEC00098': -15}\n    offs = {'MEC00075': 0, 'MEC00098': 45}\n    idx_map = {'MEC00075': (0, 3), 'MEC00098': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_signal_b046__slot1/C11.json",
+      "json_sha256": "6bac2fdd9210f95cfc4d88365796bf15b72adfe45d627cc250d39c24db027975",
+      "md": "prompts/lingang_shanghai_signal_b046__slot1/C11.md",
+      "md_sha256": "5edacc2c35a6a97eb5cbdc75a605fccdaabb922c45d90d8e92c82948b6b5266b"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_signal_b046__slot1/C10.json",
+      "json_sha256": "3ec0d2fcb224ec7048d7463a4b45105595985f1d218b1841545a404ef55d2221",
+      "md": "prompts/lingang_shanghai_signal_b046__slot1/C10.md",
+      "md_sha256": "1a81ff5a572f7433502333a3193ebbc4ad61faa664f29798124819f1b9a62c46"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_signal_b046__slot1/C01.json",
+      "json_sha256": "d2131b70834b93d63316ac43bccfb569c8d076444cfbf3c1edf2eab0a8b9b5bf",
+      "md": "prompts/lingang_shanghai_signal_b046__slot1/C01.md",
+      "md_sha256": "c3b026f7e21f64bd1f6696f299b42bfe734ca3c3b6f0cdf962a03f036aeda19a"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_signal_b046__slot1/C00.json",
+      "json_sha256": "5304efe5192a2028ba9a0f7553c6a65b155c734c8c93376fcf356ee4e9332da2",
+      "md": "prompts/lingang_shanghai_signal_b046__slot1/C00.md",
+      "md_sha256": "a51fb0e77dfde3597242d16623209231739e220905d41c959e13ea805743349b"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_signal_b046__slot1/unmasked.json",
+      "json_sha256": "7830c7ffa5af9e351a1ef44f42678a62d60bcb6dcbde3c844cf636d04fea9a7d",
+      "md": "prompts/lingang_shanghai_signal_b046__slot1/unmasked.md",
+      "md_sha256": "3878147b671313bd3e02615fa33c40f45feae972dc77b5a20467f515bbc88b1e"
+    }
+  }
+}

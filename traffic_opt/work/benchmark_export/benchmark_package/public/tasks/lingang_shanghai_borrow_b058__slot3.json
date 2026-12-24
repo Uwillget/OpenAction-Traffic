@@ -1,0 +1,82 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_borrow_b058__slot3",
+  "case_number": 58,
+  "blinded_case_id": "Case_58",
+  "case_code": "S2",
+  "case_id": "lingang_shanghai_borrow_b058",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_58",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (12 non-internal edges). On section E_MEC00001_MEC00011~2 (part of chain E_MEC00001_MEC00011~1 -> E_MEC00001_MEC00011~2 -> E_MEC00001_MEC00011~3), 3 right-side lane(s) (E_MEC00001_MEC00011~2_0, E_MEC00001_MEC00011~2_1, E_MEC00001_MEC00011~2_2) are removed due to a day-long work zone. Opposing traffic travels along adjacent corridor section E_MEC00011_MEC00001~1. Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "E_MEC00001_MEC00011~1",
+        "E_MEC00001_MEC00011~2",
+        "E_MEC00001_MEC00011~3"
+      ],
+      "exogenous_removed_lanes": [
+        "E_MEC00001_MEC00011~2_0",
+        "E_MEC00001_MEC00011~2_1",
+        "E_MEC00001_MEC00011~2_2"
+      ],
+      "opposing_section": "E_MEC00011_MEC00001~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 29106,
+      "sha256": "44f1d69e12a10d7f5d5ed6626a4042d6e0f6cd67c5c8eb94a43e0c8452ef270e"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 210281,
+      "sha256": "a8ffb88d133d3d3267ef223a451cfa8f3e686562fc79fd34202d4a3c524ec74c"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot3/C11.json",
+      "json_sha256": "f7a99f3e1de0115e2c08d261a151e970d717551a5a84536559e355087737794b",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot3/C11.md",
+      "md_sha256": "744a11f697bf6ce86fac83e762f6cdf678bc8c890dc205b82a286bbf3c648839"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot3/C10.json",
+      "json_sha256": "bf12fd6a34b0acc258a2907998965537ff3d1320baabf5c6114a15a05f612362",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot3/C10.md",
+      "md_sha256": "e9458cf78a63582f0051a4b6e3cd321797a35c99fc8a98bcbbc989ecd9dda9e1"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot3/C01.json",
+      "json_sha256": "198d4648218a236c6ad47e31ae5db9bda668ce10efadade81d3268c2cec28cf5",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot3/C01.md",
+      "md_sha256": "60c5c9a6b4295eb6555cd43013bf81cbe1602be951918bcd80288abace79b4ca"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot3/C00.json",
+      "json_sha256": "f97cbed49549f25a723e87b003fa17dd6bb643a30470fd83c0493dedd8b854ac",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot3/C00.md",
+      "md_sha256": "c147aea1c3ac4003f0842d6db2f58ec5814260d8962e8165e8b460071db3e9ee"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot3/unmasked.json",
+      "json_sha256": "dacd482723b09abc7d7b86a828583e07de4b40503904d9a807a55826fb3b379a",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot3/unmasked.md",
+      "md_sha256": "ade298a8a339e8d53727fbd91090b5976a6d249531e150c3a60678ed8e0d0ddd"
+    }
+  }
+}

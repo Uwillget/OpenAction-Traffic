@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_signal_b043__slot1",
+  "case_number": 84,
+  "blinded_case_id": "Case_84",
+  "case_code": "S1",
+  "case_id": "lingang_shanghai_signal_b043",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_84",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00001",
+      "MEC00012"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 18 non-internal edges and 2 controllable signalized junctions (MEC00001, MEC00012). 917 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "MEC00001": [
+          0,
+          3
+        ],
+        "MEC00012": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 53420,
+      "sha256": "26a6887ee9f34ecabdc50ed52ed3c8da14b91b3b6b130f49090376682ddd9b2d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 972,
+      "sha256": "bd046534a50d3112db7abcfc28babcb5fd0b9c995fdb398b614b32f343f336af"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 165504,
+      "sha256": "8c5b11a5c3cf08334b0e4704d5d4c2fdd785a534991793e73e9a915f67ee7990"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_signal_b043__slot1/C11.json",
+      "json_sha256": "83c8982afd7f8c09e64dc3e1325d5ebf19887cb43ac1104fb4f7d5cb84be7fdf",
+      "md": "prompts/lingang_shanghai_signal_b043__slot1/C11.md",
+      "md_sha256": "c4125daa0cf6471e7bfbc1273bbe46096042d9d8057f38a6f9296cafb5bdb967"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_signal_b043__slot1/C10.json",
+      "json_sha256": "fedbc6ab2e739723cdb310d96168ced4675e63fce32eb7ebfd6ec6ed78b98fba",
+      "md": "prompts/lingang_shanghai_signal_b043__slot1/C10.md",
+      "md_sha256": "bddb6456950e7365487a40b2971d65473265c195e8d40bfc86250512b4b8b6ce"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_signal_b043__slot1/C01.json",
+      "json_sha256": "f3e4447f0ddd533109b45879d18b9867deb96a2d0850fefb299a87c053e415af",
+      "md": "prompts/lingang_shanghai_signal_b043__slot1/C01.md",
+      "md_sha256": "3d9c2022f5cdadc4f108fd1c0e6b48e14ae87b3ea4e6bdf6cf52443b2cca0a6a"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_signal_b043__slot1/C00.json",
+      "json_sha256": "2a87550d5ec06e4b181d7459476c343fcdca6ebdc6b6893c95aaeb904efec135",
+      "md": "prompts/lingang_shanghai_signal_b043__slot1/C00.md",
+      "md_sha256": "4351feece3e6a35f57f3b22fc639c0b66db15b0d98659700d80d745238752654"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_signal_b043__slot1/unmasked.json",
+      "json_sha256": "d3951ce1264799e93339759a111ccd11c55bc244e3b66224cb8826474ea147f4",
+      "md": "prompts/lingang_shanghai_signal_b043__slot1/unmasked.md",
+      "md_sha256": "257cdf0ac821e79034a248700aa6742960bea74d00b06ebe3d2ef410b1ac95fb"
+    }
+  }
+}

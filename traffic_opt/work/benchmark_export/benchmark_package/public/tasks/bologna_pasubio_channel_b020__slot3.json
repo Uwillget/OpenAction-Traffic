@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "bologna_pasubio_channel_b020__slot3",
+  "case_number": 34,
+  "blinded_case_id": "Case_34",
+  "case_code": "S4",
+  "case_id": "bologna_pasubio_channel_b020",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_34",
+    "location": "Bologna_IT",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "219"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '219' (13 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "81",
+          "num_lanes": 3,
+          "right_edge": "40[0]",
+          "straight_edge": "38[0]",
+          "left_edge": "2[0]"
+        },
+        "WB": {
+          "in_edge": "45",
+          "num_lanes": 3,
+          "right_edge": "2[0]",
+          "straight_edge": "44",
+          "left_edge": "40[0]"
+        },
+        "NB": {
+          "in_edge": "42",
+          "num_lanes": 3,
+          "right_edge": "38[0]",
+          "straight_edge": "2[0]",
+          "left_edge": "44"
+        },
+        "SB": {
+          "in_edge": "1[1]",
+          "num_lanes": 3,
+          "right_edge": "44",
+          "straight_edge": "40[0]",
+          "left_edge": "38[0]"
+        }
+      },
+      "exit_lane_counts": {
+        "2[0]": 3,
+        "38[0]": 1,
+        "40[0]": 2,
+        "44": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 22997,
+      "sha256": "28677113b5d53a9d8ab55ff36d66ce90cb090af636e3450060a075737d4f9264"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 21237,
+      "sha256": "11e85477c18b7290fceff29098e3129f8412d1146e9a5d8f13ae146139c8a1eb"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 742,
+      "sha256": "fc4ea154e1ff4c64510bc8423981d78fe8e7463d5f0e1f961a9a611c6eadc89b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 318440,
+      "sha256": "555d493c8acb4a74321982d426dd7a866042cb123ea81856066b3cfb2e58e003"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"81\" to=\"40[0]\"/>\\n    <delete from=\"81\" to=\"38[0]\"/>\\n    <delete from=\"81\" to=\"2[0]\"/>\\n    <connection from=\"81\" to=\"40[0]\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"81\" to=\"38[0]\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"81\" to=\"2[0]\" fromLane=\"1\" toLane=\"1\"/>\\n    <connection from=\"81\" to=\"2[0]\" fromLane=\"2\" toLane=\"2\"/>\\n    <delete from=\"45\" to=\"2[0]\"/>\\n    <delete from=\"45\" to=\"44\"/>\\n    <delete from=\"45\" to=\"40[0]\"/>\\n    <connection from=\"45\" to=\"2[0]\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"45\" to=\"44\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"45\" to=\"40[0]\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"45\" to=\"40[0]\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"42\" to=\"38[0]\"/>\\n    <delete from=\"42\" to=\"2[0]\"/>\\n    <delete from=\"42\" to=\"44\"/>\\n    <connection from=\"42\" to=\"38[0]\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"42\" to=\"2[0]\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"42\" to=\"44\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"1[1]\" to=\"44\"/>\\n    <delete from=\"1[1]\" to=\"40[0]\"/>\\n    <delete from=\"1[1]\" to=\"38[0]\"/>\\n    <connection from=\"1[1]\" to=\"44\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"1[1]\" to=\"40[0]\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"1[1]\" to=\"38[0]\" fromLane=\"2\" toLane=\"0\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", '219')\n    n = len(links)\n    ew = set(['45', '81'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"219\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 25), (\"EW_SR\", 26), (\"NS_L\", 19), (\"NS_SR\", 20)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot3/C11.json",
+      "json_sha256": "86cc2455a93e04817230c866d3224c48500795d086537e1c5d0b95b31cb5e3e9",
+      "md": "prompts/bologna_pasubio_channel_b020__slot3/C11.md",
+      "md_sha256": "c16ecb20267a8ade1676c436c0872472bfc921b2dbe275b7e8c8af2e7361ad67"
+    },
+    "C10": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot3/C10.json",
+      "json_sha256": "290e3204788cb7e395a751820e1df6dd3f6a53e677c6b8033ea4ec966fc95ecd",
+      "md": "prompts/bologna_pasubio_channel_b020__slot3/C10.md",
+      "md_sha256": "c5cfc8e9f1692edb5383e98025ffab09fdff67c3ef38a2fc794baa9c1edb7838"
+    },
+    "C01": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot3/C01.json",
+      "json_sha256": "4cd3dc6d91cdac857c277233f23456dc9ddb5b227b96d0d2d3845fe90bda84e3",
+      "md": "prompts/bologna_pasubio_channel_b020__slot3/C01.md",
+      "md_sha256": "10d4a7193d6c6d36a6b855857cbe93abe3248a4271968df70cc21dbf19efc571"
+    },
+    "C00": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot3/C00.json",
+      "json_sha256": "9c805a19aafe0df4974e166ac688de82e4298dd66b6942132a9d186c63496cb9",
+      "md": "prompts/bologna_pasubio_channel_b020__slot3/C00.md",
+      "md_sha256": "1cc4c866d1bc0cbcd89a9f373d2949004adabf11af4620713030e31d0f4fa1f6"
+    },
+    "unmasked": {
+      "json": "prompts/bologna_pasubio_channel_b020__slot3/unmasked.json",
+      "json_sha256": "cf157542d784290b2254a9bd281a2a0033d13961b19c553f4220d33a3dd1d86b",
+      "md": "prompts/bologna_pasubio_channel_b020__slot3/unmasked.md",
+      "md_sha256": "80cad3e5273791612b7f7e12bea7b78188b7f9317b6ac4860776be3e159b5fd3"
+    }
+  }
+}

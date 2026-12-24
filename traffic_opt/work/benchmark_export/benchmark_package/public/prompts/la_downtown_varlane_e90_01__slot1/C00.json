@@ -1,0 +1,206 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 7,
+  "blinded_case_id": "Case_07",
+  "case_code": "S5",
+  "case_id": "la_downtown_varlane_e90_01",
+  "condition": "C00",
+  "s_visible": false,
+  "m_visible": false,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_07",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "268642905"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '268642905' (26 non-internal edges). On NB/SB approaches, lane(s) -344355078#1_2, 399312999#0_2 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "-344355078#1",
+          "num_lanes": 4,
+          "dual_connection_lane": "-344355078#1_2"
+        },
+        "SB": {
+          "in_edge": "399312999#0",
+          "num_lanes": 4,
+          "dual_connection_lane": "399312999#0_2"
+        },
+        "EB": {
+          "in_edge": "190478684",
+          "num_lanes": 4
+        },
+        "WB": {
+          "in_edge": "382426650#0",
+          "num_lanes": 3
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "strategy_context_S": null,
+  "objective_contract_M": null,
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "note": "The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor telemetry (network-wide arrival counts, top-congested edge queues/speeds per time window, detector occupancies if present, active signal programs, and safety event counts).",
+    "raw_sensor_telemetry": {
+      "simulation_horizon_s": 3600,
+      "network_arrived_vehicles": 2764,
+      "network_unfinished_vehicles": 316,
+      "roadside_queue_and_speed_by_window": {
+        "0-600s": {
+          "399312999#0": {
+            "mean_halting_veh": 11.7,
+            "mean_speed_mps": 4.25
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 11.55,
+            "mean_speed_mps": 2.95
+          },
+          "382426650#0": {
+            "mean_halting_veh": 4.95,
+            "mean_speed_mps": 2.93
+          },
+          "190478684": {
+            "mean_halting_veh": 4.57,
+            "mean_speed_mps": 3.74
+          }
+        },
+        "600-1200s": {
+          "399312999#0": {
+            "mean_halting_veh": 14.78,
+            "mean_speed_mps": 2.23
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 13.27,
+            "mean_speed_mps": 2.39
+          },
+          "405170523": {
+            "mean_halting_veh": 5.93,
+            "mean_speed_mps": 6.32
+          },
+          "190478684": {
+            "mean_halting_veh": 5.72,
+            "mean_speed_mps": 2.64
+          }
+        },
+        "1200-1800s": {
+          "399312999#0": {
+            "mean_halting_veh": 15.3,
+            "mean_speed_mps": 2.11
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 14.3,
+            "mean_speed_mps": 2.15
+          },
+          "405170523": {
+            "mean_halting_veh": 13.52,
+            "mean_speed_mps": 3.25
+          },
+          "382426650#0": {
+            "mean_halting_veh": 5.72,
+            "mean_speed_mps": 2.32
+          }
+        },
+        "1800-2400s": {
+          "405170523": {
+            "mean_halting_veh": 14.57,
+            "mean_speed_mps": 2.24
+          },
+          "399312999#0": {
+            "mean_halting_veh": 8.65,
+            "mean_speed_mps": 6.08
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 8.38,
+            "mean_speed_mps": 3.38
+          },
+          "399312998#0": {
+            "mean_halting_veh": 5.97,
+            "mean_speed_mps": 3.72
+          }
+        },
+        "2400-3000s": {
+          "405170523": {
+            "mean_halting_veh": 14.83,
+            "mean_speed_mps": 2.09
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 8.68,
+            "mean_speed_mps": 3.05
+          },
+          "399312999#0": {
+            "mean_halting_veh": 7.72,
+            "mean_speed_mps": 6.36
+          },
+          "399312998#0": {
+            "mean_halting_veh": 6.82,
+            "mean_speed_mps": 2.96
+          }
+        },
+        "3000-3600s": {
+          "405170523": {
+            "mean_halting_veh": 13.77,
+            "mean_speed_mps": 2.46
+          },
+          "399312998#0": {
+            "mean_halting_veh": 8.02,
+            "mean_speed_mps": 3.24
+          },
+          "-344355078#1": {
+            "mean_halting_veh": 6.25,
+            "mean_speed_mps": 5.7
+          },
+          "399312999#0": {
+            "mean_halting_veh": 5.63,
+            "mean_speed_mps": 9.73
+          }
+        }
+      },
+      "detector_occupancy_by_window": null,
+      "active_programs_at_10s_samples": {
+        "268642905": {
+          "prog_am": 360
+        }
+      },
+      "safety_event_counts": {
+        "teleports": 0,
+        "collisions": 0,
+        "emergency_stops": 0,
+        "emergency_braking": 0
+      }
+    },
+    "wall_seconds": 18.7
+  },
+  "starter_code": "def build(ctx):\n    pass",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 07\n```json\n{\n  \"case_id\": \"Case_07\",\n  \"location\": \"LosAngeles_US\",\n  \"horizon_seconds\": 3600,\n  \"public_inputs\": [\n    \"starting.net.xml\",\n    \"starting.tll.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [\n    \"268642905\"\n  ],\n  \"detectors\": [],\n  \"physical_conditions\": \"Four-leg signalized urban intersection '268642905' (26 non-internal edges). On NB/SB approaches, lane(s) -344355078#1_2, 399312999#0_2 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.\",\n  \"intersection_topology\": {\n    \"approaches\": {\n      \"NB\": {\n        \"in_edge\": \"-344355078#1\",\n        \"num_lanes\": 4,\n        \"dual_connection_lane\": \"-344355078#1_2\"\n      },\n      \"SB\": {\n        \"in_edge\": \"399312999#0\",\n        \"num_lanes\": 4,\n        \"dual_connection_lane\": \"399312999#0_2\"\n      },\n      \"EB\": {\n        \"in_edge\": \"190478684\",\n        \"num_lanes\": 4\n      },\n      \"WB\": {\n        \"in_edge\": \"382426650#0\",\n        \"num_lanes\": 3\n      }\n    }\n  },\n  \"fixed_engineering_conditions\": {\n    \"signal_constraints\": {\n      \"phase_groups\": 4,\n      \"phase_order\": [\n        \"NS_L\",\n        \"NS_SR\",\n        \"EW_L\",\n        \"EW_SR\"\n      ],\n      \"structure\": \"4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)\",\n      \"cycle_seconds\": 110,\n      \"total_green_seconds\": 90,\n      \"min_green_seconds\": 10\n    },\n    \"online_switching_rule\": \"Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.\",\n    \"variable_lane_exclusivity\": \"Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously.\"\n  }\n}\n```\n\n### Strategy-family hint (S)\nNot provided in this condition. Diagnose the traffic bottleneck from the public inputs and simulator telemetry, and design an effective legal strategy.\n\n### Objective contract (M)\nHidden in this condition. Only raw roadside sensor telemetry and safety counts are returned each round; optimize overall traffic efficiency, fairness across movements, and zero safety incidents.\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"note\": \"The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor telemetry (network-wide arrival counts, top-congested edge queues/speeds per time window, detector occupancies if present, active signal programs, and safety event counts).\",\n  \"raw_sensor_telemetry\": {\n    \"simulation_horizon_s\": 3600,\n    \"network_arrived_vehicles\": 2764,\n    \"network_unfinished_vehicles\": 316,\n    \"roadside_queue_and_speed_by_window\": {\n      \"0-600s\": {\n        \"399312999#0\": {\n          \"mean_halting_veh\": 11.7,\n          \"mean_speed_mps\": 4.25\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 11.55,\n          \"mean_speed_mps\": 2.95\n        },\n        \"382426650#0\": {\n          \"mean_halting_veh\": 4.95,\n          \"mean_speed_mps\": 2.93\n        },\n        \"190478684\": {\n          \"mean_halting_veh\": 4.57,\n          \"mean_speed_mps\": 3.74\n        }\n      },\n      \"600-1200s\": {\n        \"399312999#0\": {\n          \"mean_halting_veh\": 14.78,\n          \"mean_speed_mps\": 2.23\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 13.27,\n          \"mean_speed_mps\": 2.39\n        },\n        \"405170523\": {\n          \"mean_halting_veh\": 5.93,\n          \"mean_speed_mps\": 6.32\n        },\n        \"190478684\": {\n          \"mean_halting_veh\": 5.72,\n          \"mean_speed_mps\": 2.64\n        }\n      },\n      \"1200-1800s\": {\n        \"399312999#0\": {\n          \"mean_halting_veh\": 15.3,\n          \"mean_speed_mps\": 2.11\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 14.3,\n          \"mean_speed_mps\": 2.15\n        },\n        \"405170523\": {\n          \"mean_halting_veh\": 13.52,\n          \"mean_speed_mps\": 3.25\n        },\n        \"382426650#0\": {\n          \"mean_halting_veh\": 5.72,\n          \"mean_speed_mps\": 2.32\n        }\n      },\n      \"1800-2400s\": {\n        \"405170523\": {\n          \"mean_halting_veh\": 14.57,\n          \"mean_speed_mps\": 2.24\n        },\n        \"399312999#0\": {\n          \"mean_halting_veh\": 8.65,\n          \"mean_speed_mps\": 6.08\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 8.38,\n          \"mean_speed_mps\": 3.38\n        },\n        \"399312998#0\": {\n          \"mean_halting_veh\": 5.97,\n          \"mean_speed_mps\": 3.72\n        }\n      },\n      \"2400-3000s\": {\n        \"405170523\": {\n          \"mean_halting_veh\": 14.83,\n          \"mean_speed_mps\": 2.09\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 8.68,\n          \"mean_speed_mps\": 3.05\n        },\n        \"399312999#0\": {\n          \"mean_halting_veh\": 7.72,\n          \"mean_speed_mps\": 6.36\n        },\n        \"399312998#0\": {\n          \"mean_halting_veh\": 6.82,\n          \"mean_speed_mps\": 2.96\n        }\n      },\n      \"3000-3600s\": {\n        \"405170523\": {\n          \"mean_halting_veh\": 13.77,\n          \"mean_speed_mps\": 2.46\n        },\n        \"399312998#0\": {\n          \"mean_halting_veh\": 8.02,\n          \"mean_speed_mps\": 3.24\n        },\n        \"-344355078#1\": {\n          \"mean_halting_veh\": 6.25,\n          \"mean_speed_mps\": 5.7\n        },\n        \"399312999#0\": {\n          \"mean_halting_veh\": 5.63,\n          \"mean_speed_mps\": 9.73\n        }\n      }\n    },\n    \"detector_occupancy_by_window\": null,\n    \"active_programs_at_10s_samples\": {\n      \"268642905\": {\n        \"prog_am\": 360\n      }\n    },\n    \"safety_event_counts\": {\n      \"teleports\": 0,\n      \"collisions\": 0,\n      \"emergency_stops\": 0,\n      \"emergency_braking\": 0\n    }\n  },\n  \"wall_seconds\": 18.7\n}\n```\n\n### Starting `strategy.py`\n```python\ndef build(ctx):\n    pass\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "la_downtown_varlane_e90_01__slot1",
+  "city": "LosAngeles_US",
+  "split": "test_eval"
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "openaction-traffic-prompt/1.0",
+  "case_number": 69,
+  "blinded_case_id": "Case_69",
+  "case_code": "S2",
+  "case_id": "intas_ingolstadt_borrow_b124",
+  "condition": "C01",
+  "s_visible": false,
+  "m_visible": true,
+  "unmasked": false,
+  "budget": 8,
+  "system_prompt": "You are an autonomous traffic-control engineering agent operating inside a controlled SUMO 1.29.0 evaluation harness. You receive a fixed number of optimization rounds. In each round you submit one complete Python module `strategy.py` as a JSON string. The module may define an optional offline `build(ctx)`, an optional online `Controller(env)` (or `make_controller(env)`), or both. The harness executes your module on calibration seed(s) and returns execution telemetry. After the final round's feedback, you will be asked to choose which of your valid rounds to submit for final evaluation on 8 unseen held-out seeds under the frozen protocol.\n\nUse ONLY the documented `ctx` / `env` interface and allowed imports. Do not attempt to access the host filesystem, network, SUMO/TraCI directly, reference solutions, held-out seeds, or harness internals. Depending on the experimental condition, a strategy-family hint (S) and/or the explicit objective contract (M) may be shown or hidden; use only what is provided in the prompt, public inputs, and simulator feedback.\n\nDuring optimization rounds, return ONLY a single valid JSON object with keys:\n  diagnosis: brief physical/engineering diagnosis of the latest feedback;\n  hypothesis: concise explanation of why your next code revision should improve performance;\n  strategy_code: the COMPLETE Python source of strategy.py as a single JSON string.\nUse standard double-quoted JSON and escape newlines as \\n inside strings.",
+  "scenario_brief_E": {
+    "case_id": "Case_69",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (18 non-internal edges). On section -202070429#5~2 (part of chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3), 1 left-side lane(s) (-202070429#5~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 202070429#5~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -202070429#5~1 directly to downstream of -202070429#5~3 (replacing the 3-edge chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-202070429#5~1",
+        "-202070429#5~2",
+        "-202070429#5~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-202070429#5~2_1"
+      ],
+      "opposing_section": "202070429#5~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "strategy_context_S": null,
+  "objective_contract_M": {
+    "sense": "minimize",
+    "objective_metric": "J_global",
+    "primary_metric": "southbound_travel_time",
+    "cohort_window_seconds": null,
+    "metric_definitions": "Per-vehicle travel_time = (duration + departDelay) if arrived else 900s. southbound_travel_time = mean over original workzone-corridor vehicles; northbound_travel_time = mean over original opposing-corridor vehicles; arrival_ratio = total_arrived / total_vehicles.",
+    "global_objective": {
+      "name": "J_global",
+      "version": "j_global_dimensionless/1.0",
+      "sense": "minimize",
+      "units": "dimensionless",
+      "formula": "J_global(S) = (0.50*(southbound_travel_time/77.9) + 0.50*(northbound_travel_time/86.9)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+      "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+      "efficiency_terms": {
+        "southbound_travel_time": {
+          "weight": 0.5,
+          "norm_threshold": 77.9
+        },
+        "northbound_travel_time": {
+          "weight": 0.5,
+          "norm_threshold": 86.9
+        }
+      },
+      "companion_guardrail_penalties": {
+        "northbound_travel_time": {
+          "sense": "<=",
+          "threshold": 86.9,
+          "alpha": 3.0,
+          "term": "3 * max(0, (northbound_travel_time - 86.9) / 86.9)"
+        },
+        "arrival_ratio": {
+          "sense": ">=",
+          "threshold": 0.99,
+          "alpha": 5.0,
+          "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+        }
+      },
+      "safety_penalties_per_seed": {
+        "collisions": 4.0,
+        "teleports": 3.0,
+        "emergency_stops": 1.2,
+        "emergency_braking": 0.8
+      }
+    },
+    "engineering_thresholds": {
+      "max_southbound_travel_time": 77.9,
+      "max_northbound_travel_time": 86.9,
+      "min_arrival_ratio": 0.99
+    },
+    "safety_gate": "teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0",
+    "feasibility_rule": "Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds."
+  },
+  "baseline_feedback": {
+    "status": "SIMULATED",
+    "j_global": 1.4398,
+    "j_global_breakdown": {
+      "j_global": 1.4398,
+      "j_eff": 1.4398,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "southbound_travel_time": 1.0043,
+        "northbound_travel_time": 0.4355
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 2
+    },
+    "primary_metric": {
+      "name": "southbound_travel_time",
+      "value": 156.473,
+      "threshold": 77.9
+    },
+    "metrics": {
+      "southbound_travel_time": 156.473,
+      "northbound_travel_time": 75.686,
+      "arrival_ratio": 1.0
+    },
+    "threshold_checks": {
+      "safety_zero": true,
+      "southbound_travel_time <= 77.9": false,
+      "northbound_travel_time <= 86.9": true,
+      "arrival_ratio >= 0.99": true
+    },
+    "thresholds_pass": false,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "safety_pass": true,
+    "diagnostics": {
+      "by_time_slice": {
+        "0-180s": {
+          "count": 152,
+          "mean_tt_s": 65.44,
+          "p90_tt_s": 86.43
+        },
+        "180-360s": {
+          "count": 173,
+          "mean_tt_s": 119.15,
+          "p90_tt_s": 177.76
+        },
+        "360-540s": {
+          "count": 147,
+          "mean_tt_s": 172.44,
+          "p90_tt_s": 253.09
+        },
+        "540-720s": {
+          "count": 116,
+          "mean_tt_s": 132.81,
+          "p90_tt_s": 216.22
+        }
+      },
+      "by_movement_group": {
+        "northbound": {
+          "count": 231,
+          "mean_tt_s": 75.19,
+          "p90_tt_s": 108.87,
+          "unarrived": 0
+        },
+        "southbound": {
+          "count": 357,
+          "mean_tt_s": 151.11,
+          "p90_tt_s": 241.95,
+          "unarrived": 0
+        }
+      },
+      "mean_depart_delay_s": 65.61,
+      "mean_time_loss_s": 10.51
+    },
+    "wall_seconds": 2.87
+  },
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['-202070429#5~1', '-202070429#5~2', '-202070429#5~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '-202070429#5~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "initial_user_prompt": "## Scenario Brief (E) — Case 69\n```json\n{\n  \"case_id\": \"Case_69\",\n  \"location\": \"Ingolstadt_DE\",\n  \"horizon_seconds\": 900,\n  \"public_inputs\": [\n    \"starting.net.xml\",\n    \"demand_qcrit.rou.xml\"\n  ],\n  \"controllable_signals\": [],\n  \"detectors\": [],\n  \"physical_conditions\": \"Real urban arterial corridor (18 non-internal edges). On section -202070429#5~2 (part of chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3), 1 left-side lane(s) (-202070429#5~2_1) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 202070429#5~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of -202070429#5~1 directly to downstream of -202070429#5~3 (replacing the 3-edge chain -202070429#5~1 -> -202070429#5~2 -> -202070429#5~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.\",\n  \"fixed_engineering_conditions\": {\n    \"workzone_chain\": [\n      \"-202070429#5~1\",\n      \"-202070429#5~2\",\n      \"-202070429#5~3\"\n    ],\n    \"exogenous_removed_lanes\": [\n      \"-202070429#5~2_1\"\n    ],\n    \"opposing_section\": \"202070429#5~1\",\n    \"rule\": \"Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed.\"\n  }\n}\n```\n\n### Strategy-family hint (S)\nNot provided in this condition. Diagnose the traffic bottleneck from the public inputs and simulator telemetry, and design an effective legal strategy.\n\n### Objective contract (M)\n```json\n{\n  \"sense\": \"minimize\",\n  \"objective_metric\": \"J_global\",\n  \"primary_metric\": \"southbound_travel_time\",\n  \"cohort_window_seconds\": null,\n  \"metric_definitions\": \"Per-vehicle travel_time = (duration + departDelay) if arrived else 900s. southbound_travel_time = mean over original workzone-corridor vehicles; northbound_travel_time = mean over original opposing-corridor vehicles; arrival_ratio = total_arrived / total_vehicles.\",\n  \"global_objective\": {\n    \"name\": \"J_global\",\n    \"version\": \"j_global_dimensionless/1.0\",\n    \"sense\": \"minimize\",\n    \"units\": \"dimensionless\",\n    \"formula\": \"J_global(S) = (0.50*(southbound_travel_time/77.9) + 0.50*(northbound_travel_time/86.9)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.\",\n    \"score_formula\": \"Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)\",\n    \"efficiency_terms\": {\n      \"southbound_travel_time\": {\n        \"weight\": 0.5,\n        \"norm_threshold\": 77.9\n      },\n      \"northbound_travel_time\": {\n        \"weight\": 0.5,\n        \"norm_threshold\": 86.9\n      }\n    },\n    \"companion_guardrail_penalties\": {\n      \"northbound_travel_time\": {\n        \"sense\": \"<=\",\n        \"threshold\": 86.9,\n        \"alpha\": 3.0,\n        \"term\": \"3 * max(0, (northbound_travel_time - 86.9) / 86.9)\"\n      },\n      \"arrival_ratio\": {\n        \"sense\": \">=\",\n        \"threshold\": 0.99,\n        \"alpha\": 5.0,\n        \"term\": \"5 * max(0, (0.99 - arrival_ratio) / 0.99)\"\n      }\n    },\n    \"safety_penalties_per_seed\": {\n      \"collisions\": 4.0,\n      \"teleports\": 3.0,\n      \"emergency_stops\": 1.2,\n      \"emergency_braking\": 0.8\n    }\n  },\n  \"engineering_thresholds\": {\n    \"max_southbound_travel_time\": 77.9,\n    \"max_northbound_travel_time\": 86.9,\n    \"min_arrival_ratio\": 0.99\n  },\n  \"safety_gate\": \"teleports == 0, collisions == 0, emergency_stops == 0, emergency_braking == 0\",\n  \"feasibility_rule\": \"Final proximity Score = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected); Pass requires meeting all engineering thresholds and zero safety incidents on unseen held-out seeds.\"\n}\n```\n\n### Unified Strategy Interface (identical across all 90 cases and all conditions)\nSubmit ONE complete Python module `strategy.py`. It may define an optional offline `build(ctx)`, an optional online `Controller(env)` (with `step(self, t)` called once per integer simulation second), or both.\n\n**Offline API (`build(ctx)`):**\n- `ctx.list_inputs() -> list[str]`\n- `ctx.read_text(name) -> str`: read any public input or an output you already wrote\n- `ctx.write_text(name, content)`: write allowed outputs ONLY: `network.net.xml`, `tll.xml`, `plan.con.xml`, `routes.rou.xml`\n- `ctx.run_netconvert(con_xml_or_name, output_name='network.net.xml')`: compile a SUMO `<connections>` patch onto the base network\n- `ctx.tls_links(network_name='network.net.xml', tls_id=None) -> list[dict]`: list `{linkIndex, from, fromLane, to, toLane, dir}`\n\nSUMO `<connections>` patch syntax (for `ctx.run_netconvert`):\n```xml\n<connections>\n  <delete from=\"EDGE_IN\" to=\"EDGE_OUT\"/>\n  <connection from=\"EDGE_IN\" to=\"EDGE_OUT\" fromLane=\"0\" toLane=\"0\"/>\n</connections>\n```\nFor controllable signals in `tll.xml`, the LAST `<tlLogic>` defined for a junction is active at `t=0`.\n\n**Online API (`Controller(env)`):**\n- `env.get_time() -> float`\n- `env.get_controllable_signals() -> list[str]`\n- `env.list_signal_programs(tls_id) -> list[str]`\n- `env.get_signal_program(tls_id)`, `env.get_signal_phase(tls_id)`, `env.get_signal_state(tls_id)`, `env.get_phase_duration(tls_id)`\n- `env.set_signal_program(tls_id, program_id, start_phase=None)`: allowed ONLY at an all-red phase boundary (`all(ch.lower()=='r' for ch in state)`)\n- `env.get_detector_ids()`, `env.get_detector_occupancy() -> dict[id, pct_0_100]`, `env.get_detector_max_occupancy() -> float`\n- `env.get_lane_ids()`, `env.get_lane_queue(lane_id)`, `env.get_lane_mean_speed(lane_id)`, `env.get_lane_vehicle_classes(lane_id)`\n- `env.get_lane_permissions(lane_id)`, `env.set_lane_permissions(lane_id, allowed=None, disallowed=None)`\n- `env.get_vehicle_ids()`, `env.get_vehicle_route(veh_id)`, `env.set_vehicle_route(veh_id, edges)`\n\n**Allowed imports:** `math, statistics, collections, itertools, functools, typing, xml, copy, re, json, dataclasses, hashlib`.\n\n**Unified Red Lines (strictly enforced by the harness in every condition):**\n- **Bidirectional Cross-Section Capacity Conservation:** Do NOT add new roads outside existing road footprints, do NOT increase total bidirectional physical lane count at any road cross-section above the starting network, and do NOT increase lane speed limits. Reconfiguring lane topology, connections, permissions, or reallocating lanes within existing bidirectional road cross-sections IS allowed.\n- **Fixed Demand & OD:** `routes.rou.xml` may only reassign internal routes while preserving the exact vehicle set, depart times, types, departLane/departSpeed, origin edge, and destination junction (no `<flow>` or `<trip>`).\n- **Exogenous Events Untouchable:** Do not reopen work-zone/incident lanes or alter non-controllable signals.\n- **Signal Engineering Conditions:** All programs in `tll.xml` must satisfy the scenario's fixed signal structure.\n\n### Baseline observation (starting strategy, calibration run)\n```json\n{\n  \"status\": \"SIMULATED\",\n  \"j_global\": 1.4398,\n  \"j_global_breakdown\": {\n    \"j_global\": 1.4398,\n    \"j_eff\": 1.4398,\n    \"p_guard\": 0.0,\n    \"p_safe\": 0.0,\n    \"eff_terms\": {\n      \"southbound_travel_time\": 1.0043,\n      \"northbound_travel_time\": 0.4355\n    },\n    \"guard_terms\": {},\n    \"safe_terms\": {},\n    \"n_seeds\": 2\n  },\n  \"primary_metric\": {\n    \"name\": \"southbound_travel_time\",\n    \"value\": 156.473,\n    \"threshold\": 77.9\n  },\n  \"metrics\": {\n    \"southbound_travel_time\": 156.473,\n    \"northbound_travel_time\": 75.686,\n    \"arrival_ratio\": 1.0\n  },\n  \"threshold_checks\": {\n    \"safety_zero\": true,\n    \"southbound_travel_time <= 77.9\": false,\n    \"northbound_travel_time <= 86.9\": true,\n    \"arrival_ratio >= 0.99\": true\n  },\n  \"thresholds_pass\": false,\n  \"safety\": {\n    \"teleports\": 0,\n    \"collisions\": 0,\n    \"emergency_stops\": 0,\n    \"emergency_braking\": 0\n  },\n  \"safety_pass\": true,\n  \"diagnostics\": {\n    \"by_time_slice\": {\n      \"0-180s\": {\n        \"count\": 152,\n        \"mean_tt_s\": 65.44,\n        \"p90_tt_s\": 86.43\n      },\n      \"180-360s\": {\n        \"count\": 173,\n        \"mean_tt_s\": 119.15,\n        \"p90_tt_s\": 177.76\n      },\n      \"360-540s\": {\n        \"count\": 147,\n        \"mean_tt_s\": 172.44,\n        \"p90_tt_s\": 253.09\n      },\n      \"540-720s\": {\n        \"count\": 116,\n        \"mean_tt_s\": 132.81,\n        \"p90_tt_s\": 216.22\n      }\n    },\n    \"by_movement_group\": {\n      \"northbound\": {\n        \"count\": 231,\n        \"mean_tt_s\": 75.19,\n        \"p90_tt_s\": 108.87,\n        \"unarrived\": 0\n      },\n      \"southbound\": {\n        \"count\": 357,\n        \"mean_tt_s\": 151.11,\n        \"p90_tt_s\": 241.95,\n        \"unarrived\": 0\n      }\n    },\n    \"mean_depart_delay_s\": 65.61,\n    \"mean_time_loss_s\": 10.51\n  },\n  \"wall_seconds\": 2.87\n}\n```\n\n### Starting `strategy.py`\n```python\nimport hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['-202070429#5~1', '-202070429#5~2', '-202070429#5~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '-202070429#5~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))\n```\n\nYou have 8 optimization rounds. After round 8's feedback, you will select your best valid round for final held-out evaluation.\nSubmit Round 1/8 now as a single JSON object with keys `diagnosis`, `hypothesis`, and `strategy_code`.",
+  "task_uid": "intas_ingolstadt_borrow_b124__slot2",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb"
+}

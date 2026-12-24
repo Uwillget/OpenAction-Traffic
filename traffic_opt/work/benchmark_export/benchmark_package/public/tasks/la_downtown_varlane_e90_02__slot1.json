@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_varlane_e90_02__slot1",
+  "case_number": 87,
+  "blinded_case_id": "Case_87",
+  "case_code": "S5",
+  "case_id": "la_downtown_varlane_e90_02",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_87",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "123292029"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection '123292029' (20 non-internal edges). On NB/SB approaches, lane(s) 399296457#0_1, -399296451#1_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "399296457#0",
+          "num_lanes": 3,
+          "dual_connection_lane": "399296457#0_1"
+        },
+        "SB": {
+          "in_edge": "-399296451#1",
+          "num_lanes": 3,
+          "dual_connection_lane": "-399296451#1_1"
+        },
+        "EB": {
+          "in_edge": "-381243038#5",
+          "num_lanes": 2
+        },
+        "WB": {
+          "in_edge": "381243038#0",
+          "num_lanes": 2
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 37461,
+      "sha256": "57b22773a77500626eedb1866c36085f8d367418f6e19ec5a45c39fe8256bb4a"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 796,
+      "sha256": "f22bbae0bcf9f4dd7f6772259e14ac2e68fc9f41cfd14ef00a77940de1805880"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 499210,
+      "sha256": "856138a348cd7597aa960ecbc25cbd01b29963a20af4951b4cc1700af66a6e67"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_varlane_e90_02__slot1/C11.json",
+      "json_sha256": "692ae7493b13c25ce85a7e21bfd4105c120f55cae1c9c61d5c358f99ad0e8780",
+      "md": "prompts/la_downtown_varlane_e90_02__slot1/C11.md",
+      "md_sha256": "41b31e3e664225d2f7626e1ad6c30a596656665ea536583fb1b66adb0340ea40"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_varlane_e90_02__slot1/C10.json",
+      "json_sha256": "cebd49b8636f87499f7b3abbbfa8dfa7b733332d89fbce0be2ac13b6fd9be9a5",
+      "md": "prompts/la_downtown_varlane_e90_02__slot1/C10.md",
+      "md_sha256": "4ba65efbb38a437fd6ef8bb3c4c0d62d5ad49d3e7a2464ee9b8a77269f3e6cb7"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_varlane_e90_02__slot1/C01.json",
+      "json_sha256": "e07b798582ee23cdc94f995e31e3c3014f9286d8be57cc6878f3ec7b5cde752b",
+      "md": "prompts/la_downtown_varlane_e90_02__slot1/C01.md",
+      "md_sha256": "546ac3f9ec16932af87e9cba4c02555c85eb9ed71e0fbdb093e51471a350c759"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_varlane_e90_02__slot1/C00.json",
+      "json_sha256": "1065d401bebb3bba77b3969c83f478c3bec54e1fc786c5d210cfa078a8e7a57d",
+      "md": "prompts/la_downtown_varlane_e90_02__slot1/C00.md",
+      "md_sha256": "d94bb93286ec788c84e5b64e328c79c9dc0d6fb17a14ec3a373250b24a40e84c"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_varlane_e90_02__slot1/unmasked.json",
+      "json_sha256": "606c73c976cbfb365ca39ced2ea5305e2d29503536820c96f2add051c8b1e607",
+      "md": "prompts/la_downtown_varlane_e90_02__slot1/unmasked.md",
+      "md_sha256": "a44b81c3671357a8f8dc0d01f9428421f87c32455e30c9201494b67533fa3726"
+    }
+  }
+}

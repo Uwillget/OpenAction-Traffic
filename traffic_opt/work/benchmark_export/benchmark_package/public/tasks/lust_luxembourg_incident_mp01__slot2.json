@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_incident_mp01__slot2",
+  "case_number": 40,
+  "blinded_case_id": "Case_40",
+  "case_code": "S3",
+  "case_id": "lust_luxembourg_incident_mp01",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_40",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (220 non-internal edges). An exogenous lane-blocking incident occurs on arterial section -30644#1 (between approach -30644#0 and downstream exit -30662) from t=120 s to t=600 s: lane -30644#1_0 is closed to traffic and remaining lane -30644#1_1 is speed-restricted to 1.5 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "-30644#1_0",
+        "-30644#1_1"
+      ],
+      "upstream_corridor_prefix_edge": "-30644#0",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '-30644#0' must preserve their exact upstream route prefix up to '-30644#0'; any route change applies only from '-30644#0' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 446215,
+      "sha256": "2ed5f89305eff788dc2643548827c22649a07a60744ba0ca2bbf9412668fb1c0"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 160358,
+      "sha256": "fede2f1bcbfcc2961ae8e4606e41fce0ed3a668af1f586cabfb2323fb6fa14c1"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.15 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['-30644#1']\nDETOUR_EDGES = ['--32750#11', '-30384#2', '-30384#3', '-30384#4', '-30384#5', '--31834#1']\nDIVERSION_SHARE = 0.1500\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_incident_mp01__slot2/C11.json",
+      "json_sha256": "08bfe4a2034ccbb306621015a5361f5470bc58b218c3183a742aeb6435fef1e7",
+      "md": "prompts/lust_luxembourg_incident_mp01__slot2/C11.md",
+      "md_sha256": "ed6c7a7db96f7544ec89644079159a7d5601113c74bbbcb87e2705bfdbccc8f6"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_incident_mp01__slot2/C10.json",
+      "json_sha256": "7f6dd753ddf5089a0b94096644d7edbc14dd77bdf21b102df3b20ec908794d72",
+      "md": "prompts/lust_luxembourg_incident_mp01__slot2/C10.md",
+      "md_sha256": "4e49df8c382fbf8fe831b8ba0b17f0e9795202470a1199efdfe16466456a4d88"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_incident_mp01__slot2/C01.json",
+      "json_sha256": "15772f72c35038daaf3f8706b307fbdc3ffec94de997a02f2544b9cd6b8ab36a",
+      "md": "prompts/lust_luxembourg_incident_mp01__slot2/C01.md",
+      "md_sha256": "a5b857f0dfa37080914cda795536c4c34c22e31708ed259dac00e59e0ff4faac"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_incident_mp01__slot2/C00.json",
+      "json_sha256": "6c85bbf5a7dfce40008f729f044b55cee672bfafd0750d3c618f19137378d8ac",
+      "md": "prompts/lust_luxembourg_incident_mp01__slot2/C00.md",
+      "md_sha256": "34d365587f1d9ed1cf50a0ed97aec66fe839b0f5c497734f0cad17184993b8b5"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_incident_mp01__slot2/unmasked.json",
+      "json_sha256": "2586c9737979305490432b4131d3ca96946380da2ea3907de39ade4dfe85df06",
+      "md": "prompts/lust_luxembourg_incident_mp01__slot2/unmasked.md",
+      "md_sha256": "588b3f5cc221c6b52bde82c9be7b499bc746f0e4b2141f166fb95ee740180528"
+    }
+  }
+}

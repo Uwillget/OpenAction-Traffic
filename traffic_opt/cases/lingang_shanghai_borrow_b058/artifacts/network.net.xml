@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-396063.11,-3418280.21" convBoundary="0.00,0.00,137.89,1084.04" origBoundary="121.890681,30.877125,121.919642,30.907756" projParameter="+proj=utm +zone=51 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":MEC00001_0" function="internal">
+        <lane id=":MEC00001_0_0" index="0" speed="27.78" length="103.57" shape="51.03,677.34 47.07,698.87 39.71,728.27 31.57,757.51 25.26,778.57"/>
+        <lane id=":MEC00001_0_1" index="1" speed="27.78" length="103.57" shape="47.85,677.00 43.91,698.44 36.60,727.62 28.50,756.64 22.21,777.60"/>
+        <lane id=":MEC00001_0_2" index="2" speed="27.78" length="103.57" shape="44.67,676.67 40.74,698.01 33.48,726.97 25.43,755.77 19.16,776.63"/>
+        <lane id=":MEC00001_0_3" index="3" speed="27.78" length="103.57" shape="41.48,676.34 37.58,697.58 30.36,726.32 22.36,754.90 16.11,775.66"/>
+    </edge>
+    <edge id=":MEC00001_4" function="internal">
+        <lane id=":MEC00001_4_0" index="0" speed="27.78" length="99.39" shape="0.79,770.80 5.75,748.27 10.21,720.66 13.80,693.84 16.13,673.66"/>
+        <lane id=":MEC00001_4_1" index="1" speed="27.78" length="99.39" shape="3.85,771.77 8.82,749.14 13.33,721.32 16.96,694.28 19.31,673.99"/>
+        <lane id=":MEC00001_4_2" index="2" speed="27.78" length="99.39" shape="6.90,772.74 11.90,750.01 16.45,721.97 20.13,694.71 22.50,674.33"/>
+        <lane id=":MEC00001_4_3" index="3" speed="27.78" length="99.39" shape="9.95,773.71 14.97,750.88 19.57,722.62 23.29,695.15 25.68,674.66"/>
+    </edge>
+    <edge id=":MEC00011_0" function="internal">
+        <lane id=":MEC00011_0_0" index="0" speed="27.78" length="20.81" shape="70.19,372.13 70.22,378.11 71.82,382.18 73.49,386.26 73.74,392.27"/>
+        <lane id=":MEC00011_0_1" index="1" speed="27.78" length="20.81" shape="67.02,371.71 67.05,377.69 68.65,381.77 70.32,385.86 70.57,391.87"/>
+        <lane id=":MEC00011_0_2" index="2" speed="27.78" length="20.81" shape="63.84,371.29 63.88,377.28 65.47,381.36 67.15,385.45 67.39,391.47"/>
+        <lane id=":MEC00011_0_3" index="3" speed="27.78" length="20.81" shape="60.67,370.87 60.70,376.87 62.30,380.95 63.97,385.05 64.22,391.07"/>
+    </edge>
+    <edge id=":MEC00011_4" function="internal">
+        <lane id=":MEC00011_4_0" index="0" speed="27.78" length="25.81" shape="38.82,387.86 37.39,381.10 32.85,377.15 28.33,373.20 26.94,366.44"/>
+        <lane id=":MEC00011_4_1" index="1" speed="27.78" length="25.81" shape="41.99,388.26 40.56,381.50 36.03,377.56 31.51,373.61 30.11,366.86"/>
+        <lane id=":MEC00011_4_2" index="2" speed="27.78" length="25.81" shape="45.17,388.66 43.73,381.91 39.20,377.97 34.68,374.03 33.28,367.27"/>
+        <lane id=":MEC00011_4_3" index="3" speed="27.78" length="25.81" shape="48.34,389.06 46.91,382.31 42.38,378.38 37.85,374.44 36.45,367.69"/>
+    </edge>
+    <edge id=":wz_e1_0" function="internal">
+        <lane id=":wz_e1_0_0" index="0" speed="27.78" length="7.39" shape="19.56,637.53 20.65,635.40 22.88,634.66 25.12,633.93 26.21,631.80"/>
+        <lane id=":wz_e1_0_1" index="1" speed="27.78" length="7.39" shape="22.76,637.66 23.34,635.79 24.48,634.73 25.63,633.67 26.21,631.80"/>
+        <lane id=":wz_e1_0_2" index="2" speed="27.78" length="7.39" shape="25.96,637.79 26.21,631.80"/>
+        <lane id=":wz_e1_0_3" index="3" speed="27.78" length="7.39" shape="29.15,637.93 28.73,636.01 27.68,634.86 26.63,633.71 26.21,631.80"/>
+    </edge>
+    <edge id=":wz_e1_4" function="internal">
+        <lane id=":wz_e1_4_0" index="0" speed="19.45" length="6.00" shape="29.15,637.93 29.41,631.93"/>
+    </edge>
+    <edge id=":wz_e2_0" function="internal">
+        <lane id=":wz_e2_0_0" index="0" speed="27.78" length="1.00" shape="30.97,595.04 31.01,594.04"/>
+    </edge>
+    <edge id=":wz_e3_0" function="internal">
+        <lane id=":wz_e3_0_0" index="0" speed="27.78" length="1.00" shape="39.05,469.45 39.15,468.45"/>
+    </edge>
+    <edge id=":wz_e4_0" function="internal">
+        <lane id=":wz_e4_0_0" index="0" speed="19.45" length="6.00" shape="42.94,431.78 43.70,425.83"/>
+    </edge>
+    <edge id=":wz_e4_1" function="internal">
+        <lane id=":wz_e4_1_0" index="0" speed="27.78" length="7.51" shape="39.77,431.38 39.05,429.10 36.97,428.00 34.89,426.90 34.17,424.62"/>
+        <lane id=":wz_e4_1_1" index="1" speed="27.78" length="7.51" shape="39.77,431.38 39.51,429.44 38.56,428.20 37.61,426.97 37.35,425.03"/>
+        <lane id=":wz_e4_1_2" index="2" speed="27.78" length="7.51" shape="39.77,431.38 40.52,425.43"/>
+    </edge>
+    <edge id=":wz_wa_0" function="internal">
+        <lane id=":wz_wa_0_0" index="0" speed="27.78" length="14.12" shape="69.58,425.22 67.82,439.11"/>
+        <lane id=":wz_wa_0_1" index="1" speed="27.78" length="14.12" shape="66.40,424.82 64.65,438.71"/>
+        <lane id=":wz_wa_0_2" index="2" speed="27.78" length="14.12" shape="63.23,424.42 61.47,438.30"/>
+        <lane id=":wz_wa_0_3" index="3" speed="27.78" length="14.12" shape="60.05,424.01 60.02,428.25 60.77,431.16 61.51,434.07 61.47,438.30"/>
+    </edge>
+    <edge id=":wz_wb_0" function="internal">
+        <lane id=":wz_wb_0_0" index="0" speed="27.78" length="14.12" shape="55.01,628.94 54.37,642.93"/>
+        <lane id=":wz_wb_0_1" index="1" speed="27.78" length="14.12" shape="51.82,628.80 51.18,642.78"/>
+        <lane id=":wz_wb_0_2" index="2" speed="27.78" length="14.12" shape="48.62,628.65 47.98,642.64"/>
+        <lane id=":wz_wb_0_3" index="3" speed="27.78" length="14.12" shape="48.62,628.65 47.93,632.83 46.70,635.57 45.47,638.31 44.78,642.49"/>
+    </edge>
+
+    <edge id="BORROW_LANE" from="wz_e1" to="wz_e4" priority="1" spreadType="center" shape="29.28,635.00 29.44,631.20 29.62,630.01 30.05,628.55 30.69,626.86 31.53,624.97 32.53,622.90 33.66,620.70 34.89,618.39 36.19,616.00 37.54,613.56 38.90,611.11 40.25,608.67 41.56,606.28 42.79,603.97 43.92,601.76 44.92,599.70 45.76,597.80 46.41,596.11 46.84,594.66 47.02,593.46 47.42,584.61 50.54,519.02 54.81,472.80 54.80,471.58 54.57,470.06 54.17,468.27 53.60,466.26 52.90,464.05 52.09,461.68 51.19,459.18 50.24,456.60 49.25,453.97 48.25,451.31 47.26,448.68 46.31,446.10 45.43,443.61 44.64,441.24 43.95,439.03 43.41,437.02 43.03,435.23 42.84,433.72 42.85,432.50 43.33,428.73">
+        <lane id="BORROW_LANE_0" index="0" speed="11.11" length="206.44" shape="29.41,631.93 29.44,631.20 29.62,630.01 30.05,628.55 30.69,626.86 31.53,624.97 32.53,622.90 33.66,620.70 34.89,618.39 36.19,616.00 37.54,613.56 38.90,611.11 40.25,608.67 41.56,606.28 42.79,603.97 43.92,601.76 44.92,599.70 45.76,597.80 46.41,596.11 46.84,594.66 47.02,593.46 47.42,584.61 50.54,519.02 54.81,472.80 54.80,471.58 54.57,470.06 54.17,468.27 53.60,466.26 52.90,464.05 52.09,461.68 51.19,459.18 50.24,456.60 49.25,453.97 48.25,451.31 47.26,448.68 46.31,446.10 45.43,443.61 44.64,441.24 43.95,439.03 43.41,437.02 43.03,435.23 42.84,433.72 42.85,432.50 42.94,431.78"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00011~0" from="MEC00001" to="wz_e1" priority="9" shape="27.27,674.83 28.50,663.17 29.89,653.86 30.45,645.21 30.88,634.92">
+        <lane id="E_MEC00001_MEC00011~0_0" index="0" speed="27.78" length="36.62" shape="16.13,673.66 17.39,661.75 18.74,652.67 19.27,644.61 19.56,637.53"/>
+        <lane id="E_MEC00001_MEC00011~0_1" index="1" speed="27.78" length="36.62" shape="19.31,673.99 20.56,662.16 21.93,653.01 22.46,644.78 22.76,637.66"/>
+        <lane id="E_MEC00001_MEC00011~0_2" index="2" speed="27.78" length="36.62" shape="22.50,674.33 23.74,662.56 25.11,653.35 25.66,644.95 25.96,637.79"/>
+        <lane id="E_MEC00001_MEC00011~0_3" index="3" speed="27.78" length="36.62" shape="25.68,674.66 26.91,662.97 28.30,653.69 28.85,645.12 29.15,637.93"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00011~1" from="wz_e1" to="wz_e2" priority="9" spreadType="center" shape="26.08,634.87 26.24,631.07 26.32,629.90 26.47,628.39 26.69,626.59 26.96,624.55 27.28,622.31 27.63,619.92 28.00,617.42 28.39,614.85 28.78,612.26 29.17,609.69 29.54,607.19 29.89,604.80 30.20,602.56 30.48,600.52 30.69,598.73 30.85,597.22 30.93,596.04 30.99,594.54">
+        <lane id="E_MEC00001_MEC00011~1_0" index="0" speed="27.78" length="37.08" shape="26.21,631.80 26.24,631.07 26.32,629.90 26.47,628.39 26.69,626.59 26.96,624.55 27.28,622.31 27.63,619.92 28.00,617.42 28.39,614.85 28.78,612.26 29.17,609.69 29.54,607.19 29.89,604.80 30.20,602.56 30.48,600.52 30.69,598.73 30.85,597.22 30.93,596.04 30.97,595.04"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00011~2" from="wz_e2" to="wz_e3" priority="9" spreadType="center" shape="30.99,594.54 31.43,583.89 34.56,517.90 39.10,468.95">
+        <lane id="E_MEC00001_MEC00011~2_0" index="0" speed="27.78" length="124.88" shape="31.01,594.04 31.43,583.89 34.56,517.90 39.05,469.45"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00011~3" from="wz_e3" to="wz_e4" priority="9" spreadType="center" shape="39.10,468.95 39.24,467.46 39.32,466.28 39.37,464.76 39.41,462.95 39.43,460.89 39.43,458.63 39.43,456.21 39.41,453.68 39.40,451.08 39.38,448.46 39.37,445.86 39.37,443.33 39.38,440.91 39.40,438.65 39.43,436.60 39.49,434.79 39.57,433.28 39.68,432.10 40.16,428.33">
+        <lane id="E_MEC00001_MEC00011~3_0" index="0" speed="27.78" length="37.10" shape="39.15,468.45 39.24,467.46 39.32,466.28 39.37,464.76 39.41,462.95 39.43,460.89 39.43,458.63 39.43,456.21 39.41,453.68 39.40,451.08 39.38,448.46 39.37,445.86 39.37,443.33 39.38,440.91 39.40,438.65 39.43,436.60 39.49,434.79 39.57,433.28 39.68,432.10 39.77,431.38"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00011~4" from="wz_e4" to="MEC00011" priority="9" shape="44.90,429.08 49.93,389.27">
+        <lane id="E_MEC00001_MEC00011~4_0" index="0" speed="27.78" length="37.06" shape="34.17,424.62 38.82,387.86"/>
+        <lane id="E_MEC00001_MEC00011~4_1" index="1" speed="27.78" length="37.06" shape="37.35,425.03 41.99,388.26"/>
+        <lane id="E_MEC00001_MEC00011~4_2" index="2" speed="27.78" length="37.06" shape="40.52,425.43 45.17,388.66"/>
+        <lane id="E_MEC00001_MEC00011~4_3" index="3" speed="27.78" length="37.06" shape="43.70,425.83 48.34,389.06"/>
+    </edge>
+    <edge id="E_MEC00001_MEC00012" from="MEC00001" to="MEC00012" priority="9" shape="14.58,775.18 9.19,792.16 7.67,800.67 6.07,810.48 5.01,821.89 0.00,889.23 4.38,951.26 8.32,991.72 21.10,1074.83">
+        <lane id="E_MEC00001_MEC00012_0" index="0" speed="27.78" length="310.40" shape="25.26,778.57 20.09,794.85 18.71,802.56 17.19,811.90 16.17,822.82 11.23,889.25 15.54,950.32 19.44,990.33 33.85,1084.04"/>
+        <lane id="E_MEC00001_MEC00012_1" index="1" speed="27.78" length="310.40" shape="22.21,777.60 16.97,794.08 15.56,802.02 14.01,811.50 12.98,822.56 8.02,889.25 12.35,950.59 16.26,990.72 30.69,1084.53"/>
+        <lane id="E_MEC00001_MEC00012_2" index="2" speed="27.78" length="310.40" shape="19.16,776.63 13.86,793.31 12.40,801.48 10.83,811.09 9.79,822.29 4.81,889.24 9.16,950.86 13.08,991.12 27.52,1085.01"/>
+        <lane id="E_MEC00001_MEC00012_3" index="3" speed="27.78" length="310.40" shape="16.11,775.66 10.75,792.54 9.25,800.94 7.66,810.68 6.60,822.02 1.60,889.23 5.97,951.13 9.91,991.52 24.36,1085.50"/>
+    </edge>
+    <edge id="E_MEC00010_MEC00011" from="MEC00010" to="MEC00011" priority="9" shape="137.89,23.01 129.34,52.81 113.60,104.99 107.97,124.97 82.51,234.90 77.70,261.69 69.70,306.25 58.24,375.77">
+        <lane id="E_MEC00010_MEC00011_0" index="0" speed="27.78" length="377.76" shape="154.68,5.12 140.08,55.97 124.35,108.13 118.82,127.75 93.48,237.15 88.72,263.67 80.74,308.15 70.19,372.13"/>
+        <lane id="E_MEC00010_MEC00011_1" index="1" speed="27.78" length="377.76" shape="151.60,4.23 137.01,55.07 121.28,107.23 115.72,126.96 90.35,236.51 85.57,263.10 77.58,307.61 67.02,371.71"/>
+        <lane id="E_MEC00010_MEC00011_2" index="2" speed="27.78" length="377.76" shape="148.52,3.35 133.94,54.17 118.21,106.33 112.62,126.16 87.21,235.87 82.42,262.54 74.43,307.06 63.84,371.29"/>
+        <lane id="E_MEC00010_MEC00011_3" index="3" speed="27.78" length="377.76" shape="145.45,2.47 130.87,53.26 115.14,105.44 109.52,125.37 84.08,235.22 79.27,261.97 71.28,306.52 60.67,370.87"/>
+    </edge>
+    <edge id="E_MEC00011_MEC00001~0" from="MEC00011" to="wz_wa" priority="9" shape="62.63,390.87 57.60,430.68">
+        <lane id="E_MEC00011_MEC00001~0_0" index="0" speed="27.78" length="33.21" shape="73.74,392.27 69.58,425.22"/>
+        <lane id="E_MEC00011_MEC00001~0_1" index="1" speed="27.78" length="33.21" shape="70.57,391.87 66.40,424.82"/>
+        <lane id="E_MEC00011_MEC00001~0_2" index="2" speed="27.78" length="33.21" shape="67.39,391.47 63.23,424.42"/>
+        <lane id="E_MEC00011_MEC00001~0_3" index="3" speed="27.78" length="33.21" shape="64.22,391.07 60.05,424.01"/>
+    </edge>
+    <edge id="E_MEC00011_MEC00001~1" from="wz_wa" to="wz_wb" priority="9" spreadType="center" shape="65.52,431.84 63.71,446.08 56.93,519.40 56.92,519.54 53.81,584.85 53.81,584.97 51.50,635.72">
+        <lane id="E_MEC00011_MEC00001~1_0" index="0" speed="27.78" length="190.58" shape="67.82,439.11 66.89,446.43 60.12,519.69 57.01,585.00 55.01,628.94"/>
+        <lane id="E_MEC00011_MEC00001~1_1" index="1" speed="27.78" length="190.58" shape="64.65,438.71 63.71,446.08 56.93,519.40 56.92,519.54 53.81,584.85 53.81,584.97 51.82,628.80"/>
+        <lane id="E_MEC00011_MEC00001~1_2" index="2" speed="27.78" length="190.58" shape="61.47,438.30 60.53,445.73 53.74,519.11 53.73,519.35 50.61,584.70 50.61,584.90 48.62,628.65"/>
+    </edge>
+    <edge id="E_MEC00011_MEC00001~2" from="wz_wb" to="MEC00001" priority="9" shape="43.50,635.50 43.03,645.86 42.38,655.03 40.93,665.08 39.89,676.19">
+        <lane id="E_MEC00011_MEC00001~2_0" index="0" speed="27.78" length="34.30" shape="54.37,642.93 54.21,646.51 53.52,656.23 52.06,666.40 51.03,677.34"/>
+        <lane id="E_MEC00011_MEC00001~2_1" index="1" speed="27.78" length="34.30" shape="51.18,642.78 51.02,646.32 50.34,655.89 48.88,666.02 47.85,677.00"/>
+        <lane id="E_MEC00011_MEC00001~2_2" index="2" speed="27.78" length="34.30" shape="47.98,642.64 47.82,646.14 47.16,655.54 45.70,665.65 44.67,676.67"/>
+        <lane id="E_MEC00011_MEC00001~2_3" index="3" speed="27.78" length="34.30" shape="44.78,642.49 44.63,645.95 43.97,655.20 42.52,665.27 41.48,676.34"/>
+    </edge>
+    <edge id="E_MEC00011_MEC00010" from="MEC00011" to="MEC00010" priority="9" shape="38.04,367.90 47.36,297.01 59.56,213.24 72.18,145.76 88.32,88.55 98.98,57.00 108.39,24.38">
+        <lane id="E_MEC00011_MEC00010_0" index="0" speed="27.78" length="383.77" shape="26.94,366.44 36.27,295.47 48.51,211.40 61.26,143.20 77.62,85.23 88.29,53.65 106.31,-8.81"/>
+        <lane id="E_MEC00011_MEC00010_1" index="1" speed="27.78" length="383.77" shape="30.11,366.86 39.44,295.91 51.67,211.93 64.38,143.93 80.68,86.18 91.34,54.61 109.38,-7.92"/>
+        <lane id="E_MEC00011_MEC00010_2" index="2" speed="27.78" length="383.77" shape="33.28,367.27 42.61,296.35 54.82,212.45 67.50,144.66 83.73,87.13 94.40,55.57 112.46,-7.03"/>
+        <lane id="E_MEC00011_MEC00010_3" index="3" speed="27.78" length="383.77" shape="36.45,367.69 45.78,296.79 57.98,212.98 70.62,145.39 86.79,88.08 97.45,56.52 115.53,-6.15"/>
+    </edge>
+    <edge id="E_MEC00012_MEC00001" from="MEC00012" to="MEC00001" priority="9" shape="21.10,1074.83 8.32,991.72 4.38,951.26 0.04,889.31 5.31,822.13 6.15,810.61 7.81,800.72 9.76,792.11 14.55,775.08">
+        <lane id="E_MEC00012_MEC00001_0" index="0" speed="27.78" length="316.97" shape="8.55,1087.93 -5.97,993.51 -9.97,952.46 -14.40,889.25 -9.05,821.02 -8.16,808.89 -6.32,797.94 -4.20,788.57 0.79,770.80"/>
+        <lane id="E_MEC00012_MEC00001_1" index="1" speed="27.78" length="316.97" shape="11.71,1087.44 -2.80,993.11 -6.78,952.19 -11.19,889.26 -5.86,821.26 -4.98,809.27 -3.18,798.55 -1.10,789.35 3.85,771.77"/>
+        <lane id="E_MEC00012_MEC00001_2" index="2" speed="27.78" length="316.97" shape="14.87,1086.96 0.38,992.72 -3.59,951.93 -7.98,889.28 -2.67,821.51 -1.80,809.65 -0.04,799.17 2.00,790.14 6.90,772.74"/>
+        <lane id="E_MEC00012_MEC00001_3" index="3" speed="27.78" length="316.97" shape="18.03,1086.47 3.56,992.32 -0.40,951.66 -4.77,889.29 0.52,821.76 1.38,810.04 3.10,799.79 5.11,790.93 9.95,773.71"/>
+        <lane id="E_MEC00012_MEC00001_4" index="4" speed="27.78" length="316.97" shape="21.20,1085.99 6.73,991.92 2.79,951.39 -1.56,889.30 3.71,822.01 4.56,810.42 6.24,800.41 8.21,791.72 13.01,774.65"/>
+    </edge>
+
+    <junction id="MEC00001" type="priority" x="24.57" y="727.43" incLanes="E_MEC00011_MEC00001~2_0 E_MEC00011_MEC00001~2_1 E_MEC00011_MEC00001~2_2 E_MEC00011_MEC00001~2_3 E_MEC00012_MEC00001_0 E_MEC00012_MEC00001_1 E_MEC00012_MEC00001_2 E_MEC00012_MEC00001_3 E_MEC00012_MEC00001_4" intLanes=":MEC00001_0_0 :MEC00001_0_1 :MEC00001_0_2 :MEC00001_0_3 :MEC00001_4_0 :MEC00001_4_1 :MEC00001_4_2 :MEC00001_4_3" shape="52.62,677.50 14.54,673.49 12.97,687.62 10.92,704.29 8.46,722.20 5.65,740.04 2.57,756.52 -0.73,770.32 26.78,779.05 31.16,764.99 36.32,747.67 41.66,728.68 46.57,709.60 50.42,692.01">
+        <request index="0" response="00000000" foes="00000000" cont="0"/>
+        <request index="1" response="00000000" foes="00000000" cont="0"/>
+        <request index="2" response="00000000" foes="00000000" cont="0"/>
+        <request index="3" response="00000000" foes="00000000" cont="0"/>
+        <request index="4" response="00000000" foes="00000000" cont="0"/>
+        <request index="5" response="00000000" foes="00000000" cont="0"/>
+        <request index="6" response="00000000" foes="00000000" cont="0"/>
+        <request index="7" response="00000000" foes="00000000" cont="0"/>
+    </junction>
+    <junction id="MEC00010" type="dead_end" x="136.84" y="0.00" incLanes="E_MEC00011_MEC00010_0 E_MEC00011_MEC00010_1 E_MEC00011_MEC00010_2 E_MEC00011_MEC00010_3" intLanes="" shape="143.91,2.03 156.21,5.56 104.77,-9.25 117.07,-5.70"/>
+    <junction id="MEC00011" type="priority" x="34.91" y="378.07" incLanes="E_MEC00010_MEC00011_0 E_MEC00010_MEC00011_1 E_MEC00010_MEC00011_2 E_MEC00010_MEC00011_3 E_MEC00001_MEC00011~4_0 E_MEC00001_MEC00011~4_1 E_MEC00001_MEC00011~4_2 E_MEC00001_MEC00011~4_3" intLanes=":MEC00011_0_0 :MEC00011_0_1 :MEC00011_0_2 :MEC00011_0_3 :MEC00011_4_0 :MEC00011_4_1 :MEC00011_4_2 :MEC00011_4_3" shape="71.78,372.34 25.35,366.23 25.78,371.19 28.06,374.48 31.27,376.94 34.48,379.40 36.77,382.70 37.23,387.66 75.33,392.47 75.40,388.16 74.61,384.99 73.41,382.38 72.24,379.79 71.55,376.63">
+        <request index="0" response="00000000" foes="00000000" cont="0"/>
+        <request index="1" response="00000000" foes="00000000" cont="0"/>
+        <request index="2" response="00000000" foes="00000000" cont="0"/>
+        <request index="3" response="00000000" foes="00000000" cont="0"/>
+        <request index="4" response="00000000" foes="00000000" cont="0"/>
+        <request index="5" response="00000000" foes="00000000" cont="0"/>
+        <request index="6" response="00000000" foes="00000000" cont="0"/>
+        <request index="7" response="00000000" foes="00000000" cont="0"/>
+    </junction>
+    <junction id="MEC00012" type="dead_end" x="33.85" y="1084.04" incLanes="E_MEC00001_MEC00012_0 E_MEC00001_MEC00012_1 E_MEC00001_MEC00012_2 E_MEC00001_MEC00012_3" intLanes="" shape="22.78,1085.74 35.43,1083.80 22.78,1085.74"/>
+    <junction id="wz_e1" type="priority" x="30.88" y="634.92" incLanes="E_MEC00001_MEC00011~0_0 E_MEC00001_MEC00011~0_1 E_MEC00001_MEC00011~0_2 E_MEC00001_MEC00011~0_3" intLanes=":wz_e1_0_0 :wz_e1_0_1 :wz_e1_0_2 :wz_e1_0_3 :wz_e1_4_0" shape="31.01,632.00 24.61,631.73 22.85,634.19 19.73,635.00 18.51,635.82 17.96,637.46 30.75,637.99" radius="3.00">
+        <request index="0" response="00000" foes="01110" cont="0"/>
+        <request index="1" response="00001" foes="01101" cont="0"/>
+        <request index="2" response="00011" foes="01011" cont="0"/>
+        <request index="3" response="00111" foes="00111" cont="0"/>
+        <request index="4" response="00000" foes="00000" cont="0"/>
+    </junction>
+    <junction id="wz_e2" type="priority" x="30.99" y="594.54" incLanes="E_MEC00001_MEC00011~1_0" intLanes=":wz_e2_0_0" shape="32.61,594.11 29.41,593.97 29.37,594.98 32.57,595.10" radius="0.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="wz_e3" type="priority" x="39.10" y="468.95" incLanes="E_MEC00001_MEC00011~2_0" intLanes=":wz_e3_0_0" shape="40.74,468.60 37.55,468.30 37.46,469.30 40.65,469.60" radius="0.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="wz_e4" type="priority" x="44.90" y="429.08" incLanes="BORROW_LANE_0 E_MEC00001_MEC00011~3_0" intLanes=":wz_e4_0_0 :wz_e4_1_0 :wz_e4_1_1 :wz_e4_1_2" shape="45.29,426.03 32.59,424.42 33.92,427.14 36.86,428.46 37.92,429.47 38.18,431.18 44.53,431.98" radius="3.00">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0000" cont="0"/>
+    </junction>
+    <junction id="wz_wa" type="priority" x="63.97" y="431.34" incLanes="E_MEC00011_MEC00001~0_0 E_MEC00011_MEC00001~0_1 E_MEC00011_MEC00001~0_2 E_MEC00011_MEC00001~0_3" intLanes=":wz_wa_0_0 :wz_wa_0_1 :wz_wa_0_2 :wz_wa_0_3" shape="71.17,425.42 58.47,423.81 58.32,426.85 58.64,429.10 59.72,432.81 60.03,435.06 59.89,438.10 69.41,439.31" radius="7.00">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="1000" foes="1000" cont="0"/>
+        <request index="3" response="0000" foes="0100" cont="0"/>
+    </junction>
+    <junction id="wz_wb" type="priority" x="49.89" y="635.94" incLanes="E_MEC00011_MEC00001~1_0 E_MEC00011_MEC00001~1_1 E_MEC00011_MEC00001~1_2" intLanes=":wz_wb_0_0 :wz_wb_0_1 :wz_wb_0_2 :wz_wb_0_3" shape="56.61,629.02 47.02,628.58 46.65,631.60 45.95,633.76 44.25,637.24 43.56,639.40 43.19,642.42 55.97,643.00" radius="7.00">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0000" cont="0"/>
+    </junction>
+
+    <connection from="BORROW_LANE" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="3" via=":wz_e4_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~0" to="E_MEC00001_MEC00011~1" fromLane="0" toLane="0" via=":wz_e1_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~0" to="E_MEC00001_MEC00011~1" fromLane="1" toLane="0" via=":wz_e1_0_1" dir="s" state="m"/>
+    <connection from="E_MEC00001_MEC00011~0" to="E_MEC00001_MEC00011~1" fromLane="2" toLane="0" via=":wz_e1_0_2" dir="s" state="m"/>
+    <connection from="E_MEC00001_MEC00011~0" to="E_MEC00001_MEC00011~1" fromLane="3" toLane="0" via=":wz_e1_0_3" dir="s" state="m"/>
+    <connection from="E_MEC00001_MEC00011~0" to="BORROW_LANE" fromLane="3" toLane="0" via=":wz_e1_4_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~1" to="E_MEC00001_MEC00011~2" fromLane="0" toLane="0" via=":wz_e2_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~2" to="E_MEC00001_MEC00011~3" fromLane="0" toLane="0" via=":wz_e3_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~3" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="0" via=":wz_e4_1_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~3" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="1" via=":wz_e4_1_1" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~3" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="2" via=":wz_e4_1_2" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~4" to="E_MEC00011_MEC00010" fromLane="0" toLane="0" via=":MEC00011_4_0" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~4" to="E_MEC00011_MEC00010" fromLane="1" toLane="1" via=":MEC00011_4_1" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~4" to="E_MEC00011_MEC00010" fromLane="2" toLane="2" via=":MEC00011_4_2" dir="s" state="M"/>
+    <connection from="E_MEC00001_MEC00011~4" to="E_MEC00011_MEC00010" fromLane="3" toLane="3" via=":MEC00011_4_3" dir="s" state="M"/>
+    <connection from="E_MEC00010_MEC00011" to="E_MEC00011_MEC00001~0" fromLane="0" toLane="0" via=":MEC00011_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00010_MEC00011" to="E_MEC00011_MEC00001~0" fromLane="1" toLane="1" via=":MEC00011_0_1" dir="s" state="M"/>
+    <connection from="E_MEC00010_MEC00011" to="E_MEC00011_MEC00001~0" fromLane="2" toLane="2" via=":MEC00011_0_2" dir="s" state="M"/>
+    <connection from="E_MEC00010_MEC00011" to="E_MEC00011_MEC00001~0" fromLane="3" toLane="3" via=":MEC00011_0_3" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~0" to="E_MEC00011_MEC00001~1" fromLane="0" toLane="0" via=":wz_wa_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~0" to="E_MEC00011_MEC00001~1" fromLane="1" toLane="1" via=":wz_wa_0_1" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~0" to="E_MEC00011_MEC00001~1" fromLane="2" toLane="2" via=":wz_wa_0_2" dir="s" state="m"/>
+    <connection from="E_MEC00011_MEC00001~0" to="E_MEC00011_MEC00001~1" fromLane="3" toLane="2" via=":wz_wa_0_3" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~1" to="E_MEC00011_MEC00001~2" fromLane="0" toLane="0" via=":wz_wb_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~1" to="E_MEC00011_MEC00001~2" fromLane="1" toLane="1" via=":wz_wb_0_1" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~1" to="E_MEC00011_MEC00001~2" fromLane="2" toLane="2" via=":wz_wb_0_2" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~1" to="E_MEC00011_MEC00001~2" fromLane="2" toLane="3" via=":wz_wb_0_3" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~2" to="E_MEC00001_MEC00012" fromLane="0" toLane="0" via=":MEC00001_0_0" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~2" to="E_MEC00001_MEC00012" fromLane="1" toLane="1" via=":MEC00001_0_1" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~2" to="E_MEC00001_MEC00012" fromLane="2" toLane="2" via=":MEC00001_0_2" dir="s" state="M"/>
+    <connection from="E_MEC00011_MEC00001~2" to="E_MEC00001_MEC00012" fromLane="3" toLane="3" via=":MEC00001_0_3" dir="s" state="M"/>
+    <connection from="E_MEC00012_MEC00001" to="E_MEC00001_MEC00011~0" fromLane="0" toLane="0" via=":MEC00001_4_0" dir="s" state="M"/>
+    <connection from="E_MEC00012_MEC00001" to="E_MEC00001_MEC00011~0" fromLane="1" toLane="1" via=":MEC00001_4_1" dir="s" state="M"/>
+    <connection from="E_MEC00012_MEC00001" to="E_MEC00001_MEC00011~0" fromLane="2" toLane="2" via=":MEC00001_4_2" dir="s" state="M"/>
+    <connection from="E_MEC00012_MEC00001" to="E_MEC00001_MEC00011~0" fromLane="3" toLane="3" via=":MEC00001_4_3" dir="s" state="M"/>
+
+    <connection from=":MEC00001_0" to="E_MEC00001_MEC00012" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":MEC00001_0" to="E_MEC00001_MEC00012" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":MEC00001_0" to="E_MEC00001_MEC00012" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":MEC00001_0" to="E_MEC00001_MEC00012" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":MEC00001_4" to="E_MEC00001_MEC00011~0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":MEC00001_4" to="E_MEC00001_MEC00011~0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":MEC00001_4" to="E_MEC00001_MEC00011~0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":MEC00001_4" to="E_MEC00001_MEC00011~0" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":MEC00011_0" to="E_MEC00011_MEC00001~0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":MEC00011_0" to="E_MEC00011_MEC00001~0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":MEC00011_0" to="E_MEC00011_MEC00001~0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":MEC00011_0" to="E_MEC00011_MEC00001~0" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":MEC00011_4" to="E_MEC00011_MEC00010" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":MEC00011_4" to="E_MEC00011_MEC00010" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":MEC00011_4" to="E_MEC00011_MEC00010" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":MEC00011_4" to="E_MEC00011_MEC00010" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":wz_e1_0" to="E_MEC00001_MEC00011~1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e1_0" to="E_MEC00001_MEC00011~1" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e1_0" to="E_MEC00001_MEC00011~1" fromLane="2" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e1_0" to="E_MEC00001_MEC00011~1" fromLane="3" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e1_4" to="BORROW_LANE" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e2_0" to="E_MEC00001_MEC00011~2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e3_0" to="E_MEC00001_MEC00011~3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e4_0" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="3" dir="s" state="M"/>
+    <connection from=":wz_e4_1" to="E_MEC00001_MEC00011~4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_e4_1" to="E_MEC00001_MEC00011~4" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":wz_e4_1" to="E_MEC00001_MEC00011~4" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":wz_wa_0" to="E_MEC00011_MEC00001~1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_wa_0" to="E_MEC00011_MEC00001~1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":wz_wa_0" to="E_MEC00011_MEC00001~1" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":wz_wa_0" to="E_MEC00011_MEC00001~1" fromLane="3" toLane="2" dir="s" state="M"/>
+    <connection from=":wz_wb_0" to="E_MEC00011_MEC00001~2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":wz_wb_0" to="E_MEC00011_MEC00001~2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":wz_wb_0" to="E_MEC00011_MEC00001~2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":wz_wb_0" to="E_MEC00011_MEC00001~2" fromLane="3" toLane="3" dir="s" state="M"/>
+
+</net>

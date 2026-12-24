@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "munich_central_channel_e90_01__slot1",
+  "case_number": 77,
+  "blinded_case_id": "Case_77",
+  "case_code": "S4",
+  "case_id": "munich_central_channel_e90_01",
+  "city": "Munich_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_77",
+    "location": "Munich_DE",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_1955487_20982424"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'GS_cluster_1955487_20982424' (23 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "118282022#0",
+          "num_lanes": 3,
+          "right_edge": "-40317919#2",
+          "straight_edge": "8308075#0",
+          "left_edge": "-365762134#2"
+        },
+        "WB": {
+          "in_edge": "50636515#0",
+          "num_lanes": 3,
+          "right_edge": "-365762134#2",
+          "straight_edge": "50636516#0",
+          "left_edge": "-40317919#2"
+        },
+        "NB": {
+          "in_edge": "145786280",
+          "num_lanes": 3,
+          "right_edge": "50636516#0",
+          "straight_edge": "-40317919#2",
+          "left_edge": "8308075#0"
+        },
+        "SB": {
+          "in_edge": "40317919#0",
+          "num_lanes": 4,
+          "right_edge": "8308075#0",
+          "straight_edge": "-365762134#2",
+          "left_edge": "50636516#0"
+        }
+      },
+      "exit_lane_counts": {
+        "-365762134#2": 2,
+        "-40317919#2": 3,
+        "50636516#0": 1,
+        "8308075#0": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 47682,
+      "sha256": "bb0c57791e5b430127235a8875afb59e3c03507291f8cfe1e4a1ede9d2dfc58b"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 45730,
+      "sha256": "5a5353226cfe1367a664294fb8021cbcd0c52e5dde89585c8b8137a63aedc182"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 778,
+      "sha256": "d0e0b89c35abc6d99842d07db7517ec0c8fe35d7f0eb8b1dc96d39c970b90a43"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 462482,
+      "sha256": "911b5d860c24c9acc361600c500f08de5f630f212dcb9fed3e050a1762d65172"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/munich_central_channel_e90_01__slot1/C11.json",
+      "json_sha256": "b471026ceb1e3ab855cb88d8f83a012029da9cbac21d7050058a1072e8c61893",
+      "md": "prompts/munich_central_channel_e90_01__slot1/C11.md",
+      "md_sha256": "37d62e0bbb5fdf1fe597f8a2b3f1d0016a881ca0c29b30e8339ae458f775236a"
+    },
+    "C10": {
+      "json": "prompts/munich_central_channel_e90_01__slot1/C10.json",
+      "json_sha256": "cd302f9aa9a7cb00b768427800ae01ea04922d21505abbab832e5a0b5cf25ea0",
+      "md": "prompts/munich_central_channel_e90_01__slot1/C10.md",
+      "md_sha256": "267a3b9f968597435fd1a85cc2bb94ad9af7cf58100493a1c38e70909470204e"
+    },
+    "C01": {
+      "json": "prompts/munich_central_channel_e90_01__slot1/C01.json",
+      "json_sha256": "b4724374d431ddf95631fb8e1d1a830ec35539b6b82269290adac0ede7f55713",
+      "md": "prompts/munich_central_channel_e90_01__slot1/C01.md",
+      "md_sha256": "1cd624d73033563942fa9ffec88489e3c0c228320c3771c7268e41e8d69c0216"
+    },
+    "C00": {
+      "json": "prompts/munich_central_channel_e90_01__slot1/C00.json",
+      "json_sha256": "ccedaf6d1f60fd22a2cf712a2f63f487049f9336fe642b1a2104e87db347ac4b",
+      "md": "prompts/munich_central_channel_e90_01__slot1/C00.md",
+      "md_sha256": "fc95d1339e394a306f083d8324b20f0d0c44b46403572e583246295cef9952a7"
+    },
+    "unmasked": {
+      "json": "prompts/munich_central_channel_e90_01__slot1/unmasked.json",
+      "json_sha256": "5ad06cc0b13719683967ba1fcc9a79bb3737cb086671095d72253347fbe1399f",
+      "md": "prompts/munich_central_channel_e90_01__slot1/unmasked.md",
+      "md_sha256": "edeb227ff7fca1dfcc3fb312629abe5bcbb145511255a88d3c5a6346f60b71d1"
+    }
+  }
+}

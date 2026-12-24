@@ -1,0 +1,201 @@
+{
+  "case_id": "phoenix_central_varlane_e90_01",
+  "template_id": "tidal_variable_lane_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "phoenix_central",
+  "city": "Phoenix_US",
+  "source_network_relative": "traffic_opt/data/networks_pool/phoenix_central.net.xml",
+  "source_network_sha256": "56bd8524b51db6a0ac944467d07e47d6c33384f21c8399f2d5c3d0c03da07669",
+  "junction_id": "41649612",
+  "tls_id": "41649612",
+  "keep_edges": [
+    "-422283677#0",
+    "-422283677#1",
+    "-436947767#1",
+    "-436947769#1",
+    "-436947771#4",
+    "-537986765#0",
+    "-537986765#1",
+    "-537986766#1",
+    "-537986767#1",
+    "-537986768#3",
+    "422283677#0",
+    "436947767#0",
+    "436947769#0",
+    "436947771#2",
+    "436947771#3",
+    "436947771#4",
+    "537986765#0",
+    "537986766#0",
+    "537986767#0",
+    "537986768#0",
+    "537986768#2"
+  ],
+  "approaches": {
+    "nb": {
+      "in_edge": "537986767#0",
+      "var_lane": "537986767#0_2",
+      "num_lanes": 4
+    },
+    "sb": {
+      "in_edge": "-537986766#1",
+      "var_lane": "-537986766#1_2",
+      "num_lanes": 4
+    },
+    "eb": {
+      "in_edge": "-436947769#1",
+      "num_lanes": 4
+    },
+    "wb": {
+      "in_edge": "436947767#0",
+      "num_lanes": 3
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    3000
+  ],
+  "demand_end_seconds": 3000,
+  "horizon_seconds": 3600,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "NS_L",
+      "NS_SR",
+      "EW_L",
+      "EW_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 226.4,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 93.2
+  },
+  "seeds": {
+    "calibration": [
+      55000,
+      55001,
+      55002,
+      55003,
+      55004,
+      55005,
+      55006,
+      55007
+    ],
+    "validation": [
+      55100,
+      55101,
+      55102,
+      55103,
+      55104,
+      55105,
+      55106,
+      55107
+    ],
+    "heldout": [
+      55200,
+      55201,
+      55202,
+      55203,
+      55204,
+      55205,
+      55206,
+      55207
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/226.4) + 0.25*(ew_travel_time/93.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 226.4
+      },
+      "ew_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 93.2
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 93.2,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 93.2) / 93.2)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "initial_mode": "left",
+    "target_mode": "straight",
+    "active_approaches": [
+      "nb",
+      "sb"
+    ],
+    "t_switch": 1830,
+    "splits_am": {
+      "NS_L": 32,
+      "NS_SR": 28,
+      "EW_L": 14,
+      "EW_SR": 16
+    },
+    "splits_clear": {
+      "NS_L": 28,
+      "NS_SR": 32,
+      "EW_L": 14,
+      "EW_SR": 16
+    },
+    "splits_pm": {
+      "NS_L": 26,
+      "NS_SR": 34,
+      "EW_L": 14,
+      "EW_SR": 16
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "static_baseline_no_varlane",
+      "params": {
+        "controller": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "permanent_pm_from_t0",
+      "params": {
+        "mode": "permanent_pm",
+        "t_switch": 0
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "bad_tswitch_430",
+      "params": {
+        "t_switch": 430,
+        "t_switch_ref": 1830
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

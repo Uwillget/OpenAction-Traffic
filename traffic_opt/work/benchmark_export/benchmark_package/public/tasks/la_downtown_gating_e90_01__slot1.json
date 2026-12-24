@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_gating_e90_01__slot1",
+  "case_number": 76,
+  "blinded_case_id": "Case_76",
+  "case_code": "S6",
+  "case_id": "la_downtown_gating_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_76",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "123396141"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (21 non-internal edges): upstream junction '123396141' is controllable, while downstream junction '68214664' is exogenous and not controllable. Intermediate link '382238064#0' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '68214664' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "68214664",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48686,
+      "sha256": "801d9aa63b4f705d0ba95c63a7f7ac4946698436801239d373e3784b449f96fb"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 450,
+      "sha256": "848574bdf60b338e10fad75cb5536a3aeb8c9b2a4e70da333fbeb6d6cce982f1"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 469959,
+      "sha256": "73c5b7ab481931ce7a9c3c9005d428044e43e352a1e7b9efa20cbd8687e88f44"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"48\")\n    nphs[3].set(\"duration\", \"32\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"24\")\n    gphs[3].set(\"duration\", \"56\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 85.0:\n            self.want = True\n        elif self.want and occ <= 75.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"123396141\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"123396141\")\n                self.env.set_signal_program(\"123396141\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_gating_e90_01__slot1/C11.json",
+      "json_sha256": "9bbfaf3aa3c54e525f449c8c7444ee358dc411ffe7e02f05c52d01563c2b8da8",
+      "md": "prompts/la_downtown_gating_e90_01__slot1/C11.md",
+      "md_sha256": "3387b7c75c4aa0b4b228bd8b87448174ae58f31f1c17e9eda02b4ac9780b1d88"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_gating_e90_01__slot1/C10.json",
+      "json_sha256": "968ecb5a2c1031dcf552f8db7c6b11ee3a9b7f05ecc7d64bca1de3c14172ff13",
+      "md": "prompts/la_downtown_gating_e90_01__slot1/C10.md",
+      "md_sha256": "6ebc7b7864246704e4e60a0efb19fe7059fce276c2801939a57ba88d47e5f3c5"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_gating_e90_01__slot1/C01.json",
+      "json_sha256": "3bbd161ea57f622627f15013a925fef9291cc31ef30278658b5b8ce4989fffb0",
+      "md": "prompts/la_downtown_gating_e90_01__slot1/C01.md",
+      "md_sha256": "fc360854801c39b58a7a0c8052481fb69c91cb361aef5d152412bab2eb56d029"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_gating_e90_01__slot1/C00.json",
+      "json_sha256": "5bde7315f71cbc3bdad7c3933953a0ca406919ba36d23753fdf6fd48ff835371",
+      "md": "prompts/la_downtown_gating_e90_01__slot1/C00.md",
+      "md_sha256": "c69398b7ed9d463d95dd8776a2d1a974583988686a8386482c4ae86d09bd3bb6"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_gating_e90_01__slot1/unmasked.json",
+      "json_sha256": "3a3acd7dd350986a9988e69ac3d2b87fb18afcb853c9a454e02663a4b89e7350",
+      "md": "prompts/la_downtown_gating_e90_01__slot1/unmasked.md",
+      "md_sha256": "cd45a906de57d6ab7ba8e715968da0ef56c12e32cdf1a619a3c807d71543180b"
+    }
+  }
+}

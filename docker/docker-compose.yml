@@ -1,0 +1,25 @@
+services:
+  openaction-eval:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        RUNNER_UID: "${RUNNER_UID:-1000}"
+        RUNNER_GID: "${RUNNER_GID:-1000}"
+    image: openaction-traffic:sumo1.29
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EVAL_BASE_URL: "${EVAL_BASE_URL:-https://api.openai.com/v1}"
+      EVAL_API_KEY: "${EVAL_API_KEY:-}"
+      SUMO_HOME: "/opt/sumo"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../gcp_runs:/app/traffic_opt/work/workspace_eval_runs
+      - ../gcp_results:/app/traffic_opt/results
+    # Prevent runaway memory/PIDs if an LLM writes a buggy script inside run_shell
+    pids_limit: 512
+    shm_size: "1gb"
+    restart: "no"

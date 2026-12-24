@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "la_downtown_incident_e90_01__slot2",
+  "case_number": 37,
+  "blinded_case_id": "Case_37",
+  "case_code": "S3",
+  "case_id": "la_downtown_incident_e90_01",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_37",
+    "location": "LosAngeles_US",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (178 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 294585476#0 (between approach 206372071#0 and downstream exit 404995538#0) from t=120 s to t=600 s: lane 294585476#0_0 is closed to traffic and remaining lane 294585476#0_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "294585476#0_0",
+        "294585476#0_1"
+      ],
+      "upstream_corridor_prefix_edge": "206372071#0",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '206372071#0' must preserve their exact upstream route prefix up to '206372071#0'; any route change applies only from '206372071#0' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 500405,
+      "sha256": "d6f5f30abe3838a3d80af2c29fb2876925bb8f5770d9a9445a9d23031556ad4d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 224814,
+      "sha256": "f960506f2e21de7465752e8d8b1d1c36f0f7da7b020a7d23984cfe1b406d34b1"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.50 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['1123281736#0', '294585476#0']\nDETOUR_EDGES = ['604086175#0', '-326489606#3', '405162749#0', '382242305', '405162747#0']\nDIVERSION_SHARE = 0.5000\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/la_downtown_incident_e90_01__slot2/C11.json",
+      "json_sha256": "799a2903175f92ecf92bcbf41a13f62afab57f34524e2f5ab1709d3bf4ddcf0f",
+      "md": "prompts/la_downtown_incident_e90_01__slot2/C11.md",
+      "md_sha256": "52439c3b5a075b2e6805fe5a70e0bd17d609db3145e632951c4f40d7f4d5ddc8"
+    },
+    "C10": {
+      "json": "prompts/la_downtown_incident_e90_01__slot2/C10.json",
+      "json_sha256": "ccab36a5be3cc2895e8d8b75bedf93112f996551295710fd5701316fa3b6af1c",
+      "md": "prompts/la_downtown_incident_e90_01__slot2/C10.md",
+      "md_sha256": "50a1a695b39c4ad714ae401a7e2e6f10e15012a0144bf114292e6143dcb14a8e"
+    },
+    "C01": {
+      "json": "prompts/la_downtown_incident_e90_01__slot2/C01.json",
+      "json_sha256": "eeeda422abacc78700ae4ff39d41af6fd2109034891ded2816b88291f1498ccd",
+      "md": "prompts/la_downtown_incident_e90_01__slot2/C01.md",
+      "md_sha256": "b5f563132be90a4f363417c47e57fd7402983d8da732ac1b50ec9d72a7fe5876"
+    },
+    "C00": {
+      "json": "prompts/la_downtown_incident_e90_01__slot2/C00.json",
+      "json_sha256": "2fb0f6d0974eb3fa55849252112dfb5091590a779a4ec734be43679d4916fb4a",
+      "md": "prompts/la_downtown_incident_e90_01__slot2/C00.md",
+      "md_sha256": "f5a61632578978e9df35fb01e508e5e9a4ed1021ca4b9341ad5f9a2e9b7077d3"
+    },
+    "unmasked": {
+      "json": "prompts/la_downtown_incident_e90_01__slot2/unmasked.json",
+      "json_sha256": "e47592691581fd6705286d35c2d568510524d4c65537e180242a4c2855df819c",
+      "md": "prompts/la_downtown_incident_e90_01__slot2/unmasked.md",
+      "md_sha256": "5b95b5c2af03172377963cd6e20216ddfc06c15b1c0f1a3b04a7be0d46ffd55e"
+    }
+  }
+}

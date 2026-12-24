@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_mec97_varlane_002__slot2",
+  "case_number": 62,
+  "blinded_case_id": "Case_62",
+  "case_code": "S5",
+  "case_id": "lingang_mec97_varlane_002",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_62",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00097"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'MEC00097' (8 non-internal edges). On NB/SB approaches, lane(s) E_MEC00096_MEC00097_3, E_MEC00098_MEC00097_3 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "E_MEC00096_MEC00097",
+          "num_lanes": 5,
+          "dual_connection_lane": "E_MEC00096_MEC00097_3"
+        },
+        "SB": {
+          "in_edge": "E_MEC00098_MEC00097",
+          "num_lanes": 5,
+          "dual_connection_lane": "E_MEC00098_MEC00097_3"
+        },
+        "EB": {
+          "in_edge": "X_F_MEC00097_02_MEC00097",
+          "num_lanes": 5
+        },
+        "WB": {
+          "in_edge": "E_MEC00109_MEC00097.307",
+          "num_lanes": 5
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 27176,
+      "sha256": "a456922d9ec724a78b9dc6934599e9121df8113a4f30472ef603656d6058e758"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 927,
+      "sha256": "c6a7f2b0ded03a4d4409a18339ed8ccb43be849a397964451adf26853821a450"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 953024,
+      "sha256": "195bd735446ddb7fd7e64435f30a3b31349cb977c68268b55330229d58d198e1"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    ctx.write_text(\"tll.xml\", '<additional><tlLogic id=\"MEC00097\" type=\"static\" programID=\"prog_clear\" offset=\"0\">\\n        <phase duration=\"28\" state=\"rrrrrrrrrrGGrrrrrrrrrGG\" />\\n        <phase duration=\"3\" state=\"rrrrrrrrrryyrrrrrrrrryy\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"32\" state=\"rrrrrrGGGGrrrrrrrGGGGrr\" />\\n        <phase duration=\"3\" state=\"rrrrrryyyyrrrrrrryyyyrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"rrrGGGrrrrrrrrrrGrrrrrr\" />\\n        <phase duration=\"3\" state=\"rrryyyrrrrrrrrrryrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"GGGrrrrrrrrrGGGGrrrrrrr\" />\\n        <phase duration=\"3\" state=\"yyyrrrrrrrrryyyyrrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n    </tlLogic>\\n    <tlLogic id=\"MEC00097\" type=\"static\" programID=\"prog_pm\" offset=\"0\">\\n        <phase duration=\"26\" state=\"rrrrrrrrrrrGrrrrrrrrrrG\" />\\n        <phase duration=\"3\" state=\"rrrrrrrrrrryrrrrrrrrrry\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"34\" state=\"rrrrrrGGGGrrrrrrrGGGGrr\" />\\n        <phase duration=\"3\" state=\"rrrrrryyyyrrrrrrryyyyrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"rrrGGGrrrrrrrrrrGrrrrrr\" />\\n        <phase duration=\"3\" state=\"rrryyyrrrrrrrrrryrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"GGGrrrrrrrrrGGGGrrrrrrr\" />\\n        <phase duration=\"3\" state=\"yyyrrrrrrrrryyyyrrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n    </tlLogic>\\n<tlLogic id=\"MEC00097\" type=\"static\" programID=\"prog_am\" offset=\"0\">\\n        <phase duration=\"32\" state=\"rrrrrrrrrrGGrrrrrrrrrGG\" />\\n        <phase duration=\"3\" state=\"rrrrrrrrrryyrrrrrrrrryy\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"28\" state=\"rrrrrrGGGrrrrrrrrGGGrrr\" />\\n        <phase duration=\"3\" state=\"rrrrrryyyrrrrrrrryyyrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"rrrGGGrrrrrrrrrrGrrrrrr\" />\\n        <phase duration=\"3\" state=\"rrryyyrrrrrrrrrryrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n        <phase duration=\"15\" state=\"GGGrrrrrrrrrGGGGrrrrrrr\" />\\n        <phase duration=\"3\" state=\"yyyrrrrrrrrryyyyrrrrrrr\" />\\n        <phase duration=\"2\" state=\"rrrrrrrrrrrrrrrrrrrrrrr\" />\\n    </tlLogic>\\n    </additional>')\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.sw_perm = False\n        self.sw_clear = False\n        self.sw_pm = False\n        self.vlanes = [\"E_MEC00096_MEC00097_3\", \"E_MEC00098_MEC00097_3\"]\n\n    def step(self, t):\n        t_sw = 0\n        st = self.env.get_signal_state(\"MEC00097\")\n        is_ar = bool(st) and all(c.lower() == \"r\" for c in st)\n        if not self.sw_perm and t >= t_sw:\n            for vl in self.vlanes:\n                self.env.set_lane_permissions(vl, allowed=[\"custom2\"])\n            self.sw_perm = True\n        if self.sw_perm and not self.sw_clear and is_ar:\n            ph = self.env.get_signal_phase(\"MEC00097\")\n            self.env.set_signal_program(\"MEC00097\", \"prog_clear\", start_phase=(ph + 1) % 12)\n            self.sw_clear = True\n        elif self.sw_perm and not self.sw_pm and is_ar:\n            has_res = any(\"custom1\" in self.env.get_lane_vehicle_classes(vl) for vl in self.vlanes)\n            if not has_res:\n                ph = self.env.get_signal_phase(\"MEC00097\")\n                self.env.set_signal_program(\"MEC00097\", \"prog_pm\", start_phase=(ph + 1) % 12)\n                self.sw_pm = True",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_mec97_varlane_002__slot2/C11.json",
+      "json_sha256": "daa82bb40ec12369ef1df4c20c0cf76391441a3a3dd47002b7ebb894afd710e4",
+      "md": "prompts/lingang_mec97_varlane_002__slot2/C11.md",
+      "md_sha256": "c91c94a78cea1284c0e47cde82031d9dd200aa8a6211cc3ccf60c9e98d76c2a2"
+    },
+    "C10": {
+      "json": "prompts/lingang_mec97_varlane_002__slot2/C10.json",
+      "json_sha256": "859098ecbcfebed30e5a2669b822088b2c8f506698e04bfcf75fe63473d0524f",
+      "md": "prompts/lingang_mec97_varlane_002__slot2/C10.md",
+      "md_sha256": "02af7e65284b7b391e35fefb57215d2c975adaf6365e9aa6dba71b55729a5040"
+    },
+    "C01": {
+      "json": "prompts/lingang_mec97_varlane_002__slot2/C01.json",
+      "json_sha256": "865556c55c10756b07e376cb31b94f489a2c4c83a97409c88719d9b80926e7a3",
+      "md": "prompts/lingang_mec97_varlane_002__slot2/C01.md",
+      "md_sha256": "56d01337cf9e67613668473656f7db7eae76c5a03e94645e5a712bda557267f8"
+    },
+    "C00": {
+      "json": "prompts/lingang_mec97_varlane_002__slot2/C00.json",
+      "json_sha256": "e48336599c31ea6311a544f6867907433d3068bb980fe4c1f87bb7a075f2c996",
+      "md": "prompts/lingang_mec97_varlane_002__slot2/C00.md",
+      "md_sha256": "f4ddd23ee5b86a9f6bc6ba93a1fe3cde6acd96f841661e09410e8c56dc58e449"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_mec97_varlane_002__slot2/unmasked.json",
+      "json_sha256": "7cc8a37691268b57f4bb8655d42a2e27b3c360e92afbaa4f48ac1362f91d5da7",
+      "md": "prompts/lingang_mec97_varlane_002__slot2/unmasked.md",
+      "md_sha256": "b99e3c93b61426af74ab40231929ec75e7dd6362a08bd4b4e55f9f28b5ff0252"
+    }
+  }
+}

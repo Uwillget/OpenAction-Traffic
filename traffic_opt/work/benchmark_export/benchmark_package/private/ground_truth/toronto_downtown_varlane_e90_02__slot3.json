@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "toronto_downtown_varlane_e90_02__slot3",
+  "case_number": 43,
+  "blinded_case_id": "Case_43",
+  "case_code": "S5",
+  "case_id": "toronto_downtown_varlane_e90_02",
+  "role": "synthesized",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "static_baseline_no_varlane",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/toronto_downtown_varlane_e90_02",
+  "starter_file_relative": "traffic_opt/cases/toronto_downtown_varlane_e90_02/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/toronto_downtown_varlane_e90_02/reference_strategy.py",
+  "reference_strategy_sha256": "cee850c7bf0324d511fbf1b14aae6c1ae7c0c23453adad2bd72e0083c2e620b4",
+  "seeds": {
+    "calibration": [
+      57700,
+      57701,
+      57702,
+      57703,
+      57704,
+      57705,
+      57706,
+      57707
+    ],
+    "validation": [
+      57800,
+      57801,
+      57802,
+      57803,
+      57804,
+      57805,
+      57806,
+      57807
+    ],
+    "heldout": [
+      57900,
+      57901,
+      57902,
+      57903,
+      57904,
+      57905,
+      57906,
+      57907
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 134.6,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 119.2
+  },
+  "s_star_heldout_j_global": 0.8545,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 4.8429,
+  "s0_heldout_score": 0.1764,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.876,
+  "s0_cal_seeds": [
+    57700,
+    57701
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lust_luxembourg_signal_b044__slot2",
+  "case_number": 66,
+  "blinded_case_id": "Case_66",
+  "case_code": "S1",
+  "case_id": "lust_luxembourg_signal_b044",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_66",
+    "location": "Luxembourg_LU",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "-27182",
+      "-28404"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 20 non-internal edges and 2 controllable signalized junctions (-27182, -28404). 633 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "-27182": [
+          0,
+          3
+        ],
+        "-28404": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 39624,
+      "sha256": "0e76d15551f06cf75b7d2619bc149cfa911833d12e6158d7a827b4c3d1ddeafc"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 896,
+      "sha256": "6f704c50f48bd73dd2a3ca3b9a2f24a28fe74e721d6e218d18760bb0fe8b6770"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 97252,
+      "sha256": "aed2a0c97a4da52a76aebd5ccba3a8397cfc7eaa15ac7a2754feeaea0c5a7e9f"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lust_luxembourg_signal_b044__slot2/C11.json",
+      "json_sha256": "95848480c01876afff9cae6100728d3c0c6bb8f9d44918653768137cff9d2513",
+      "md": "prompts/lust_luxembourg_signal_b044__slot2/C11.md",
+      "md_sha256": "ce9f30cc98be6a005e3ee415015f9f0d2b005f04b2e4edb9839a19e72129ce40"
+    },
+    "C10": {
+      "json": "prompts/lust_luxembourg_signal_b044__slot2/C10.json",
+      "json_sha256": "498c9ab91da0b959609d0f1afe8a6a3e56ea259cb6c9a3c3a6cfb5d3315dadd8",
+      "md": "prompts/lust_luxembourg_signal_b044__slot2/C10.md",
+      "md_sha256": "21bb578cd91607f2372b5f4283ba3630647ba9448cfcb565d8bb162f1c010fff"
+    },
+    "C01": {
+      "json": "prompts/lust_luxembourg_signal_b044__slot2/C01.json",
+      "json_sha256": "22e1786c06cc6f26c810fe8d42386243cc60e28541a5ec1771a10db1dac93a4a",
+      "md": "prompts/lust_luxembourg_signal_b044__slot2/C01.md",
+      "md_sha256": "eed618c3d6f2b86764ef18b9900fc2e0750b23bc46be00089edd687ecfbfde55"
+    },
+    "C00": {
+      "json": "prompts/lust_luxembourg_signal_b044__slot2/C00.json",
+      "json_sha256": "08ecd7d7f58a90ecb6dfec31ba4b8e0e124171a5ff24eae6db3db55c330688f6",
+      "md": "prompts/lust_luxembourg_signal_b044__slot2/C00.md",
+      "md_sha256": "fb892fac4e406326d10873b60d9af1e4e56cf838804c694a8cea087df04fe5b2"
+    },
+    "unmasked": {
+      "json": "prompts/lust_luxembourg_signal_b044__slot2/unmasked.json",
+      "json_sha256": "eb574dd2758331ddb1959bf3c9e9078b3cc60404832dcc9796a351ee24acb23c",
+      "md": "prompts/lust_luxembourg_signal_b044__slot2/unmasked.md",
+      "md_sha256": "d7c93800780e354b28d60de194dd7ab1588cf10ff5ec38b4361c061504e7ecd9"
+    }
+  }
+}

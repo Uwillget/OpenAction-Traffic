@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "barcelona_eixample_incident_mp02__slot1",
+  "case_number": 90,
+  "blinded_case_id": "Case_90",
+  "case_code": "S3",
+  "case_id": "barcelona_eixample_incident_mp02",
+  "city": "Barcelona_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_90",
+    "location": "Barcelona_ES",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (127 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 908375888 (between approach 478725551#6 and downstream exit 478725549#0) from t=120 s to t=600 s: lane 908375888_0 is closed to traffic and remaining lane 908375888_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "908375888_0",
+        "908375888_1"
+      ],
+      "upstream_corridor_prefix_edge": "478725551#6",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '478725551#6' must preserve their exact upstream route prefix up to '478725551#6'; any route change applies only from '478725551#6' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 440193,
+      "sha256": "7e68c6b10212e741a795dab6496b66f968c7563be061f4d0297be097afff8139"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 165058,
+      "sha256": "83b3f8d9e40de265e610a2b3a8460143cc3836bb491c2282a637d61fbbe3f1df"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.70 fraction of main-corridor vehicles departing in\n[300.0s, 1200.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['908375888']\nDETOUR_EDGES = ['-908375883#3', '-293858828#3', '908375880', '1387061745#0']\nDIVERSION_SHARE = 0.7000\nWINDOW_BEGIN = 300.0\nWINDOW_END = 1200.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/barcelona_eixample_incident_mp02__slot1/C11.json",
+      "json_sha256": "7a5bab3d26fc66736994fe3eee6715211ba155ae2dfcddb687a455ef739217f1",
+      "md": "prompts/barcelona_eixample_incident_mp02__slot1/C11.md",
+      "md_sha256": "a234ee3a141718d768da16fa8f4c04b9da17630ea7603110b2b9d0fac249114a"
+    },
+    "C10": {
+      "json": "prompts/barcelona_eixample_incident_mp02__slot1/C10.json",
+      "json_sha256": "a807e2a366747c37bf52bbe29d69619cbfbb1f3de901b1e635d4934d0fccbee8",
+      "md": "prompts/barcelona_eixample_incident_mp02__slot1/C10.md",
+      "md_sha256": "df7fafd72b2de6b687a77177486e01dcec57d46a00ad03fb4d94556c7099a966"
+    },
+    "C01": {
+      "json": "prompts/barcelona_eixample_incident_mp02__slot1/C01.json",
+      "json_sha256": "8bbb3b208b2d75ebb1148031b4e8488bcc75cc5b78408f39167632961ecdda0f",
+      "md": "prompts/barcelona_eixample_incident_mp02__slot1/C01.md",
+      "md_sha256": "a67fd44c83380aaeea806c9a15d6f354e266d5a80ccd05bdde9606c759c19e4a"
+    },
+    "C00": {
+      "json": "prompts/barcelona_eixample_incident_mp02__slot1/C00.json",
+      "json_sha256": "27da2c98701231e6bcd288144d5c65f0135820dd3685c41765ad3654caf8a5d1",
+      "md": "prompts/barcelona_eixample_incident_mp02__slot1/C00.md",
+      "md_sha256": "182002546df03ce7336d8457cf1f64a0a1485282ba731b48e5f6034fead5b003"
+    },
+    "unmasked": {
+      "json": "prompts/barcelona_eixample_incident_mp02__slot1/unmasked.json",
+      "json_sha256": "86b3307ae9b4e730dd7ef73ab57f2ab2aa5ee23b2b8770e6aabe9cdfdcd2ff67",
+      "md": "prompts/barcelona_eixample_incident_mp02__slot1/unmasked.md",
+      "md_sha256": "cf75d57a233582cd4f39b12459b5bff6e76e2b70f658d3a741ce25134978fa48"
+    }
+  }
+}

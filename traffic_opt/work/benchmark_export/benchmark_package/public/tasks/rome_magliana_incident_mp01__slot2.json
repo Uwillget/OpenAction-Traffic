@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_magliana_incident_mp01__slot2",
+  "case_number": 79,
+  "blinded_case_id": "Case_79",
+  "case_code": "S3",
+  "case_id": "rome_magliana_incident_mp01",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_79",
+    "location": "Rome_IT",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (218 non-internal edges). An exogenous lane-blocking incident occurs on arterial section -44179532#11 (between approach -44179532#12 and downstream exit -44179532#8) from t=120 s to t=600 s: lane -44179532#11_0 is closed to traffic and remaining lane -44179532#11_1 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "-44179532#11_0",
+        "-44179532#11_1"
+      ],
+      "upstream_corridor_prefix_edge": "-44179532#12",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '-44179532#12' must preserve their exact upstream route prefix up to '-44179532#12'; any route change applies only from '-44179532#12' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 453671,
+      "sha256": "a24cfaea5e520c602a416ad9cff6596316653c42f3a6e08e65400e54f557e65b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 192251,
+      "sha256": "d07d9114c6cded3f74a9af49d4af66bce24b89301b2ccaa8b5d9833b6b712c1e"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_magliana_incident_mp01__slot2/C11.json",
+      "json_sha256": "3f1b8985a140cce5d2fb71de4217e495a77cde8bc09a7b0bf675d1904f4abb01",
+      "md": "prompts/rome_magliana_incident_mp01__slot2/C11.md",
+      "md_sha256": "3004b16c4179eee430009633b530e0d4d044fcc00a3fe643169a00af98ec0734"
+    },
+    "C10": {
+      "json": "prompts/rome_magliana_incident_mp01__slot2/C10.json",
+      "json_sha256": "79668a23d6b84533377a7d1fbf5ddd86c3f6d662582b337297c2e350ddc3669c",
+      "md": "prompts/rome_magliana_incident_mp01__slot2/C10.md",
+      "md_sha256": "381cc6b57cd1232771644818c9693c3d350879a867447133a5a2ed6333bc10a7"
+    },
+    "C01": {
+      "json": "prompts/rome_magliana_incident_mp01__slot2/C01.json",
+      "json_sha256": "9e99f116cd808f137a8272fabf2bc2b196fd372c32bfd7baae17f17ba0c739d4",
+      "md": "prompts/rome_magliana_incident_mp01__slot2/C01.md",
+      "md_sha256": "2a06492002eb6e929ce7cfe6267a855f10d6fd4cc5bc80bab48635f88b9066ac"
+    },
+    "C00": {
+      "json": "prompts/rome_magliana_incident_mp01__slot2/C00.json",
+      "json_sha256": "806b58a45697a102447edd9f0558705b433f34e96d17eec97f8a39883ae5e90f",
+      "md": "prompts/rome_magliana_incident_mp01__slot2/C00.md",
+      "md_sha256": "ad81ac3986c3401fd30920aeb48caddbeffafb85b778403d88f884aad855d72f"
+    },
+    "unmasked": {
+      "json": "prompts/rome_magliana_incident_mp01__slot2/unmasked.json",
+      "json_sha256": "e86ce72dd8ef9d1f0b819c47d30786e6b7cd129debe7f0faf8a3073ad226870c",
+      "md": "prompts/rome_magliana_incident_mp01__slot2/unmasked.md",
+      "md_sha256": "00c53f575ef662c05c6d15bc520d308d7ec72c91f746f537679c28f9c911810b"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "madrid_salamanca_signal_e90_01__slot2",
+  "case_number": 44,
+  "blinded_case_id": "Case_44",
+  "case_code": "S1",
+  "case_id": "madrid_salamanca_signal_e90_01",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_44",
+    "location": "Madrid_ES",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "28096828",
+      "28096832"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 16 non-internal edges and 2 controllable signalized junctions (28096828, 28096832). 685 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "28096828": [
+          0,
+          3
+        ],
+        "28096832": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 25690,
+      "sha256": "03f3fd0dd02e150218ca0713f5c637b5732affec27aca92c4b5a4a0fe9825f00"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 822,
+      "sha256": "cd79c2e7599a606a94d44ed6c46d7fbabac57a523762e41717bf724762a75899"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 118525,
+      "sha256": "608822c3a1d566c8d5e2626afa93e66d3f04b2d63063c356bed573e607bf1cce"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'28096828': 30, '28096832': 30}\n    offs = {'28096828': 0, '28096832': 0}\n    idx_map = {'28096828': (0, 3), '28096832': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/madrid_salamanca_signal_e90_01__slot2/C11.json",
+      "json_sha256": "2e4a9181afeb120b70fd44a3ec9ea17f021b5f2127bfa1291ddb5d4073eeaac7",
+      "md": "prompts/madrid_salamanca_signal_e90_01__slot2/C11.md",
+      "md_sha256": "d062253f7ea56d1d0f8a25c9d2a97ce4aa85025d6997f4a404a765cd83442657"
+    },
+    "C10": {
+      "json": "prompts/madrid_salamanca_signal_e90_01__slot2/C10.json",
+      "json_sha256": "153d941b5b6d201e0cb75c974441061d04550fbfaa02cbf3e9d1587c7d7b90db",
+      "md": "prompts/madrid_salamanca_signal_e90_01__slot2/C10.md",
+      "md_sha256": "47fe7313ee1c89522d8b80dc5ca875f029db1646bc48aaad12d78cc5ea3d24f7"
+    },
+    "C01": {
+      "json": "prompts/madrid_salamanca_signal_e90_01__slot2/C01.json",
+      "json_sha256": "f553a17b9b456029ce5a09fb7701340fb9954f2a41cdee294b275bb4d909999b",
+      "md": "prompts/madrid_salamanca_signal_e90_01__slot2/C01.md",
+      "md_sha256": "762680f9ce48375d9aabb7f97f4dc861ca1e2b4ce4b29f6ad9cc668113780610"
+    },
+    "C00": {
+      "json": "prompts/madrid_salamanca_signal_e90_01__slot2/C00.json",
+      "json_sha256": "38f9680b55896751d56839e9ed5cdcb7e569753c255563c6f3f191e1bf3e23f0",
+      "md": "prompts/madrid_salamanca_signal_e90_01__slot2/C00.md",
+      "md_sha256": "f40b7aa09d2ffc0d33001c3ea016a8923649c37db516d73fbd9470a34156d1d7"
+    },
+    "unmasked": {
+      "json": "prompts/madrid_salamanca_signal_e90_01__slot2/unmasked.json",
+      "json_sha256": "e3752e5f86c7d29731777f05fad8a1464495c1eafabba20ccd4b8ba9abe19dcf",
+      "md": "prompts/madrid_salamanca_signal_e90_01__slot2/unmasked.md",
+      "md_sha256": "35367166a7ad93013a651c623eea7f178426e9eb8ebd84cd499efc84c4b88d4d"
+    }
+  }
+}

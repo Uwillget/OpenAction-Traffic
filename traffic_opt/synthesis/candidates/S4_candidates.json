@@ -1,0 +1,3956 @@
+{
+  "scenario": "S4",
+  "count": 26,
+  "candidates": [
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00076",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        4,
+        4
+      ],
+      "cross_lanes": [
+        4,
+        4
+      ],
+      "left_recv_lanes": [
+        3,
+        3
+      ],
+      "min_pocket_len": 773.0,
+      "min_total_len": 294.8,
+      "keep_edges": [
+        "E_C_76_1_N_MEC00076",
+        "E_MEC00075_MEC00076",
+        "E_MEC00076_C_76_1_S",
+        "E_MEC00076_MEC00075",
+        "E_MEC00076_MEC00104",
+        "E_MEC00076_MEC00119",
+        "E_MEC00104_MEC00076",
+        "E_MEC00119_MEC00076"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_C_76_1_N_MEC00076",
+          "in_chain": [
+            "E_C_76_1_N_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 773.0,
+          "in_total_length": 773.0,
+          "in_wide_length": 773.0,
+          "in_heading": 179.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00076_MEC00119",
+          "right_chain": [
+            "E_MEC00076_MEC00119"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00076_MEC00075",
+          "straight_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "E_MEC00076_MEC00104",
+          "left_chain": [
+            "E_MEC00076_MEC00104"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "E_MEC00075_MEC00076",
+          "in_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 812.8,
+          "in_total_length": 812.8,
+          "in_wide_length": 812.8,
+          "in_heading": 358.3,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00076_MEC00104",
+          "right_chain": [
+            "E_MEC00076_MEC00104"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00076_C_76_1_S",
+          "straight_chain": [
+            "E_MEC00076_C_76_1_S"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00076_MEC00119",
+          "left_chain": [
+            "E_MEC00076_MEC00119"
+          ],
+          "left_lanes": 3
+        },
+        "nb": {
+          "in_edge": "E_MEC00104_MEC00076",
+          "in_chain": [
+            "E_MEC00104_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 300.8,
+          "in_total_length": 300.8,
+          "in_wide_length": 300.8,
+          "in_heading": 89.4,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00076_C_76_1_S",
+          "right_chain": [
+            "E_MEC00076_C_76_1_S"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00076_MEC00119",
+          "straight_chain": [
+            "E_MEC00076_MEC00119"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00076_MEC00075",
+          "left_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "left_lanes": 5
+        },
+        "sb": {
+          "in_edge": "E_MEC00119_MEC00076",
+          "in_chain": [
+            "E_MEC00119_MEC00076"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 294.8,
+          "in_total_length": 294.8,
+          "in_wide_length": 294.8,
+          "in_heading": 269.1,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00076_MEC00075",
+          "right_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "E_MEC00076_MEC00104",
+          "straight_chain": [
+            "E_MEC00076_MEC00104"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00076_C_76_1_S",
+          "left_chain": [
+            "E_MEC00076_C_76_1_S"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00001",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        5,
+        5
+      ],
+      "cross_lanes": [
+        4,
+        5
+      ],
+      "left_recv_lanes": [
+        4,
+        4
+      ],
+      "min_pocket_len": 105.9,
+      "min_total_len": 283.2,
+      "keep_edges": [
+        "E_C_76_1_S_MEC00001",
+        "E_MEC00001_C_76_1_N",
+        "E_MEC00001_MEC00011",
+        "E_MEC00001_MEC00012",
+        "E_MEC00011_MEC00001",
+        "E_MEC00012_MEC00001",
+        "E_MEC00076_C_76_1_S",
+        "X_F_MEC00001_02_MEC00001",
+        "X_MEC00001_F_MEC00001_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "X_F_MEC00001_02_MEC00001",
+          "in_chain": [
+            "X_F_MEC00001_02_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 474.9,
+          "in_total_length": 474.9,
+          "in_wide_length": 474.9,
+          "in_heading": 180.8,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00001_MEC00012",
+          "right_chain": [
+            "E_MEC00001_MEC00012"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00001_C_76_1_N",
+          "straight_chain": [
+            "E_MEC00001_C_76_1_N"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00001_MEC00011",
+          "left_chain": [
+            "E_MEC00001_MEC00011"
+          ],
+          "left_lanes": 4
+        },
+        "wb": {
+          "in_edge": "E_C_76_1_S_MEC00001",
+          "in_chain": [
+            "E_MEC00076_C_76_1_S",
+            "E_C_76_1_S_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 105.9,
+          "in_total_length": 877.9,
+          "in_wide_length": 877.9,
+          "in_heading": 359.0,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00001_MEC00011",
+          "right_chain": [
+            "E_MEC00001_MEC00011"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "X_MEC00001_F_MEC00001_01",
+          "straight_chain": [
+            "X_MEC00001_F_MEC00001_01"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00001_MEC00012",
+          "left_chain": [
+            "E_MEC00001_MEC00012"
+          ],
+          "left_lanes": 4
+        },
+        "nb": {
+          "in_edge": "E_MEC00011_MEC00001",
+          "in_chain": [
+            "E_MEC00011_MEC00001"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 283.2,
+          "in_total_length": 283.2,
+          "in_wide_length": 283.2,
+          "in_heading": 95.3,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00001_F_MEC00001_01",
+          "right_chain": [
+            "X_MEC00001_F_MEC00001_01"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00001_MEC00012",
+          "straight_chain": [
+            "E_MEC00001_MEC00012"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00001_C_76_1_N",
+          "left_chain": [
+            "E_MEC00001_C_76_1_N"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "E_MEC00012_MEC00001",
+          "in_chain": [
+            "E_MEC00012_MEC00001"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 297.7,
+          "in_total_length": 297.7,
+          "in_wide_length": 297.7,
+          "in_heading": 285.7,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00001_C_76_1_N",
+          "right_chain": [
+            "E_MEC00001_C_76_1_N"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00001_MEC00011",
+          "straight_chain": [
+            "E_MEC00001_MEC00011"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "X_MEC00001_F_MEC00001_01",
+          "left_chain": [
+            "X_MEC00001_F_MEC00001_01"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00075",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        5,
+        5
+      ],
+      "cross_lanes": [
+        5,
+        5
+      ],
+      "left_recv_lanes": [
+        3,
+        4
+      ],
+      "min_pocket_len": 301.6,
+      "min_total_len": 274.2,
+      "keep_edges": [
+        "E_MEC00075_MEC00076",
+        "E_MEC00075_MEC00098",
+        "E_MEC00075_MEC00099",
+        "E_MEC00076_MEC00075",
+        "E_MEC00098_MEC00075",
+        "E_MEC00099_MEC00075",
+        "X_F_MEC00075_02_MEC00075",
+        "X_MEC00075_F_MEC00075_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00098_MEC00075",
+          "in_chain": [
+            "E_MEC00098_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 317.4,
+          "in_total_length": 317.4,
+          "in_wide_length": 317.4,
+          "in_heading": 98.5,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00075_MEC00076",
+          "right_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00075_MEC00099",
+          "straight_chain": [
+            "E_MEC00075_MEC00099"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "X_MEC00075_F_MEC00075_01",
+          "left_chain": [
+            "X_MEC00075_F_MEC00075_01"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "E_MEC00099_MEC00075",
+          "in_chain": [
+            "E_MEC00099_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 301.6,
+          "in_total_length": 301.6,
+          "in_wide_length": 301.6,
+          "in_heading": 278.5,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00075_F_MEC00075_01",
+          "right_chain": [
+            "X_MEC00075_F_MEC00075_01"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00075_MEC00098",
+          "straight_chain": [
+            "E_MEC00075_MEC00098"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00075_MEC00076",
+          "left_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "left_lanes": 4
+        },
+        "nb": {
+          "in_edge": "X_F_MEC00075_02_MEC00075",
+          "in_chain": [
+            "X_F_MEC00075_02_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 274.2,
+          "in_total_length": 274.2,
+          "in_wide_length": 274.2,
+          "in_heading": 13.1,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00075_MEC00098",
+          "right_chain": [
+            "E_MEC00075_MEC00098"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00075_MEC00076",
+          "straight_chain": [
+            "E_MEC00075_MEC00076"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00075_MEC00099",
+          "left_chain": [
+            "E_MEC00075_MEC00099"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "E_MEC00076_MEC00075",
+          "in_chain": [
+            "E_MEC00076_MEC00075"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 818.2,
+          "in_total_length": 818.2,
+          "in_wide_length": 818.2,
+          "in_heading": 183.1,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00075_MEC00099",
+          "right_chain": [
+            "E_MEC00075_MEC00099"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "X_MEC00075_F_MEC00075_01",
+          "straight_chain": [
+            "X_MEC00075_F_MEC00075_01"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00075_MEC00098",
+          "left_chain": [
+            "E_MEC00075_MEC00098"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00097",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        5,
+        5
+      ],
+      "cross_lanes": [
+        5,
+        5
+      ],
+      "left_recv_lanes": [
+        3,
+        4
+      ],
+      "min_pocket_len": 482.6,
+      "min_total_len": 273.4,
+      "keep_edges": [
+        "E_MEC00096_MEC00097",
+        "E_MEC00097_MEC00096",
+        "E_MEC00097_MEC00098",
+        "E_MEC00097_MEC00109",
+        "E_MEC00098_MEC00097",
+        "E_MEC00109_MEC00097.307",
+        "X_F_MEC00097_02_MEC00097",
+        "X_MEC00097_F_MEC00097_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00096_MEC00097",
+          "in_chain": [
+            "E_MEC00096_MEC00097"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 801.2,
+          "in_total_length": 801.2,
+          "in_wide_length": 801.2,
+          "in_heading": 100.7,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00097_MEC00109",
+          "right_chain": [
+            "E_MEC00097_MEC00109"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00097_MEC00098",
+          "straight_chain": [
+            "E_MEC00097_MEC00098"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "X_MEC00097_F_MEC00097_01",
+          "left_chain": [
+            "X_MEC00097_F_MEC00097_01"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "E_MEC00098_MEC00097",
+          "in_chain": [
+            "E_MEC00098_MEC00097"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 482.6,
+          "in_total_length": 482.6,
+          "in_wide_length": 482.6,
+          "in_heading": 287.4,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00097_F_MEC00097_01",
+          "right_chain": [
+            "X_MEC00097_F_MEC00097_01"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00097_MEC00096",
+          "straight_chain": [
+            "E_MEC00097_MEC00096"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00097_MEC00109",
+          "left_chain": [
+            "E_MEC00097_MEC00109"
+          ],
+          "left_lanes": 4
+        },
+        "nb": {
+          "in_edge": "X_F_MEC00097_02_MEC00097",
+          "in_chain": [
+            "X_F_MEC00097_02_MEC00097"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 395.9,
+          "in_total_length": 395.9,
+          "in_wide_length": 395.9,
+          "in_heading": 12.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00097_MEC00096",
+          "right_chain": [
+            "E_MEC00097_MEC00096"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00097_MEC00109",
+          "straight_chain": [
+            "E_MEC00097_MEC00109"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00097_MEC00098",
+          "left_chain": [
+            "E_MEC00097_MEC00098"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "E_MEC00109_MEC00097.307",
+          "in_chain": [
+            "E_MEC00109_MEC00097.307"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 273.4,
+          "in_total_length": 273.4,
+          "in_wide_length": 273.4,
+          "in_heading": 185.9,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00097_MEC00098",
+          "right_chain": [
+            "E_MEC00097_MEC00098"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "X_MEC00097_F_MEC00097_01",
+          "straight_chain": [
+            "X_MEC00097_F_MEC00097_01"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00097_MEC00096",
+          "left_chain": [
+            "E_MEC00097_MEC00096"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00009",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        5,
+        5
+      ],
+      "cross_lanes": [
+        3,
+        2
+      ],
+      "left_recv_lanes": [
+        3,
+        2
+      ],
+      "min_pocket_len": 418.9,
+      "min_total_len": 251.7,
+      "keep_edges": [
+        "-E3",
+        "E3",
+        "E_MEC00009_MEC00113",
+        "E_MEC00111_MEC00113",
+        "E_MEC00113_MEC00009",
+        "E_MEC00113_MEC00111",
+        "X_F_MEC00009_03_MEC00009",
+        "X_F_MEC00009_04_MEC00009",
+        "X_MEC00009_F_MEC00009_01",
+        "X_MEC00009_F_MEC00009_02"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "X_F_MEC00009_04_MEC00009",
+          "in_chain": [
+            "X_F_MEC00009_04_MEC00009"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 418.9,
+          "in_total_length": 418.9,
+          "in_wide_length": 418.9,
+          "in_heading": 123.8,
+          "has_non_pass": false,
+          "right_edge": "-E3",
+          "right_chain": [
+            "-E3"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "X_MEC00009_F_MEC00009_01",
+          "straight_chain": [
+            "X_MEC00009_F_MEC00009_01"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00009_MEC00113",
+          "left_chain": [
+            "E_MEC00009_MEC00113",
+            "E_MEC00113_MEC00111"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "X_F_MEC00009_03_MEC00009",
+          "in_chain": [
+            "X_F_MEC00009_03_MEC00009"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 573.2,
+          "in_total_length": 573.2,
+          "in_wide_length": 573.2,
+          "in_heading": 303.6,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00009_MEC00113",
+          "right_chain": [
+            "E_MEC00009_MEC00113",
+            "E_MEC00113_MEC00111"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "X_MEC00009_F_MEC00009_02",
+          "straight_chain": [
+            "X_MEC00009_F_MEC00009_02"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "-E3",
+          "left_chain": [
+            "-E3"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "E_MEC00113_MEC00009",
+          "in_chain": [
+            "E_MEC00111_MEC00113",
+            "E_MEC00113_MEC00009"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 89.3,
+          "in_total_length": 251.7,
+          "in_wide_length": 251.7,
+          "in_heading": 43.6,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00009_F_MEC00009_02",
+          "right_chain": [
+            "X_MEC00009_F_MEC00009_02"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "-E3",
+          "straight_chain": [
+            "-E3"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "X_MEC00009_F_MEC00009_01",
+          "left_chain": [
+            "X_MEC00009_F_MEC00009_01"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "E3",
+          "in_chain": [
+            "E3"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 264.9,
+          "in_total_length": 264.9,
+          "in_wide_length": 264.9,
+          "in_heading": 204.3,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00009_F_MEC00009_01",
+          "right_chain": [
+            "X_MEC00009_F_MEC00009_01"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00009_MEC00113",
+          "straight_chain": [
+            "E_MEC00009_MEC00113",
+            "E_MEC00113_MEC00111"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "X_MEC00009_F_MEC00009_02",
+          "left_chain": [
+            "X_MEC00009_F_MEC00009_02"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00010",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        4,
+        4
+      ],
+      "cross_lanes": [
+        4,
+        2
+      ],
+      "left_recv_lanes": [
+        4,
+        2
+      ],
+      "min_pocket_len": 355.4,
+      "min_total_len": 146.3,
+      "keep_edges": [
+        "-E2",
+        "E2",
+        "E_MEC00010_MEC00011",
+        "E_MEC00010_MEC00109",
+        "E_MEC00011_MEC00010",
+        "E_MEC00109_MEC00010",
+        "X_F_MEC00009_03_MEC00009",
+        "X_MEC00009_F_MEC00009_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "X_MEC00009_F_MEC00009_01",
+          "in_chain": [
+            "X_MEC00009_F_MEC00009_01"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 563.3,
+          "in_total_length": 563.3,
+          "in_wide_length": 563.3,
+          "in_heading": 111.7,
+          "has_non_pass": false,
+          "right_edge": "-E2",
+          "right_chain": [
+            "-E2"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00010_MEC00011",
+          "straight_chain": [
+            "E_MEC00010_MEC00011"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00010_MEC00109",
+          "left_chain": [
+            "E_MEC00010_MEC00109"
+          ],
+          "left_lanes": 4
+        },
+        "wb": {
+          "in_edge": "E_MEC00011_MEC00010",
+          "in_chain": [
+            "E_MEC00011_MEC00010"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 355.4,
+          "in_total_length": 355.4,
+          "in_wide_length": 355.4,
+          "in_heading": 286.1,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00010_MEC00109",
+          "right_chain": [
+            "E_MEC00010_MEC00109"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "X_F_MEC00009_03_MEC00009",
+          "straight_chain": [
+            "X_F_MEC00009_03_MEC00009"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "-E2",
+          "left_chain": [
+            "-E2"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "E_MEC00109_MEC00010",
+          "in_chain": [
+            "E_MEC00109_MEC00010"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 1037.4,
+          "in_total_length": 1037.4,
+          "in_wide_length": 1037.4,
+          "in_heading": 16.6,
+          "has_non_pass": false,
+          "right_edge": "X_F_MEC00009_03_MEC00009",
+          "right_chain": [
+            "X_F_MEC00009_03_MEC00009"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "-E2",
+          "straight_chain": [
+            "-E2"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00010_MEC00011",
+          "left_chain": [
+            "E_MEC00010_MEC00011"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "E2",
+          "in_chain": [
+            "E2"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 146.3,
+          "in_total_length": 146.3,
+          "in_wide_length": 146.3,
+          "in_heading": 194.9,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00010_MEC00011",
+          "right_chain": [
+            "E_MEC00010_MEC00011"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00010_MEC00109",
+          "straight_chain": [
+            "E_MEC00010_MEC00109"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "X_F_MEC00009_03_MEC00009",
+          "left_chain": [
+            "X_F_MEC00009_03_MEC00009"
+          ],
+          "left_lanes": 5
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00095",
+      "is_tls": false,
+      "variant": "4plus",
+      "main_lanes": [
+        5,
+        5
+      ],
+      "cross_lanes": [
+        2,
+        3
+      ],
+      "left_recv_lanes": [
+        3,
+        3
+      ],
+      "min_pocket_len": 230.6,
+      "min_total_len": 126.5,
+      "keep_edges": [
+        "-E4",
+        "E4",
+        "E_MEC00095_MEC00096",
+        "E_MEC00095_MEC00112",
+        "E_MEC00096_MEC00095",
+        "E_MEC00112_MEC00095",
+        "X_F_MEC00095_02_MEC00095",
+        "X_MEC00095_F_MEC00095_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "X_F_MEC00095_02_MEC00095",
+          "in_chain": [
+            "X_F_MEC00095_02_MEC00095"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 230.6,
+          "in_total_length": 230.6,
+          "in_wide_length": 230.6,
+          "in_heading": 152.7,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00095_MEC00112",
+          "right_chain": [
+            "E_MEC00095_MEC00112"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00095_MEC00096",
+          "straight_chain": [
+            "E_MEC00095_MEC00096"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "-E4",
+          "left_chain": [
+            "-E4"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "E_MEC00096_MEC00095",
+          "in_chain": [
+            "E_MEC00096_MEC00095"
+          ],
+          "in_lanes": 5,
+          "in_edge_length": 979.9,
+          "in_total_length": 979.9,
+          "in_wide_length": 979.9,
+          "in_heading": 319.4,
+          "has_non_pass": false,
+          "right_edge": "-E4",
+          "right_chain": [
+            "-E4"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "X_MEC00095_F_MEC00095_01",
+          "straight_chain": [
+            "X_MEC00095_F_MEC00095_01"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "E_MEC00095_MEC00112",
+          "left_chain": [
+            "E_MEC00095_MEC00112"
+          ],
+          "left_lanes": 3
+        },
+        "nb": {
+          "in_edge": "E4",
+          "in_chain": [
+            "E4"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 126.5,
+          "in_total_length": 126.5,
+          "in_wide_length": 126.5,
+          "in_heading": 45.1,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00095_F_MEC00095_01",
+          "right_chain": [
+            "X_MEC00095_F_MEC00095_01"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "E_MEC00095_MEC00112",
+          "straight_chain": [
+            "E_MEC00095_MEC00112"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00095_MEC00096",
+          "left_chain": [
+            "E_MEC00095_MEC00096"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "E_MEC00112_MEC00095",
+          "in_chain": [
+            "E_MEC00112_MEC00095"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 632.2,
+          "in_total_length": 632.2,
+          "in_wide_length": 632.2,
+          "in_heading": 237.1,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00095_MEC00096",
+          "right_chain": [
+            "E_MEC00095_MEC00096"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "-E4",
+          "straight_chain": [
+            "-E4"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "X_MEC00095_F_MEC00095_01",
+          "left_chain": [
+            "X_MEC00095_F_MEC00095_01"
+          ],
+          "left_lanes": 5
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00098",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 318.0,
+      "min_total_len": 318.0,
+      "keep_edges": [
+        "E_MEC00075_MEC00098",
+        "E_MEC00097_MEC00098",
+        "E_MEC00098_MEC00075",
+        "E_MEC00098_MEC00097",
+        "E_MEC00104_MEC00105",
+        "E_MEC00105_MEC00104",
+        "X_F_MEC00098_02_MEC00098",
+        "X_MEC00098_F_MEC00098_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00097_MEC00098",
+          "in_chain": [
+            "E_MEC00097_MEC00098"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 481.9,
+          "in_total_length": 481.9,
+          "in_wide_length": 481.9,
+          "in_heading": 104.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00105_MEC00104",
+          "right_chain": [
+            "E_MEC00105_MEC00104"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00098_MEC00075",
+          "straight_chain": [
+            "E_MEC00098_MEC00075"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "X_MEC00098_F_MEC00098_01",
+          "left_chain": [
+            "X_MEC00098_F_MEC00098_01"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "E_MEC00075_MEC00098",
+          "in_chain": [
+            "E_MEC00075_MEC00098"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 318.0,
+          "in_total_length": 318.0,
+          "in_wide_length": 318.0,
+          "in_heading": 281.2,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00098_F_MEC00098_01",
+          "right_chain": [
+            "X_MEC00098_F_MEC00098_01"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00098_MEC00097",
+          "straight_chain": [
+            "E_MEC00098_MEC00097"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "E_MEC00105_MEC00104",
+          "left_chain": [
+            "E_MEC00105_MEC00104"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "X_F_MEC00098_02_MEC00098",
+          "in_chain": [
+            "X_F_MEC00098_02_MEC00098"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 339.6,
+          "in_total_length": 339.6,
+          "in_wide_length": 339.6,
+          "in_heading": 5.0,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00098_MEC00097",
+          "right_chain": [
+            "E_MEC00098_MEC00097"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "E_MEC00105_MEC00104",
+          "straight_chain": [
+            "E_MEC00105_MEC00104"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00098_MEC00075",
+          "left_chain": [
+            "E_MEC00098_MEC00075"
+          ],
+          "left_lanes": 5
+        },
+        "sb": {
+          "in_edge": "E_MEC00104_MEC00105",
+          "in_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 736.9,
+          "in_total_length": 736.9,
+          "in_wide_length": 736.9,
+          "in_heading": 179.3,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00098_MEC00075",
+          "right_chain": [
+            "E_MEC00098_MEC00075"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "X_MEC00098_F_MEC00098_01",
+          "straight_chain": [
+            "X_MEC00098_F_MEC00098_01"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00098_MEC00097",
+          "left_chain": [
+            "E_MEC00098_MEC00097"
+          ],
+          "left_lanes": 5
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00104",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 300.4,
+      "min_total_len": 300.4,
+      "keep_edges": [
+        "E_MEC00076_MEC00104",
+        "E_MEC00103_MEC00104",
+        "E_MEC00104_MEC00076",
+        "E_MEC00104_MEC00103",
+        "E_MEC00104_MEC00105",
+        "E_MEC00104_MEC00109",
+        "E_MEC00105_MEC00104.430",
+        "E_MEC00109_MEC00104"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00109_MEC00104",
+          "in_chain": [
+            "E_MEC00109_MEC00104"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 449.8,
+          "in_total_length": 449.8,
+          "in_wide_length": 449.8,
+          "in_heading": 89.0,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00104_MEC00103",
+          "right_chain": [
+            "E_MEC00104_MEC00103"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00104_MEC00076",
+          "straight_chain": [
+            "E_MEC00104_MEC00076"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00104_MEC00105",
+          "left_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "E_MEC00076_MEC00104",
+          "in_chain": [
+            "E_MEC00076_MEC00104"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 300.4,
+          "in_total_length": 300.4,
+          "in_wide_length": 300.4,
+          "in_heading": 267.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00104_MEC00105",
+          "right_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00104_MEC00109",
+          "straight_chain": [
+            "E_MEC00104_MEC00109"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00104_MEC00103",
+          "left_chain": [
+            "E_MEC00104_MEC00103"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "E_MEC00103_MEC00104",
+          "in_chain": [
+            "E_MEC00103_MEC00104"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 798.2,
+          "in_total_length": 798.2,
+          "in_wide_length": 798.2,
+          "in_heading": 178.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00104_MEC00076",
+          "right_chain": [
+            "E_MEC00104_MEC00076"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00104_MEC00105",
+          "straight_chain": [
+            "E_MEC00104_MEC00105"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00104_MEC00109",
+          "left_chain": [
+            "E_MEC00104_MEC00109"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "E_MEC00105_MEC00104.430",
+          "in_chain": [
+            "E_MEC00105_MEC00104.430"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 315.2,
+          "in_total_length": 315.2,
+          "in_wide_length": 315.2,
+          "in_heading": 358.4,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00104_MEC00109",
+          "right_chain": [
+            "E_MEC00104_MEC00109"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00104_MEC00103",
+          "straight_chain": [
+            "E_MEC00104_MEC00103"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00104_MEC00076",
+          "left_chain": [
+            "E_MEC00104_MEC00076"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00119",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 294.7,
+      "min_total_len": 294.7,
+      "keep_edges": [
+        "E_MEC00076_MEC00119",
+        "E_MEC00099_MEC00119",
+        "E_MEC00119_MEC00076",
+        "E_MEC00119_MEC00099",
+        "E_MEC00119_MEC00120",
+        "E_MEC00120_MEC00119",
+        "X_F_MEC00119_02_MEC00119",
+        "X_MEC00119_F_MEC00119_01"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00076_MEC00119",
+          "in_chain": [
+            "E_MEC00076_MEC00119"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 294.7,
+          "in_total_length": 294.7,
+          "in_wide_length": 294.7,
+          "in_heading": 88.3,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00119_MEC00120",
+          "right_chain": [
+            "E_MEC00119_MEC00120"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "X_MEC00119_F_MEC00119_01",
+          "straight_chain": [
+            "X_MEC00119_F_MEC00119_01"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00119_MEC00099",
+          "left_chain": [
+            "E_MEC00119_MEC00099"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "X_F_MEC00119_02_MEC00119",
+          "in_chain": [
+            "X_F_MEC00119_02_MEC00119"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 497.7,
+          "in_total_length": 497.7,
+          "in_wide_length": 497.7,
+          "in_heading": 269.4,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00119_MEC00099",
+          "right_chain": [
+            "E_MEC00119_MEC00099"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00119_MEC00076",
+          "straight_chain": [
+            "E_MEC00119_MEC00076"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "E_MEC00119_MEC00120",
+          "left_chain": [
+            "E_MEC00119_MEC00120"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "E_MEC00120_MEC00119",
+          "in_chain": [
+            "E_MEC00120_MEC00119"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 802.0,
+          "in_total_length": 802.0,
+          "in_wide_length": 802.0,
+          "in_heading": 177.2,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00119_F_MEC00119_01",
+          "right_chain": [
+            "X_MEC00119_F_MEC00119_01"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00119_MEC00099",
+          "straight_chain": [
+            "E_MEC00119_MEC00099"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00119_MEC00076",
+          "left_chain": [
+            "E_MEC00119_MEC00076"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "E_MEC00099_MEC00119",
+          "in_chain": [
+            "E_MEC00099_MEC00119"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 841.0,
+          "in_total_length": 841.0,
+          "in_wide_length": 841.0,
+          "in_heading": 356.7,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00119_MEC00076",
+          "right_chain": [
+            "E_MEC00119_MEC00076"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "E_MEC00119_MEC00120",
+          "straight_chain": [
+            "E_MEC00119_MEC00120"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "X_MEC00119_F_MEC00119_01",
+          "left_chain": [
+            "X_MEC00119_F_MEC00119_01"
+          ],
+          "left_lanes": 2
+        }
+      }
+    },
+    {
+      "network_id": "lingang_shanghai",
+      "city": "Shanghai_Lingang_CN",
+      "network_path": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+      "junction_id": "MEC00012",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        4,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 291.1,
+      "min_total_len": 268.0,
+      "keep_edges": [
+        "-E0",
+        "E0",
+        "E_MEC00001_MEC00012",
+        "E_MEC00012_MEC00001",
+        "E_MEC00012_MEC00120",
+        "E_MEC00119_MEC00120",
+        "E_MEC00120_MEC00012",
+        "E_MEC00120_MEC00119",
+        "X_F_MEC00012_01_MEC00012",
+        "X_MEC00012_F_MEC00012_02"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "E_MEC00001_MEC00012",
+          "in_chain": [
+            "E_MEC00001_MEC00012"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 291.1,
+          "in_total_length": 291.1,
+          "in_wide_length": 291.1,
+          "in_heading": 81.3,
+          "has_non_pass": false,
+          "right_edge": "-E0",
+          "right_chain": [
+            "-E0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "X_MEC00012_F_MEC00012_02",
+          "straight_chain": [
+            "X_MEC00012_F_MEC00012_02"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "E_MEC00012_MEC00120",
+          "left_chain": [
+            "E_MEC00012_MEC00120",
+            "E_MEC00120_MEC00119"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "X_F_MEC00012_01_MEC00012",
+          "in_chain": [
+            "X_F_MEC00012_01_MEC00012"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 401.7,
+          "in_total_length": 401.7,
+          "in_wide_length": 401.7,
+          "in_heading": 259.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00012_MEC00120",
+          "right_chain": [
+            "E_MEC00012_MEC00120",
+            "E_MEC00120_MEC00119"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "E_MEC00012_MEC00001",
+          "straight_chain": [
+            "E_MEC00012_MEC00001"
+          ],
+          "straight_lanes": 5,
+          "left_edge": "-E0",
+          "left_chain": [
+            "-E0"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "E0",
+          "in_chain": [
+            "E0"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 268.0,
+          "in_total_length": 268.0,
+          "in_wide_length": 268.0,
+          "in_heading": 175.2,
+          "has_non_pass": false,
+          "right_edge": "X_MEC00012_F_MEC00012_02",
+          "right_chain": [
+            "X_MEC00012_F_MEC00012_02"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "E_MEC00012_MEC00120",
+          "straight_chain": [
+            "E_MEC00012_MEC00120",
+            "E_MEC00120_MEC00119"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "E_MEC00012_MEC00001",
+          "left_chain": [
+            "E_MEC00012_MEC00001"
+          ],
+          "left_lanes": 5
+        },
+        "sb": {
+          "in_edge": "E_MEC00120_MEC00012",
+          "in_chain": [
+            "E_MEC00119_MEC00120",
+            "E_MEC00120_MEC00012"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 85.1,
+          "in_total_length": 888.9,
+          "in_wide_length": 888.9,
+          "in_heading": 359.2,
+          "has_non_pass": false,
+          "right_edge": "E_MEC00012_MEC00001",
+          "right_chain": [
+            "E_MEC00012_MEC00001"
+          ],
+          "right_lanes": 5,
+          "straight_edge": "-E0",
+          "straight_chain": [
+            "-E0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "X_MEC00012_F_MEC00012_02",
+          "left_chain": [
+            "X_MEC00012_F_MEC00012_02"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "bologna_pasubio",
+      "city": "Bologna_IT",
+      "network_path": "traffic_opt/data/raw/bologna_pasubio/pasubio_buslanes.net.xml",
+      "junction_id": "1",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        3
+      ],
+      "left_recv_lanes": [
+        3,
+        2
+      ],
+      "min_pocket_len": 47.7,
+      "min_total_len": 200.2,
+      "keep_edges": [
+        "1[1]",
+        "2[0]",
+        "38[0]",
+        "38[0]a",
+        "39[1][1][0]",
+        "39[1][1][1]",
+        "40[0]",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "81"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "81",
+          "in_chain": [
+            "43",
+            "81"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 47.7,
+          "in_total_length": 274.6,
+          "in_wide_length": 274.6,
+          "in_heading": 65.0,
+          "has_non_pass": false,
+          "right_edge": "40[0]",
+          "right_chain": [
+            "40[0]"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "38[0]",
+          "straight_chain": [
+            "38[0]",
+            "38[0]a"
+          ],
+          "straight_lanes": 1,
+          "left_edge": "2[0]",
+          "left_chain": [
+            "2[0]"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "45",
+          "in_chain": [
+            "39[1][1][0]",
+            "39[1][1][1]",
+            "45"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 59.4,
+          "in_total_length": 321.7,
+          "in_wide_length": 125.2,
+          "in_heading": 249.1,
+          "has_non_pass": false,
+          "right_edge": "2[0]",
+          "right_chain": [
+            "2[0]"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "44",
+          "straight_chain": [
+            "44"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "40[0]",
+          "left_chain": [
+            "40[0]"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "42",
+          "in_chain": [
+            "41",
+            "42"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 42.9,
+          "in_total_length": 200.2,
+          "in_wide_length": 200.2,
+          "in_heading": 177.1,
+          "has_non_pass": false,
+          "right_edge": "38[0]",
+          "right_chain": [
+            "38[0]",
+            "38[0]a"
+          ],
+          "right_lanes": 1,
+          "straight_edge": "2[0]",
+          "straight_chain": [
+            "2[0]"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "44",
+          "left_chain": [
+            "44"
+          ],
+          "left_lanes": 2
+        },
+        "sb": {
+          "in_edge": "1[1]",
+          "in_chain": [
+            "1[1]"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 482.7,
+          "in_total_length": 482.7,
+          "in_wide_length": 482.7,
+          "in_heading": 359.2,
+          "has_non_pass": false,
+          "right_edge": "44",
+          "right_chain": [
+            "44"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "40[0]",
+          "straight_chain": [
+            "40[0]"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "38[0]",
+          "left_chain": [
+            "38[0]",
+            "38[0]a"
+          ],
+          "left_lanes": 1
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-11552",
+      "is_tls": true,
+      "variant": "4plus",
+      "main_lanes": [
+        4,
+        4
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 842.4,
+      "min_total_len": 165.0,
+      "keep_edges": [
+        "--32278#5",
+        "--32278#6",
+        "--32974#0",
+        "--32974#1",
+        "-32278#5",
+        "-32278#6",
+        "-32974#0",
+        "-32974#1"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "--32278#6",
+          "in_chain": [
+            "--32278#6"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 991.8,
+          "in_total_length": 991.8,
+          "in_wide_length": 991.8,
+          "in_heading": 29.5,
+          "has_non_pass": false,
+          "right_edge": "-32974#1",
+          "right_chain": [
+            "-32974#1"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--32278#5",
+          "straight_chain": [
+            "--32278#5"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "--32974#0",
+          "left_chain": [
+            "--32974#0"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "-32278#5",
+          "in_chain": [
+            "-32278#5"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 842.4,
+          "in_total_length": 842.4,
+          "in_wide_length": 842.4,
+          "in_heading": 203.6,
+          "has_non_pass": false,
+          "right_edge": "--32974#0",
+          "right_chain": [
+            "--32974#0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-32278#6",
+          "straight_chain": [
+            "-32278#6"
+          ],
+          "straight_lanes": 4,
+          "left_edge": "-32974#1",
+          "left_chain": [
+            "-32974#1"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "--32974#1",
+          "in_chain": [
+            "--32974#1"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 165.0,
+          "in_total_length": 165.0,
+          "in_wide_length": 165.0,
+          "in_heading": 117.4,
+          "has_non_pass": false,
+          "right_edge": "--32278#5",
+          "right_chain": [
+            "--32278#5"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "--32974#0",
+          "straight_chain": [
+            "--32974#0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-32278#6",
+          "left_chain": [
+            "-32278#6"
+          ],
+          "left_lanes": 4
+        },
+        "sb": {
+          "in_edge": "-32974#0",
+          "in_chain": [
+            "-32974#0"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 256.0,
+          "in_total_length": 256.0,
+          "in_wide_length": 256.0,
+          "in_heading": 304.4,
+          "has_non_pass": false,
+          "right_edge": "-32278#6",
+          "right_chain": [
+            "-32278#6"
+          ],
+          "right_lanes": 4,
+          "straight_edge": "-32974#1",
+          "straight_chain": [
+            "-32974#1"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--32278#5",
+          "left_chain": [
+            "--32278#5"
+          ],
+          "left_lanes": 4
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-26640",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 163.9,
+      "min_total_len": 300.2,
+      "keep_edges": [
+        "--31496#10",
+        "--31496#11",
+        "--31496#9",
+        "--32776#10",
+        "--32776#8",
+        "--32776#9",
+        "-31496#10",
+        "-31496#8",
+        "-31496#9",
+        "-32776#7",
+        "-32776#8",
+        "-32776#9"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-31496#9",
+          "in_chain": [
+            "-31496#8",
+            "-31496#9"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 220.1,
+          "in_total_length": 300.2,
+          "in_wide_length": 300.2,
+          "in_heading": 9.4,
+          "has_non_pass": false,
+          "right_edge": "-32776#9",
+          "right_chain": [
+            "-32776#9"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-31496#10",
+          "straight_chain": [
+            "-31496#10"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32776#8",
+          "left_chain": [
+            "--32776#8"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "--31496#10",
+          "in_chain": [
+            "--31496#11",
+            "--31496#10"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 163.9,
+          "in_total_length": 309.2,
+          "in_wide_length": 309.2,
+          "in_heading": 187.6,
+          "has_non_pass": false,
+          "right_edge": "--32776#8",
+          "right_chain": [
+            "--32776#8"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--31496#9",
+          "straight_chain": [
+            "--31496#9"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32776#9",
+          "left_chain": [
+            "-32776#9"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "--32776#9",
+          "in_chain": [
+            "--32776#10",
+            "--32776#9"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 150.6,
+          "in_total_length": 321.7,
+          "in_wide_length": 321.7,
+          "in_heading": 73.4,
+          "has_non_pass": false,
+          "right_edge": "-31496#10",
+          "right_chain": [
+            "-31496#10"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32776#8",
+          "straight_chain": [
+            "--32776#8"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--31496#9",
+          "left_chain": [
+            "--31496#9"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "-32776#8",
+          "in_chain": [
+            "-32776#7",
+            "-32776#8"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 174.7,
+          "in_total_length": 321.5,
+          "in_wide_length": 321.5,
+          "in_heading": 253.6,
+          "has_non_pass": false,
+          "right_edge": "--31496#9",
+          "right_chain": [
+            "--31496#9"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32776#9",
+          "straight_chain": [
+            "-32776#9"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-31496#10",
+          "left_chain": [
+            "-31496#10"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-6574",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 160.9,
+      "min_total_len": 294.4,
+      "keep_edges": [
+        "--30860#10",
+        "--30860#9",
+        "--31952#10",
+        "--31952#8",
+        "--31952#9",
+        "-30860#10",
+        "-30860#8",
+        "-30860#9",
+        "-31952#8",
+        "-31952#9"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "--31952#9",
+          "in_chain": [
+            "--31952#10",
+            "--31952#9"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 160.9,
+          "in_total_length": 572.9,
+          "in_wide_length": 572.9,
+          "in_heading": 16.8,
+          "has_non_pass": false,
+          "right_edge": "--30860#9",
+          "right_chain": [
+            "--30860#9"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--31952#8",
+          "straight_chain": [
+            "--31952#8"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30860#10",
+          "left_chain": [
+            "-30860#10"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "-31952#8",
+          "in_chain": [
+            "-31952#8"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 294.4,
+          "in_total_length": 294.4,
+          "in_wide_length": 294.4,
+          "in_heading": 196.4,
+          "has_non_pass": false,
+          "right_edge": "-30860#10",
+          "right_chain": [
+            "-30860#10"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-31952#9",
+          "straight_chain": [
+            "-31952#9"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--30860#9",
+          "left_chain": [
+            "--30860#9"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "-30860#9",
+          "in_chain": [
+            "-30860#8",
+            "-30860#9"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 203.8,
+          "in_total_length": 737.0,
+          "in_wide_length": 737.0,
+          "in_heading": 144.7,
+          "has_non_pass": false,
+          "right_edge": "--31952#8",
+          "right_chain": [
+            "--31952#8"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30860#10",
+          "straight_chain": [
+            "-30860#10"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-31952#9",
+          "left_chain": [
+            "-31952#9"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--30860#10",
+          "in_chain": [
+            "--30860#10"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 419.5,
+          "in_total_length": 419.5,
+          "in_wide_length": 419.5,
+          "in_heading": 311.7,
+          "has_non_pass": false,
+          "right_edge": "-31952#9",
+          "right_chain": [
+            "-31952#9"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--30860#9",
+          "straight_chain": [
+            "--30860#9"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--31952#8",
+          "left_chain": [
+            "--31952#8"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-824",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        3
+      ],
+      "left_recv_lanes": [
+        3,
+        3
+      ],
+      "min_pocket_len": 97.2,
+      "min_total_len": 252.6,
+      "keep_edges": [
+        "--30568",
+        "--30608#10",
+        "--30608#9",
+        "--31030",
+        "--31232",
+        "--31380#0",
+        "--32410#1",
+        "--32410#2",
+        "--32410#3",
+        "-30568",
+        "-30608#10",
+        "-30608#8",
+        "-30608#9",
+        "-31030",
+        "-31232",
+        "-32410#0",
+        "-32410#1",
+        "-32410#2",
+        "-32410#3"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-32410#2",
+          "in_chain": [
+            "-32410#0",
+            "-32410#1",
+            "-32410#2"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 97.2,
+          "in_total_length": 287.3,
+          "in_wide_length": 287.3,
+          "in_heading": 77.2,
+          "has_non_pass": false,
+          "right_edge": "--30608#10",
+          "right_chain": [
+            "--30608#10",
+            "--30608#9"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32410#3",
+          "straight_chain": [
+            "-32410#3"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30568",
+          "left_chain": [
+            "-30568",
+            "-31232",
+            "-31030"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "--32410#3",
+          "in_chain": [
+            "--32410#3"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 252.6,
+          "in_total_length": 252.6,
+          "in_wide_length": 252.6,
+          "in_heading": 253.5,
+          "has_non_pass": false,
+          "right_edge": "-30568",
+          "right_chain": [
+            "-30568",
+            "-31232",
+            "-31030"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32410#2",
+          "straight_chain": [
+            "--32410#2",
+            "--32410#1"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--30608#10",
+          "left_chain": [
+            "--30608#10",
+            "--30608#9"
+          ],
+          "left_lanes": 3
+        },
+        "nb": {
+          "in_edge": "-30608#10",
+          "in_chain": [
+            "-30608#8",
+            "-30608#9",
+            "-30608#10"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 78.2,
+          "in_total_length": 404.7,
+          "in_wide_length": 404.7,
+          "in_heading": 188.9,
+          "has_non_pass": false,
+          "right_edge": "-32410#3",
+          "right_chain": [
+            "-32410#3"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30568",
+          "straight_chain": [
+            "-30568",
+            "-31232",
+            "-31030"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32410#2",
+          "left_chain": [
+            "--32410#2",
+            "--32410#1"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--30568",
+          "in_chain": [
+            "--31380#0",
+            "--31030",
+            "--31232",
+            "--30568"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 28.2,
+          "in_total_length": 264.9,
+          "in_wide_length": 264.9,
+          "in_heading": 346.2,
+          "has_non_pass": false,
+          "right_edge": "--32410#2",
+          "right_chain": [
+            "--32410#2",
+            "--32410#1"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--30608#10",
+          "straight_chain": [
+            "--30608#10",
+            "--30608#9"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32410#3",
+          "left_chain": [
+            "-32410#3"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-5236",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        3
+      ],
+      "left_recv_lanes": [
+        3,
+        3
+      ],
+      "min_pocket_len": 151.9,
+      "min_total_len": 248.8,
+      "keep_edges": [
+        "--30620",
+        "--31068#1",
+        "--31504#0",
+        "--31504#1",
+        "-30620",
+        "-31068#1",
+        "-31504#0",
+        "-31780",
+        "-32574",
+        "-32652#9"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-31068#1",
+          "in_chain": [
+            "-31068#1"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 254.1,
+          "in_total_length": 254.1,
+          "in_wide_length": 254.1,
+          "in_heading": 112.8,
+          "has_non_pass": false,
+          "right_edge": "-30620",
+          "right_chain": [
+            "-30620"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32574",
+          "straight_chain": [
+            "-32574"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-31504#0",
+          "left_chain": [
+            "-31504#0"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "-31780",
+          "in_chain": [
+            "-32652#9",
+            "-31780"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 151.9,
+          "in_total_length": 280.1,
+          "in_wide_length": 280.1,
+          "in_heading": 324.9,
+          "has_non_pass": false,
+          "right_edge": "-31504#0",
+          "right_chain": [
+            "-31504#0"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--31068#1",
+          "straight_chain": [
+            "--31068#1"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30620",
+          "left_chain": [
+            "-30620"
+          ],
+          "left_lanes": 3
+        },
+        "nb": {
+          "in_edge": "--31504#0",
+          "in_chain": [
+            "--31504#1",
+            "--31504#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 123.1,
+          "in_total_length": 248.8,
+          "in_wide_length": 248.8,
+          "in_heading": 17.9,
+          "has_non_pass": false,
+          "right_edge": "--31068#1",
+          "right_chain": [
+            "--31068#1"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30620",
+          "straight_chain": [
+            "-30620"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32574",
+          "left_chain": [
+            "-32574"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--30620",
+          "in_chain": [
+            "--30620"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 905.4,
+          "in_total_length": 905.4,
+          "in_wide_length": 905.4,
+          "in_heading": 194.1,
+          "has_non_pass": false,
+          "right_edge": "-32574",
+          "right_chain": [
+            "-32574"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-31504#0",
+          "straight_chain": [
+            "-31504#0"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--31068#1",
+          "left_chain": [
+            "--31068#1"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-11222",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        3
+      ],
+      "left_recv_lanes": [
+        3,
+        3
+      ],
+      "min_pocket_len": 86.6,
+      "min_total_len": 246.7,
+      "keep_edges": [
+        "--30528#4",
+        "--30528#5",
+        "--30528#6",
+        "--30528#7",
+        "--30528#8",
+        "--32924#3",
+        "--32924#4",
+        "--32924#5",
+        "--32924#6",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6",
+        "-30528#7",
+        "-32924#1",
+        "-32924#2",
+        "-32924#3",
+        "-32924#4",
+        "-32924#5",
+        "-32924#6"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "--32924#5",
+          "in_chain": [
+            "--32924#6",
+            "--32924#5"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 86.6,
+          "in_total_length": 381.2,
+          "in_wide_length": 381.2,
+          "in_heading": 17.9,
+          "has_non_pass": false,
+          "right_edge": "-30528#7",
+          "right_chain": [
+            "-30528#7"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32924#4",
+          "straight_chain": [
+            "--32924#4",
+            "--32924#3"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--30528#6",
+          "left_chain": [
+            "--30528#6",
+            "--30528#5",
+            "--30528#4"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "-32924#4",
+          "in_chain": [
+            "-32924#1",
+            "-32924#2",
+            "-32924#3",
+            "-32924#4"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 99.9,
+          "in_total_length": 246.7,
+          "in_wide_length": 246.7,
+          "in_heading": 180.9,
+          "has_non_pass": false,
+          "right_edge": "--30528#6",
+          "right_chain": [
+            "--30528#6",
+            "--30528#5",
+            "--30528#4"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32924#5",
+          "straight_chain": [
+            "-32924#5",
+            "-32924#6"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30528#7",
+          "left_chain": [
+            "-30528#7"
+          ],
+          "left_lanes": 3
+        },
+        "nb": {
+          "in_edge": "--30528#7",
+          "in_chain": [
+            "--30528#8",
+            "--30528#7"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 237.6,
+          "in_total_length": 324.9,
+          "in_wide_length": 324.9,
+          "in_heading": 112.1,
+          "has_non_pass": false,
+          "right_edge": "--32924#4",
+          "right_chain": [
+            "--32924#4",
+            "--32924#3"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--30528#6",
+          "straight_chain": [
+            "--30528#6",
+            "--30528#5",
+            "--30528#4"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32924#5",
+          "left_chain": [
+            "-32924#5",
+            "-32924#6"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "-30528#6",
+          "in_chain": [
+            "-30528#4",
+            "-30528#5",
+            "-30528#6"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 28.0,
+          "in_total_length": 254.9,
+          "in_wide_length": 254.9,
+          "in_heading": 279.4,
+          "has_non_pass": false,
+          "right_edge": "-32924#5",
+          "right_chain": [
+            "-32924#5",
+            "-32924#6"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30528#7",
+          "straight_chain": [
+            "-30528#7"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32924#4",
+          "left_chain": [
+            "--32924#4",
+            "--32924#3"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-15438",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 117.8,
+      "min_total_len": 240.1,
+      "keep_edges": [
+        "--30892#21",
+        "--30892#22",
+        "--30892#23",
+        "--30892#24",
+        "--31066#7",
+        "--31066#8",
+        "-30892#19",
+        "-30892#20",
+        "-30892#21",
+        "-30892#22",
+        "-31066#7",
+        "-31066#8",
+        "-31966#13"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "--30892#22",
+          "in_chain": [
+            "--30892#24",
+            "--30892#23",
+            "--30892#22"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 117.8,
+          "in_total_length": 294.6,
+          "in_wide_length": 294.6,
+          "in_heading": 81.4,
+          "has_non_pass": false,
+          "right_edge": "--31066#7",
+          "right_chain": [
+            "--31066#7"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--30892#21",
+          "straight_chain": [
+            "--30892#21"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-31066#8",
+          "left_chain": [
+            "-31066#8"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "-30892#21",
+          "in_chain": [
+            "-30892#19",
+            "-30892#20",
+            "-30892#21"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 154.4,
+          "in_total_length": 240.1,
+          "in_wide_length": 240.1,
+          "in_heading": 261.8,
+          "has_non_pass": false,
+          "right_edge": "-31066#8",
+          "right_chain": [
+            "-31066#8"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-30892#22",
+          "straight_chain": [
+            "-30892#22"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--31066#7",
+          "left_chain": [
+            "--31066#7"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "-31066#7",
+          "in_chain": [
+            "-31066#7"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 597.1,
+          "in_total_length": 597.1,
+          "in_wide_length": 597.1,
+          "in_heading": 170.9,
+          "has_non_pass": false,
+          "right_edge": "--30892#21",
+          "right_chain": [
+            "--30892#21"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-31066#8",
+          "straight_chain": [
+            "-31066#8"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-30892#22",
+          "left_chain": [
+            "-30892#22"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--31066#8",
+          "in_chain": [
+            "-31966#13",
+            "--31066#8"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 202.8,
+          "in_total_length": 539.9,
+          "in_wide_length": 539.9,
+          "in_heading": 353.6,
+          "has_non_pass": false,
+          "right_edge": "-30892#22",
+          "right_chain": [
+            "-30892#22"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--31066#7",
+          "straight_chain": [
+            "--31066#7"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--30892#21",
+          "left_chain": [
+            "--30892#21"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-18262",
+      "is_tls": false,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 238.2,
+      "min_total_len": 238.2,
+      "keep_edges": [
+        "--31768#0",
+        "--31768#1",
+        "--31910#1",
+        "--31910#2",
+        "--31910#3",
+        "--31910#4",
+        "--31910#5",
+        "-31768#0",
+        "-31768#1",
+        "-31910#1",
+        "-31910#2",
+        "-31910#3",
+        "-31910#4"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-31768#0",
+          "in_chain": [
+            "-31768#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 238.2,
+          "in_total_length": 238.2,
+          "in_wide_length": 238.2,
+          "in_heading": 165.1,
+          "has_non_pass": false,
+          "right_edge": "-31910#3",
+          "right_chain": [
+            "-31910#3",
+            "-31910#4"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-31768#1",
+          "straight_chain": [
+            "-31768#1"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--31910#2",
+          "left_chain": [
+            "--31910#2",
+            "--31910#1"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "--31768#1",
+          "in_chain": [
+            "--31768#1"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 287.4,
+          "in_total_length": 287.4,
+          "in_wide_length": 287.4,
+          "in_heading": 346.1,
+          "has_non_pass": false,
+          "right_edge": "--31910#2",
+          "right_chain": [
+            "--31910#2",
+            "--31910#1"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--31768#0",
+          "straight_chain": [
+            "--31768#0"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-31910#3",
+          "left_chain": [
+            "-31910#3",
+            "-31910#4"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "-31910#2",
+          "in_chain": [
+            "-31910#1",
+            "-31910#2"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 71.5,
+          "in_total_length": 273.0,
+          "in_wide_length": 273.0,
+          "in_heading": 55.6,
+          "has_non_pass": false,
+          "right_edge": "--31768#0",
+          "right_chain": [
+            "--31768#0"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-31910#3",
+          "straight_chain": [
+            "-31910#3",
+            "-31910#4"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-31768#1",
+          "left_chain": [
+            "-31768#1"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--31910#3",
+          "in_chain": [
+            "--31910#5",
+            "--31910#4",
+            "--31910#3"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 18.8,
+          "in_total_length": 289.4,
+          "in_wide_length": 289.4,
+          "in_heading": 256.3,
+          "has_non_pass": false,
+          "right_edge": "-31768#1",
+          "right_chain": [
+            "-31768#1"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--31910#2",
+          "straight_chain": [
+            "--31910#2",
+            "--31910#1"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--31768#0",
+          "left_chain": [
+            "--31768#0"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-10130",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 156.1,
+      "min_total_len": 160.8,
+      "keep_edges": [
+        "--31940#4",
+        "--31940#5",
+        "--32776#1",
+        "--32776#2",
+        "--32776#3",
+        "-31940#3",
+        "-31940#4",
+        "-31940#5",
+        "-32776#0",
+        "-32776#1",
+        "-32776#2"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-31940#4",
+          "in_chain": [
+            "-31940#3",
+            "-31940#4"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 156.1,
+          "in_total_length": 548.5,
+          "in_wide_length": 548.5,
+          "in_heading": 167.6,
+          "has_non_pass": false,
+          "right_edge": "--32776#1",
+          "right_chain": [
+            "--32776#1"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-31940#5",
+          "straight_chain": [
+            "-31940#5"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32776#2",
+          "left_chain": [
+            "-32776#2"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "--31940#5",
+          "in_chain": [
+            "--31940#5"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 293.6,
+          "in_total_length": 293.6,
+          "in_wide_length": 293.6,
+          "in_heading": 342.8,
+          "has_non_pass": false,
+          "right_edge": "-32776#2",
+          "right_chain": [
+            "-32776#2"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--31940#4",
+          "straight_chain": [
+            "--31940#4"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32776#1",
+          "left_chain": [
+            "--32776#1"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "--32776#2",
+          "in_chain": [
+            "--32776#3",
+            "--32776#2"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 229.6,
+          "in_total_length": 434.9,
+          "in_wide_length": 434.9,
+          "in_heading": 87.8,
+          "has_non_pass": false,
+          "right_edge": "--31940#4",
+          "right_chain": [
+            "--31940#4"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32776#1",
+          "straight_chain": [
+            "--32776#1"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-31940#5",
+          "left_chain": [
+            "-31940#5"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "-32776#1",
+          "in_chain": [
+            "-32776#0",
+            "-32776#1"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 139.2,
+          "in_total_length": 160.8,
+          "in_wide_length": 160.8,
+          "in_heading": 283.9,
+          "has_non_pass": false,
+          "right_edge": "-31940#5",
+          "right_chain": [
+            "-31940#5"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32776#2",
+          "straight_chain": [
+            "-32776#2"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--31940#4",
+          "left_chain": [
+            "--31940#4"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-21042",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        2
+      ],
+      "left_recv_lanes": [
+        3,
+        2
+      ],
+      "min_pocket_len": 57.4,
+      "min_total_len": 271.4,
+      "keep_edges": [
+        "--30528#4",
+        "--30528#5",
+        "--30528#6",
+        "--30528#7",
+        "--31648#0",
+        "--31648#1",
+        "--31648#2",
+        "--32750#12",
+        "-30528#3",
+        "-30528#4",
+        "-30528#5",
+        "-30528#6",
+        "-30528#7",
+        "-31648#0",
+        "-31648#1",
+        "-32750#11",
+        "-32750#12"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "--30528#5",
+          "in_chain": [
+            "--30528#7",
+            "--30528#6",
+            "--30528#5"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 57.4,
+          "in_total_length": 323.0,
+          "in_wide_length": 323.0,
+          "in_heading": 92.7,
+          "has_non_pass": false,
+          "right_edge": "-31648#0",
+          "right_chain": [
+            "-31648#0",
+            "-31648#1"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--30528#4",
+          "straight_chain": [
+            "--30528#4"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32750#12",
+          "left_chain": [
+            "--32750#12"
+          ],
+          "left_lanes": 3
+        },
+        "wb": {
+          "in_edge": "-30528#4",
+          "in_chain": [
+            "-30528#3",
+            "-30528#4"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 169.5,
+          "in_total_length": 271.4,
+          "in_wide_length": 271.4,
+          "in_heading": 273.1,
+          "has_non_pass": false,
+          "right_edge": "--32750#12",
+          "right_chain": [
+            "--32750#12"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30528#5",
+          "straight_chain": [
+            "-30528#5",
+            "-30528#6",
+            "-30528#7"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-31648#0",
+          "left_chain": [
+            "-31648#0",
+            "-31648#1"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "-32750#12",
+          "in_chain": [
+            "-32750#11",
+            "-32750#12"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 110.2,
+          "in_total_length": 383.6,
+          "in_wide_length": 383.6,
+          "in_heading": 8.6,
+          "has_non_pass": false,
+          "right_edge": "-30528#5",
+          "right_chain": [
+            "-30528#5",
+            "-30528#6",
+            "-30528#7"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-31648#0",
+          "straight_chain": [
+            "-31648#0",
+            "-31648#1"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--30528#4",
+          "left_chain": [
+            "--30528#4"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--31648#0",
+          "in_chain": [
+            "--31648#2",
+            "--31648#1",
+            "--31648#0"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 40.3,
+          "in_total_length": 372.1,
+          "in_wide_length": 372.1,
+          "in_heading": 188.3,
+          "has_non_pass": false,
+          "right_edge": "--30528#4",
+          "right_chain": [
+            "--30528#4"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32750#12",
+          "straight_chain": [
+            "--32750#12"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30528#5",
+          "left_chain": [
+            "-30528#5",
+            "-30528#6",
+            "-30528#7"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-28012",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 48.8,
+      "min_total_len": 242.8,
+      "keep_edges": [
+        "--30872#3",
+        "--30872#4",
+        "--30872#5",
+        "--30872#6",
+        "--32750#0",
+        "--32750#1",
+        "--32750#2",
+        "--32750#3",
+        "--32750#4",
+        "--32750#5",
+        "-30872#1",
+        "-30872#2",
+        "-30872#3",
+        "-30872#4",
+        "-30872#5",
+        "-31496#14",
+        "-32750#0",
+        "-32750#1",
+        "-32750#2",
+        "-32750#3"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-32750#1",
+          "in_chain": [
+            "-31496#14",
+            "-32750#0",
+            "-32750#1"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 84.1,
+          "in_total_length": 343.7,
+          "in_wide_length": 343.7,
+          "in_heading": 23.2,
+          "has_non_pass": false,
+          "right_edge": "-30872#4",
+          "right_chain": [
+            "-30872#4",
+            "-30872#5"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-32750#2",
+          "straight_chain": [
+            "-32750#2",
+            "-32750#3"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--30872#3",
+          "left_chain": [
+            "--30872#3"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "--32750#2",
+          "in_chain": [
+            "--32750#5",
+            "--32750#4",
+            "--32750#3",
+            "--32750#2"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 48.8,
+          "in_total_length": 279.1,
+          "in_wide_length": 279.1,
+          "in_heading": 200.2,
+          "has_non_pass": false,
+          "right_edge": "--30872#3",
+          "right_chain": [
+            "--30872#3"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--32750#1",
+          "straight_chain": [
+            "--32750#1",
+            "--32750#0"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-30872#4",
+          "left_chain": [
+            "-30872#4",
+            "-30872#5"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "--30872#4",
+          "in_chain": [
+            "--30872#6",
+            "--30872#5",
+            "--30872#4"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 88.2,
+          "in_total_length": 256.8,
+          "in_wide_length": 256.8,
+          "in_heading": 117.4,
+          "has_non_pass": false,
+          "right_edge": "-32750#2",
+          "right_chain": [
+            "-32750#2",
+            "-32750#3"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--30872#3",
+          "straight_chain": [
+            "--30872#3"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--32750#1",
+          "left_chain": [
+            "--32750#1",
+            "--32750#0"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "-30872#3",
+          "in_chain": [
+            "-30872#1",
+            "-30872#2",
+            "-30872#3"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 142.7,
+          "in_total_length": 242.8,
+          "in_wide_length": 242.8,
+          "in_heading": 296.8,
+          "has_non_pass": false,
+          "right_edge": "--32750#1",
+          "right_chain": [
+            "--32750#1",
+            "--32750#0"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-30872#4",
+          "straight_chain": [
+            "-30872#4",
+            "-30872#5"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-32750#2",
+          "left_chain": [
+            "-32750#2",
+            "-32750#3"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "lust_luxembourg",
+      "city": "Luxembourg_LU",
+      "network_path": "traffic_opt/data/networks_pool/lust_luxembourg.net.xml",
+      "junction_id": "-28404",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        2
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 51.3,
+      "min_total_len": 242.4,
+      "keep_edges": [
+        "--31768#3",
+        "--31768#4",
+        "--31768#5",
+        "--32878#3",
+        "--32878#4",
+        "--32878#5",
+        "--32878#6",
+        "-31768#3",
+        "-31768#4",
+        "-31768#5",
+        "-32878#3",
+        "-32878#4"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "-31768#3",
+          "in_chain": [
+            "-31768#3"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 399.4,
+          "in_total_length": 399.4,
+          "in_wide_length": 399.4,
+          "in_heading": 165.7,
+          "has_non_pass": false,
+          "right_edge": "-32878#4",
+          "right_chain": [
+            "-32878#4"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "-31768#4",
+          "straight_chain": [
+            "-31768#4",
+            "-31768#5"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "--32878#3",
+          "left_chain": [
+            "--32878#3"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "--31768#4",
+          "in_chain": [
+            "--31768#5",
+            "--31768#4"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 51.3,
+          "in_total_length": 242.4,
+          "in_wide_length": 242.4,
+          "in_heading": 345.9,
+          "has_non_pass": false,
+          "right_edge": "--32878#3",
+          "right_chain": [
+            "--32878#3"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "--31768#3",
+          "straight_chain": [
+            "--31768#3"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "-32878#4",
+          "left_chain": [
+            "-32878#4"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "-32878#3",
+          "in_chain": [
+            "-32878#3"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 267.3,
+          "in_total_length": 267.3,
+          "in_wide_length": 267.3,
+          "in_heading": 88.1,
+          "has_non_pass": false,
+          "right_edge": "--31768#3",
+          "right_chain": [
+            "--31768#3"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "-32878#4",
+          "straight_chain": [
+            "-32878#4"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "-31768#4",
+          "left_chain": [
+            "-31768#4",
+            "-31768#5"
+          ],
+          "left_lanes": 3
+        },
+        "sb": {
+          "in_edge": "--32878#4",
+          "in_chain": [
+            "--32878#6",
+            "--32878#5",
+            "--32878#4"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 119.1,
+          "in_total_length": 749.9,
+          "in_wide_length": 749.9,
+          "in_heading": 265.6,
+          "has_non_pass": false,
+          "right_edge": "-31768#4",
+          "right_chain": [
+            "-31768#4",
+            "-31768#5"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "--32878#3",
+          "straight_chain": [
+            "--32878#3"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "--31768#3",
+          "left_chain": [
+            "--31768#3"
+          ],
+          "left_lanes": 3
+        }
+      }
+    },
+    {
+      "network_id": "intas_ingolstadt",
+      "city": "Ingolstadt_DE",
+      "network_path": "traffic_opt/data/networks_pool/intas_ingolstadt.net.xml",
+      "junction_id": "cluster_25579770_2633530003_2633530004_2633530005",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        3,
+        3
+      ],
+      "cross_lanes": [
+        3,
+        3
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 72.7,
+      "min_total_len": 171.9,
+      "keep_edges": [
+        "-116765457#0",
+        "-137463475#1",
+        "-137463478#0",
+        "-137463478#1",
+        "-137463478#2",
+        "137463475#0",
+        "137463477#0",
+        "137463478#0",
+        "137463478#1",
+        "257907859#0",
+        "257907859#1",
+        "257907860#0",
+        "257907860#1.168",
+        "25796398#0",
+        "25902677#0",
+        "266567294#0",
+        "266567303",
+        "266567304#0",
+        "305390325#0",
+        "305390325#3",
+        "305495773#0",
+        "31342064#1",
+        "31342064#1.83",
+        "31894763#0"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "31342064#1.83",
+          "in_chain": [
+            "266567303",
+            "266567294#0",
+            "31342064#1",
+            "31342064#1.83"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 72.7,
+          "in_total_length": 171.9,
+          "in_wide_length": 171.9,
+          "in_heading": 7.3,
+          "has_non_pass": true,
+          "right_edge": "31894763#0",
+          "right_chain": [
+            "31894763#0",
+            "137463475#0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "305495773#0",
+          "straight_chain": [
+            "305495773#0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "25902677#0",
+          "left_chain": [
+            "25902677#0",
+            "137463478#0",
+            "137463478#1"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "257907860#1.168",
+          "in_chain": [
+            "257907859#0",
+            "257907859#1",
+            "257907860#0",
+            "257907860#1.168"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 72.8,
+          "in_total_length": 237.4,
+          "in_wide_length": 237.4,
+          "in_heading": 187.6,
+          "has_non_pass": true,
+          "right_edge": "25902677#0",
+          "right_chain": [
+            "25902677#0",
+            "137463478#0",
+            "137463478#1"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "305390325#0",
+          "straight_chain": [
+            "305390325#0",
+            "305390325#3",
+            "266567304#0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "31894763#0",
+          "left_chain": [
+            "31894763#0",
+            "137463475#0"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "137463477#0",
+          "in_chain": [
+            "-116765457#0",
+            "-137463475#1",
+            "137463477#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 55.5,
+          "in_total_length": 241.9,
+          "in_wide_length": 241.9,
+          "in_heading": 97.6,
+          "has_non_pass": true,
+          "right_edge": "305495773#0",
+          "right_chain": [
+            "305495773#0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "25902677#0",
+          "straight_chain": [
+            "25902677#0",
+            "137463478#0",
+            "137463478#1"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "305390325#0",
+          "left_chain": [
+            "305390325#0",
+            "305390325#3",
+            "266567304#0"
+          ],
+          "left_lanes": 2
+        },
+        "sb": {
+          "in_edge": "25796398#0",
+          "in_chain": [
+            "-137463478#2",
+            "-137463478#1",
+            "-137463478#0",
+            "25796398#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 87.3,
+          "in_total_length": 289.0,
+          "in_wide_length": 87.3,
+          "in_heading": 276.4,
+          "has_non_pass": true,
+          "right_edge": "305390325#0",
+          "right_chain": [
+            "305390325#0",
+            "305390325#3",
+            "266567304#0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "31894763#0",
+          "straight_chain": [
+            "31894763#0",
+            "137463475#0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "305495773#0",
+          "left_chain": [
+            "305495773#0"
+          ],
+          "left_lanes": 2
+        }
+      }
+    },
+    {
+      "network_id": "hamburg_tavf",
+      "city": "Hamburg_DE",
+      "network_path": "traffic_opt/data/networks_pool/hamburg_tavf.net.xml",
+      "junction_id": "cluster1",
+      "is_tls": true,
+      "variant": "3lane",
+      "main_lanes": [
+        4,
+        3
+      ],
+      "cross_lanes": [
+        2,
+        3
+      ],
+      "left_recv_lanes": [
+        2,
+        2
+      ],
+      "min_pocket_len": 35.3,
+      "min_total_len": 138.7,
+      "keep_edges": [
+        "220109544",
+        "22127007#0",
+        "234423652#1",
+        "251871702",
+        "31050642",
+        "381750337",
+        "45854492#1",
+        "51214742#0",
+        "521070806",
+        "521070807",
+        "538341579#0",
+        "538341584#0",
+        "551319351#0",
+        "606141103#0",
+        "606141108"
+      ],
+      "approaches": {
+        "eb": {
+          "in_edge": "538341579#0",
+          "in_chain": [
+            "538341579#0"
+          ],
+          "in_lanes": 4,
+          "in_edge_length": 1417.4,
+          "in_total_length": 1417.4,
+          "in_wide_length": 1417.4,
+          "in_heading": 172.0,
+          "has_non_pass": false,
+          "right_edge": "251871702",
+          "right_chain": [
+            "251871702",
+            "31050642",
+            "521070806"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "606141108",
+          "straight_chain": [
+            "606141108",
+            "606141103#0"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "381750337",
+          "left_chain": [
+            "381750337"
+          ],
+          "left_lanes": 2
+        },
+        "wb": {
+          "in_edge": "538341584#0",
+          "in_chain": [
+            "234423652#1",
+            "538341584#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 35.3,
+          "in_total_length": 296.2,
+          "in_wide_length": 296.2,
+          "in_heading": 354.0,
+          "has_non_pass": false,
+          "right_edge": "381750337",
+          "right_chain": [
+            "381750337"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "51214742#0",
+          "straight_chain": [
+            "51214742#0"
+          ],
+          "straight_lanes": 3,
+          "left_edge": "251871702",
+          "left_chain": [
+            "251871702",
+            "31050642",
+            "521070806"
+          ],
+          "left_lanes": 2
+        },
+        "nb": {
+          "in_edge": "551319351#0",
+          "in_chain": [
+            "551319351#0"
+          ],
+          "in_lanes": 2,
+          "in_edge_length": 220.6,
+          "in_total_length": 220.6,
+          "in_wide_length": 220.6,
+          "in_heading": 74.7,
+          "has_non_pass": true,
+          "right_edge": "51214742#0",
+          "right_chain": [
+            "51214742#0"
+          ],
+          "right_lanes": 3,
+          "straight_edge": "251871702",
+          "straight_chain": [
+            "251871702",
+            "31050642",
+            "521070806"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "606141108",
+          "left_chain": [
+            "606141108",
+            "606141103#0"
+          ],
+          "left_lanes": 2
+        },
+        "sb": {
+          "in_edge": "22127007#0",
+          "in_chain": [
+            "45854492#1",
+            "521070807",
+            "220109544",
+            "22127007#0"
+          ],
+          "in_lanes": 3,
+          "in_edge_length": 25.6,
+          "in_total_length": 138.7,
+          "in_wide_length": 138.7,
+          "in_heading": 246.8,
+          "has_non_pass": true,
+          "right_edge": "606141108",
+          "right_chain": [
+            "606141108",
+            "606141103#0"
+          ],
+          "right_lanes": 2,
+          "straight_edge": "381750337",
+          "straight_chain": [
+            "381750337"
+          ],
+          "straight_lanes": 2,
+          "left_edge": "51214742#0",
+          "left_chain": [
+            "51214742#0"
+          ],
+          "left_lanes": 3
+        }
+      }
+    }
+  ]
+}

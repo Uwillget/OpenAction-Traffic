@@ -1,0 +1,81 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "delmenhorst_de_borrow_b048__slot1",
+  "case_number": 74,
+  "blinded_case_id": "Case_74",
+  "case_code": "S2",
+  "case_id": "delmenhorst_de_borrow_b048",
+  "city": "Delmenhorst_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_74",
+    "location": "Delmenhorst_DE",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (15 non-internal edges). On section 331907658~2 (part of chain 331907658~1 -> 331907658~2 -> 331907658~3), 2 right-side lane(s) (331907658~2_0, 331907658~2_1) are removed due to a day-long work zone. Opposing traffic travels along adjacent corridor section 331907654~1. Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "331907658~1",
+        "331907658~2",
+        "331907658~3"
+      ],
+      "exogenous_removed_lanes": [
+        "331907658~2_0",
+        "331907658~2_1"
+      ],
+      "opposing_section": "331907654~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 29242,
+      "sha256": "b2e196261d6bc58e40a000e0a8c52525d0e6d110989a548fa44015413ddd10c9"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 125086,
+      "sha256": "c1ea13d6069063bf5c714d605c9519a5cbc175439da99b9608e2d44222363a30"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/delmenhorst_de_borrow_b048__slot1/C11.json",
+      "json_sha256": "2754221c76eab4d19e52849507f5e1a0c03a98ed032ea7c340a6237a1f304520",
+      "md": "prompts/delmenhorst_de_borrow_b048__slot1/C11.md",
+      "md_sha256": "481279ba8f6c8e77ca54715d14b42b9307acd4d69a847d701c406751eb6ee575"
+    },
+    "C10": {
+      "json": "prompts/delmenhorst_de_borrow_b048__slot1/C10.json",
+      "json_sha256": "e7d5783b4d1b8d94eeb785dbfb51ecefd3a2660473387ea0c920c144f8b639e8",
+      "md": "prompts/delmenhorst_de_borrow_b048__slot1/C10.md",
+      "md_sha256": "1489b0ce67b25b94ec5a7bbcacd851c5624d03c8217f57aa3042dd9a4b92daaa"
+    },
+    "C01": {
+      "json": "prompts/delmenhorst_de_borrow_b048__slot1/C01.json",
+      "json_sha256": "a037182d278d7be0778fd616dc00f76f6582ba44a45fcc8814715e29e47c06a6",
+      "md": "prompts/delmenhorst_de_borrow_b048__slot1/C01.md",
+      "md_sha256": "3d306f36c4041afee0f211f84aa2ef22d52a6d49635a7b2d2e71f9fccd5d7d4f"
+    },
+    "C00": {
+      "json": "prompts/delmenhorst_de_borrow_b048__slot1/C00.json",
+      "json_sha256": "278a6fddfb5c2ff2232fdcb748facee225dc396c0c4c271fc9c157ed07b206d5",
+      "md": "prompts/delmenhorst_de_borrow_b048__slot1/C00.md",
+      "md_sha256": "25d6724f55ad572e1455cfc0d684ad95436399230238fdc2adbb28d7783c60a4"
+    },
+    "unmasked": {
+      "json": "prompts/delmenhorst_de_borrow_b048__slot1/unmasked.json",
+      "json_sha256": "df772884b6a170a6c00e90cbb274de6a8f8feae02967de79441da98d7e9e50c1",
+      "md": "prompts/delmenhorst_de_borrow_b048__slot1/unmasked.md",
+      "md_sha256": "2c5536d3a256cb6112f773ba508734a67d068feae6feaf1eb815a89aba31b61d"
+    }
+  }
+}

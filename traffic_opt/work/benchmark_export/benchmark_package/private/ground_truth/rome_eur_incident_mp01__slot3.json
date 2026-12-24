@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "rome_eur_incident_mp01__slot3",
+  "case_number": 24,
+  "blinded_case_id": "Case_24",
+  "case_code": "S3",
+  "case_id": "rome_eur_incident_mp01",
+  "role": "anchor",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": null,
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/rome_eur_incident_mp01",
+  "starter_file_relative": "traffic_opt/cases/rome_eur_incident_mp01/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/rome_eur_incident_mp01/reference_strategy.py",
+  "reference_strategy_sha256": "f9cc0a3b5a469a2c7541f504b4e1dd0242cf9fa5096c17be2bbee39c90d95603",
+  "seeds": {
+    "calibration": [
+      35100,
+      35101,
+      35102,
+      35103,
+      35104,
+      35105,
+      35106,
+      35107
+    ],
+    "validation": [
+      35200,
+      35201,
+      35202,
+      35203,
+      35204,
+      35205,
+      35206,
+      35207
+    ],
+    "heldout": [
+      35300,
+      35301,
+      35302,
+      35303,
+      35304,
+      35305,
+      35306,
+      35307
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 347.2,
+    "max_post_clear_travel_time": 213.7,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.8816,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 2.5405,
+  "s0_heldout_score": 0.347,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 2.552,
+  "s0_cal_seeds": [
+    35100,
+    35101
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_channel_e90_02__slot1",
+  "case_number": 18,
+  "blinded_case_id": "Case_18",
+  "case_code": "S4",
+  "case_id": "phoenix_central_channel_e90_02",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_18",
+    "location": "Phoenix_US",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_1526072530_1675450191_331945398"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_1526072530_1675450191_331945398' (22 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "-436947777#1",
+          "num_lanes": 4,
+          "right_edge": "422264018#0",
+          "straight_edge": "436947770#0",
+          "left_edge": "422094710#0"
+        },
+        "WB": {
+          "in_edge": "-436947770#1",
+          "num_lanes": 4,
+          "right_edge": "422094710#0",
+          "straight_edge": "436947777#0",
+          "left_edge": "422264018#0"
+        },
+        "NB": {
+          "in_edge": "436946290#0",
+          "num_lanes": 3,
+          "right_edge": "436947770#0",
+          "straight_edge": "422094710#0",
+          "left_edge": "436947777#0"
+        },
+        "SB": {
+          "in_edge": "436946287#0",
+          "num_lanes": 4,
+          "right_edge": "436947777#0",
+          "straight_edge": "422264018#0",
+          "left_edge": "436947770#0"
+        }
+      },
+      "exit_lane_counts": {
+        "422094710#0": 2,
+        "422264018#0": 2,
+        "436947770#0": 2,
+        "436947777#0": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 53090,
+      "sha256": "8b85ac17c8f23bc985f4f65a18b7f4ada51fd29bf6e0ad6bcbb19be24fe6b69c"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 51453,
+      "sha256": "8e1f7d7335fd3e9b59a902bb97ad4aba44aa6269a11e24490e2aca1cdb13fde4"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 814,
+      "sha256": "2c2fa94d7341575116f30a9017193778d1ac8e5215a40cf37d82dbbda39f2ca5"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 499747,
+      "sha256": "5877e8f21c56351e9cbce1afbb5690c8fdb238228449875838c71d87904c6ecd"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"-436947777#1\" to=\"422264018#0\"/>\\n    <delete from=\"-436947777#1\" to=\"436947770#0\"/>\\n    <delete from=\"-436947777#1\" to=\"422094710#0\"/>\\n    <connection from=\"-436947777#1\" to=\"422264018#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-436947777#1\" to=\"436947770#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-436947777#1\" to=\"422094710#0\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"-436947777#1\" to=\"422094710#0\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"-436947770#1\" to=\"422094710#0\"/>\\n    <delete from=\"-436947770#1\" to=\"436947777#0\"/>\\n    <delete from=\"-436947770#1\" to=\"422264018#0\"/>\\n    <connection from=\"-436947770#1\" to=\"422094710#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"-436947770#1\" to=\"436947777#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"-436947770#1\" to=\"422264018#0\" fromLane=\"2\" toLane=\"0\"/>\\n    <connection from=\"-436947770#1\" to=\"422264018#0\" fromLane=\"3\" toLane=\"1\"/>\\n    <delete from=\"436946290#0\" to=\"436947770#0\"/>\\n    <delete from=\"436946290#0\" to=\"422094710#0\"/>\\n    <delete from=\"436946290#0\" to=\"436947777#0\"/>\\n    <connection from=\"436946290#0\" to=\"436947770#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"436946290#0\" to=\"422094710#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"436946290#0\" to=\"436947777#0\" fromLane=\"2\" toLane=\"2\"/>\\n    <delete from=\"436946287#0\" to=\"436947777#0\"/>\\n    <delete from=\"436946287#0\" to=\"422264018#0\"/>\\n    <delete from=\"436946287#0\" to=\"436947770#0\"/>\\n    <connection from=\"436946287#0\" to=\"436947777#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"436946287#0\" to=\"422264018#0\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"436946287#0\" to=\"422264018#0\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"436946287#0\" to=\"436947770#0\" fromLane=\"3\" toLane=\"1\"/>\\n</connections>\\n'\n    ctx.run_netconvert(con, \"network.net.xml\")\n    links = ctx.tls_links(\"network.net.xml\", 'cluster_1526072530_1675450191_331945398')\n    n = len(links)\n    ew = set(['-436947770#1', '-436947777#1'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"cluster_1526072530_1675450191_331945398\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 24), (\"EW_SR\", 24), (\"NS_L\", 21), (\"NS_SR\", 21)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot1/C11.json",
+      "json_sha256": "e4e77f2725c17b65f04b1a94d182fa12b0642af5e06e559b0fdcc3b72a0df1e7",
+      "md": "prompts/phoenix_central_channel_e90_02__slot1/C11.md",
+      "md_sha256": "ae642e91bc99bc17633bcfe0e6f3d7117a60e2374ae8af1ac6545b6caf83ba21"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot1/C10.json",
+      "json_sha256": "0bc9e1131ef1b72809584c14b27e744fb0d01190473073ce43251995b71a4c3f",
+      "md": "prompts/phoenix_central_channel_e90_02__slot1/C10.md",
+      "md_sha256": "862338c1183c753fb36978d9c467af4bc6f52404825cc6347dd98267c79eba8d"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot1/C01.json",
+      "json_sha256": "f815946f7582bceff6a15a19b88ceb6d462a3069bbd699771fec86e50fd68df9",
+      "md": "prompts/phoenix_central_channel_e90_02__slot1/C01.md",
+      "md_sha256": "8595aefa1e28198f127e85284e85322b88dde3802b3586e9c44dfaf5bd6247b7"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot1/C00.json",
+      "json_sha256": "6ebb7322f20251966b4bd3c6f9676e8d73608547ffde28f3a59cef2f0a932ced",
+      "md": "prompts/phoenix_central_channel_e90_02__slot1/C00.md",
+      "md_sha256": "f5d14d215fef70bcffc013363cfd569455131947dc8bf99784e01b44fc8c20b0"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_channel_e90_02__slot1/unmasked.json",
+      "json_sha256": "a444e052e164864726db718e2109b005bfddaac8a2a7f40e8b6077469e086b62",
+      "md": "prompts/phoenix_central_channel_e90_02__slot1/unmasked.md",
+      "md_sha256": "1682fbfa94cb023a00ac868247ee5c0e672c84d1d554d03aa35e1a7b2346e56d"
+    }
+  }
+}

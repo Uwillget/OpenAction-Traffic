@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "bologna_pasubio_signal_b023__slot1",
+  "case_number": 15,
+  "blinded_case_id": "Case_15",
+  "case_code": "S1",
+  "case_id": "bologna_pasubio_signal_b023",
+  "role": "synthesized",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "shift_-20_antiphase",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/bologna_pasubio_signal_b023",
+  "starter_file_relative": "traffic_opt/cases/bologna_pasubio_signal_b023/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/bologna_pasubio_signal_b023/reference_strategy.py",
+  "reference_strategy_sha256": "bb29135235d3b0479df54e21b4c9cded7924d445fc1cd17aa422ff9880d9da31",
+  "seeds": {
+    "calibration": [
+      112301,
+      112302,
+      112303,
+      112304,
+      112305,
+      112306,
+      112307,
+      112308
+    ],
+    "validation": [
+      112321,
+      112322,
+      112323,
+      112324,
+      112325,
+      112326,
+      112327,
+      112328
+    ],
+    "heldout": [
+      112341,
+      112342,
+      112343,
+      112344,
+      112345,
+      112346,
+      112347,
+      112348
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 39.9,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8972,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.4207,
+  "s0_heldout_score": 0.2623,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 3.4465,
+  "s0_cal_seeds": [
+    112301,
+    112302
+  ]
+}

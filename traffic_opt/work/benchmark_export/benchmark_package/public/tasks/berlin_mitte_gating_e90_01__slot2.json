@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "berlin_mitte_gating_e90_01__slot2",
+  "case_number": 68,
+  "blinded_case_id": "Case_68",
+  "case_code": "S6",
+  "case_id": "berlin_mitte_gating_e90_01",
+  "city": "Berlin_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_68",
+    "location": "Berlin_DE",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_25663498"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (24 non-internal edges): upstream junction 'GS_25663498' is controllable, while downstream junction '408160921' is exogenous and not controllable. Intermediate link '-356359316#1' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '408160921' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "408160921",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 49441,
+      "sha256": "42dce490eebf90d4ed4fdebd0cd23bd67973a8f4cef42ef3511bbfe997698b47"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 452,
+      "sha256": "f38fb4f60e9de7ac08de715b1ca88c865460d7d59c98ab5b705526ef6872e528"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 375642,
+      "sha256": "a2dbfaa9cc1e8a82fc8eb6b49cba7e5515011f3fa4ae9e5711bae7bb74b20eaf"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"50\")\n    nphs[3].set(\"duration\", \"30\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"22\")\n    gphs[3].set(\"duration\", \"58\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 85.0:\n            self.want = True\n        elif self.want and occ <= 75.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"GS_25663498\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"GS_25663498\")\n                self.env.set_signal_program(\"GS_25663498\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot2/C11.json",
+      "json_sha256": "ee0df86b4dc338bc63106ef01cc5c5461a472743ee9f95bd035c960006cc13ea",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot2/C11.md",
+      "md_sha256": "7815d3106e404fc7eaa79e70288d48200302865c3e619f0389e1c950337defc6"
+    },
+    "C10": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot2/C10.json",
+      "json_sha256": "04f35f830c38f95e9da4a9ca66e7a333f8feb7452df109fccdad044e759ff3cd",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot2/C10.md",
+      "md_sha256": "f7cfc5d9e358bfdd005e94919958229944bce64f8a1b043a501aaf06b40e9b01"
+    },
+    "C01": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot2/C01.json",
+      "json_sha256": "5ebf9a9f41528fce06fc421fd40bc5fa75fb99b7377a2540d989d74c8a406f03",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot2/C01.md",
+      "md_sha256": "37d3c5d3892cc1e75a078780bf0317c9acb9817d8912cfc0f89b468f3b4f9306"
+    },
+    "C00": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot2/C00.json",
+      "json_sha256": "9790e1965db1011c0690e414f28fbd753cbf63871e9adc3eda47fdaf1405f591",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot2/C00.md",
+      "md_sha256": "7e364cd9577787670e87dd2b5063917f174448697f1d993b9db8718663bf5aac"
+    },
+    "unmasked": {
+      "json": "prompts/berlin_mitte_gating_e90_01__slot2/unmasked.json",
+      "json_sha256": "bdb5737fb63c68e6c21b3fbfe4a3e9c79a1da2983d53953e06f2c03aab21bb67",
+      "md": "prompts/berlin_mitte_gating_e90_01__slot2/unmasked.md",
+      "md_sha256": "36d34426b12201fe39db6c107e17de2816ab33ff084285ab923a92d022721b1d"
+    }
+  }
+}

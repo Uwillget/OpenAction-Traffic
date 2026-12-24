@@ -1,0 +1,221 @@
+{
+  "case_id": "chicago_rivernorth_incident_mp01",
+  "case_code": "S3",
+  "template_id": "incident_multipath_diversion_v2",
+  "template_version": "1.0.0",
+  "city": "Chicago_US",
+  "network_id": "chicago_rivernorth",
+  "horizon_seconds": 1800,
+  "cohort_window": [
+    120,
+    960
+  ],
+  "include_depart_delay": true,
+  "time_to_teleport": 900,
+  "merge_assist_seconds": 30,
+  "merge_assist_pre_seconds": 30,
+  "provenance": {
+    "source_network": "traffic_opt/data/networks_pool/chicago_rivernorth.net.xml",
+    "source_network_sha256": "2ef95f882ba0dcc100dca0b5d03e3952122abb937e51dabcbe344a25938052d1",
+    "extracted_edge_count": 184,
+    "interior_node_disjoint_detours": true,
+    "signature": "S3:Chicago_US:145857405#0"
+  },
+  "event": {
+    "type": "incident_lane_blockage",
+    "description": "An incident blocks the right lane (145857405#0_0) of the 2-lane arterial section 145857405#0 and restricts the remaining lane (145857405#0_1) to 1.8 m/s from t=120 s to t=600 s. Two edge-disjoint parallel detour corridors exist in the surrounding urban street grid with heterogeneous background traffic.",
+    "onset": 120,
+    "clear": 600,
+    "closed_lane": "145857405#0_0",
+    "open_lane": "145857405#0_1",
+    "open_lane_speed": 1.8,
+    "feed_lane": "1050971275#0_0",
+    "merge_target_lane_index": 1,
+    "owner": "exogenous_event",
+    "mechanism": "TraCI lane.setDisallowed + lane.setMaxSpeed at onset, restored at clear"
+  },
+  "topology": {
+    "incident_edge": "145857405#0",
+    "incident_lane": "145857405#0_0",
+    "approach_edge": "1050971275#0",
+    "exit_edge": "187126666#0",
+    "main_mid_edges": [
+      "145857405#0"
+    ],
+    "main_route": [
+      "24574542#0",
+      "1255430485#0",
+      "1031077603#0",
+      "435551652#0",
+      "435551654#0",
+      "435551653#0",
+      "435555344#0",
+      "983237119",
+      "1050971275#0",
+      "145857405#0",
+      "187126666#0",
+      "56720865#0",
+      "1449477171#0"
+    ],
+    "alternative_path": [
+      "-1532074179#2",
+      "-316762105#2",
+      "435556090#0",
+      "1295005067#0",
+      "-1295005068#2",
+      "-1295005068#0"
+    ],
+    "decoy_path": [
+      "1532074178#0",
+      "1532074216#0",
+      "24271825#2"
+    ],
+    "candidate_detours": [
+      {
+        "detour_id": "detour_1",
+        "edges": [
+          "1532074178#0",
+          "1532074216#0",
+          "24271825#2"
+        ],
+        "length_m": 259.2,
+        "min_lanes": 1
+      },
+      {
+        "detour_id": "detour_2",
+        "edges": [
+          "-1532074179#2",
+          "-316762105#2",
+          "435556090#0",
+          "1295005067#0",
+          "-1295005068#2",
+          "-1295005068#0"
+        ],
+        "length_m": 435.8,
+        "min_lanes": 1
+      }
+    ],
+    "upstream_storage_m": 501.4
+  },
+  "demand": {
+    "main_pre_vph": 0.0,
+    "main_inc_vph": 1100,
+    "main_post_vph": 1232,
+    "main_tail_vph": 440,
+    "bg_decoy_vph": 1150.0,
+    "bg_good_vph": 280.0,
+    "counts": {
+      "main": 292,
+      "bg_decoy": 364,
+      "bg_good": 89,
+      "total": 745
+    }
+  },
+  "reference": {
+    "share": 0.5,
+    "response_begin": 100,
+    "response_end": 580,
+    "detour_id": "detour_2",
+    "detour_edges": [
+      "-1532074179#2",
+      "-316762105#2",
+      "435556090#0",
+      "1295005067#0",
+      "-1295005068#2",
+      "-1295005068#0"
+    ]
+  },
+  "starting": {
+    "share": 0.0,
+    "response_begin": 120,
+    "response_end": 600
+  },
+  "degradations": {
+    "S0_comp": {
+      "type": "component_missing",
+      "description": "No incident diversion active (share=0.0); all main traffic queues behind the blocked lane.",
+      "share": 0.0,
+      "detour_id": null,
+      "response_begin": 120,
+      "response_end": 600,
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "type": "dominant_wrong_detour",
+      "description": "Naive shortest-path diversion sends incident traffic onto congested detour_1 (high exogenous background load).",
+      "share": 0.5,
+      "detour_id": "detour_1",
+      "detour_edges": [
+        "1532074178#0",
+        "1532074216#0",
+        "24271825#2"
+      ],
+      "response_begin": 100,
+      "response_end": 580,
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "type": "parameter_misconfigured",
+      "description": "Uses low-load detour_2 but with misconfigured parameters (under_divert_15: share=0.15, window=[100,580)).",
+      "preset": "under_divert_15",
+      "share": 0.15,
+      "detour_id": "detour_2",
+      "detour_edges": [
+        "-1532074179#2",
+        "-316762105#2",
+        "435556090#0",
+        "1295005067#0",
+        "-1295005068#2",
+        "-1295005068#0"
+      ],
+      "response_begin": 100,
+      "response_end": 580,
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 163.3,
+    "max_post_clear_travel_time": 137.5,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      37000,
+      37001,
+      37002,
+      37003,
+      37004,
+      37005,
+      37006,
+      37007
+    ],
+    "validation": [
+      37100,
+      37101,
+      37102,
+      37103,
+      37104,
+      37105,
+      37106,
+      37107
+    ],
+    "heldout": [
+      37200,
+      37201,
+      37202,
+      37203,
+      37204,
+      37205,
+      37206,
+      37207
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.70*(cohort_travel_time/163.3) + 0.30*(post_clear_travel_time/137.5)) + P_guard(S) + P_safe(S)",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)"
+  }
+}

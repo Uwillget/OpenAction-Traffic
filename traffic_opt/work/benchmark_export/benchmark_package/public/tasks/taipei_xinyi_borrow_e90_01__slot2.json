@@ -1,0 +1,82 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "taipei_xinyi_borrow_e90_01__slot2",
+  "case_number": 85,
+  "blinded_case_id": "Case_85",
+  "case_code": "S2",
+  "case_id": "taipei_xinyi_borrow_e90_01",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_85",
+    "location": "Taipei_TW",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (17 non-internal edges). On section 297603932#0~2 (part of chain 297603932#0~1 -> 297603932#0~2 -> 297603932#0~3), 3 right-side lane(s) (297603932#0~2_0, 297603932#0~2_1, 297603932#0~2_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 304408986#0~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 297603932#0~1 directly to downstream of 297603932#0~3 (replacing the 3-edge chain 297603932#0~1 -> 297603932#0~2 -> 297603932#0~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "297603932#0~1",
+        "297603932#0~2",
+        "297603932#0~3"
+      ],
+      "exogenous_removed_lanes": [
+        "297603932#0~2_0",
+        "297603932#0~2_1",
+        "297603932#0~2_2"
+      ],
+      "opposing_section": "304408986#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 42610,
+      "sha256": "c6de50026be8471ec0f9b34f13754fa6e48c275436cdcd956851f976abb1c4ee"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 183677,
+      "sha256": "1c57131536167735271dd68b90493a0c4bb1ad61e39cefa1f4522bd62ae016b4"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['297603932#0~1', '297603932#0~2', '297603932#0~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '297603932#0~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot2/C11.json",
+      "json_sha256": "0e31da95788b723a93404eb040e8a46d9ad78b5255207559d67822b6b38ebfc3",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot2/C11.md",
+      "md_sha256": "5069f6585e179ce3ba6f9716d874fde7064f0b1916296d606de060c3f9546fbd"
+    },
+    "C10": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot2/C10.json",
+      "json_sha256": "4a2c7751944cfcc702d5c77172c91e96ca925d358a4bdf47d5b4b83c75438810",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot2/C10.md",
+      "md_sha256": "fa79b8541975462eb001614194f226e38535916bf536741e392932e95ce37e46"
+    },
+    "C01": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot2/C01.json",
+      "json_sha256": "a4299e95f4964a0721cfb1ba282e374fb9e2d95b707f62dd0c62bd1bf0532922",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot2/C01.md",
+      "md_sha256": "e05e72e1b7ee3de7b1d6e5d385f70a449d3e3023cda80fac4be62749f3a1d8df"
+    },
+    "C00": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot2/C00.json",
+      "json_sha256": "c4a12fb3edf80e6ec68c26b1316f4fc91d43d2b64838b8661c4dea7ca3e39c82",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot2/C00.md",
+      "md_sha256": "b634746103c6e205908c89be7416871f556eb2fefdee2b0836fb277c95df435e"
+    },
+    "unmasked": {
+      "json": "prompts/taipei_xinyi_borrow_e90_01__slot2/unmasked.json",
+      "json_sha256": "83fc7b8bbfc5f9503835eaa91e2883b019c662c4069636b2bae2569a6f0c0797",
+      "md": "prompts/taipei_xinyi_borrow_e90_01__slot2/unmasked.md",
+      "md_sha256": "75a1b96e626ef1b68853587a79a948686cf3488cf11f1fa283183d5d03b104a5"
+    }
+  }
+}

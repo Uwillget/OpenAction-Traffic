@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "rome_magliana_signal_b045__slot2",
+  "case_number": 23,
+  "blinded_case_id": "Case_23",
+  "case_code": "S1",
+  "case_id": "rome_magliana_signal_b045",
+  "role": "synthesized",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "opp_split_zero_off",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/rome_magliana_signal_b045",
+  "starter_file_relative": "traffic_opt/cases/rome_magliana_signal_b045/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/rome_magliana_signal_b045/reference_strategy.py",
+  "reference_strategy_sha256": "0d8d9ea4942fde4534f53c83a4782719cdcac5b1984870da02232ed0d3a0f3a6",
+  "seeds": {
+    "calibration": [
+      114501,
+      114502,
+      114503,
+      114504,
+      114505,
+      114506,
+      114507,
+      114508
+    ],
+    "validation": [
+      114521,
+      114522,
+      114523,
+      114524,
+      114525,
+      114526,
+      114527,
+      114528
+    ],
+    "heldout": [
+      114541,
+      114542,
+      114543,
+      114544,
+      114545,
+      114546,
+      114547,
+      114548
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 56.9,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8901,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 4.6623,
+  "s0_heldout_score": 0.1909,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.6906,
+  "s0_cal_seeds": [
+    114501,
+    114502
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "phoenix_central_channel_e90_02__slot2",
+  "case_number": 18,
+  "blinded_case_id": "Case_18",
+  "case_code": "S4",
+  "case_id": "phoenix_central_channel_e90_02",
+  "role": "synthesized",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "signal_only_no_channelization",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/phoenix_central_channel_e90_02",
+  "starter_file_relative": "traffic_opt/cases/phoenix_central_channel_e90_02/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/phoenix_central_channel_e90_02/reference_strategy.py",
+  "reference_strategy_sha256": "20ecb7a7c76f926cde978ef3ab43db12c1febb1faf9d43bfd7bcd695a56a830b",
+  "seeds": {
+    "calibration": [
+      54400,
+      54401,
+      54402,
+      54403,
+      54404,
+      54405,
+      54406,
+      54407
+    ],
+    "validation": [
+      54500,
+      54501,
+      54502,
+      54503,
+      54504,
+      54505,
+      54506,
+      54507
+    ],
+    "heldout": [
+      54600,
+      54601,
+      54602,
+      54603,
+      54604,
+      54605,
+      54606,
+      54607
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 102.1,
+    "min_arrival_ratio": 0.99,
+    "max_ns_travel_time": 108.2
+  },
+  "s_star_heldout_j_global": 0.8401,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 7.8752,
+  "s0_heldout_score": 0.1067,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 7.885,
+  "s0_cal_seeds": [
+    54400,
+    54401
+  ]
+}

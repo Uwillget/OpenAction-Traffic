@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-442044.29,-4475858.13" convBoundary="0.00,0.00,737.97,674.41" origBoundary="-3.702538,40.419699,-3.668765,40.439268" projParameter="+proj=utm +zone=30 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":143495443_0" function="internal">
+        <lane id=":143495443_0_0" index="0" speed="13.89" length="2.99" shape="466.07,373.66 462.97,373.90"/>
+        <lane id=":143495443_0_1" index="1" speed="13.89" length="2.99" shape="465.77,370.48 462.78,370.70"/>
+        <lane id=":143495443_0_2" index="2" speed="13.89" length="2.99" shape="465.47,367.29 462.60,367.51"/>
+    </edge>
+    <edge id=":143496213_0" function="internal">
+        <lane id=":143496213_0_0" index="0" speed="13.89" length="0.30" shape="584.10,364.49 583.81,364.51"/>
+        <lane id=":143496213_0_1" index="1" speed="13.89" length="0.30" shape="583.86,361.29 583.56,361.32"/>
+        <lane id=":143496213_0_2" index="2" speed="13.89" length="0.30" shape="583.61,358.10 583.31,358.13"/>
+    </edge>
+    <edge id=":143504242_0" function="internal">
+        <lane id=":143504242_0_0" index="0" speed="13.89" length="2.97" shape="110.61,386.45 113.56,386.22"/>
+        <lane id=":143504242_0_1" index="1" speed="13.89" length="2.97" shape="110.85,389.64 113.83,389.41"/>
+    </edge>
+    <edge id=":143504243_0" function="internal">
+        <lane id=":143504243_0_0" index="0" speed="13.89" length="0.25" shape="219.54,390.72 219.34,390.74"/>
+        <lane id=":143504243_0_1" index="1" speed="13.89" length="0.25" shape="219.34,387.53 219.09,387.55"/>
+        <lane id=":143504243_0_2" index="2" speed="13.89" length="0.25" shape="219.14,384.34 218.85,384.36"/>
+    </edge>
+    <edge id=":143504243_3" function="internal">
+        <lane id=":143504243_3_0" index="0" speed="13.89" length="0.36" shape="218.36,377.98 218.74,377.95"/>
+        <lane id=":143504243_3_1" index="1" speed="13.89" length="0.36" shape="218.60,381.17 218.94,381.14"/>
+    </edge>
+    <edge id=":cluster_143500439_1505106067_0" function="internal">
+        <lane id=":cluster_143500439_1505106067_0_0" index="0" speed="13.89" length="3.42" shape="335.55,509.59 335.32,506.15"/>
+        <lane id=":cluster_143500439_1505106067_0_1" index="1" speed="13.89" length="3.42" shape="338.74,509.35 338.51,505.95"/>
+        <lane id=":cluster_143500439_1505106067_0_2" index="2" speed="13.89" length="3.42" shape="341.93,509.12 341.70,505.74"/>
+    </edge>
+    <edge id=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0" function="internal">
+        <lane id=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_0" index="0" speed="13.89" length="15.15" shape="326.08,132.22 327.16,147.33"/>
+        <lane id=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_1" index="1" speed="13.89" length="15.15" shape="322.89,132.45 323.97,147.56"/>
+        <lane id=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_2" index="2" speed="13.89" length="15.15" shape="319.70,132.68 320.78,147.79"/>
+    </edge>
+    <edge id=":cluster_1505106043_29802998_0" function="internal">
+        <lane id=":cluster_1505106043_29802998_0_0" index="0" speed="13.89" length="3.02" shape="334.93,255.38 335.16,258.41"/>
+        <lane id=":cluster_1505106043_29802998_0_1" index="1" speed="13.89" length="3.02" shape="331.74,255.64 331.97,258.65"/>
+        <lane id=":cluster_1505106043_29802998_0_2" index="2" speed="13.89" length="3.02" shape="328.55,255.89 328.78,258.88"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_0" function="internal">
+        <lane id=":cluster_1505106056_29802999_0_0" index="0" speed="6.59" length="9.19" shape="327.80,389.75 327.28,387.33 326.08,385.64 324.21,384.69 321.67,384.49"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_1" function="internal">
+        <lane id=":cluster_1505106056_29802999_1_0" index="0" speed="13.89" length="24.18" shape="327.80,389.75 326.18,365.59"/>
+        <lane id=":cluster_1505106056_29802999_1_1" index="1" speed="13.89" length="24.18" shape="330.99,389.50 329.37,365.38"/>
+        <lane id=":cluster_1505106056_29802999_1_2" index="2" speed="13.89" length="24.18" shape="334.18,389.25 332.56,365.16"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_4" function="internal">
+        <lane id=":cluster_1505106056_29802999_4_0" index="0" speed="10.52" length="7.41" shape="334.18,389.25 334.72,382.53 335.03,381.94"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_19" function="internal">
+        <lane id=":cluster_1505106056_29802999_19_0" index="0" speed="10.52" length="17.72" shape="335.03,381.94 337.36,377.56 342.11,374.34 348.97,372.86"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_5" function="internal">
+        <lane id=":cluster_1505106056_29802999_5_0" index="0" speed="6.52" length="9.08" shape="349.70,382.43 347.25,382.97 345.57,384.15 344.64,385.98 344.48,388.45"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_6" function="internal">
+        <lane id=":cluster_1505106056_29802999_6_0" index="0" speed="13.89" length="28.03" shape="349.70,382.43 321.67,384.49"/>
+        <lane id=":cluster_1505106056_29802999_6_1" index="1" speed="13.89" length="28.03" shape="349.45,379.24 321.49,381.29"/>
+        <lane id=":cluster_1505106056_29802999_6_2" index="2" speed="13.89" length="28.03" shape="349.21,376.05 321.31,378.10"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_9" function="internal">
+        <lane id=":cluster_1505106056_29802999_9_0" index="0" speed="9.93" length="6.68" shape="349.21,376.05 342.53,375.83"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_20" function="internal">
+        <lane id=":cluster_1505106056_29802999_20_0" index="0" speed="9.93" length="15.93" shape="342.53,375.83 342.23,375.82 337.12,373.93 333.90,370.38 332.56,365.16"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_10" function="internal">
+        <lane id=":cluster_1505106056_29802999_10_0" index="0" speed="6.48" length="9.03" shape="342.76,364.49 343.27,366.92 344.43,368.59 346.25,369.50 348.72,369.67"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_11" function="internal">
+        <lane id=":cluster_1505106056_29802999_11_0" index="0" speed="13.89" length="24.06" shape="342.76,364.49 344.48,388.45"/>
+        <lane id=":cluster_1505106056_29802999_11_1" index="1" speed="13.89" length="24.06" shape="339.57,364.70 341.29,388.70"/>
+        <lane id=":cluster_1505106056_29802999_11_2" index="2" speed="13.89" length="24.06" shape="336.38,364.91 338.10,388.95"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_14" function="internal">
+        <lane id=":cluster_1505106056_29802999_14_0" index="0" speed="9.98" length="5.85" shape="336.38,364.91 335.73,370.34 335.52,370.66"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_21" function="internal">
+        <lane id=":cluster_1505106056_29802999_21_0" index="0" speed="9.98" length="16.91" shape="335.52,370.66 333.00,374.35 328.20,376.94 321.31,378.10"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_15" function="internal">
+        <lane id=":cluster_1505106056_29802999_15_0" index="0" speed="6.54" length="9.20" shape="320.95,371.71 323.38,371.21 325.06,370.02 325.99,368.15 326.18,365.59"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_16" function="internal">
+        <lane id=":cluster_1505106056_29802999_16_0" index="0" speed="13.89" length="27.88" shape="320.95,371.71 348.72,369.67"/>
+        <lane id=":cluster_1505106056_29802999_16_1" index="1" speed="13.89" length="27.88" shape="321.13,374.90 348.97,372.86"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_18" function="internal">
+        <lane id=":cluster_1505106056_29802999_18_0" index="0" speed="10.55" length="4.72" shape="321.13,374.90 325.84,375.27"/>
+    </edge>
+    <edge id=":cluster_1505106056_29802999_22" function="internal">
+        <lane id=":cluster_1505106056_29802999_22_0" index="0" speed="10.55" length="20.27" shape="325.84,375.27 328.12,375.45 333.28,377.97 336.60,382.47 338.10,388.95"/>
+    </edge>
+
+    <edge id="-367214633#2" from="143495443" to="cluster_1505106056_29802999" priority="10" type="highway.tertiary" shape="463.89,365.83 455.24,366.33 374.20,372.54 354.12,374.07 340.23,375.13">
+        <lane id="-367214633#2_0" index="0" speed="13.89" length="113.65" shape="462.97,373.90 455.78,374.31 374.81,380.52 354.73,382.05 349.70,382.43"/>
+        <lane id="-367214633#2_1" index="1" speed="13.89" length="113.65" shape="462.78,370.70 455.56,371.12 374.57,377.33 354.48,378.86 349.45,379.24"/>
+        <lane id="-367214633#2_2" index="2" speed="13.89" length="113.65" shape="462.60,367.51 455.35,367.93 374.32,374.14 354.24,375.67 349.21,376.05"/>
+    </edge>
+    <edge id="-417988257#2" from="143504243" to="143504242" priority="10" type="highway.tertiary" shape="218.88,382.75 208.60,383.54 191.47,384.84 137.45,389.08 121.42,390.39 112.45,391.13">
+        <lane id="-417988257#2_0" index="0" speed="13.89" length="105.06" shape="219.34,390.74 209.21,391.52 192.09,392.82 138.08,397.06 122.07,398.36 114.62,398.98"/>
+        <lane id="-417988257#2_1" index="1" speed="13.89" length="105.06" shape="219.09,387.55 208.96,388.33 191.84,389.63 137.83,393.87 121.81,395.17 114.35,395.79"/>
+        <lane id="-417988257#2_2" index="2" speed="13.89" length="105.06" shape="218.85,384.36 208.72,385.14 191.59,386.44 137.58,390.68 121.55,391.98 114.09,392.60"/>
+    </edge>
+    <edge id="-417988258#2" from="cluster_1505106056_29802999" to="143504243" priority="10" type="highway.tertiary" shape="330.07,376.00 316.62,376.76 286.44,378.50 227.17,382.23 218.88,382.75">
+        <lane id="-417988258#2_0" index="0" speed="13.89" length="102.35" shape="321.67,384.49 317.08,384.75 286.92,386.49 227.67,390.21 219.54,390.72"/>
+        <lane id="-417988258#2_1" index="1" speed="13.89" length="102.35" shape="321.49,381.29 316.89,381.55 286.73,383.29 227.47,387.02 219.34,387.53"/>
+        <lane id="-417988258#2_2" index="2" speed="13.89" length="102.35" shape="321.31,378.10 316.71,378.36 286.54,380.10 227.27,383.83 219.14,384.34"/>
+    </edge>
+    <edge id="-616782730#1" from="cluster_143504736_143613589_2533399082_2533399083_#4more" to="143496213" priority="10" type="highway.tertiary" shape="713.57,347.85 688.89,348.47 676.30,349.41 645.69,351.75 611.38,354.38 609.62,354.51 595.35,355.60 583.34,356.52">
+        <lane id="-616782730#1_0" index="0" speed="13.89" length="154.40" shape="738.02,355.24 689.29,356.46 676.91,357.39 646.30,359.73 611.99,362.36 610.23,362.49 595.96,363.58 584.10,364.49"/>
+        <lane id="-616782730#1_1" index="1" speed="13.89" length="154.40" shape="737.94,352.04 689.13,353.27 676.66,354.20 646.06,356.54 611.75,359.17 609.98,359.30 595.72,360.39 583.86,361.29"/>
+        <lane id="-616782730#1_2" index="2" speed="13.89" length="154.40" shape="737.86,348.84 688.97,350.07 676.42,351.01 645.81,353.35 611.50,355.98 609.74,356.11 595.47,357.20 583.61,358.10"/>
+    </edge>
+    <edge id="-857656534#2" from="143496213" to="143495443" priority="10" type="highway.tertiary" shape="583.34,356.52 574.95,357.17 500.91,362.83 473.47,364.94 463.89,365.83">
+        <lane id="-857656534#2_0" index="0" speed="13.89" length="118.15" shape="583.81,364.51 575.56,365.15 501.52,370.81 474.15,372.91 466.07,373.66"/>
+        <lane id="-857656534#2_1" index="1" speed="13.89" length="118.15" shape="583.56,361.32 575.32,361.96 501.28,367.62 473.88,369.72 465.77,370.48"/>
+        <lane id="-857656534#2_2" index="2" speed="13.89" length="118.15" shape="583.31,358.13 575.07,358.77 501.03,364.43 473.61,366.53 465.47,367.29"/>
+    </edge>
+    <edge id="137206572#0" from="cluster_1505106009_28096494" to="cluster_143598548_1505106020_1505106024_1505106027_#2more" priority="11" type="highway.secondary" spreadType="center" shape="313.84,0.00 314.35,13.00 321.86,118.10 322.89,132.45">
+        <lane id="137206572#0_0" index="0" speed="13.89" length="132.56" shape="317.05,0.08 317.55,12.82 325.05,117.87 326.08,132.22"/>
+        <lane id="137206572#0_1" index="1" speed="13.89" length="132.56" shape="313.85,0.20 314.35,13.00 321.86,118.10 322.89,132.45"/>
+        <lane id="137206572#0_2" index="2" speed="13.89" length="132.56" shape="310.65,0.33 311.15,13.18 318.67,118.33 319.70,132.68"/>
+    </edge>
+    <edge id="301549846#0" from="cluster_1505106104_2937808257_2937808258_29803001_#1more" to="cluster_143500439_1505106067" priority="11" type="highway.secondary" spreadType="center" shape="350.73,670.67 349.83,660.60 349.52,657.15 339.74,523.13 338.63,507.84">
+        <lane id="301549846#0_0" index="0" speed="13.89" length="165.99" shape="347.92,675.17 346.64,660.89 346.33,657.41 336.55,523.36 335.55,509.59"/>
+        <lane id="301549846#0_1" index="1" speed="13.89" length="165.99" shape="351.11,674.88 349.83,660.60 349.52,657.15 339.74,523.13 338.74,509.35"/>
+        <lane id="301549846#0_2" index="2" speed="13.89" length="165.99" shape="354.29,674.60 353.02,660.31 352.71,656.89 342.93,522.90 341.93,509.12"/>
+    </edge>
+    <edge id="367214520#0" from="cluster_143598548_1505106020_1505106024_1505106027_#2more" to="cluster_1505106043_29802998" priority="11" type="highway.secondary" spreadType="center" shape="323.97,147.56 325.02,162.22 330.94,245.60 331.86,257.15">
+        <lane id="367214520#0_0" index="0" speed="13.89" length="108.36" shape="327.16,147.33 328.21,161.99 334.13,245.37 334.93,255.38"/>
+        <lane id="367214520#0_1" index="1" speed="13.89" length="108.36" shape="323.97,147.56 325.02,162.22 330.94,245.60 331.74,255.64"/>
+        <lane id="367214520#0_2" index="2" speed="13.89" length="108.36" shape="320.78,147.79 321.83,162.45 327.75,245.83 328.55,255.89"/>
+    </edge>
+    <edge id="367214520#3" from="cluster_1505106043_29802998" to="cluster_1505106056_29802999" priority="11" type="highway.secondary" spreadType="center" shape="331.86,257.15 335.93,312.75 339.32,360.75 340.23,375.13">
+        <lane id="367214520#3_0" index="0" speed="13.89" length="106.33" shape="335.16,258.41 339.12,312.52 342.51,360.54 342.76,364.49"/>
+        <lane id="367214520#3_1" index="1" speed="13.89" length="106.33" shape="331.97,258.65 335.93,312.75 339.32,360.75 339.57,364.70"/>
+        <lane id="367214520#3_2" index="2" speed="13.89" length="106.33" shape="328.78,258.88 332.74,312.98 336.13,360.96 336.38,364.91"/>
+    </edge>
+    <edge id="367214632#0" from="cluster_1505106056_29802999" to="cluster_143500439_1505106067" priority="11" type="highway.secondary" spreadType="center" shape="340.23,375.13 341.71,394.02 348.98,495.04 350.10,507.02">
+        <lane id="367214632#0_0" index="0" speed="13.89" length="116.84" shape="344.48,388.45 344.90,393.78 352.17,494.78 353.13,505.02"/>
+        <lane id="367214632#0_1" index="1" speed="13.89" length="116.84" shape="341.29,388.70 341.71,394.02 348.98,495.04 349.93,505.22"/>
+        <lane id="367214632#0_2" index="2" speed="13.89" length="116.84" shape="338.10,388.95 338.52,394.26 345.79,495.30 346.74,505.42"/>
+    </edge>
+    <edge id="367214633#0" from="cluster_1505106056_29802999" to="143495443" priority="10" type="highway.tertiary" shape="340.23,375.13 354.12,374.07 374.20,372.54 455.24,366.33 463.89,365.83">
+        <lane id="367214633#0_0" index="0" speed="13.89" length="113.80" shape="348.72,369.67 353.76,369.28 373.83,367.75 454.92,361.54 462.23,361.12"/>
+        <lane id="367214633#0_1" index="1" speed="13.89" length="113.80" shape="348.97,372.86 354.00,372.47 374.08,370.94 455.13,364.73 462.41,364.31"/>
+    </edge>
+    <edge id="417988256#0" from="29739619" to="143504242" priority="10" type="highway.tertiary" shape="0.00,399.29 20.83,397.97 102.78,391.84 112.45,391.13">
+        <lane id="417988256#0_0" index="0" speed="13.89" length="111.22" shape="-0.30,394.50 20.50,393.18 102.42,387.05 110.61,386.45"/>
+        <lane id="417988256#0_1" index="1" speed="13.89" length="111.22" shape="-0.10,397.69 20.72,396.37 102.66,390.24 110.85,389.64"/>
+    </edge>
+    <edge id="417988257#0" from="143504242" to="143504243" priority="10" type="highway.tertiary" shape="112.45,391.13 121.42,390.39 137.45,389.08 191.47,384.84 208.60,383.54 218.88,382.75">
+        <lane id="417988257#0_0" index="0" speed="13.89" length="105.11" shape="113.56,386.22 121.03,385.61 137.07,384.30 191.10,380.05 208.24,378.75 218.36,377.98"/>
+        <lane id="417988257#0_1" index="1" speed="13.89" length="105.11" shape="113.83,389.41 121.29,388.80 137.32,387.49 191.35,383.24 208.48,381.94 218.60,381.17"/>
+    </edge>
+    <edge id="417988258#0" from="143504243" to="cluster_1505106056_29802999" priority="10" type="highway.tertiary" shape="218.88,382.75 227.17,382.23 286.44,378.50 316.62,376.76 330.07,376.00">
+        <lane id="417988258#0_0" index="0" speed="13.89" length="102.40" shape="218.74,377.95 226.87,377.44 286.15,373.71 316.35,371.97 320.95,371.71"/>
+        <lane id="417988258#0_1" index="1" speed="13.89" length="102.40" shape="218.94,381.14 227.07,380.63 286.34,376.90 316.53,375.16 321.13,374.90"/>
+    </edge>
+    <edge id="429692905#0" from="cluster_1505106056_29802999" to="cluster_1505106043_29802998" priority="11" type="highway.secondary" spreadType="center" shape="330.07,376.00 329.01,359.95 326.00,323.15 323.16,291.65 321.54,272.23 320.56,257.96">
+        <lane id="429692905#0_0" index="0" speed="13.89" length="106.26" shape="326.18,365.59 325.82,360.19 322.81,323.42 319.97,291.93 318.35,272.47 317.47,259.71"/>
+        <lane id="429692905#0_1" index="1" speed="13.89" length="106.26" shape="329.37,365.38 329.01,359.95 326.00,323.15 323.16,291.65 321.54,272.23 320.66,259.47"/>
+        <lane id="429692905#0_2" index="2" speed="13.89" length="106.26" shape="332.56,365.16 332.20,359.71 329.19,322.88 326.35,291.37 324.73,271.99 323.86,259.24"/>
+    </edge>
+    <edge id="934394519#0" from="cluster_143500439_1505106067" to="cluster_1505106056_29802999" priority="11" type="highway.secondary" spreadType="center" shape="338.63,507.84 337.90,496.39 331.36,394.86 330.07,376.00">
+        <lane id="934394519#0_0" index="0" speed="13.89" length="116.68" shape="335.32,506.15 334.71,496.60 328.17,395.07 327.80,389.75"/>
+        <lane id="934394519#0_1" index="1" speed="13.89" length="116.68" shape="338.51,505.95 337.90,496.39 331.36,394.86 330.99,389.50"/>
+        <lane id="934394519#0_2" index="2" speed="13.89" length="116.68" shape="341.70,505.74 341.09,496.18 334.55,394.65 334.18,389.25"/>
+    </edge>
+
+    <tlLogic id="GS_cluster_1505106056_29802999" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGGGgrrrrrGGGGgrrrr"/>
+        <phase duration="3"  state="yyyyyrrrrryyyyyrrrr"/>
+        <phase duration="42" state="rrrrrGGGGgrrrrrGGGg"/>
+        <phase duration="3"  state="rrrrryyyyyrrrrryyyy"/>
+    </tlLogic>
+
+    <junction id="143495443" type="priority" x="463.89" y="365.83" incLanes="-857656534#2_0 -857656534#2_1 -857656534#2_2 367214633#0_0 367214633#0_1" intLanes=":143495443_0_0 :143495443_0_1 :143495443_0_2" shape="466.21,375.26 465.33,365.70 462.14,359.52 463.06,375.49">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="143496213" type="priority" x="583.34" y="356.52" incLanes="-616782730#1_0 -616782730#1_1 -616782730#1_2" intLanes=":143496213_0_0 :143496213_0_1 :143496213_0_2" shape="584.22,366.08 583.49,356.51 583.19,356.53 583.93,366.10">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="143504242" type="priority" x="112.45" y="391.13" incLanes="-417988257#2_0 -417988257#2_1 -417988257#2_2 417988256#0_0 417988256#0_1" intLanes=":143504242_0_0 :143504242_0_1" shape="114.75,400.57 113.43,384.63 110.49,384.86 110.96,391.24">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="143504243" type="priority" x="218.88" y="382.75" incLanes="-417988258#2_0 -417988258#2_1 -417988258#2_2 417988257#0_0 417988257#0_1" intLanes=":143504243_0_0 :143504243_0_1 :143504243_0_2 :143504243_3_0 :143504243_3_1" shape="219.64,392.32 218.64,376.35 218.23,376.38 219.46,392.33">
+        <request index="0" response="00000" foes="00000" cont="0"/>
+        <request index="1" response="00000" foes="00000" cont="0"/>
+        <request index="2" response="00000" foes="00000" cont="0"/>
+        <request index="3" response="00000" foes="00000" cont="0"/>
+        <request index="4" response="00000" foes="00000" cont="0"/>
+    </junction>
+    <junction id="29739619" type="dead_end" x="0.00" y="399.29" incLanes="" intLanes="" shape="0.00,399.29 -0.40,392.90"/>
+    <junction id="cluster_143500439_1505106067" type="priority" x="344.37" y="507.43" incLanes="301549846#0_0 301549846#0_1 301549846#0_2 367214632#0_0 367214632#0_1 367214632#0_2" intLanes=":cluster_143500439_1505106067_0_0 :cluster_143500439_1505106067_0_1 :cluster_143500439_1505106067_0_2" shape="333.95,509.70 343.53,509.01 354.72,504.91 333.72,506.25">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="cluster_143504736_143613589_2533399082_2533399083_#4more" type="dead_end" x="737.97" y="353.29" incLanes="" intLanes="" shape="737.82,347.24 738.06,356.84"/>
+    <junction id="cluster_143598548_1505106020_1505106024_1505106027_#2more" type="priority" x="317.96" y="140.65" incLanes="137206572#0_0 137206572#0_1 137206572#0_2" intLanes=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_0 :cluster_143598548_1505106020_1505106024_1505106027_#2more_0_1 :cluster_143598548_1505106020_1505106024_1505106027_#2more_0_2" shape="319.18,147.90 328.76,147.22 327.68,132.11 318.10,132.79">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="cluster_1505106009_28096494" type="dead_end" x="309.06" y="0.39" incLanes="" intLanes="" shape="309.05,0.39 318.64,0.01"/>
+    <junction id="cluster_1505106043_29802998" type="priority" x="326.21" y="257.55" incLanes="429692905#0_0 429692905#0_1 429692905#0_2 367214520#0_0 367214520#0_1 367214520#0_2" intLanes=":cluster_1505106043_29802998_0_0 :cluster_1505106043_29802998_0_1 :cluster_1505106043_29802998_0_2" shape="315.88,259.82 336.76,258.29 336.52,255.26 326.95,256.02">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="cluster_1505106056_29802999" type="traffic_light" x="335.15" y="375.56" incLanes="934394519#0_0 934394519#0_1 934394519#0_2 -367214633#2_0 -367214633#2_1 -367214633#2_2 367214520#3_0 367214520#3_1 367214520#3_2 417988258#0_0 417988258#0_1" intLanes=":cluster_1505106056_29802999_0_0 :cluster_1505106056_29802999_1_0 :cluster_1505106056_29802999_1_1 :cluster_1505106056_29802999_1_2 :cluster_1505106056_29802999_19_0 :cluster_1505106056_29802999_5_0 :cluster_1505106056_29802999_6_0 :cluster_1505106056_29802999_6_1 :cluster_1505106056_29802999_6_2 :cluster_1505106056_29802999_20_0 :cluster_1505106056_29802999_10_0 :cluster_1505106056_29802999_11_0 :cluster_1505106056_29802999_11_1 :cluster_1505106056_29802999_11_2 :cluster_1505106056_29802999_21_0 :cluster_1505106056_29802999_15_0 :cluster_1505106056_29802999_16_0 :cluster_1505106056_29802999_16_1 :cluster_1505106056_29802999_22_0" shape="326.21,389.88 346.08,388.32 346.36,386.07 346.86,385.26 347.60,384.64 348.59,384.23 349.82,384.03 348.60,368.07 346.36,367.80 345.55,367.30 344.94,366.57 344.55,365.60 344.36,364.38 324.58,365.69 324.29,368.05 323.79,368.89 323.05,369.52 322.07,369.92 320.86,370.11 321.76,386.08 324.11,386.40 324.96,386.92 325.59,387.67 326.01,388.65">
+        <request index="0"  response="0000000000000000000" foes="0000000000111000000" cont="0"/>
+        <request index="1"  response="1000000000000000000" foes="1111100001111000000" cont="0"/>
+        <request index="2"  response="1000000000000000000" foes="1111100001111000000" cont="0"/>
+        <request index="3"  response="1000000001000000000" foes="1111100001111000000" cont="0"/>
+        <request index="4"  response="1000011101000000000" foes="1110011101111000000" cont="1"/>
+        <request index="5"  response="0000011100000000000" foes="0000011100000000000" cont="0"/>
+        <request index="6"  response="0000111100000011111" foes="1000111100000011111" cont="0"/>
+        <request index="7"  response="0000111100000011111" foes="1000111100000011111" cont="0"/>
+        <request index="8"  response="0000111100000011111" foes="1000111100000011111" cont="0"/>
+        <request index="9"  response="0110111100000011110" foes="0110111100000011110" cont="1"/>
+        <request index="10" response="0000000000000000000" foes="0110000000000000000" cont="0"/>
+        <request index="11" response="0000000001000000000" foes="1110000001111110000" cont="0"/>
+        <request index="12" response="0000000001000000000" foes="1110000001111110000" cont="0"/>
+        <request index="13" response="1000000001000000000" foes="1110000001111110000" cont="0"/>
+        <request index="14" response="1000000001000001110" foes="1110000001111001110" cont="1"/>
+        <request index="15" response="0000000000000001110" foes="0000000000000001110" cont="0"/>
+        <request index="16" response="0000111110000011110" foes="0000111111000011110" cont="0"/>
+        <request index="17" response="0000111110000011110" foes="0000111111000011110" cont="0"/>
+        <request index="18" response="0000111100111011110" foes="0000111100111011110" cont="1"/>
+    </junction>
+    <junction id="cluster_1505106104_2937808257_2937808258_29803001_#1more" type="dead_end" x="356.40" y="674.41" incLanes="" intLanes="" shape="355.89,674.46 346.33,675.31"/>
+
+    <junction id=":cluster_1505106056_29802999_19_0" type="internal" x="335.03" y="381.94" incLanes=":cluster_1505106056_29802999_4_0 367214520#3_0 367214520#3_1 367214520#3_2" intLanes=":cluster_1505106056_29802999_6_0 :cluster_1505106056_29802999_6_1 :cluster_1505106056_29802999_6_2 :cluster_1505106056_29802999_9_0 :cluster_1505106056_29802999_10_0 :cluster_1505106056_29802999_11_0 :cluster_1505106056_29802999_11_1 :cluster_1505106056_29802999_11_2 :cluster_1505106056_29802999_16_0 :cluster_1505106056_29802999_16_1 :cluster_1505106056_29802999_18_0"/>
+    <junction id=":cluster_1505106056_29802999_20_0" type="internal" x="342.53" y="375.83" incLanes=":cluster_1505106056_29802999_9_0 417988258#0_0 417988258#0_1" intLanes=":cluster_1505106056_29802999_1_0 :cluster_1505106056_29802999_1_1 :cluster_1505106056_29802999_1_2 :cluster_1505106056_29802999_4_0 :cluster_1505106056_29802999_11_0 :cluster_1505106056_29802999_11_1 :cluster_1505106056_29802999_11_2 :cluster_1505106056_29802999_14_0 :cluster_1505106056_29802999_15_0 :cluster_1505106056_29802999_16_0 :cluster_1505106056_29802999_16_1"/>
+    <junction id=":cluster_1505106056_29802999_21_0" type="internal" x="335.52" y="370.66" incLanes=":cluster_1505106056_29802999_14_0 934394519#0_0 934394519#0_1 934394519#0_2" intLanes=":cluster_1505106056_29802999_0_0 :cluster_1505106056_29802999_1_0 :cluster_1505106056_29802999_1_1 :cluster_1505106056_29802999_1_2 :cluster_1505106056_29802999_6_0 :cluster_1505106056_29802999_6_1 :cluster_1505106056_29802999_6_2 :cluster_1505106056_29802999_9_0 :cluster_1505106056_29802999_16_0 :cluster_1505106056_29802999_16_1 :cluster_1505106056_29802999_18_0"/>
+    <junction id=":cluster_1505106056_29802999_22_0" type="internal" x="325.84" y="375.27" incLanes=":cluster_1505106056_29802999_18_0 -367214633#2_0 -367214633#2_1 -367214633#2_2" intLanes=":cluster_1505106056_29802999_1_0 :cluster_1505106056_29802999_1_1 :cluster_1505106056_29802999_1_2 :cluster_1505106056_29802999_4_0 :cluster_1505106056_29802999_5_0 :cluster_1505106056_29802999_6_0 :cluster_1505106056_29802999_6_1 :cluster_1505106056_29802999_6_2 :cluster_1505106056_29802999_11_0 :cluster_1505106056_29802999_11_1 :cluster_1505106056_29802999_11_2 :cluster_1505106056_29802999_14_0"/>
+
+    <connection from="-367214633#2" to="367214632#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_5_0" tl="GS_cluster_1505106056_29802999" linkIndex="5" dir="r" state="o"/>
+    <connection from="-367214633#2" to="-417988258#2" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_6_0" tl="GS_cluster_1505106056_29802999" linkIndex="6" dir="s" state="o"/>
+    <connection from="-367214633#2" to="-417988258#2" fromLane="1" toLane="1" via=":cluster_1505106056_29802999_6_1" tl="GS_cluster_1505106056_29802999" linkIndex="7" dir="s" state="o"/>
+    <connection from="-367214633#2" to="-417988258#2" fromLane="2" toLane="2" via=":cluster_1505106056_29802999_6_2" tl="GS_cluster_1505106056_29802999" linkIndex="8" dir="s" state="o"/>
+    <connection from="-367214633#2" to="429692905#0" fromLane="2" toLane="2" via=":cluster_1505106056_29802999_9_0" tl="GS_cluster_1505106056_29802999" linkIndex="9" dir="l" state="o"/>
+    <connection from="-417988258#2" to="-417988257#2" fromLane="0" toLane="0" via=":143504243_0_0" dir="s" state="M"/>
+    <connection from="-417988258#2" to="-417988257#2" fromLane="1" toLane="1" via=":143504243_0_1" dir="s" state="M"/>
+    <connection from="-417988258#2" to="-417988257#2" fromLane="2" toLane="2" via=":143504243_0_2" dir="s" state="M"/>
+    <connection from="-616782730#1" to="-857656534#2" fromLane="0" toLane="0" via=":143496213_0_0" dir="s" state="M"/>
+    <connection from="-616782730#1" to="-857656534#2" fromLane="1" toLane="1" via=":143496213_0_1" dir="s" state="M"/>
+    <connection from="-616782730#1" to="-857656534#2" fromLane="2" toLane="2" via=":143496213_0_2" dir="s" state="M"/>
+    <connection from="-857656534#2" to="-367214633#2" fromLane="0" toLane="0" via=":143495443_0_0" dir="s" state="M"/>
+    <connection from="-857656534#2" to="-367214633#2" fromLane="1" toLane="1" via=":143495443_0_1" dir="s" state="M"/>
+    <connection from="-857656534#2" to="-367214633#2" fromLane="2" toLane="2" via=":143495443_0_2" dir="s" state="M"/>
+    <connection from="137206572#0" to="367214520#0" fromLane="0" toLane="0" via=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_0" dir="s" state="M"/>
+    <connection from="137206572#0" to="367214520#0" fromLane="1" toLane="1" via=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_1" dir="s" state="M"/>
+    <connection from="137206572#0" to="367214520#0" fromLane="2" toLane="2" via=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0_2" dir="s" state="M"/>
+    <connection from="301549846#0" to="934394519#0" fromLane="0" toLane="0" via=":cluster_143500439_1505106067_0_0" dir="s" state="M"/>
+    <connection from="301549846#0" to="934394519#0" fromLane="1" toLane="1" via=":cluster_143500439_1505106067_0_1" dir="s" state="M"/>
+    <connection from="301549846#0" to="934394519#0" fromLane="2" toLane="2" via=":cluster_143500439_1505106067_0_2" dir="s" state="M"/>
+    <connection from="367214520#0" to="367214520#3" fromLane="0" toLane="0" via=":cluster_1505106043_29802998_0_0" dir="s" state="M"/>
+    <connection from="367214520#0" to="367214520#3" fromLane="1" toLane="1" via=":cluster_1505106043_29802998_0_1" dir="s" state="M"/>
+    <connection from="367214520#0" to="367214520#3" fromLane="2" toLane="2" via=":cluster_1505106043_29802998_0_2" dir="s" state="M"/>
+    <connection from="367214520#3" to="367214633#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_10_0" tl="GS_cluster_1505106056_29802999" linkIndex="10" dir="r" state="O"/>
+    <connection from="367214520#3" to="367214632#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_11_0" tl="GS_cluster_1505106056_29802999" linkIndex="11" dir="s" state="O"/>
+    <connection from="367214520#3" to="367214632#0" fromLane="1" toLane="1" via=":cluster_1505106056_29802999_11_1" tl="GS_cluster_1505106056_29802999" linkIndex="12" dir="s" state="O"/>
+    <connection from="367214520#3" to="367214632#0" fromLane="2" toLane="2" via=":cluster_1505106056_29802999_11_2" tl="GS_cluster_1505106056_29802999" linkIndex="13" dir="s" state="O"/>
+    <connection from="367214520#3" to="-417988258#2" fromLane="2" toLane="2" via=":cluster_1505106056_29802999_14_0" tl="GS_cluster_1505106056_29802999" linkIndex="14" dir="l" state="o"/>
+    <connection from="417988256#0" to="417988257#0" fromLane="0" toLane="0" via=":143504242_0_0" dir="s" state="M"/>
+    <connection from="417988256#0" to="417988257#0" fromLane="1" toLane="1" via=":143504242_0_1" dir="s" state="M"/>
+    <connection from="417988257#0" to="417988258#0" fromLane="0" toLane="0" via=":143504243_3_0" dir="s" state="M"/>
+    <connection from="417988257#0" to="417988258#0" fromLane="1" toLane="1" via=":143504243_3_1" dir="s" state="M"/>
+    <connection from="417988258#0" to="429692905#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_15_0" tl="GS_cluster_1505106056_29802999" linkIndex="15" dir="r" state="o"/>
+    <connection from="417988258#0" to="367214633#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_16_0" tl="GS_cluster_1505106056_29802999" linkIndex="16" dir="s" state="o"/>
+    <connection from="417988258#0" to="367214633#0" fromLane="1" toLane="1" via=":cluster_1505106056_29802999_16_1" tl="GS_cluster_1505106056_29802999" linkIndex="17" dir="s" state="o"/>
+    <connection from="417988258#0" to="367214632#0" fromLane="1" toLane="2" via=":cluster_1505106056_29802999_18_0" tl="GS_cluster_1505106056_29802999" linkIndex="18" dir="l" state="o"/>
+    <connection from="934394519#0" to="-417988258#2" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_0_0" tl="GS_cluster_1505106056_29802999" linkIndex="0" dir="r" state="O"/>
+    <connection from="934394519#0" to="429692905#0" fromLane="0" toLane="0" via=":cluster_1505106056_29802999_1_0" tl="GS_cluster_1505106056_29802999" linkIndex="1" dir="s" state="O"/>
+    <connection from="934394519#0" to="429692905#0" fromLane="1" toLane="1" via=":cluster_1505106056_29802999_1_1" tl="GS_cluster_1505106056_29802999" linkIndex="2" dir="s" state="O"/>
+    <connection from="934394519#0" to="429692905#0" fromLane="2" toLane="2" via=":cluster_1505106056_29802999_1_2" tl="GS_cluster_1505106056_29802999" linkIndex="3" dir="s" state="O"/>
+    <connection from="934394519#0" to="367214633#0" fromLane="2" toLane="1" via=":cluster_1505106056_29802999_4_0" tl="GS_cluster_1505106056_29802999" linkIndex="4" dir="l" state="o"/>
+
+    <connection from=":143495443_0" to="-367214633#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":143495443_0" to="-367214633#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":143495443_0" to="-367214633#2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":143496213_0" to="-857656534#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":143496213_0" to="-857656534#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":143496213_0" to="-857656534#2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":143504242_0" to="417988257#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":143504242_0" to="417988257#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":143504243_0" to="-417988257#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":143504243_0" to="-417988257#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":143504243_0" to="-417988257#2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":143504243_3" to="417988258#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":143504243_3" to="417988258#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_143500439_1505106067_0" to="934394519#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_143500439_1505106067_0" to="934394519#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_143500439_1505106067_0" to="934394519#0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0" to="367214520#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0" to="367214520#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_143598548_1505106020_1505106024_1505106027_#2more_0" to="367214520#0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_1505106043_29802998_0" to="367214520#3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_1505106043_29802998_0" to="367214520#3" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_1505106043_29802998_0" to="367214520#3" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_0" to="-417988258#2" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_1505106056_29802999_1" to="429692905#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_1" to="429692905#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_1" to="429692905#0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_4" to="367214633#0" fromLane="0" toLane="1" via=":cluster_1505106056_29802999_19_0" dir="l" state="m"/>
+    <connection from=":cluster_1505106056_29802999_19" to="367214633#0" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":cluster_1505106056_29802999_5" to="367214632#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_1505106056_29802999_6" to="-417988258#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_6" to="-417988258#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_6" to="-417988258#2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_9" to="429692905#0" fromLane="0" toLane="2" via=":cluster_1505106056_29802999_20_0" dir="l" state="m"/>
+    <connection from=":cluster_1505106056_29802999_20" to="429692905#0" fromLane="0" toLane="2" dir="l" state="M"/>
+    <connection from=":cluster_1505106056_29802999_10" to="367214633#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_1505106056_29802999_11" to="367214632#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_11" to="367214632#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_11" to="367214632#0" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_14" to="-417988258#2" fromLane="0" toLane="2" via=":cluster_1505106056_29802999_21_0" dir="l" state="m"/>
+    <connection from=":cluster_1505106056_29802999_21" to="-417988258#2" fromLane="0" toLane="2" dir="l" state="M"/>
+    <connection from=":cluster_1505106056_29802999_15" to="429692905#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_1505106056_29802999_16" to="367214633#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_16" to="367214633#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":cluster_1505106056_29802999_18" to="367214632#0" fromLane="0" toLane="2" via=":cluster_1505106056_29802999_22_0" dir="l" state="m"/>
+    <connection from=":cluster_1505106056_29802999_22" to="367214632#0" fromLane="0" toLane="2" dir="l" state="M"/>
+
+</net>

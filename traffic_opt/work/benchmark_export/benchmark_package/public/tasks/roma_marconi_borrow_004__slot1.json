@@ -1,0 +1,81 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "roma_marconi_borrow_004__slot1",
+  "case_number": 12,
+  "blinded_case_id": "Case_12",
+  "case_code": "S2",
+  "case_id": "roma_marconi_borrow_004",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_12",
+    "location": "Rome_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (142 non-internal edges). On section 997114670#4~1 (part of chain 997114670#4~0 -> 997114670#4~1 -> 997114670#4~2), 2 left-side lane(s) (997114670#4~1_1, 997114670#4~1_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section 23784996#2 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of 997114670#4~0 directly to downstream of 997114670#4~2 (replacing the 3-edge chain 997114670#4~0 -> 997114670#4~1 -> 997114670#4~2). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "997114670#4~0",
+        "997114670#4~1",
+        "997114670#4~2"
+      ],
+      "exogenous_removed_lanes": [
+        "997114670#4~1_1",
+        "997114670#4~1_2"
+      ],
+      "opposing_section": "23784996#2",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 288523,
+      "sha256": "149d96d61304fb79b936c0a00b500c7f800419ab6ae62158020bc38c5c91a360"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 111156,
+      "sha256": "1b87530f1020eda59124943664163164bffcef892c41c8c4095e4efe0be4d0bc"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['997114670#4~0', '997114670#4~1', '997114670#4~2']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if '997114670#4~1' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 120.0 <= dep < 435.0 and _h(v.get(\"id\")) < 0.0500:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/roma_marconi_borrow_004__slot1/C11.json",
+      "json_sha256": "e36135a3bb47339204b22720c4d5e1332bb0a184dceed848a0ce9dc928940ea6",
+      "md": "prompts/roma_marconi_borrow_004__slot1/C11.md",
+      "md_sha256": "486abeec726e827da5d0f8ab1f890ac279f04e72b9edcaba0f29a98ae8a4ef14"
+    },
+    "C10": {
+      "json": "prompts/roma_marconi_borrow_004__slot1/C10.json",
+      "json_sha256": "a9c18a96603ef2611789b558c0ca2e5391a874f5d7a214afdc5f15ad9fe277e9",
+      "md": "prompts/roma_marconi_borrow_004__slot1/C10.md",
+      "md_sha256": "b2fc55d1554ef383694b4395b136ca44bc5963c84244bf996e141a915e49f035"
+    },
+    "C01": {
+      "json": "prompts/roma_marconi_borrow_004__slot1/C01.json",
+      "json_sha256": "1fca5b9a356b18dd8ee9d92e9ee3234924fc54b1cb89673af6eeb52041570411",
+      "md": "prompts/roma_marconi_borrow_004__slot1/C01.md",
+      "md_sha256": "11e58f81a761a0003158bf6669465841355d7c203a29be4b4d5fcd7bc669ee48"
+    },
+    "C00": {
+      "json": "prompts/roma_marconi_borrow_004__slot1/C00.json",
+      "json_sha256": "124689a5d799a6bcb2477c831c994b39802cfde681ed560cf762bb21d6e33d20",
+      "md": "prompts/roma_marconi_borrow_004__slot1/C00.md",
+      "md_sha256": "dfd099c90618808af50de264340ade2fb5a9aecf1a5f56a9c4632a7dbaa8fdd0"
+    },
+    "unmasked": {
+      "json": "prompts/roma_marconi_borrow_004__slot1/unmasked.json",
+      "json_sha256": "83bc22d9b0f748be00b973347843c13730265949e4d90fc79bdb7eef959e498a",
+      "md": "prompts/roma_marconi_borrow_004__slot1/unmasked.md",
+      "md_sha256": "76855cf50713a43213c0d4d6a806c25f8b4701682b4e8116993c4af6652ee513"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_incident_e90_01__slot1",
+  "case_number": 28,
+  "blinded_case_id": "Case_28",
+  "case_code": "S3",
+  "case_id": "toronto_downtown_incident_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_28",
+    "location": "Toronto_CA",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (153 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 446996496 (between approach 30979603 and downstream exit 34551388#0) from t=120 s to t=600 s: lane 446996496_0 is closed to traffic and remaining lane 446996496_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "446996496_0",
+        "446996496_1"
+      ],
+      "upstream_corridor_prefix_edge": "30979603",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '30979603' must preserve their exact upstream route prefix up to '30979603'; any route change applies only from '30979603' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 382995,
+      "sha256": "3e4596098046399d2d5ccfbabd415742eb8015f3fda0700187065a4c6450ffdf"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 175716,
+      "sha256": "9d9d4fdd9d49b9210e61c28e44d4229e375c041f95b2ab8c245507637557723d"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot1/C11.json",
+      "json_sha256": "1f3c83b57ba3604daa5ceb0034ce7267a7296461101f9274515bbf40726942a4",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot1/C11.md",
+      "md_sha256": "7c97ee520ad366cd6180e502198f5f25eb4acb0c2ed6d717ea0d400bfb285479"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot1/C10.json",
+      "json_sha256": "3011b7e4d01b00a68415edeebce9b6a95b49da65b817bf6d08bc1232659b15a8",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot1/C10.md",
+      "md_sha256": "7769910961d289a81328d7d63d27727c5b76e4d54e0027d47b411b685c985d28"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot1/C01.json",
+      "json_sha256": "7d9fa8f6cb24d4bd109c948719aea4990c9c52ebee81580ad495943e0f015451",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot1/C01.md",
+      "md_sha256": "b87ad601aec39d228d6490aad3edad83b1f5e471564cd5a87baafa043c9d2254"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot1/C00.json",
+      "json_sha256": "d6952217c0349aa100796dd99e38faa8892ef3336f88f0cb9b0787fc4821f67d",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot1/C00.md",
+      "md_sha256": "45dbd1a67f2a369fb72938cb7af918ca75c57b5c70d09f54f7faa4853a59f52c"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_incident_e90_01__slot1/unmasked.json",
+      "json_sha256": "15ea4e4b0e9cd144c5a9186ca86dff34ab0be426df1149311e5502d6580cce72",
+      "md": "prompts/toronto_downtown_incident_e90_01__slot1/unmasked.md",
+      "md_sha256": "4a528641c1b271b021bdfc228a3aea4462805859c41674bb148c99dfa6d25c13"
+    }
+  }
+}

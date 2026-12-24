@@ -1,0 +1,188 @@
+{
+  "case_id": "lingang_shanghai_varlane_b048",
+  "template_id": "tidal_variable_lane_signal_plan",
+  "template_version": "1.0.0",
+  "network_id": "lingang_shanghai",
+  "city": "Shanghai_Lingang_CN",
+  "source_network_relative": "traffic_opt/data/networks_pool/lingang_shanghai.net.xml",
+  "source_network_sha256": "e0654d8b69ae5230b53ce48dc446f250cb851c9ebb6f24293624df1fb1faa745",
+  "junction_id": "MEC00076",
+  "tls_id": "MEC00076",
+  "keep_edges": [
+    "E_C_76_1_N_MEC00076",
+    "E_MEC00075_MEC00076",
+    "E_MEC00076_C_76_1_S",
+    "E_MEC00076_MEC00075",
+    "E_MEC00076_MEC00104",
+    "E_MEC00076_MEC00119",
+    "E_MEC00104_MEC00076",
+    "E_MEC00119_MEC00076"
+  ],
+  "approaches": {
+    "nb": {
+      "in_edge": "E_C_76_1_N_MEC00076",
+      "var_lane": "E_C_76_1_N_MEC00076_2",
+      "num_lanes": 4
+    },
+    "sb": {
+      "in_edge": "E_MEC00075_MEC00076",
+      "var_lane": "E_MEC00075_MEC00076_2",
+      "num_lanes": 4
+    },
+    "eb": {
+      "in_edge": "E_MEC00104_MEC00076",
+      "num_lanes": 4
+    },
+    "wb": {
+      "in_edge": "E_MEC00119_MEC00076",
+      "num_lanes": 4
+    }
+  },
+  "warmup_seconds": 600,
+  "cohort_window": [
+    600,
+    3000
+  ],
+  "demand_end_seconds": 3000,
+  "horizon_seconds": 3600,
+  "signal_constraints": {
+    "cycle_seconds": 110,
+    "yellow_seconds": 3,
+    "all_red_seconds": 2,
+    "total_green_seconds": 90,
+    "min_green_seconds": 10,
+    "phase_order": [
+      "NS_L",
+      "NS_SR",
+      "EW_L",
+      "EW_SR"
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 180.1,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 189.2
+  },
+  "seeds": {
+    "calibration": [
+      154801,
+      154802,
+      154803,
+      154804,
+      154805,
+      154806,
+      154807,
+      154808
+    ],
+    "validation": [
+      154821,
+      154822,
+      154823,
+      154824,
+      154825,
+      154826,
+      154827,
+      154828
+    ],
+    "heldout": [
+      154841,
+      154842,
+      154843,
+      154844,
+      154845,
+      154846,
+      154847,
+      154848
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/180.1) + 0.25*(ew_travel_time/189.2)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 180.1
+      },
+      "ew_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 189.2
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 189.2,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 189.2) / 189.2)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "initial_mode": "left",
+    "target_mode": "straight",
+    "active_approaches": [
+      "nb",
+      "sb"
+    ],
+    "t_switch": 1830,
+    "splits_am": {
+      "NS_L": 30,
+      "NS_SR": 26,
+      "EW_L": 17,
+      "EW_SR": 17
+    },
+    "splits_clear": {
+      "NS_L": 26,
+      "NS_SR": 30,
+      "EW_L": 17,
+      "EW_SR": 17
+    },
+    "splits_pm": {
+      "NS_L": 24,
+      "NS_SR": 32,
+      "EW_L": 17,
+      "EW_SR": 17
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "static_baseline_no_varlane",
+      "params": {
+        "controller": false
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "permanent_pm_from_t0",
+      "params": {
+        "mode": "permanent_pm",
+        "t_switch": 0
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "bad_tswitch_430",
+      "params": {
+        "t_switch": 430,
+        "t_switch_ref": 1830
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

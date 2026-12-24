@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "barcelona_eixample_incident_mp01__slot3",
+  "case_number": 27,
+  "blinded_case_id": "Case_27",
+  "case_code": "S3",
+  "case_id": "barcelona_eixample_incident_mp01",
+  "city": "Barcelona_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_27",
+    "location": "Barcelona_ES",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (81 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 524963566#0 (between approach 524963567#2 and downstream exit 525638418) from t=120 s to t=600 s: lane 524963566#0_0 is closed to traffic and remaining lane 524963566#0_1 is speed-restricted to 1.8 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "524963566#0_0",
+        "524963566#0_1"
+      ],
+      "upstream_corridor_prefix_edge": "524963567#2",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '524963567#2' must preserve their exact upstream route prefix up to '524963567#2'; any route change applies only from '524963567#2' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 299671,
+      "sha256": "a46427bede0ca360eefe68ff8b1cf28fde76f94df93b0d5fd865b7fa63fd7cf2"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 154076,
+      "sha256": "a66e44b79cfd162e4690f07a4f768bd2bd377239c8d73db6f7f80fd1e2957a2b"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/barcelona_eixample_incident_mp01__slot3/C11.json",
+      "json_sha256": "08096be5e0624572448b67c36f46be6aeb3ce0c9544fb7e1028e2bca5a9f6dd3",
+      "md": "prompts/barcelona_eixample_incident_mp01__slot3/C11.md",
+      "md_sha256": "fb85f0e0ffca878bbbaf1015381ca723fbda83275b78f1c4cc77e1681bc9899f"
+    },
+    "C10": {
+      "json": "prompts/barcelona_eixample_incident_mp01__slot3/C10.json",
+      "json_sha256": "85574f368db0e2e4837ceab3d8a9c9fa1b295f9fd1cc051beda4aee3150b1de9",
+      "md": "prompts/barcelona_eixample_incident_mp01__slot3/C10.md",
+      "md_sha256": "d0f55709fc7daf6cb767d0c89936d39fa0b79c61d4aca6efb50b0b7f14af3328"
+    },
+    "C01": {
+      "json": "prompts/barcelona_eixample_incident_mp01__slot3/C01.json",
+      "json_sha256": "36662b1a255e6e6154bc7de0e20f315b2ff16ce914cbf4937ac471a8aac92af8",
+      "md": "prompts/barcelona_eixample_incident_mp01__slot3/C01.md",
+      "md_sha256": "4ff609df14c974405ef848f5e1b76fe5454da46fa1af6d74a9e9fc383441ee3c"
+    },
+    "C00": {
+      "json": "prompts/barcelona_eixample_incident_mp01__slot3/C00.json",
+      "json_sha256": "d6404a19e507c4a44ef9bb64385920b61c99b0e7c35ab3237d88c35241e639c5",
+      "md": "prompts/barcelona_eixample_incident_mp01__slot3/C00.md",
+      "md_sha256": "820beafcb7dec10cda6d9d4258871f21b2f33529924739eebe2432132b040ad8"
+    },
+    "unmasked": {
+      "json": "prompts/barcelona_eixample_incident_mp01__slot3/unmasked.json",
+      "json_sha256": "6b6b0ee36b374c0b55c06a983631d4c2cc0b62464393e56c46b2747b4d36c14f",
+      "md": "prompts/barcelona_eixample_incident_mp01__slot3/unmasked.md",
+      "md_sha256": "5d9ea6e228db40f7c1c49d64d6938044b38d1d1a154eefb5f2f4ac621f63871c"
+    }
+  }
+}

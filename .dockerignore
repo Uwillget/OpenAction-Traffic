@@ -1,0 +1,35 @@
+# Keep Docker build context minimal (~175 MB: 90 canonical cases + benchmark_package + eval_harness/synthesis/kb)
+.git/
+.gitignore
+.agents/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.log
+**/_dbg*/
+**/_iso_*/
+**/subagent_trace.json
+
+# Exclude raw local runs, network downloads, and scratch outputs
+traffic_opt/work/workspace_eval_runs/
+traffic_opt/work/preview_*/
+traffic_opt/work/wz_*/
+traffic_opt/work/calibration*/
+traffic_opt/work/synthesis_runs/
+traffic_opt/work/expand_*/
+traffic_opt/work/verify_*/
+traffic_opt/data/
+traffic_opt/references/
+traffic_opt/results/
+traffic_opt/scripts/
+traffic_opt/configs/
+
+# Exclude top-level non-runtime directories and local archives
+*.zip
+*.tar.gz
+*.pptx
+*.pdf
+*.png
+*.jpg
+.env
+docker/.env

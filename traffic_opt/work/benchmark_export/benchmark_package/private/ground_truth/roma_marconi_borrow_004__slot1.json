@@ -1,0 +1,65 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "roma_marconi_borrow_004__slot1",
+  "case_number": 12,
+  "blinded_case_id": "Case_12",
+  "case_code": "S2",
+  "case_id": "roma_marconi_borrow_004",
+  "role": "anchor",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "under_share_05",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/roma_marconi_borrow_004",
+  "starter_file_relative": "traffic_opt/cases/roma_marconi_borrow_004/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/roma_marconi_borrow_004/reference_strategy.py",
+  "reference_strategy_sha256": "aa2ffa74f119172732022c43b90378466448bb9c96d9206f2a8501faa80bf1bc",
+  "seeds": {
+    "calibration": [
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117,
+      8118
+    ],
+    "validation": [
+      8311,
+      8312,
+      8313,
+      8314,
+      8315,
+      8316,
+      8317,
+      8318
+    ],
+    "heldout": [
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318
+    ]
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 55.0,
+    "max_northbound_travel_time": 58.5,
+    "min_arrival_ratio": 0.99
+  },
+  "s_star_heldout_j_global": 0.853,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.9623,
+  "s0_heldout_score": 0.4347,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.9748,
+  "s0_cal_seeds": [
+    8111,
+    8112
+  ]
+}

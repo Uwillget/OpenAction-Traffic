@@ -1,0 +1,91 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_mec01_gating_002__slot3",
+  "case_number": 49,
+  "blinded_case_id": "Case_49",
+  "case_code": "S6",
+  "case_id": "lingang_mec01_gating_002",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_49",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00001"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2",
+      "e2_mid_L3"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (17 non-internal edges): upstream junction 'MEC00001' is controllable, while downstream junction 'MEC00011' is exogenous and not controllable. Intermediate link 'E_MEC00001_MEC00011' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2, e2_mid_L3) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction 'MEC00011' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "MEC00011",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 49044,
+      "sha256": "7a0f669a50778592eb221bcb18869b709e9377cabc2c6a344ffd19d0bff55875"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 479,
+      "sha256": "bb1d805957376c49e6e1ef3f11c3ef6c0fd05521959b2ff4ae280d85b2f78d9a"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 798652,
+      "sha256": "b1a86166837cd5a91e34434dbd7a25580a6f1925dd9bb49a5dbb50b4a537fa51"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_mec01_gating_002__slot3/C11.json",
+      "json_sha256": "e45ad28ea7c4d6fc7637a17ce0921497eeec5c74bd40d8d5b0a80500c52c425d",
+      "md": "prompts/lingang_mec01_gating_002__slot3/C11.md",
+      "md_sha256": "9ef7752a29f3673fd28f1a710f63eb19cf518da2d2dace6d08d93bfcbf3728b5"
+    },
+    "C10": {
+      "json": "prompts/lingang_mec01_gating_002__slot3/C10.json",
+      "json_sha256": "6a23733f579c33970d711b76b7cec3cbd024bc458b10f248c93713dabf83dcb0",
+      "md": "prompts/lingang_mec01_gating_002__slot3/C10.md",
+      "md_sha256": "f0db2fcff3a18a1a87dad57f9185e52fcc04f48c91ea93109c36d7641ac0b14a"
+    },
+    "C01": {
+      "json": "prompts/lingang_mec01_gating_002__slot3/C01.json",
+      "json_sha256": "4218281800e40ee8c12ab176518ca171f22ed06aa6ceafe5582fd56e90dd7b16",
+      "md": "prompts/lingang_mec01_gating_002__slot3/C01.md",
+      "md_sha256": "167a09cf879ae56c26f4362bf88dcb303cf5e0833cc93399749419c6be1eeb9f"
+    },
+    "C00": {
+      "json": "prompts/lingang_mec01_gating_002__slot3/C00.json",
+      "json_sha256": "07872c21fe4fd3b7367339e3c9e3f9c319a37b535905c4a7feb9c35a3eb41afe",
+      "md": "prompts/lingang_mec01_gating_002__slot3/C00.md",
+      "md_sha256": "d253811902f28147bd9e5c1b63d6e04698fa238287f63e6a4fbf10bc3cd85a2f"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_mec01_gating_002__slot3/unmasked.json",
+      "json_sha256": "003e7710b2ad9db1a35b793fd3544c32fbf59a50ca7f06405644833637cda430",
+      "md": "prompts/lingang_mec01_gating_002__slot3/unmasked.md",
+      "md_sha256": "2186619f5ab7c2878744c8b7b17d5f6495e8f6078821c6e710aee7f25cfdaeb5"
+    }
+  }
+}

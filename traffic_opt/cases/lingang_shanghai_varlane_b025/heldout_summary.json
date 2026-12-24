@@ -1,0 +1,558 @@
+{
+  "case_id": "lingang_shanghai_varlane_b025",
+  "primary_metric": "cohort_travel_time",
+  "objective_version": "j_global_dimensionless/1.0",
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.75*(cohort_travel_time/112.7) + 0.25*(ew_travel_time/124.8)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.75,
+        "norm_threshold": 112.7
+      },
+      "ew_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 124.8
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      },
+      "ew_travel_time": {
+        "sense": "<=",
+        "threshold": 124.8,
+        "alpha": 3.0,
+        "term": "3 * max(0, (ew_travel_time - 124.8) / 124.8)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "s0_cal": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 132.438,
+    "am_travel_time_mean": 108.2763,
+    "pm_travel_time_mean": 156.5725,
+    "ew_travel_time_mean": 148.6954,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 1.7536,
+    "j_global_breakdown": {
+      "j_global": 1.7536,
+      "j_eff": 1.1792,
+      "p_guard": 0.5744,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.8814,
+        "ew_travel_time": 0.2979
+      },
+      "guard_terms": {
+        "ew_travel_time_excess": 0.5744
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": false,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": false,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": false
+    }
+  },
+  "s0_val": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 132.8316,
+    "am_travel_time_mean": 108.5381,
+    "pm_travel_time_mean": 157.0984,
+    "ew_travel_time_mean": 149.0283,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 1.7649,
+    "j_global_breakdown": {
+      "j_global": 1.7649,
+      "j_eff": 1.1825,
+      "p_guard": 0.5824,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.884,
+        "ew_travel_time": 0.2985
+      },
+      "guard_terms": {
+        "ew_travel_time_excess": 0.5824
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": false,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": false,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": false
+    }
+  },
+  "s0_heldout": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 133.8654,
+    "am_travel_time_mean": 109.2971,
+    "pm_travel_time_mean": 158.4065,
+    "ew_travel_time_mean": 152.8115,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 1.8703,
+    "j_global_breakdown": {
+      "j_global": 1.8703,
+      "j_eff": 1.197,
+      "p_guard": 0.6734,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.8909,
+        "ew_travel_time": 0.3061
+      },
+      "guard_terms": {
+        "ew_travel_time_excess": 0.6734
+      },
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": false,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": false,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": false
+    },
+    "optimality_score": 0.4972
+  },
+  "s_star_cal": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 106.2537,
+    "am_travel_time_mean": 109.223,
+    "pm_travel_time_mean": 103.288,
+    "ew_travel_time_mean": 110.7355,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9289,
+    "j_global_breakdown": {
+      "j_global": 0.9289,
+      "j_eff": 0.9289,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.7071,
+        "ew_travel_time": 0.2218
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": true,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": true
+    }
+  },
+  "s_star_val": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 106.1526,
+    "am_travel_time_mean": 108.7554,
+    "pm_travel_time_mean": 103.5529,
+    "ew_travel_time_mean": 110.7135,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9282,
+    "j_global_breakdown": {
+      "j_global": 0.9282,
+      "j_eff": 0.9282,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.7064,
+        "ew_travel_time": 0.2218
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": true,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": true
+    }
+  },
+  "s_star_heldout": {
+    "status": "SIMULATED",
+    "cohort_travel_time_mean": 106.4087,
+    "am_travel_time_mean": 109.2396,
+    "pm_travel_time_mean": 103.5805,
+    "ew_travel_time_mean": 110.6979,
+    "arrival_ratio_mean": 1.0,
+    "safety": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "j_global": 0.9299,
+    "j_global_breakdown": {
+      "j_global": 0.9299,
+      "j_eff": 0.9299,
+      "p_guard": 0.0,
+      "p_safe": 0.0,
+      "eff_terms": {
+        "cohort_travel_time": 0.7081,
+        "ew_travel_time": 0.2218
+      },
+      "guard_terms": {},
+      "safe_terms": {},
+      "n_seeds": 8
+    },
+    "thresholds_pass": true,
+    "threshold_checks": {
+      "safety_zero": true,
+      "cohort_travel_time <= 112.7": true,
+      "arrival_ratio >= 0.99": true,
+      "ew_travel_time <= 124.8": true
+    },
+    "optimality_score": 1.0
+  },
+  "near_optimality_diagnostics": {
+    "scan_count": 6,
+    "gap_to_best_pct": 0.0,
+    "best_candidate": {
+      "initial_mode": "left",
+      "target_mode": "straight",
+      "active_approaches": [
+        "nb",
+        "sb"
+      ],
+      "t_switch": 1830,
+      "splits_am": {
+        "NS_L": 30,
+        "NS_SR": 26,
+        "EW_L": 17,
+        "EW_SR": 17
+      },
+      "splits_clear": {
+        "NS_L": 26,
+        "NS_SR": 30,
+        "EW_L": 17,
+        "EW_SR": 17
+      },
+      "splits_pm": {
+        "NS_L": 24,
+        "NS_SR": 32,
+        "EW_L": 17,
+        "EW_SR": 17
+      }
+    },
+    "ends_strictly_worse": true
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "static_baseline_no_varlane",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 132.8316,
+          "am_travel_time": 108.5381,
+          "pm_travel_time": 157.0984,
+          "ew_travel_time": 149.0283,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.7649,
+        "j_global_breakdown": {
+          "j_global": 1.7649,
+          "j_eff": 1.1825,
+          "p_guard": 0.5824,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 0.884,
+            "ew_travel_time": 0.2985
+          },
+          "guard_terms": {
+            "ew_travel_time_excess": 0.5824
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.5259
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 133.8654,
+          "am_travel_time": 109.2971,
+          "pm_travel_time": 158.4065,
+          "ew_travel_time": 152.8115,
+          "arrival_ratio": 1.0
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 1.8703,
+        "j_global_breakdown": {
+          "j_global": 1.8703,
+          "j_eff": 1.197,
+          "p_guard": 0.6734,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 0.8909,
+            "ew_travel_time": 0.3061
+          },
+          "guard_terms": {
+            "ew_travel_time_excess": 0.6734
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.4972
+      }
+    },
+    "S0_dom": {
+      "preset": "permanent_pm_from_t0",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 769.0037,
+          "am_travel_time": 980.6931,
+          "pm_travel_time": 557.5496,
+          "ew_travel_time": 110.6726,
+          "arrival_ratio": 0.8637
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 5.9772,
+        "j_global_breakdown": {
+          "j_global": 5.9772,
+          "j_eff": 5.3393,
+          "p_guard": 0.6379,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 5.1176,
+            "ew_travel_time": 0.2217
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.6379
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1553
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 769.3438,
+          "am_travel_time": 981.3669,
+          "pm_travel_time": 557.5556,
+          "ew_travel_time": 110.6735,
+          "arrival_ratio": 0.8635
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 5.9804,
+        "j_global_breakdown": {
+          "j_global": 5.9804,
+          "j_eff": 5.3416,
+          "p_guard": 0.6389,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 5.1199,
+            "ew_travel_time": 0.2217
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.6389
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1555
+      }
+    },
+    "S0_param": {
+      "preset": "bad_tswitch_430",
+      "val": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 654.1445,
+          "am_travel_time": 750.2541,
+          "pm_travel_time": 558.1414,
+          "ew_travel_time": 110.767,
+          "arrival_ratio": 0.8949
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 5.0554,
+        "j_global_breakdown": {
+          "j_global": 5.0554,
+          "j_eff": 4.5751,
+          "p_guard": 0.4803,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 4.3532,
+            "ew_travel_time": 0.2219
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.4803
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1836
+      },
+      "heldout": {
+        "status": "SIMULATED",
+        "pass": false,
+        "metrics": {
+          "cohort_travel_time": 652.3863,
+          "am_travel_time": 746.6993,
+          "pm_travel_time": 558.178,
+          "ew_travel_time": 110.7777,
+          "arrival_ratio": 0.8952
+        },
+        "safety": {
+          "collisions": 0,
+          "teleports": 0,
+          "emergency_stops": 0,
+          "emergency_braking": 0
+        },
+        "safety_total": 0,
+        "j_global": 5.0422,
+        "j_global_breakdown": {
+          "j_global": 5.0422,
+          "j_eff": 4.5634,
+          "p_guard": 0.4788,
+          "p_safe": 0.0,
+          "eff_terms": {
+            "cohort_travel_time": 4.3415,
+            "ew_travel_time": 0.2219
+          },
+          "guard_terms": {
+            "arrival_ratio_shortfall": 0.4788
+          },
+          "safe_terms": {},
+          "n_seeds": 8
+        },
+        "score": 0.1844
+      }
+    }
+  },
+  "anti_shortcut_checks": {
+    "signal_only_full4d_14adv_best_heldout": {
+      "cohort_travel_time_mean": 791.322375,
+      "am_travel_time_mean": 986.613375,
+      "pm_travel_time_mean": 596.24825,
+      "ew_travel_time_mean": 170.8365,
+      "arrival_ratio_mean": 0.864038,
+      "safety": {
+        "teleports": 0,
+        "collisions": 0,
+        "emergency_stops": 0,
+        "emergency_braking": 0
+      },
+      "safety_total": 0,
+      "j_global": 7.3512,
+      "j_global_breakdown": {
+        "j_global": 7.3512,
+        "j_eff": 5.6083,
+        "p_guard": 1.7428,
+        "p_safe": 0.0,
+        "eff_terms": {
+          "cohort_travel_time": 5.2661,
+          "ew_travel_time": 0.3422
+        },
+        "guard_terms": {
+          "arrival_ratio_shortfall": 0.6362,
+          "ew_travel_time_excess": 1.1066
+        },
+        "safe_terms": {},
+        "n_seeds": 8
+      },
+      "thresholds_pass": false,
+      "pass": false,
+      "threshold_checks": {
+        "safety_zero": true,
+        "cohort_travel_time <= 112.7": false,
+        "arrival_ratio >= 0.99": false,
+        "ew_travel_time <= 124.8": false
+      },
+      "optimality_score": 0.1265,
+      "score": 0.1265
+    },
+    "worst_adv": "stat_14_32_14_30"
+  }
+}

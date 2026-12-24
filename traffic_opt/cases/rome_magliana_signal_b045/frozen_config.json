@@ -1,0 +1,181 @@
+{
+  "case_id": "rome_magliana_signal_b045",
+  "template_id": "coordinated_arterial_fixed_time_split_offset",
+  "template_version": "1.0.0",
+  "network_id": "rome_magliana",
+  "city": "Rome_IT",
+  "source_network_relative": "traffic_opt/data/networks_pool/rome_magliana_local.net.xml",
+  "source_network_sha256": "5324f8d83c885a3567aaf608f2fa1a82934ee7bcfc57567db79eb2460df0a223",
+  "horizon_seconds": 900,
+  "demand_end_seconds": 660,
+  "vehicle_count": 1060,
+  "corridor": {
+    "j_up": "cluster_250903498_252940228",
+    "j_dn": "cluster_304452310_305085676",
+    "mid_chain": [
+      "121897319#0"
+    ],
+    "rev_chain": [
+      "171457674#0"
+    ]
+  },
+  "tls": [
+    {
+      "id": "GS_cluster_250903498_252940228",
+      "node_id": "cluster_250903498_252940228",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    },
+    {
+      "id": "GS_cluster_304452310_305085676",
+      "node_id": "cluster_304452310_305085676",
+      "green_phase_indices": [
+        0,
+        3
+      ],
+      "cycle_seconds": 90,
+      "min_green_seconds": 10
+    }
+  ],
+  "signal_constraints": {
+    "cycle_seconds": 90,
+    "min_green_seconds": 10,
+    "preserve_phase_states_and_clearances": true,
+    "adjustable_green_indices": [
+      0,
+      3
+    ]
+  },
+  "starting": {
+    "delta": {
+      "GS_cluster_250903498_252940228": 0,
+      "GS_cluster_304452310_305085676": 0
+    },
+    "offset": {
+      "GS_cluster_250903498_252940228": 0,
+      "GS_cluster_304452310_305085676": 45
+    }
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 56.9,
+    "min_arrival_ratio": 0.985
+  },
+  "seeds": {
+    "calibration": [
+      114501,
+      114502,
+      114503,
+      114504,
+      114505,
+      114506,
+      114507,
+      114508
+    ],
+    "validation": [
+      114521,
+      114522,
+      114523,
+      114524,
+      114525,
+      114526,
+      114527,
+      114528
+    ],
+    "heldout": [
+      114541,
+      114542,
+      114543,
+      114544,
+      114545,
+      114546,
+      114547,
+      114548
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (1.00*(cost_per_vehicle_seconds/56.9)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cost_per_vehicle_seconds": {
+        "weight": 1.0,
+        "norm_threshold": 56.9
+      }
+    },
+    "companion_guardrail_penalties": {
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.985,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.985 - arrival_ratio) / 0.985)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "delta": {
+      "GS_cluster_250903498_252940228": 5,
+      "GS_cluster_304452310_305085676": -5
+    },
+    "offset": {
+      "GS_cluster_250903498_252940228": 0,
+      "GS_cluster_304452310_305085676": 15
+    }
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "uncoordinated_baseline",
+      "params": {
+        "delta": {
+          "GS_cluster_250903498_252940228": 0,
+          "GS_cluster_304452310_305085676": 0
+        },
+        "offset": {
+          "GS_cluster_250903498_252940228": 0,
+          "GS_cluster_304452310_305085676": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "opp_split_zero_off",
+      "params": {
+        "delta": {
+          "GS_cluster_250903498_252940228": -15,
+          "GS_cluster_304452310_305085676": 15
+        },
+        "offset": {
+          "GS_cluster_250903498_252940228": 0,
+          "GS_cluster_304452310_305085676": 0
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "shift_15_antiphase",
+      "params": {
+        "delta": {
+          "GS_cluster_250903498_252940228": -10,
+          "GS_cluster_304452310_305085676": 10
+        },
+        "offset": {
+          "GS_cluster_250903498_252940228": 0,
+          "GS_cluster_304452310_305085676": 60
+        }
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

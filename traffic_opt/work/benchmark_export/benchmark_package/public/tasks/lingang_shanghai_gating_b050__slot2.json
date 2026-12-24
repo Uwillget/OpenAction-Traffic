@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_gating_b050__slot2",
+  "case_number": 35,
+  "blinded_case_id": "Case_35",
+  "case_code": "S6",
+  "case_id": "lingang_shanghai_gating_b050",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_35",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00076"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (15 non-internal edges): upstream junction 'MEC00076' is controllable, while downstream junction 'MEC00119' is exogenous and not controllable. Intermediate link 'E_MEC00076_MEC00119' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction 'MEC00119' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "MEC00119",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 51743,
+      "sha256": "7e473343841526a66be41a5b2325a8dd4923f22d051248c0ee9b3cd76f49a623"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 515,
+      "sha256": "7120d7055125dd4c338cc56ee01596667f8ed64f15c2eaaaffcddad3d13720ac"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 794490,
+      "sha256": "64f9bf029f005ebadd9cd5cb43362d42b539da51ff245ea7abcb4da53d2b00c0"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot2/C11.json",
+      "json_sha256": "42ed939caaf86b5369bc1cdf42ac7ffe09034e81462cca716764c0e98399c7f7",
+      "md": "prompts/lingang_shanghai_gating_b050__slot2/C11.md",
+      "md_sha256": "0f2ace97bcbc816f49dc6bc0fe2aed0e9a30292339386b5ea4883a7d2986ca35"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot2/C10.json",
+      "json_sha256": "ec7adf425cec760311f1189dde7255a4b4b9c6ef554053829896dee60a2b200c",
+      "md": "prompts/lingang_shanghai_gating_b050__slot2/C10.md",
+      "md_sha256": "81a8d19cc502192a8424c4265c1583f5b8f3e24cd2f290dab44b64d18fc900e6"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot2/C01.json",
+      "json_sha256": "52cb6e649e1be3ae03071477a512a495aa54cb7a526d8416f822ab439428f0e7",
+      "md": "prompts/lingang_shanghai_gating_b050__slot2/C01.md",
+      "md_sha256": "483d9fcacd70635f14bfeadb0c98a4d1d66e97538325a775cb48727b011535e2"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot2/C00.json",
+      "json_sha256": "bc3dab396f7664faf8a990029b8878451b3fd545c6127079f21edd32c6979e58",
+      "md": "prompts/lingang_shanghai_gating_b050__slot2/C00.md",
+      "md_sha256": "3696ddd971b733173282c978e3570d431228b3f77ae26861070768c7515b83d6"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot2/unmasked.json",
+      "json_sha256": "43d4a3b4480e4b2544920175030b00111d9095762bd65860626eca72b7703346",
+      "md": "prompts/lingang_shanghai_gating_b050__slot2/unmasked.md",
+      "md_sha256": "6cd7103e142d12a5cc1c66d8fda5b0033be472e66bb73e8afc8c7e5d9687be86"
+    }
+  }
+}

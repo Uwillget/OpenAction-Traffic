@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_incident_mp01__slot3",
+  "case_number": 83,
+  "blinded_case_id": "Case_83",
+  "case_code": "S3",
+  "case_id": "intas_ingolstadt_incident_mp01",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_83",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (181 non-internal edges). An exogenous lane-blocking incident occurs on arterial section 202070429#5 (between approach 202070429#4 and downstream exit 202070429#6) from t=120 s to t=600 s: lane 202070429#5_1 is closed to traffic and remaining lane 202070429#5_2 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "202070429#5_1",
+        "202070429#5_2"
+      ],
+      "upstream_corridor_prefix_edge": "202070429#4",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '202070429#4' must preserve their exact upstream route prefix up to '202070429#4'; any route change applies only from '202070429#4' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 381951,
+      "sha256": "3e281f6169fa90be4250c0bbbdac72ea66dfe65f28b018cca9381f8437c933cb"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 223383,
+      "sha256": "42654826e91a202ff7b71eb3bf5d84adba448474677733847f9ba6d15c51d0a3"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.15 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['202070429#5']\nDETOUR_EDGES = ['153692837#0', '-25640093#3', '-25640093#2', '25597372']\nDIVERSION_SHARE = 0.1500\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_incident_mp01__slot3/C11.json",
+      "json_sha256": "9976fd37ad882809d45a95ace7b6701ec0c5a8f974120e3bbdde33925263b491",
+      "md": "prompts/intas_ingolstadt_incident_mp01__slot3/C11.md",
+      "md_sha256": "f3568189048859fa5a8b9618af06e285e0f61aab998441ae829fc113d4ae49a7"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_incident_mp01__slot3/C10.json",
+      "json_sha256": "3bfa78e89d9bc14f0add7fd4afd09d30c8aba1dffb5284be1de937aba24f9bd7",
+      "md": "prompts/intas_ingolstadt_incident_mp01__slot3/C10.md",
+      "md_sha256": "a7335407837aa05c7d26f56cef3ab8193f8f6615c0e21af93b21e70adf2976fe"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_incident_mp01__slot3/C01.json",
+      "json_sha256": "5f9aab4caa7636dbb512fb5957ef3ea146d8b807721efef944374a9b1d3317b7",
+      "md": "prompts/intas_ingolstadt_incident_mp01__slot3/C01.md",
+      "md_sha256": "88fb2f142cf5604fd6d4a913bb2ac14d4c3a26a8dc6853b728a21bda40de4afa"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_incident_mp01__slot3/C00.json",
+      "json_sha256": "bce53e33de79b181d62891bb2d7e23070d01445b02892911e4aae7b18e58459f",
+      "md": "prompts/intas_ingolstadt_incident_mp01__slot3/C00.md",
+      "md_sha256": "b419489acf26d99c3d8c34d08ea227b95dbd2e81791c073bd85cbd071cd06eb5"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_incident_mp01__slot3/unmasked.json",
+      "json_sha256": "d88968fe94c4d107a7854d425789666fc852e62f86d69b25112d6f1b319bc80c",
+      "md": "prompts/intas_ingolstadt_incident_mp01__slot3/unmasked.md",
+      "md_sha256": "98903c8152b67210ecbbfde7a7ebef5329f59d74a59d9c669cbcc9bb5e68a075"
+    }
+  }
+}

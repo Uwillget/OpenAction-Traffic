@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "madrid_salamanca_signal_e90_01__slot1",
+  "case_number": 44,
+  "blinded_case_id": "Case_44",
+  "case_code": "S1",
+  "case_id": "madrid_salamanca_signal_e90_01",
+  "role": "synthesized",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_comp",
+  "degradation_preset": "uncoordinated_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/madrid_salamanca_signal_e90_01",
+  "starter_file_relative": "traffic_opt/cases/madrid_salamanca_signal_e90_01/degradation_baselines/S0_comp.py",
+  "reference_strategy_relative": "traffic_opt/cases/madrid_salamanca_signal_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "db7f84a3395438332c1e793e262353aca60fdf8d164f5d0975f114218e00ce8c",
+  "seeds": {
+    "calibration": [
+      51500,
+      51501,
+      51502,
+      51503,
+      51504,
+      51505,
+      51506,
+      51507
+    ],
+    "validation": [
+      51600,
+      51601,
+      51602,
+      51603,
+      51604,
+      51605,
+      51606,
+      51607
+    ],
+    "heldout": [
+      51700,
+      51701,
+      51702,
+      51703,
+      51704,
+      51705,
+      51706,
+      51707
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 41.2,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8977,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 1.9845,
+  "s0_heldout_score": 0.4524,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 2.0096,
+  "s0_cal_seeds": [
+    51500,
+    51501
+  ]
+}

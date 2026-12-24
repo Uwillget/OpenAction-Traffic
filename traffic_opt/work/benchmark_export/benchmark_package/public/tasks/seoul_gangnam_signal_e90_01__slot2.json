@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "seoul_gangnam_signal_e90_01__slot2",
+  "case_number": 26,
+  "blinded_case_id": "Case_26",
+  "case_code": "S1",
+  "case_id": "seoul_gangnam_signal_e90_01",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_26",
+    "location": "Seoul_KR",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "4182374176",
+      "4182374177"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 34 non-internal edges and 2 controllable signalized junctions (4182374176, 4182374177). 776 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "4182374176": [
+          0,
+          3
+        ],
+        "4182374177": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48623,
+      "sha256": "c2f5339cc04cc4cad718be69eda778a78563ce467ca7c889298d8fb8ea5272cc"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 868,
+      "sha256": "f9d9e8355cc3245463caf8687317e57db711994fa763c6b4d0e934810ce2da5d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 152027,
+      "sha256": "810f4dbefeecfb1bb68fcef234da0f59dd8fc98521bceed03152d9473fa20a32"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    deltas = {'4182374176': 0, '4182374177': -10}\n    offs = {'4182374176': 0, '4182374177': 45}\n    idx_map = {'4182374176': (0, 3), '4182374177': (0, 3)}\n    for tl in root.findall(\"tlLogic\"):\n        tid = tl.get(\"id\")\n        if tid in deltas:\n            tl.set(\"programID\", \"baseline_plan\")\n            tl.set(\"offset\", str(offs[tid]))\n            phs = tl.findall(\"phase\")\n            i0, i1 = idx_map[tid]\n            phs[i0].set(\"duration\", str(int(float(phs[i0].get(\"duration\"))) + deltas[tid]))\n            phs[i1].set(\"duration\", str(int(float(phs[i1].get(\"duration\"))) - deltas[tid]))\n    ctx.write_text(\"tll.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/seoul_gangnam_signal_e90_01__slot2/C11.json",
+      "json_sha256": "678b7b4b746c5e852a7e935ff124b800268a98058a3b10b8d3c79cce7b05cb26",
+      "md": "prompts/seoul_gangnam_signal_e90_01__slot2/C11.md",
+      "md_sha256": "15711350eba9ce8db9cde5e4ab0f43c21d3b22e8f3c6a1ac06696e7051c2cbe5"
+    },
+    "C10": {
+      "json": "prompts/seoul_gangnam_signal_e90_01__slot2/C10.json",
+      "json_sha256": "3ac61ffa0e46c22854e43d1e3e30fffed9e1272035d91989d9f6e84e35a58d36",
+      "md": "prompts/seoul_gangnam_signal_e90_01__slot2/C10.md",
+      "md_sha256": "b4ac96b2879f5b161010a21d5773ee53bbb539f3db0addd7ccaa4908e789a8b5"
+    },
+    "C01": {
+      "json": "prompts/seoul_gangnam_signal_e90_01__slot2/C01.json",
+      "json_sha256": "376c142aecd29b9e489b9114ee1cbd39ebd1998798e249c83d0ac9416f0488d8",
+      "md": "prompts/seoul_gangnam_signal_e90_01__slot2/C01.md",
+      "md_sha256": "a2029970ff371c6ecba36a5309b88f81fec90193ce8e874176dcd574a927dda1"
+    },
+    "C00": {
+      "json": "prompts/seoul_gangnam_signal_e90_01__slot2/C00.json",
+      "json_sha256": "9c1dfeabbba8a20e84c0aef95120ba7758c2ef80cdf97026f53cd4ca1c6a1d20",
+      "md": "prompts/seoul_gangnam_signal_e90_01__slot2/C00.md",
+      "md_sha256": "16753234089de05ec4d9244f50a4579728d01439891490c1f33d2145e6e88cd2"
+    },
+    "unmasked": {
+      "json": "prompts/seoul_gangnam_signal_e90_01__slot2/unmasked.json",
+      "json_sha256": "cec695997edceb435244ee94b8df5b713517ccc9c39fa3168fb58daa34881b5c",
+      "md": "prompts/seoul_gangnam_signal_e90_01__slot2/unmasked.md",
+      "md_sha256": "369e36000e71bfc7c602e5a19216c97e8abe87a19de541a1246bc8afa6b65d05"
+    }
+  }
+}

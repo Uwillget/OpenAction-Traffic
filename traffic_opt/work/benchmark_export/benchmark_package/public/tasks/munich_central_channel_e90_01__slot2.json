@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "munich_central_channel_e90_01__slot2",
+  "case_number": 77,
+  "blinded_case_id": "Case_77",
+  "case_code": "S4",
+  "case_id": "munich_central_channel_e90_01",
+  "city": "Munich_DE",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_77",
+    "location": "Munich_DE",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_1955487_20982424"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'GS_cluster_1955487_20982424' (23 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "118282022#0",
+          "num_lanes": 3,
+          "right_edge": "-40317919#2",
+          "straight_edge": "8308075#0",
+          "left_edge": "-365762134#2"
+        },
+        "WB": {
+          "in_edge": "50636515#0",
+          "num_lanes": 3,
+          "right_edge": "-365762134#2",
+          "straight_edge": "50636516#0",
+          "left_edge": "-40317919#2"
+        },
+        "NB": {
+          "in_edge": "145786280",
+          "num_lanes": 3,
+          "right_edge": "50636516#0",
+          "straight_edge": "-40317919#2",
+          "left_edge": "8308075#0"
+        },
+        "SB": {
+          "in_edge": "40317919#0",
+          "num_lanes": 4,
+          "right_edge": "8308075#0",
+          "straight_edge": "-365762134#2",
+          "left_edge": "50636516#0"
+        }
+      },
+      "exit_lane_counts": {
+        "-365762134#2": 2,
+        "-40317919#2": 3,
+        "50636516#0": 1,
+        "8308075#0": 2
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 47682,
+      "sha256": "bb0c57791e5b430127235a8875afb59e3c03507291f8cfe1e4a1ede9d2dfc58b"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 45730,
+      "sha256": "5a5353226cfe1367a664294fb8021cbcd0c52e5dde89585c8b8137a63aedc182"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 778,
+      "sha256": "d0e0b89c35abc6d99842d07db7517ec0c8fe35d7f0eb8b1dc96d39c970b90a43"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 462482,
+      "sha256": "911b5d860c24c9acc361600c500f08de5f630f212dcb9fed3e050a1762d65172"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    con = '<connections>\\n    <delete from=\"118282022#0\" to=\"-40317919#2\"/>\\n    <delete from=\"118282022#0\" to=\"8308075#0\"/>\\n    <delete from=\"118282022#0\" to=\"-365762134#2\"/>\\n    <connection from=\"118282022#0\" to=\"-40317919#2\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"118282022#0\" to=\"8308075#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"118282022#0\" to=\"-365762134#2\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"118282022#0\" to=\"-365762134#2\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"50636515#0\" to=\"-365762134#2\"/>\\n    <delete from=\"50636515#0\" to=\"50636516#0\"/>\\n    <delete from=\"50636515#0\" to=\"-40317919#2\"/>\\n    <connection from=\"50636515#0\" to=\"-365762134#2\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"50636515#0\" to=\"50636516#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"50636515#0\" to=\"-40317919#2\" fromLane=\"1\" toLane=\"1\"/>\\n    <connection from=\"50636515#0\" to=\"-40317919#2\" fromLane=\"2\" toLane=\"2\"/>\\n    <delete from=\"145786280\" to=\"50636516#0\"/>\\n    <delete from=\"145786280\" to=\"-40317919#2\"/>\\n    <delete from=\"145786280\" to=\"8308075#0\"/>\\n    <connection from=\"145786280\" to=\"50636516#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"145786280\" to=\"-40317919#2\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"145786280\" to=\"8308075#0\" fromLane=\"2\" toLane=\"1\"/>\\n    <delete from=\"40317919#0\" to=\"8308075#0\"/>\\n    <delete from=\"40317919#0\" to=\"-365762134#2\"/>\\n    <delete from=\"40317919#0\" to=\"50636516#0\"/>\\n    <connection from=\"40317919#0\" to=\"8308075#0\" fromLane=\"0\" toLane=\"0\"/>\\n    <connection from=\"40317919#0\" to=\"-365762134#2\" fromLane=\"1\" toLane=\"0\"/>\\n    <connection from=\"40317919#0\" to=\"-365762134#2\" fromLane=\"2\" toLane=\"1\"/>\\n    <connection from=\"40317919#0\" to=\"50636516#0\" fromLane=\"3\" toLane=\"0\"/>\\n</connections>\\n'\n    pass\n    links = ctx.tls_links(\"network.net.xml\", 'GS_cluster_1955487_20982424')\n    n = len(links)\n    ew = set(['118282022#0', '50636515#0'])\n    def st(grp):\n        out = []\n        for lk in links:\n            d = lk[\"dir\"].lower()\n            is_ew = lk[\"from\"] in ew\n            if grp == \"EW_L\" and is_ew and d == \"l\": out.append(\"G\")\n            elif grp == \"EW_SR\" and is_ew and d in (\"s\", \"r\"): out.append(\"G\")\n            elif grp == \"NS_L\" and (not is_ew) and d == \"l\": out.append(\"G\")\n            elif grp == \"NS_SR\" and (not is_ew) and d in (\"s\", \"r\"): out.append(\"G\")\n            else: out.append(\"r\")\n        return \"\".join(out)\n    ar = \"r\" * n\n    lines = [\"<additional>\", '<tlLogic id=\"GS_cluster_1955487_20982424\" type=\"static\" programID=\"s4_opt\" offset=\"0\">']\n    for grp, dur in [(\"EW_L\", 31), (\"EW_SR\", 27), (\"NS_L\", 16), (\"NS_SR\", 16)]:\n        g = st(grp)\n        y = \"\".join(\"y\" if c == \"G\" else \"r\" for c in g)\n        lines += [f'<phase duration=\"{dur}\" state=\"{g}\"/>', f'<phase duration=\"3\" state=\"{y}\"/>', f'<phase duration=\"2\" state=\"{ar}\"/>']\n    lines += [\"</tlLogic>\", \"</additional>\"]\n    ctx.write_text(\"tll.xml\", chr(10).join(lines))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/munich_central_channel_e90_01__slot2/C11.json",
+      "json_sha256": "4cfa83cafb7f6c616e0b67e22e776bd1daf810e80725baf0d7dd8938747dfa51",
+      "md": "prompts/munich_central_channel_e90_01__slot2/C11.md",
+      "md_sha256": "5054a76db790b4a04136a73dbf3c8c10a908502708926b3a5011de83bf784ca1"
+    },
+    "C10": {
+      "json": "prompts/munich_central_channel_e90_01__slot2/C10.json",
+      "json_sha256": "53bd869d91e73c578473e5077528a5c46861c131e4fdef58ca8eb92a3ee82ff6",
+      "md": "prompts/munich_central_channel_e90_01__slot2/C10.md",
+      "md_sha256": "5d518b0fd6c066d21410a11fee19cec30b7855b890d911ee0b457d28baca269d"
+    },
+    "C01": {
+      "json": "prompts/munich_central_channel_e90_01__slot2/C01.json",
+      "json_sha256": "7db7d325e39172ed736eccd0987a4aebdde28b7a0d838515ba20c4e48503c3df",
+      "md": "prompts/munich_central_channel_e90_01__slot2/C01.md",
+      "md_sha256": "8f89be2749ae5bb8964d79a91b24edc21d2e03ef051372f50c04cc90e90590f2"
+    },
+    "C00": {
+      "json": "prompts/munich_central_channel_e90_01__slot2/C00.json",
+      "json_sha256": "9dc3a22a256f16926e74095996eecd77635481b6d05bf1238653634f9a55dfe6",
+      "md": "prompts/munich_central_channel_e90_01__slot2/C00.md",
+      "md_sha256": "2824fbbfe32b28a6e768d8257b5343056adb1a07f760a16c86eb1f101578931c"
+    },
+    "unmasked": {
+      "json": "prompts/munich_central_channel_e90_01__slot2/unmasked.json",
+      "json_sha256": "395ba33a03b6ccb7eb9fe5e5f0ca6f7d12f6fde530783fa468e02e5941316b0e",
+      "md": "prompts/munich_central_channel_e90_01__slot2/unmasked.md",
+      "md_sha256": "40eb055b0dd976d24c49b8e2aa16ec85235c6c4bc50a1c835153af1384d415c4"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "madrid_salamanca_channel_e90_01__slot2",
+  "case_number": 22,
+  "blinded_case_id": "Case_22",
+  "case_code": "S4",
+  "case_id": "madrid_salamanca_channel_e90_01",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_22",
+    "location": "Madrid_ES",
+    "horizon_seconds": 3000,
+    "public_inputs": [
+      "base_network.net.xml",
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_1505106056_29802999"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'GS_cluster_1505106056_29802999' (16 non-internal edges). Approach geometry, exit lane counts, baseline connectivity/timing, and 3000 s demand are provided in the public inputs.",
+    "intersection_topology": {
+      "approaches": {
+        "EB": {
+          "in_edge": "367214520#3",
+          "num_lanes": 3,
+          "right_edge": "367214633#0",
+          "straight_edge": "367214632#0",
+          "left_edge": "-417988258#2"
+        },
+        "WB": {
+          "in_edge": "934394519#0",
+          "num_lanes": 3,
+          "right_edge": "-417988258#2",
+          "straight_edge": "429692905#0",
+          "left_edge": "367214633#0"
+        },
+        "NB": {
+          "in_edge": "-367214633#2",
+          "num_lanes": 3,
+          "right_edge": "367214632#0",
+          "straight_edge": "-417988258#2",
+          "left_edge": "429692905#0"
+        },
+        "SB": {
+          "in_edge": "417988258#0",
+          "num_lanes": 2,
+          "right_edge": "429692905#0",
+          "straight_edge": "367214633#0",
+          "left_edge": "367214632#0"
+        }
+      },
+      "exit_lane_counts": {
+        "-417988258#2": 3,
+        "367214632#0": 3,
+        "367214633#0": 2,
+        "429692905#0": 3
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "EW_L",
+          "EW_SR",
+          "NS_L",
+          "NS_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "approach_connectivity_rules": [
+        "Approach physical lane counts are fixed (no road widening).",
+        "Lateral turn order from outer lane 0 inward must remain monotonic Right -> Through -> Left.",
+        "Left-turn approach lane count must not exceed the receiving exit edge's lane count.",
+        "Multiple left-turn lanes on an approach must connect to distinct receiving lanes."
+      ]
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "base_network.net.xml",
+      "bytes": 40677,
+      "sha256": "c6a7f1c6ebdaef05f5173e221f2537904586ef509f5254b58be8cb27ece011bf"
+    },
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 36086,
+      "sha256": "7e4914b88920b66a54af11bae40b89ea70abe5fa1a6e2ef0f2f54ca3d8186934"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 769,
+      "sha256": "e7c494e441c6a82193f02b576fbd0871da5f18fb8cdaac1f12d2ff670f030413"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 397830,
+      "sha256": "20ef52732e473bfb6395eb93faa78d07ce04ebcb1421049cf459c42e2a1f3101"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/madrid_salamanca_channel_e90_01__slot2/C11.json",
+      "json_sha256": "b23fd20586840d2840a72141f4191c4cdfde2f06712779a91661830071fd0867",
+      "md": "prompts/madrid_salamanca_channel_e90_01__slot2/C11.md",
+      "md_sha256": "84f7aab158d443b80882f69801d23255eefbd568b9d452a4682591eb7e963c6d"
+    },
+    "C10": {
+      "json": "prompts/madrid_salamanca_channel_e90_01__slot2/C10.json",
+      "json_sha256": "911e471211437bcf39cf0a8119937e220dab27d026d275688f8bdf4847cd06e8",
+      "md": "prompts/madrid_salamanca_channel_e90_01__slot2/C10.md",
+      "md_sha256": "f46f98f351144f88f19605bfa2b3bc0dc6fa24028c26255c2d5fbfc8241807f1"
+    },
+    "C01": {
+      "json": "prompts/madrid_salamanca_channel_e90_01__slot2/C01.json",
+      "json_sha256": "0a420ae05bba64c3b56e5419488cb566471b11e5cf49e8f9559cd8be2781076c",
+      "md": "prompts/madrid_salamanca_channel_e90_01__slot2/C01.md",
+      "md_sha256": "609a3e8637e0afcbb8cfa98e1658747a29a7452d88cef0a99913e9f3bde5d4a0"
+    },
+    "C00": {
+      "json": "prompts/madrid_salamanca_channel_e90_01__slot2/C00.json",
+      "json_sha256": "e8520f7a0eee6314d7806fb8471b0a7c36275ca5d41f5c01f81f27b1d3d5569e",
+      "md": "prompts/madrid_salamanca_channel_e90_01__slot2/C00.md",
+      "md_sha256": "a7d9a933e0b084ee23c763ed9eebbf26a256815f92bce0327379033409a59cb8"
+    },
+    "unmasked": {
+      "json": "prompts/madrid_salamanca_channel_e90_01__slot2/unmasked.json",
+      "json_sha256": "514b9e4ee4accb73593fcf20c93b4235597c8031ce537958a1ebc540a6134811",
+      "md": "prompts/madrid_salamanca_channel_e90_01__slot2/unmasked.md",
+      "md_sha256": "4cd7357b6313b77457c7f6d7fffb647dc5959c712fa39032a62db3802f14ac1a"
+    }
+  }
+}

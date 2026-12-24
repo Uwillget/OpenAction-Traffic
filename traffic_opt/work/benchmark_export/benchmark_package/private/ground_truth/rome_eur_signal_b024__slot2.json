@@ -1,0 +1,64 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "rome_eur_signal_b024__slot2",
+  "case_number": 82,
+  "blinded_case_id": "Case_82",
+  "case_code": "S1",
+  "case_id": "rome_eur_signal_b024",
+  "role": "synthesized",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "degradation_type": "S0_dom",
+  "degradation_preset": "max_split_zero_off",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/rome_eur_signal_b024",
+  "starter_file_relative": "traffic_opt/cases/rome_eur_signal_b024/degradation_baselines/S0_dom.py",
+  "reference_strategy_relative": "traffic_opt/cases/rome_eur_signal_b024/reference_strategy.py",
+  "reference_strategy_sha256": "19d420fa98b8e65ccef63bccda41c9e2c25a908a82845227ad66241421443eac",
+  "seeds": {
+    "calibration": [
+      112401,
+      112402,
+      112403,
+      112404,
+      112405,
+      112406,
+      112407,
+      112408
+    ],
+    "validation": [
+      112421,
+      112422,
+      112423,
+      112424,
+      112425,
+      112426,
+      112427,
+      112428
+    ],
+    "heldout": [
+      112441,
+      112442,
+      112443,
+      112444,
+      112445,
+      112446,
+      112447,
+      112448
+    ]
+  },
+  "thresholds": {
+    "max_cost_per_vehicle_seconds": 30.6,
+    "min_arrival_ratio": 0.985
+  },
+  "s_star_heldout_j_global": 0.8884,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 12.08,
+  "s0_heldout_score": 0.0735,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 12.3964,
+  "s0_cal_seeds": [
+    112401,
+    112402
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "case_id": "delmenhorst_de_borrow_b054",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "delmenhorst_de",
+  "city": "Delmenhorst_DE",
+  "source_network_relative": "traffic_opt/data/networks_pool/delmenhorst_de.net.xml",
+  "source_network_sha256": "b50cc12782b766962b23d829ad5968835c658d66ee886ad10207835294ec312d",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "332957938~1",
+      "332957938~2",
+      "332957938~3"
+    ],
+    "workzone_edge": "332957938~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "332957938~2_1",
+      "332957938~2_2"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "476562166~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 1,
+    "workzone_side": "left",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 96.8,
+    "max_northbound_travel_time": 68.7,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      125401,
+      125402,
+      125403,
+      125404,
+      125405,
+      125406,
+      125407,
+      125408
+    ],
+    "validation": [
+      125421,
+      125422,
+      125423,
+      125424,
+      125425,
+      125426,
+      125427,
+      125428
+    ],
+    "heldout": [
+      125441,
+      125442,
+      125443,
+      125444,
+      125445,
+      125446,
+      125447,
+      125448
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/96.8) + 0.50*(northbound_travel_time/68.7)) + P_guard(S) + P_safe(S), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 96.8
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 68.7
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 68.7,
+        "alpha": 3.0,
+        "term": "3 * max(0, (northbound_travel_time - 68.7) / 68.7)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.99 - arrival_ratio) / 0.99)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 125,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "allday_overload_100pct",
+      "params": {
+        "share": 1.0,
+        "window": [
+          0.0,
+          1200.0
+        ]
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}

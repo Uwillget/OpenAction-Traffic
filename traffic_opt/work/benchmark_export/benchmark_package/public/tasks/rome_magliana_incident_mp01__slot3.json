@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "rome_magliana_incident_mp01__slot3",
+  "case_number": 79,
+  "blinded_case_id": "Case_79",
+  "case_code": "S3",
+  "case_id": "rome_magliana_incident_mp01",
+  "city": "Rome_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_79",
+    "location": "Rome_IT",
+    "horizon_seconds": 1800,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban street district (218 non-internal edges). An exogenous lane-blocking incident occurs on arterial section -44179532#11 (between approach -44179532#12 and downstream exit -44179532#8) from t=120 s to t=600 s: lane -44179532#11_0 is closed to traffic and remaining lane -44179532#11_1 is speed-restricted to 1.1 m/s. At t=600 s, both lanes automatically reopen at normal speed. Full street topology and all vehicle trips (including surrounding background traffic) are given in starting.net.xml and demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "incident_window_seconds": [
+        120,
+        600
+      ],
+      "exogenous_event_lanes": [
+        "-44179532#11_0",
+        "-44179532#11_1"
+      ],
+      "upstream_corridor_prefix_edge": "-44179532#12",
+      "rule": "Exogenous incident lanes and timing cannot be altered. Road geometry/speed limits and vehicle set, departures, origins, and destination junctions are fixed. Vehicles originally traversing '-44179532#12' must preserve their exact upstream route prefix up to '-44179532#12'; any route change applies only from '-44179532#12' onward."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 453671,
+      "sha256": "a24cfaea5e520c602a416ad9cff6596316653c42f3a6e08e65400e54f557e65b"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 192251,
+      "sha256": "d07d9114c6cded3f74a9af49d4af66bce24b89301b2ccaa8b5d9833b6b712c1e"
+    }
+  ],
+  "starter_code": "\"\"\"Reference S* open-action strategy for multi-path S3 incident diversion.\n\nRoutes a deterministic 0.70 fraction of main-corridor vehicles departing in\n[100.0s, 580.0s) onto the low-background parallel detour while leaving all\nexogenous background streams untouched and restoring the main corridor upon clearance.\n\"\"\"\n\nimport hashlib\nimport xml.etree.ElementTree as ET\n\nMAIN_MID = ['-44179532#11']\nDETOUR_EDGES = ['38221888#0', '38221888#2', '-34612379#1', '185140287#2', '34612380', '38433217#0', '38433217#1']\nDIVERSION_SHARE = 0.7000\nWINDOW_BEGIN = 100.0\nWINDOW_END = 580.0\n\n\ndef _hash_u01(vid: str) -> float:\n    h = hashlib.sha256(f\"divert:{vid}\".encode(\"utf-8\")).digest()[:8]\n    return int.from_bytes(h, \"big\") / float(1 << 64)\n\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    first_mid = MAIN_MID[0]\n    n_mid = len(MAIN_MID)\n    for veh in root.findall(\"vehicle\"):\n        vid = veh.get(\"id\", \"\")\n        if not vid.startswith(\"main_\"):\n            continue\n        dep = float(veh.get(\"depart\", \"0\"))\n        if not (WINDOW_BEGIN <= dep < WINDOW_END):\n            continue\n        if _hash_u01(vid) >= DIVERSION_SHARE:\n            continue\n        rt_el = veh.find(\"route\")\n        if rt_el is None:\n            continue\n        edges = (rt_el.get(\"edges\") or \"\").split()\n        try:\n            idx = edges.index(first_mid)\n        except ValueError:\n            continue\n        if edges[idx:idx + n_mid] == MAIN_MID:\n            new_edges = edges[:idx] + DETOUR_EDGES + edges[idx + n_mid:]\n            rt_el.set(\"edges\", \" \".join(new_edges))\n    xml_out = '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n' + ET.tostring(root, encoding=\"unicode\") + \"\\n\"\n    ctx.write_text(\"routes.rou.xml\", xml_out)",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/rome_magliana_incident_mp01__slot3/C11.json",
+      "json_sha256": "4ac1e0b1aefa38098e1204b8a0c0df8bb56f295285fb0608f2d94036b03d16ed",
+      "md": "prompts/rome_magliana_incident_mp01__slot3/C11.md",
+      "md_sha256": "ab929422203667379143313bb69e511bcf70cb5a7c363adac0ffd4ca89ba82a5"
+    },
+    "C10": {
+      "json": "prompts/rome_magliana_incident_mp01__slot3/C10.json",
+      "json_sha256": "349cde4ca62819a0d64c7f358c0efe859d543aa26d590f8bdc5f2fe65d2d6387",
+      "md": "prompts/rome_magliana_incident_mp01__slot3/C10.md",
+      "md_sha256": "b9eaeccd29670dcd75f2012103c448bd9c8de59619f31b544d8623e5e21aa7fb"
+    },
+    "C01": {
+      "json": "prompts/rome_magliana_incident_mp01__slot3/C01.json",
+      "json_sha256": "7ebe660c1b63bdc396430691c239c78f527c552f2318fd76a12095f6b396149b",
+      "md": "prompts/rome_magliana_incident_mp01__slot3/C01.md",
+      "md_sha256": "0c12b2ccf16cd807ffb565e6d597b41eb19dee3f9cd91471550c1a361928c2ae"
+    },
+    "C00": {
+      "json": "prompts/rome_magliana_incident_mp01__slot3/C00.json",
+      "json_sha256": "c7bd42a9687e1040421ea317007b62ad0125d1c1d34b7793eb5977cec60d8a1a",
+      "md": "prompts/rome_magliana_incident_mp01__slot3/C00.md",
+      "md_sha256": "abd0a849db65b24cce693a6979f3a16f31fa0744196c10dffebc5f26d33f6b40"
+    },
+    "unmasked": {
+      "json": "prompts/rome_magliana_incident_mp01__slot3/unmasked.json",
+      "json_sha256": "069ab8bbd576fd52da8e06c59f7a7f040b48ec3d62bdfb140192b7daf4715c9a",
+      "md": "prompts/rome_magliana_incident_mp01__slot3/unmasked.md",
+      "md_sha256": "d63ce6f1dffdf5c7d582adadb76e0a2c0caaa2b105245623846305a4b3d2f38c"
+    }
+  }
+}

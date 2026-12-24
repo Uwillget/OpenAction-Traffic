@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_gating_b050__slot3",
+  "case_number": 35,
+  "blinded_case_id": "Case_35",
+  "case_code": "S6",
+  "case_id": "lingang_shanghai_gating_b050",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_35",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "MEC00076"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (15 non-internal edges): upstream junction 'MEC00076' is controllable, while downstream junction 'MEC00119' is exogenous and not controllable. Intermediate link 'E_MEC00076_MEC00119' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction 'MEC00119' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "MEC00119",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 51743,
+      "sha256": "7e473343841526a66be41a5b2325a8dd4923f22d051248c0ee9b3cd76f49a623"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 515,
+      "sha256": "7120d7055125dd4c338cc56ee01596667f8ed64f15c2eaaaffcddad3d13720ac"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 794490,
+      "sha256": "64f9bf029f005ebadd9cd5cb43362d42b539da51ff245ea7abcb4da53d2b00c0"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"48\")\n    nphs[3].set(\"duration\", \"32\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"40\")\n    gphs[3].set(\"duration\", \"40\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 25.0:\n            self.want = True\n        elif self.want and occ <= 10.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"MEC00076\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"MEC00076\")\n                self.env.set_signal_program(\"MEC00076\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot3/C11.json",
+      "json_sha256": "413974fc2990782d1f42c46734f18a0f4a0fefa3f81a8552657a2c92245f4afb",
+      "md": "prompts/lingang_shanghai_gating_b050__slot3/C11.md",
+      "md_sha256": "66f66d5ae614128332392868703e7fc86f3adf1abaec738f86c47a8bef99400c"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot3/C10.json",
+      "json_sha256": "b673cbce2754acd55b5fb72dc50ebeb466d458312f30dbbec8a89c983069ae14",
+      "md": "prompts/lingang_shanghai_gating_b050__slot3/C10.md",
+      "md_sha256": "7eee942ed8b45f080565ec839f4c8148bc129da07d30dd9416c8cfcba87d4eb7"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot3/C01.json",
+      "json_sha256": "cede9a0e5e230bbeed72cd0dff20764da7bc4d9a6405ebee6823c4d830ce30ac",
+      "md": "prompts/lingang_shanghai_gating_b050__slot3/C01.md",
+      "md_sha256": "431517d7dede1179254b5a5f10b45080e406b074306c460b3643cbd21969e6bf"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot3/C00.json",
+      "json_sha256": "fe97433766ff709355c0ea8dbbe5c9a17dc32849795e76c8f71e153f2d79895b",
+      "md": "prompts/lingang_shanghai_gating_b050__slot3/C00.md",
+      "md_sha256": "f4eaaa202a747c1d92394a16d022a5eadd941a6fdb94c49210ae07b53d3198e6"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_gating_b050__slot3/unmasked.json",
+      "json_sha256": "63d931667e424fdaa1ab1afe3a356cb0095846fbf800daf55aee4aca9797f720",
+      "md": "prompts/lingang_shanghai_gating_b050__slot3/unmasked.md",
+      "md_sha256": "240fcf79deaf9f5942eccd73d9012c6a67347539587a1a990dd347df71e0797c"
+    }
+  }
+}

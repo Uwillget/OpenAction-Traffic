@@ -1,0 +1,66 @@
+{
+  "schema_version": "openaction-traffic-private-gt/1.0",
+  "task_uid": "munich_central_gating_e90_01__slot2",
+  "case_number": 61,
+  "blinded_case_id": "Case_61",
+  "case_code": "S6",
+  "case_id": "munich_central_gating_e90_01",
+  "role": "synthesized",
+  "city": "Munich_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_param",
+  "degradation_preset": "late_theta_85_75",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/munich_central_gating_e90_01",
+  "starter_file_relative": "traffic_opt/cases/munich_central_gating_e90_01/degradation_baselines/S0_param.py",
+  "reference_strategy_relative": "traffic_opt/cases/munich_central_gating_e90_01/reference_strategy.py",
+  "reference_strategy_sha256": "edce0ecf5ddeb97ab244e74da371a6507b85bd5f4bf2b7401b080288f80c3a9d",
+  "seeds": {
+    "calibration": [
+      61900,
+      61901,
+      61902,
+      61903,
+      61904,
+      61905,
+      61906,
+      61907
+    ],
+    "validation": [
+      62000,
+      62001,
+      62002,
+      62003,
+      62004,
+      62005,
+      62006,
+      62007
+    ],
+    "heldout": [
+      62100,
+      62101,
+      62102,
+      62103,
+      62104,
+      62105,
+      62106,
+      62107
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 118.0,
+    "min_arrival_ratio": 0.99,
+    "max_ew_travel_time": 57.0,
+    "max_nb_travel_time": 108.0
+  },
+  "s_star_heldout_j_global": 0.9403,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.6962,
+  "s0_heldout_score": 0.2544,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 1.8171,
+  "s0_cal_seeds": [
+    61900,
+    61901
+  ]
+}

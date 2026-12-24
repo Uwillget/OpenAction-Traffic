@@ -1,0 +1,115 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "intas_ingolstadt_varlane_b003__slot1",
+  "case_number": 55,
+  "blinded_case_id": "Case_55",
+  "case_code": "S5",
+  "case_id": "intas_ingolstadt_varlane_b003",
+  "city": "Ingolstadt_DE",
+  "split": "train_kb",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_55",
+    "location": "Ingolstadt_DE",
+    "horizon_seconds": 3600,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "cluster_25579770_2633530003_2633530004_2633530005"
+    ],
+    "detectors": [],
+    "physical_conditions": "Four-leg signalized urban intersection 'cluster_25579770_2633530003_2633530004_2633530005' (24 non-internal edges). On NB/SB approaches, lane(s) 31342064#1.83_1, 257907860#1.168_1 have prebuilt dual connections (to both straight and left exits) and start restricted to vClass 'custom1'. Vehicles in demand_qcrit.rou.xml carry vClasses 'custom1', 'custom2', and 'passenger' with time-varying directional turning demand over the 3600 s horizon.",
+    "intersection_topology": {
+      "approaches": {
+        "NB": {
+          "in_edge": "31342064#1.83",
+          "num_lanes": 3,
+          "dual_connection_lane": "31342064#1.83_1"
+        },
+        "SB": {
+          "in_edge": "257907860#1.168",
+          "num_lanes": 3,
+          "dual_connection_lane": "257907860#1.168_1"
+        },
+        "EB": {
+          "in_edge": "137463477#0",
+          "num_lanes": 3
+        },
+        "WB": {
+          "in_edge": "25796398#0",
+          "num_lanes": 3
+        }
+      }
+    },
+    "fixed_engineering_conditions": {
+      "signal_constraints": {
+        "phase_groups": 4,
+        "phase_order": [
+          "NS_L",
+          "NS_SR",
+          "EW_L",
+          "EW_SR"
+        ],
+        "structure": "4 protected green/yellow(3s)/all-red(2s) groups (12 phases total)",
+        "cycle_seconds": 110,
+        "total_green_seconds": 90,
+        "min_green_seconds": 10
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries.",
+      "variable_lane_exclusivity": "Each dual-connection lane operates as an exclusive overhead-gantry reversible turning lane: at any instant it may permit at most ONE turning vClass ('custom1' OR 'custom2', or neither during brief clearance), never both 'custom1' and 'custom2' simultaneously."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 54233,
+      "sha256": "5741ba4573d15ae25bcb0d0a7aad3757ebb285a2aafd9e1f8337d245e3291c0d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 836,
+      "sha256": "3283e679347f58c958a49dcfb74ca45a7cc93c7dd1b671cc39f204769a1a494c"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 546747,
+      "sha256": "0ad63706675ab8568a023ae4f68b75e133ecdf803c24d55182ee147dd7de80d5"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot1/C11.json",
+      "json_sha256": "1e977544fcbe0df8bf82fe326dc72118d3f158a1c9361808abef543cf3763e7f",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot1/C11.md",
+      "md_sha256": "f1be98814b6ae2d2f9e43b27e473e5120c5669f52dd37aca846d9783d4f5d70f"
+    },
+    "C10": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot1/C10.json",
+      "json_sha256": "0fb9c66bb02e7204c8c78c380ad9bee30df4a47dafd55191ec679e15c3e46f38",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot1/C10.md",
+      "md_sha256": "cd7b977dc9a8d8fc6aed91917eefbc8d4e645047a143db9c63afd206371f4600"
+    },
+    "C01": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot1/C01.json",
+      "json_sha256": "6096f36b4df9a6cc9f64cc832d806991a7508a106b56382929079fb653c283ba",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot1/C01.md",
+      "md_sha256": "4899bdede5b1032f26ce71091edefe9aefda9aa4077cf850730c063a17739f16"
+    },
+    "C00": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot1/C00.json",
+      "json_sha256": "fb55b99bb62d56cae3bbcc94f376bf1df56a406249b0fc908c75806da4e639fc",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot1/C00.md",
+      "md_sha256": "ab228865f591f7606fa52fdfb10de77f942cda5935bb2acf35ac970e3a16ca36"
+    },
+    "unmasked": {
+      "json": "prompts/intas_ingolstadt_varlane_b003__slot1/unmasked.json",
+      "json_sha256": "df7265134d5278a4738ea54e38639c5e582ac2a43945e61d7ed735990c63909a",
+      "md": "prompts/intas_ingolstadt_varlane_b003__slot1/unmasked.md",
+      "md_sha256": "4c1962c3518e6f6ef38f155c32fd0d0239718d4af13c1ac86403fc56678e2e9c"
+    }
+  }
+}

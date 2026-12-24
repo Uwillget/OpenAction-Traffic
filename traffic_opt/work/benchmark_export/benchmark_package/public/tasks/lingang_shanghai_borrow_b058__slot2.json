@@ -1,0 +1,82 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "lingang_shanghai_borrow_b058__slot2",
+  "case_number": 58,
+  "blinded_case_id": "Case_58",
+  "case_code": "S2",
+  "case_id": "lingang_shanghai_borrow_b058",
+  "city": "Shanghai_Lingang_CN",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_58",
+    "location": "Shanghai_Lingang_CN",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (13 non-internal edges). On section E_MEC00001_MEC00011~2 (part of chain E_MEC00001_MEC00011~1 -> E_MEC00001_MEC00011~2 -> E_MEC00001_MEC00011~3), 3 right-side lane(s) (E_MEC00001_MEC00011~2_0, E_MEC00001_MEC00011~2_1, E_MEC00001_MEC00011~2_2) are removed due to a day-long work zone. In starting.net.xml, one lane of opposing section E_MEC00011_MEC00001~1 has been statically reallocated as single-lane bypass edge 'BORROW_LANE' linking upstream of E_MEC00001_MEC00011~1 directly to downstream of E_MEC00001_MEC00011~3 (replacing the 3-edge chain E_MEC00001_MEC00011~1 -> E_MEC00001_MEC00011~2 -> E_MEC00001_MEC00011~3). Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "E_MEC00001_MEC00011~1",
+        "E_MEC00001_MEC00011~2",
+        "E_MEC00001_MEC00011~3"
+      ],
+      "exogenous_removed_lanes": [
+        "E_MEC00001_MEC00011~2_0",
+        "E_MEC00001_MEC00011~2_1",
+        "E_MEC00001_MEC00011~2_2"
+      ],
+      "opposing_section": "E_MEC00011_MEC00001~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 30976,
+      "sha256": "06284c48e37ed8726ebcb110a2903670ada3ebc25a2b106263c3c457567cf44f"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 210281,
+      "sha256": "a8ffb88d133d3d3267ef223a451cfa8f3e686562fc79fd34202d4a3c524ec74c"
+    }
+  ],
+  "starter_code": "import hashlib\nimport xml.etree.ElementTree as ET\n\ndef _h(vid):\n    d = hashlib.sha256(f\"borrow:{vid}\".encode(\"utf-8\")).digest()\n    return int.from_bytes(d[:8], \"big\") / float(1 << 64)\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"demand_qcrit.rou.xml\"))\n    e_chain = ['E_MEC00001_MEC00011~1', 'E_MEC00001_MEC00011~2', 'E_MEC00001_MEC00011~3']\n    for v in root.findall(\"vehicle\"):\n        rt = v.find(\"route\")\n        es = rt.get(\"edges\").split()\n        if 'E_MEC00001_MEC00011~2' not in es:\n            continue\n        dep = float(v.get(\"depart\"))\n        if 0.0 <= dep < 1200.0 and _h(v.get(\"id\")) < 1.0000:\n            idx = es.index(e_chain[0])\n            rt.set(\"edges\", \" \".join(es[:idx] + ['BORROW_LANE'] + es[idx + len(e_chain):]))\n    ctx.write_text(\"routes.rou.xml\", ET.tostring(root, encoding=\"unicode\"))",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot2/C11.json",
+      "json_sha256": "3745f8b154076e1b8ca6ee29cec7c55b3c8ee971520dc4710db7b4db23a1f8d8",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot2/C11.md",
+      "md_sha256": "2cc76836418f8f40a89549a296d4782ca958ffd12dd504f1ca7a76197742e0d0"
+    },
+    "C10": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot2/C10.json",
+      "json_sha256": "41cdeb1dcd124bd19c8a9a7f4d94aa219a01c972922232d228c60e2a5db9e1fa",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot2/C10.md",
+      "md_sha256": "4f9651ef1bb4454d1c4218dc71cb1d7f77b00dcd3ee86dee14f9e7d7fd5e6cb5"
+    },
+    "C01": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot2/C01.json",
+      "json_sha256": "bcbe9f8ef1652df44e5ff69aac5cf235e0316c0071a65241fb71b499c53066ab",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot2/C01.md",
+      "md_sha256": "0525de5a90c16c1b1b50f10ea3882b9516303fd9ea2688f53c40c8a3d5dbd13c"
+    },
+    "C00": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot2/C00.json",
+      "json_sha256": "419e3bf3d2f35982a6b73a9ff23bce611819a106fc76283046ad52d186815b78",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot2/C00.md",
+      "md_sha256": "8c7651f15f536f459a7b3719719967aac117d4e0222ed404d9a064d6bfc11276"
+    },
+    "unmasked": {
+      "json": "prompts/lingang_shanghai_borrow_b058__slot2/unmasked.json",
+      "json_sha256": "bf45a5ae084221e41e69215adf6de06aba41744b1fdd0bf740f5ebe60d4076eb",
+      "md": "prompts/lingang_shanghai_borrow_b058__slot2/unmasked.md",
+      "md_sha256": "06647f2720a50e8e5b90f768efc5117f0abad032928ba643df5e333147f48302"
+    }
+  }
+}

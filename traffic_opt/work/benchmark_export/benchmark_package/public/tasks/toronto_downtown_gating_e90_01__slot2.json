@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "toronto_downtown_gating_e90_01__slot2",
+  "case_number": 78,
+  "blinded_case_id": "Case_78",
+  "case_code": "S6",
+  "case_id": "toronto_downtown_gating_e90_01",
+  "city": "Toronto_CA",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_78",
+    "location": "Toronto_CA",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "GS_cluster_29687984_29687985"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (21 non-internal edges): upstream junction 'GS_cluster_29687984_29687985' is controllable, while downstream junction '26240563' is exogenous and not controllable. Intermediate link '1415443036#0' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '26240563' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "26240563",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 49692,
+      "sha256": "4d862bd6611d84524476bd1ec4facc7407f4283299997bdfa39ac0107a54faba"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 469,
+      "sha256": "a6d79a7efb569bb65382eaca4a85e6362fabe846c9c9c72dad4eba6e6f636a5d"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 387268,
+      "sha256": "b9d45643103712f37e13325206f7644cddc99f90a2c33117d6635552d3469fa2"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"48\")\n    nphs[3].set(\"duration\", \"32\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"24\")\n    gphs[3].set(\"duration\", \"56\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 85.0:\n            self.want = True\n        elif self.want and occ <= 75.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"GS_cluster_29687984_29687985\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"GS_cluster_29687984_29687985\")\n                self.env.set_signal_program(\"GS_cluster_29687984_29687985\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot2/C11.json",
+      "json_sha256": "05f6b8ef15e49406fc9d04d64701b10e76f123311c86d120891e70baca062ddb",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot2/C11.md",
+      "md_sha256": "8e5a1a57a2a95b17456b84b6680706373f55b24d48337478aa5c98dbb4cd5cb6"
+    },
+    "C10": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot2/C10.json",
+      "json_sha256": "1a2f8938fa5f2f93c9eb49704ef1f82af67139cb4367f135d59d827d9f1f7395",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot2/C10.md",
+      "md_sha256": "330159cf7b34b56e09f85f3cc6dbbf2e32af2f9db079f07d45fa4de27a4c9c2a"
+    },
+    "C01": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot2/C01.json",
+      "json_sha256": "2a8608e03d6f60f8912e76fdcd5258786a2a3e72b7479c43ba3b210510d6797e",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot2/C01.md",
+      "md_sha256": "d1cafc707ff591a269c700d6aa6282643db66e37ae3fdb99a1bc7090f9e3a622"
+    },
+    "C00": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot2/C00.json",
+      "json_sha256": "9ec25791b5dbca67352b1ea86ee3ef7b7cf99449acce18bfc8071e92f79d471e",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot2/C00.md",
+      "md_sha256": "aa8f5b74dd9386984cf85f1f5952f63eb1bad06352cbf6ad2dd194d3894df4f9"
+    },
+    "unmasked": {
+      "json": "prompts/toronto_downtown_gating_e90_01__slot2/unmasked.json",
+      "json_sha256": "e74b0525de1d6b9eee3c3259e05df69ca0980c98f30da348ea941cf4ae647982",
+      "md": "prompts/toronto_downtown_gating_e90_01__slot2/unmasked.md",
+      "md_sha256": "bc8f66ca9246c8572c61719a558d8e48d17360662d14180c6b59d176ecc595d4"
+    }
+  }
+}

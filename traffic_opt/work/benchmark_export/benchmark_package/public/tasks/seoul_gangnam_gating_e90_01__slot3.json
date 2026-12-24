@@ -1,0 +1,90 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "seoul_gangnam_gating_e90_01__slot3",
+  "case_number": 70,
+  "blinded_case_id": "Case_70",
+  "case_code": "S6",
+  "case_id": "seoul_gangnam_gating_e90_01",
+  "city": "Seoul_KR",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_70",
+    "location": "Seoul_KR",
+    "horizon_seconds": 2850,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "4182374176"
+    ],
+    "detectors": [
+      "e2_mid_L1",
+      "e2_mid_L2"
+    ],
+    "physical_conditions": "Two-junction urban arterial corridor (34 non-internal edges): upstream junction '4182374176' is controllable, while downstream junction '4182374177' is exogenous and not controllable. Intermediate link '-525738547#2' connects them and is instrumented with lane-area detectors (e2_mid_L1, e2_mid_L2) reporting occupancy in percent [0, 100]. During the 2850 s horizon, downstream junction '4182374177' experiences a transient capacity bottleneck accompanied by a cross-street/arterial demand regime shift. IMPORTANT: demand_qcrit.rou.xml and calibration runs show only ONE realization of the event timing; on unseen evaluation seeds, the onset and recovery timestamps of the transient downstream bottleneck and demand surge shift stochastically across the horizon (they do NOT stay fixed at the calibration timestamps), so any controller must generalize across shifted event timings.",
+    "fixed_engineering_conditions": {
+      "exogenous_signal": "4182374177",
+      "signal_constraints": {
+        "phase_groups": 2,
+        "structure": "2 green/yellow(3s)/all-red(2s) groups (6 phases total)",
+        "cycle_seconds": 90,
+        "total_green_seconds": 80,
+        "min_green_seconds": 6
+      },
+      "online_switching_rule": "Signal program changes via env.set_signal_program are allowed ONLY at all-red phase boundaries."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 52853,
+      "sha256": "65afac7722427bc1df98da6daebe7628470d1b0f4764afdf903623e5e666e02f"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 451,
+      "sha256": "68c28b5072fd75855727b293a485f8079bc05184d72cb487cb0fb782c9ed2598"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 342428,
+      "sha256": "823f6ab20248d08509905887b15c47bbb83b7cc93304a29d0c0ca958114997cc"
+    }
+  ],
+  "starter_code": "import xml.etree.ElementTree as ET\n\ndef build(ctx):\n    root = ET.fromstring(ctx.read_text(\"starting.tll.xml\"))\n    base = root.findall(\"tlLogic\")[0]\n    norm = ET.fromstring(ET.tostring(base))\n    norm.set(\"programID\", \"p_norm\")\n    nphs = norm.findall(\"phase\")\n    nphs[0].set(\"duration\", \"48\")\n    nphs[3].set(\"duration\", \"32\")\n    gate = ET.fromstring(ET.tostring(base))\n    gate.set(\"programID\", \"p_gate\")\n    gphs = gate.findall(\"phase\")\n    gphs[0].set(\"duration\", \"22\")\n    gphs[3].set(\"duration\", \"58\")\n    out = ET.Element(\"additional\")\n    out.append(gate)\n    out.append(norm)\n    ctx.write_text(\"tll.xml\", ET.tostring(out, encoding=\"unicode\"))\n\nclass Controller:\n    def __init__(self, env):\n        self.env = env\n        self.want = False\n        self.active = False\n\n    def step(self, t):\n        if t < 1500:\n            return\n        occ = self.env.get_detector_max_occupancy()\n        if not self.want and occ >= 30.0:\n            self.want = True\n        elif self.want and occ <= 12.0:\n            self.want = False\n        if self.want != self.active:\n            st = self.env.get_signal_state(\"4182374176\")\n            if st and all(c.lower() == \"r\" for c in st):\n                ph = self.env.get_signal_phase(\"4182374176\")\n                self.env.set_signal_program(\"4182374176\", \"p_gate\" if self.want else \"p_norm\", start_phase=(ph + 1) % 6)\n                self.active = self.want",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot3/C11.json",
+      "json_sha256": "7351bc0dd3fcabda72a44fd69871c9f845c2588f3b9b8e0a38a9db23159533b7",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot3/C11.md",
+      "md_sha256": "39595efb627ac48a3dca1ed31c94c72a95966a2c4881890e50345e6470978dfc"
+    },
+    "C10": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot3/C10.json",
+      "json_sha256": "3b6b3fb93131cae2a1fd460905c1433ba817ac212e77afbe15d80147438feef2",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot3/C10.md",
+      "md_sha256": "5b283acb78196bbc21bd30eeba1874ff2e842487db400edd45a87a0452e58bdd"
+    },
+    "C01": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot3/C01.json",
+      "json_sha256": "042889a0fc05635f6140a027c02cf514bc9da0c6e0adaada91ff51501cd6aa60",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot3/C01.md",
+      "md_sha256": "859a87bcaa4550478450696dc517b4b90039fd0b381ccd620d5e0a1795b21be5"
+    },
+    "C00": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot3/C00.json",
+      "json_sha256": "95dd9e2923c9e6b28720125153d159438c51a1d65e520a1ba46a331a5f45e2d8",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot3/C00.md",
+      "md_sha256": "952624c12c2c78146f81766a63a1003ee4c1b8f532c5d03a4ad358b2a13c11d0"
+    },
+    "unmasked": {
+      "json": "prompts/seoul_gangnam_gating_e90_01__slot3/unmasked.json",
+      "json_sha256": "fd6662ebc2c99cbb01fbc597a8184501d6ce3a491a35fb7a1f917f57325f2771",
+      "md": "prompts/seoul_gangnam_gating_e90_01__slot3/unmasked.md",
+      "md_sha256": "2d5416366d34e170895afb1f64b167cc21cc7a2b3015c7de592c34d1b7932260"
+    }
+  }
+}

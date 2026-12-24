@@ -1,0 +1,92 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "bologna_joined_signal_b007__slot2",
+  "case_number": 10,
+  "blinded_case_id": "Case_10",
+  "case_code": "S1",
+  "case_id": "bologna_joined_signal_b007",
+  "city": "Bologna_IT",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_10",
+    "location": "Bologna_IT",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "starting.tll.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [
+      "a9",
+      "b0"
+    ],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial subnetwork with 27 non-internal edges and 2 controllable signalized junctions (a9, b0). 645 vehicles travel through the network over the 900 s horizon under demand_qcrit.rou.xml.",
+    "fixed_engineering_conditions": {
+      "cycle_seconds": 90,
+      "min_green_seconds": 10,
+      "adjustable_phase_indices_by_tls": {
+        "a9": [
+          0,
+          3
+        ],
+        "b0": [
+          0,
+          3
+        ]
+      },
+      "rule": "Phase states, phase count, and non-adjustable clearance/intergreen phase durations must remain identical to starting.tll.xml; cycle length must remain 90 s with each adjustable green >= 10 s."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 48023,
+      "sha256": "e8d172b38fdbd9b58469ee63e7dec27518bb7e160868cf335a060b996037641d"
+    },
+    {
+      "public_name": "starting.tll.xml",
+      "bytes": 894,
+      "sha256": "e72513dd5ef32bf5e55b8aa140c0c6458d2ba4573f21534de4bad1ac8ee54176"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 89978,
+      "sha256": "03c15a261bc72a69f185173c2c4959a1ca18002199307b4c1c1a0cc679710123"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/bologna_joined_signal_b007__slot2/C11.json",
+      "json_sha256": "2e4897f4a6df774398b74a2c00eed234d0e5af657bc42e1471cf5c16d19a5acb",
+      "md": "prompts/bologna_joined_signal_b007__slot2/C11.md",
+      "md_sha256": "136b859445f4f53b234bb49c7523f67d6de5c2ed84994a82cdb8b3c93dde81d4"
+    },
+    "C10": {
+      "json": "prompts/bologna_joined_signal_b007__slot2/C10.json",
+      "json_sha256": "c161bde3b8eeab44c366a5d692b04a549ee5fe0cb38f5991948f33ef27fbf2e2",
+      "md": "prompts/bologna_joined_signal_b007__slot2/C10.md",
+      "md_sha256": "48364eabbfa7c5f8ffc693396957b739b58c31a3e6d9628e60e2021609c11ac8"
+    },
+    "C01": {
+      "json": "prompts/bologna_joined_signal_b007__slot2/C01.json",
+      "json_sha256": "340d6d2d529e83d7bcae1e1b93b2ed79aeac94ec8ae85a441d44bab29318c056",
+      "md": "prompts/bologna_joined_signal_b007__slot2/C01.md",
+      "md_sha256": "f83898606d13c6b11812ddb5e0152f2f87371c8c060bfc2469bf5fa411cb1fb6"
+    },
+    "C00": {
+      "json": "prompts/bologna_joined_signal_b007__slot2/C00.json",
+      "json_sha256": "14ade1a2e2685b73ca743add73bf63f609bc599b73dddf2db28463e1fb5cae15",
+      "md": "prompts/bologna_joined_signal_b007__slot2/C00.md",
+      "md_sha256": "958a4a66f90d12f71db39fd7b1faaee1d71d5297f84b067fade393bad921b49d"
+    },
+    "unmasked": {
+      "json": "prompts/bologna_joined_signal_b007__slot2/unmasked.json",
+      "json_sha256": "5df0f2d0e19329d153a608fc9fb41879ded73800e3ed479e9fb1ea711d36f5f3",
+      "md": "prompts/bologna_joined_signal_b007__slot2/unmasked.md",
+      "md_sha256": "2cb4adac40f59636905c07f62965971e293c7163a4da8fe50b643f8a87bd9038"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "openaction-traffic-public-task/1.0",
+  "task_uid": "phoenix_central_borrow_e90_01__slot2",
+  "case_number": 13,
+  "blinded_case_id": "Case_13",
+  "case_code": "S2",
+  "case_id": "phoenix_central_borrow_e90_01",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "budget": 8,
+  "scenario_brief_E": {
+    "case_id": "Case_13",
+    "location": "Phoenix_US",
+    "horizon_seconds": 900,
+    "public_inputs": [
+      "starting.net.xml",
+      "demand_qcrit.rou.xml"
+    ],
+    "controllable_signals": [],
+    "detectors": [],
+    "physical_conditions": "Real urban arterial corridor (19 non-internal edges). On section -436947768#0~2 (part of chain -436947768#0~1 -> -436947768#0~2 -> -436947768#0~3), 1 left-side lane(s) (-436947768#0~2_1) are removed due to a day-long work zone. Opposing traffic travels along adjacent corridor section 436947768#0~1. Bidirectional time-varying vehicle demand is provided in demand_qcrit.rou.xml over 900 s.",
+    "fixed_engineering_conditions": {
+      "workzone_chain": [
+        "-436947768#0~1",
+        "-436947768#0~2",
+        "-436947768#0~3"
+      ],
+      "exogenous_removed_lanes": [
+        "-436947768#0~2_1"
+      ],
+      "opposing_section": "436947768#0~1",
+      "rule": "Removed work-zone lanes cannot be restored. Bidirectional road cross-section lane count and speed limits must be conserved; vehicle set, departures, origins, and destinations are fixed."
+    }
+  },
+  "public_inputs": [
+    {
+      "public_name": "starting.net.xml",
+      "bytes": 35955,
+      "sha256": "1a3b03c0ffb5c1e0cc17ebd89a2ef54cfc2b448a57c1fabe0c95b240b199d190"
+    },
+    {
+      "public_name": "demand_qcrit.rou.xml",
+      "bytes": 171949,
+      "sha256": "c33d183097c5b70bfce6c013bb006264a2deda0aa0c4b3fdda07eaa59a726d98"
+    }
+  ],
+  "starter_code": "def build(ctx):\n    pass",
+  "prompt_conditions": {
+    "C11": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot2/C11.json",
+      "json_sha256": "19ddab1e3de6295af4d9f130e803fd698077b102bcbe0be51dcb305d84cd70f4",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot2/C11.md",
+      "md_sha256": "52b5f1bddae658461b66cb2a828169e2869f0f1238c0e45b73321a3924e47690"
+    },
+    "C10": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot2/C10.json",
+      "json_sha256": "db720e7df75e48145c17d6283bf19bd791be956e5de9ff50eacad1ac392f3ea0",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot2/C10.md",
+      "md_sha256": "a022fa5ef3dfcfb0ba10fbec98c381378908730329bccbacb0929ede103f3dbb"
+    },
+    "C01": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot2/C01.json",
+      "json_sha256": "862821e66ef38df7d52a0c7b99092811ae92d4db8f15fafc4a1ffd9413c8c82c",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot2/C01.md",
+      "md_sha256": "84f2c48ec18fee2a893b7f5c80bdb030a10854458cc7060eb9e2c2a874a28e94"
+    },
+    "C00": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot2/C00.json",
+      "json_sha256": "4c201755a9a5757fa2cee37e08886ecee79c2a718fcf394f6a5819b6a4f68e51",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot2/C00.md",
+      "md_sha256": "d11a359987d64c86ad7ff7b5fe44d40a2e617b292f9ef81453a0bd411eeb2a17"
+    },
+    "unmasked": {
+      "json": "prompts/phoenix_central_borrow_e90_01__slot2/unmasked.json",
+      "json_sha256": "9890bf049bdf7cf8143301ddb7ca61d3b6324d82ad1c5647fa05af6585b2694a",
+      "md": "prompts/phoenix_central_borrow_e90_01__slot2/unmasked.md",
+      "md_sha256": "dbdb982bc7d0703d33d9d46a5775db4483edac749ac83d5a65b64d2f3f40e32b"
+    }
+  }
+}

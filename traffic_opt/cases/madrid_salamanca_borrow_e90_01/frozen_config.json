@@ -1,0 +1,140 @@
+{
+  "case_id": "madrid_salamanca_borrow_e90_01",
+  "template_id": "workzone_lane_occupation",
+  "template_version": "1.0.0",
+  "network_id": "madrid_salamanca",
+  "city": "Madrid_ES",
+  "source_network_relative": "traffic_opt/data/networks_pool/madrid_salamanca.net.xml",
+  "source_network_sha256": "187260c89b905d1b18d2f6e5083918bffca4ebeb73e7c2ca253e950db22aea35",
+  "horizon_seconds": 900,
+  "borrow_depart_cutoff_seconds": 45,
+  "topology": {
+    "workzone_chain": [
+      "106343219#0~1",
+      "106343219#0~2",
+      "106343219#0~3"
+    ],
+    "workzone_edge": "106343219#0~2",
+    "workzone_closed_lanes": [],
+    "workzone_removed_lanes": [
+      "106343219#0~2_1",
+      "106343219#0~2_2"
+    ],
+    "borrow_edge_id": "BORROW_LANE",
+    "opposing_edge": "53321067#0~1",
+    "opposing_closed_lane": null,
+    "opposing_lane_statically_removed": true,
+    "opposing_removed_lane_index": 2,
+    "workzone_side": "left",
+    "noborrow_network": "network_noborrow.net.xml"
+  },
+  "starting": {
+    "borrow_ratio": 0.0,
+    "borrow_begin": 120,
+    "borrow_end": 480
+  },
+  "thresholds": {
+    "max_southbound_travel_time": 104.1,
+    "max_northbound_travel_time": 115.9,
+    "min_arrival_ratio": 0.99
+  },
+  "seeds": {
+    "calibration": [
+      70900,
+      70901,
+      70902,
+      70903,
+      70904,
+      70905,
+      70906,
+      70907
+    ],
+    "validation": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007
+    ],
+    "heldout": [
+      71100,
+      71101,
+      71102,
+      71103,
+      71104,
+      71105,
+      71106,
+      71107
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(southbound_travel_time/104.1) + 0.50*(northbound_travel_time/115.9)) + P_guard(S) + P_safe(S)",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "southbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 104.1
+      },
+      "northbound_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 115.9
+      }
+    },
+    "companion_guardrail_penalties": {
+      "northbound_travel_time": {
+        "sense": "<=",
+        "threshold": 115.9,
+        "alpha": 3.0
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.99,
+        "alpha": 5.0
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  },
+  "reference": {
+    "borrow_ratio": 0.5,
+    "borrow_begin": 125,
+    "borrow_end": 480,
+    "borrow_depart_cutoff_seconds": 45
+  },
+  "degradations": {
+    "S0_comp": {
+      "preset": "noborrow_restored_net",
+      "params": {
+        "starting_variant": "S0_comp",
+        "share": 0.0
+      },
+      "strategy_file": "degradation_baselines/S0_comp.py"
+    },
+    "S0_dom": {
+      "preset": "borrow_unused_0pct",
+      "params": {
+        "share": 0.0,
+        "starting_variant": "default"
+      },
+      "strategy_file": "degradation_baselines/S0_dom.py"
+    },
+    "S0_param": {
+      "preset": "under_share_05",
+      "params": {
+        "share": 0.05
+      },
+      "strategy_file": "degradation_baselines/S0_param.py"
+    }
+  }
+}
