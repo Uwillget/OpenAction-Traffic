@@ -1,6 +1,6 @@
 # OpenAction-Traffic (1.0) — 中文评测与使用指南
 
-[English (README.md)](README.md) | 简体中文 | [Linux / GCP 云服务器部署指南](docker/README_GCP.md)
+[English (README.md)](README.md) | 简体中文 | [协作者与 AI Agent 图文手册（6×15 场景全览）](docs/COLLABORATOR_EVAL_GUIDE_ZH.md) | [Linux / GCP 云服务器部署指南](docker/README_GCP.md)
 
 ---
 

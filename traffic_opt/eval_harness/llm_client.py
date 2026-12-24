@@ -123,6 +123,8 @@ class OpenAICompatClient:
         self.endpoint = config.base_url.rstrip("/")
         if not self.endpoint.endswith("/chat/completions"):
             self.endpoint = self.endpoint + "/chat/completions"
+        self._dropped_keys: set[str] = set()
+        self._use_max_completion_tokens: bool = False
 
     def chat(
         self,
@@ -137,22 +139,31 @@ class OpenAICompatClient:
         payload: dict[str, Any] = {
             "model": self.config.model,
             "messages": messages,
-            "temperature": self.config.temperature if temperature is None else temperature,
-            "max_tokens": self.config.max_tokens if max_tokens is None else max_tokens,
         }
-        if tools:
+        eff_temp = self.config.temperature if temperature is None else temperature
+        if "temperature" not in self._dropped_keys:
+            payload["temperature"] = eff_temp
+        eff_max = self.config.max_tokens if max_tokens is None else max_tokens
+        if self._use_max_completion_tokens:
+            payload["max_completion_tokens"] = eff_max
+        else:
+            payload["max_tokens"] = eff_max
+        if tools and "tools" not in self._dropped_keys:
             payload["tools"] = tools
-            if tool_choice is not None:
+            if tool_choice is not None and "tool_choice" not in self._dropped_keys:
                 payload["tool_choice"] = tool_choice
-            if parallel_tool_calls is not None:
+            if parallel_tool_calls is not None and "parallel_tool_calls" not in self._dropped_keys:
                 payload["parallel_tool_calls"] = parallel_tool_calls
-        elif response_format_json:
+        elif response_format_json and "response_format" not in self._dropped_keys:
             payload["response_format"] = {"type": "json_object"}
         if self.config.extra_body:
-            payload.update(self.config.extra_body)
-        if self.config.use_stream:
+            for k, v in self.config.extra_body.items():
+                if k not in self._dropped_keys:
+                    payload[k] = v
+        if self.config.use_stream and "stream" not in self._dropped_keys:
             payload["stream"] = True
-            payload["stream_options"] = {"include_usage": True}
+            if "stream_options" not in self._dropped_keys:
+                payload["stream_options"] = {"include_usage": True}
 
         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers = {
@@ -269,30 +280,48 @@ class OpenAICompatClient:
                     pass
                 if e.code == 400:
                     err_low = err_body.lower()
+                    if "max_tokens" in payload and (
+                        "max_completion_tokens" in err_low or "max_tokens" in err_low
+                    ):
+                        payload["max_completion_tokens"] = payload.pop("max_tokens")
+                        self._use_max_completion_tokens = True
+                        body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                        continue
+                    if "temperature" in payload and "temperature" in err_low:
+                        payload.pop("temperature", None)
+                        self._dropped_keys.add("temperature")
+                        body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                        continue
                     if "reasoning_effort" in payload and (
                         "reasoning" in err_low or "effort" in err_low or payload.get("reasoning_effort") == "none"
                     ):
                         payload.pop("reasoning_effort", None)
+                        self._dropped_keys.add("reasoning_effort")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if "stream_options" in payload and ("stream_options" in err_low or "include_usage" in err_low):
                         payload.pop("stream_options", None)
+                        self._dropped_keys.add("stream_options")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if "reasoning_effort" in payload:
                         payload.pop("reasoning_effort", None)
+                        self._dropped_keys.add("reasoning_effort")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if "stream_options" in payload:
                         payload.pop("stream_options", None)
+                        self._dropped_keys.add("stream_options")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if payload.get("stream"):
                         payload.pop("stream", None)
+                        self._dropped_keys.add("stream")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if "parallel_tool_calls" in payload:
                         payload.pop("parallel_tool_calls", None)
+                        self._dropped_keys.add("parallel_tool_calls")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if "tool_choice" in payload and payload.get("tool_choice") == "required":
@@ -302,12 +331,14 @@ class OpenAICompatClient:
                     if "tools" in payload:
                         payload.pop("tools", None)
                         payload.pop("tool_choice", None)
-                        if response_format_json:
+                        self._dropped_keys.add("tools")
+                        if response_format_json and "response_format" not in self._dropped_keys:
                             payload["response_format"] = {"type": "json_object"}
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                     if response_format_json and "response_format" in payload:
                         payload.pop("response_format", None)
+                        self._dropped_keys.add("response_format")
                         body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
                         continue
                 last_err = RuntimeError(f"HTTP {e.code} from {self.config.model}: {err_body}")
