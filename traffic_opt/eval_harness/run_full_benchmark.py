@@ -449,8 +449,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--episode-workers", type=int, default=12)
     ap.add_argument("--sim-workers", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.2)
-    ap.add_argument("--max-tokens", type=int, default=16384, help="Output limit for eff=none cells")
-    ap.add_argument("--thinking-max-tokens", type=int, default=65536, help="Output limit for eff=medium/high cells")
+    ap.add_argument("--max-tokens", type=int, default=16384, help="Output limit for base-effort cells")
+    ap.add_argument("--thinking-max-tokens", type=int, default=65536, help="Output limit for thinking-effort cells")
+    ap.add_argument("--base-effort", default="none", help="API reasoning_effort for base cells (none|low|omit; use 'low' for always-thinking models)")
+    ap.add_argument("--thinking-effort", default="medium", help="API reasoning_effort for T2C thinking cells (medium|high|max|omit)")
     ap.add_argument("--llm-timeout", type=int, default=300)
     ap.add_argument("--price-in", type=float, default=None)
     ap.add_argument("--price-out", type=float, default=None)
@@ -496,6 +498,8 @@ def main(argv: list[str] | None = None) -> int:
         "default_kb_tier": args.kb_tier,
         "max_tokens_none": args.max_tokens,
         "max_tokens_thinking": args.thinking_max_tokens,
+        "api_base_effort": args.base_effort,
+        "api_thinking_effort": args.thinking_effort,
         "cal_seeds": args.cal_seeds,
         "selected_tracks": sorted(selected_tracks),
         "logical_counts": {k: len(v) for k, v in tracks.items()},
@@ -521,7 +525,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"=== OpenAction-Traffic openaction-traffic/1.0 | model={args.model} | run={run_name} ===\n"
         f"Tracks: {sorted(selected_tracks)} | Total unique: {len(unique_specs)} | Done: {len(done_specs)} | Pending: {len(pending_specs)}\n"
-        f"Steps: {args.max_steps} (ckpts={ckpts}) | Budgets: {args.context_budget}/{args.synergy_budget} | KB={args.kb_tier} | Workers: {args.episode_workers}x{args.sim_workers}",
+        f"Steps: {args.max_steps} (ckpts={ckpts}) | Budgets: {args.context_budget}/{args.synergy_budget} | KB={args.kb_tier} | Efforts: {args.base_effort}/{args.thinking_effort} | Workers: {args.episode_workers}x{args.sim_workers}",
         flush=True,
     )
 
@@ -542,6 +546,8 @@ def main(argv: list[str] | None = None) -> int:
             return
         gt = gt_index[(sp.case_id, sp.degradation)]
         eff_max_tok = args.thinking_max_tokens if sp.reasoning_effort != "none" else args.max_tokens
+        api_effort = args.thinking_effort if sp.reasoning_effort != "none" else args.base_effort
+        extra_body = {} if api_effort == "omit" else {"reasoning_effort": api_effort}
         client = OpenAICompatClient(LLMConfig(
             model=args.model,
             base_url=args.base_url,
@@ -550,7 +556,7 @@ def main(argv: list[str] | None = None) -> int:
             max_tokens=eff_max_tok,
             timeout_seconds=args.llm_timeout,
             max_retries=5,
-            extra_body={"reasoning_effort": sp.reasoning_effort},
+            extra_body=extra_body,
             use_stream=True,
         ))
         try:
