@@ -71,6 +71,33 @@ S_HINTS_PURE: dict[str, str] = {
         "Target strategy family: Closed-loop upstream feedback queue gating triggered by intermediate-link "
         "detector occupancy with hysteresis switching at all-red phase boundaries and cross-street green reallocation."
     ),
+    "F1": (
+        "Target strategy family: Active E1/E2 detector placement (<= 6 sensors) coupled with approach dual-left "
+        "lane re-channelization, two-intersection green-wave offset coordination, and queue-actuated signal split adaptation."
+    ),
+    "F2": (
+        "Target strategy family: Bidirectional capacity-conserving median contraflow crossover coupled with roadside "
+        "VMS diversion policy and E2-actuated upstream hysteresis metering to prevent opposing and cross-street spillback."
+    ),
+    "F3": (
+        "Target strategy family: Active mainline and detour-throat E1/E2 detector placement driving online blind-onset "
+        "incident & clearance detection, dynamic roadside VMS diversion (`traci.vms`), and detour signal green-split co-control."
+    ),
+    "R1": (
+        "Target strategy family: Regional 5-signal arterial coordination combining capacity-conserving mid-corridor "
+        "median contraflow borrowing, authorized VMS balancing, common-cycle bidirectional green-wave offsets, and "
+        "sparse E1/E2 detector-actuated adaptive split/spillback control across all 5 signals."
+    ),
+    "R2": (
+        "Target strategy family: Sparse E1/E2 sensor placement across a 6-signal urban grid driving online multi-site "
+        "incident localization & clearance detection, dual-gantry queue-gated VMS diversion (`traci.vms`), and "
+        "synchronized multi-signal grid timing adaptation without modifying physical road geometry."
+    ),
+    "R3": (
+        "Target strategy family: Sparse E1/E2 detector placement detecting unannounced AM-to-PM tidal demand reversal "
+        "across a 4-signal boulevard, driving empty-lane all-red variable-lane permission switching (`custom1` -> `custom2`) "
+        "at the central 4-leg hub synchronized with 4-signal AM-to-PM split and bidirectional green-wave offset transitions."
+    ),
 }
 
 
@@ -398,6 +425,57 @@ def build_neutral_brief(
             },
         }
 
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        start_net = (art / "starting.net.xml") if (art / "starting.net.xml").is_file() else (art / "network.net.xml")
+        n_edges = _count_non_internal_edges(start_net)
+        survey_p = art / "field_survey_report.json"
+        survey = json.loads(survey_p.read_text(encoding="utf-8")) if survey_p.is_file() else {}
+        pub_in = ["starting.net.xml", "starting.tll.xml", "field_survey_report.json", "calib_day1.rou.xml", "calib_day2.rou.xml"]
+        if (art / "base_network.net.xml").is_file():
+            pub_in.insert(0, "base_network.net.xml")
+        ctrl_ids = [str(t["id"]) for t in (cfg.get("tls_specs") or [])]
+        reg_name = str(cfg.get("regime") or "field_v1")
+        max_det = int(cfg.get("sensor_budget_max", 6))
+        rules_list = [
+            "Per-vehicle route editing (submission/routes.rou.xml) is forbidden; deploy roadside VMS <rerouter> or traci.vms.setDiversion.",
+            "Omniscient dumps (tripinfo/edgeData) and traci.vehicle / traci.edge / dynamic traci.lane reads are unavailable.",
+            f"Deploy at most {max_det} single-lane E1/E2 detectors (length <= 120 m) in submission/extra.add.xml.",
+            "All signal program switches must occur strictly at all-red phase boundaries.",
+        ]
+        if case_code in ("F3", "R2"):
+            rules_list.append("Modifying submission/network.net.xml is forbidden (physical road geometry & junction conflict matrices are fixed).")
+        if cfg.get("authorized_dynamic_lanes"):
+            rules_list.append(
+                f"Authorized variable-permission gantry lanes: {list(cfg['authorized_dynamic_lanes'])} "
+                "(must permit at most ONE turning class at a time: 'custom1' OR 'custom2', never both or 'all')."
+            )
+        return {
+            "case_id": pub_case_id,
+            "regime": reg_name,
+            "location": location,
+            "horizon_seconds": h,
+            "public_inputs": pub_in,
+            "controllable_signals": ctrl_ids,
+            "preinstalled_detectors": list(cfg.get("baseline_detectors") or []),
+            "sensor_deployment_budget_max": max_det,
+            "simulation_credit_budget": int(cfg.get("sim_budget_credits", 36)),
+            "authorized_vms_gantry_edges": list(cfg.get("authorized_vms_edges") or []),
+            "corridor_destination_edges": list(cfg.get("corridor_dest_edges") or []),
+            "authorized_dynamic_lanes": list(cfg.get("authorized_dynamic_lanes") or []),
+            "physical_conditions": survey.get("physical_summary") or (
+                f"Field-constrained urban corridor ({n_edges} non-internal edges) over {h} s. "
+                "Only historical survey estimates and 2 reconstructed historical calibration days are available; "
+                "operational test days exhibit stochastic OD/turn-ratio fluctuations, peak-wave shifts, and unscheduled disturbance timing."
+            ),
+            "fixed_engineering_conditions": {
+                "tls_specifications": cfg.get("tls_specs") or [],
+                "topology_constraints": cfg.get("field_topology_rules") or (
+                    "Bidirectional road cross-section lane counts, speed limits, junction conflict matrices, and exogenous closures must be conserved."
+                ),
+                "field_observability_and_actuation_rules": rules_list,
+            },
+        }
+
     raise ValueError(f"Unsupported case_code: {case_code}")
 
 
@@ -565,6 +643,19 @@ def build_unmasked_engineering_context(
             },
         }
 
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        max_det = int(cfg.get("sensor_budget_max", 6))
+        return {
+            "strategy_family": S_HINTS_PURE[case_code],
+            "decision_variables": {
+                "active_sensor_placement": f"Up to {max_det} <e1Detector> / <e2Detector> elements in submission/extra.add.xml (each +0.005 J_global).",
+                "controllable_tls_specs": cfg.get("tls_specs") or [],
+                "authorized_vms_edges": cfg.get("authorized_vms_edges") or [],
+                "authorized_dynamic_lanes": cfg.get("authorized_dynamic_lanes") or [],
+                "simulation_budget_credits": int(cfg.get("sim_budget_credits", 36)),
+            },
+        }
+
     raise ValueError(f"Unsupported case_code: {case_code}")
 
 
@@ -620,6 +711,37 @@ def build_objective_contract(case_code: str, bundle: dict[str, Any]) -> dict[str
             f"Per-vehicle travel_time = (duration + departDelay) if arrived else {h}s. "
             f"cohort_travel_time = mean over full cohort; ew_travel_time = mean over EB/WB cohort vehicles; "
             f"nb_travel_time = mean over NB cohort vehicles; arrival_ratio = arrived_cohort / total_cohort."
+        ),
+        "F1": (
+            f"Cohort window {cw}s over non-stationary operational days (per-vehicle TT = duration + departDelay if arrived else {h}s): "
+            "cohort_travel_time = mean over all corridor vehicles; turn_travel_time = mean over major left-turning plume; "
+            "cross_travel_time = mean over perpendicular cross-street vehicles; plus 0.005 * deployed_detectors (max 6)."
+        ),
+        "F2": (
+            f"Cohort window {cw}s over non-stationary operational days (per-vehicle TT = duration + departDelay if arrived else {h}s): "
+            "forward_travel_time = mean over work-zone direction vehicles; opposing_travel_time = mean over opposing direction vehicles; "
+            "cross_travel_time = mean over upstream cross-street vehicles; plus 0.005 * deployed_detectors (max 6)."
+        ),
+        "F3": (
+            f"Cohort window {cw}s over non-stationary operational days with blind-onset incident window [t_onset, t_clear]: "
+            "cohort_travel_time = mean over mainline vehicles; post_clear_travel_time = mean over mainline vehicles departing >= t_clear; "
+            "detour_cross_travel_time = mean over perpendicular cross-street vehicles at the detour signal; plus 0.005 * deployed_detectors (max 6)."
+        ),
+        "R1": (
+            f"Cohort window {cw}s across a 5-signal bidirectional arterial under non-stationary multi-day cross-street surges: "
+            "forward_travel_time = mean over work-zone-direction arterial vehicles; opposing_travel_time = mean over opposing-direction arterial vehicles; "
+            "cross_travel_time = mean over all 5 cross-street approaches; plus 0.005 * deployed_detectors (max 6)."
+        ),
+        "R2": (
+            f"Cohort window {cw}s across a 6-signal urban grid under blind multi-segment day-varying incidents [t_onset, t_clear]: "
+            "cohort_travel_time = mean over all main-arterial corridor vehicles; post_clear_travel_time = mean over main-arterial vehicles departing >= t_clear; "
+            "detour_cross_travel_time = mean over perpendicular cross-street vehicles across the grid; plus 0.005 * deployed_detectors (max 6)."
+        ),
+        "R3": (
+            f"Cohort window {cw}s across a 4-signal tidal corridor with unannounced day-varying reversal time t_flip: "
+            "cohort_travel_time = mean over all corridor vehicles; am_turn_travel_time = mean over AM heavy-turning plume (< t_flip); "
+            "pm_rev_travel_time = mean over PM reversed arterial surge (>= t_flip); cross_travel_time = mean over all 4 cross streets; "
+            "plus 0.005 * deployed_detectors (max 6)."
         ),
     }
     return {
@@ -682,11 +804,21 @@ def unified_interface_docs() -> str:
 
 def visible_feedback(agg: dict[str, Any], m_visible: bool) -> dict[str, Any]:
     """Filter execution telemetry according to M visibility (strict zero-leakage when M=0)."""
+    budget_info = {}
+    if "sim_credits_used" in agg:
+        budget_info = {
+            "sim_credits_used": agg["sim_credits_used"],
+            "sim_credits_remaining": agg.get("sim_credits_remaining"),
+            "sim_budget_max": agg.get("sim_budget_max"),
+        }
     if agg.get("status") != "SIMULATED":
-        return {"status": agg.get("status", "REJECTED"), "errors": agg.get("errors", ["Unknown error"])}
+        out_err = {"status": agg.get("status", "REJECTED"), "errors": agg.get("errors", ["Unknown error"])}
+        out_err.update(budget_info)
+        return out_err
     if m_visible:
-        return {
+        out_m1 = {
             "status": "SIMULATED",
+            **budget_info,
             "j_global": agg.get("j_global"),
             "j_global_breakdown": agg.get("j_global_breakdown"),
             "primary_metric": {
@@ -700,17 +832,27 @@ def visible_feedback(agg: dict[str, Any], m_visible: bool) -> dict[str, Any]:
             "safety": agg["safety"],
             "safety_pass": agg["safety_pass"],
             "diagnostics": agg["diagnostics"],
-            "wall_seconds": agg["wall_seconds"],
+            "raw_sensor_telemetry": agg.get("raw_sensor_telemetry") if (agg.get("raw_sensor_telemetry") or {}).get("regime") == "field_v1" else None,
+            "wall_seconds": agg.get("wall_seconds", 0.0),
         }
+        if out_m1["raw_sensor_telemetry"] is None:
+            del out_m1["raw_sensor_telemetry"]
+        return out_m1
+    is_field = (agg.get("raw_sensor_telemetry") or {}).get("regime") == "field_v1"
     return {
         "status": "SIMULATED",
+        **budget_info,
         "note": (
-            "The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor "
+            "Field partial-observability condition (M=0): formal objective weights and uninstrumented street "
+            "trajectories are unavailable. Below are readings strictly from deployed roadside E1/E2 detectors, "
+            "signal program states, and observable safety incident counts."
+            if is_field
+            else "The frozen evaluation contract is hidden in this condition. Below is raw roadside sensor "
             "telemetry (network-wide arrival counts, top-congested edge queues/speeds per time window, "
             "detector occupancies if present, active signal programs, and safety event counts)."
         ),
         "raw_sensor_telemetry": agg["raw_sensor_telemetry"],
-        "wall_seconds": agg["wall_seconds"],
+        "wall_seconds": agg.get("wall_seconds", 0.0),
     }
 
 

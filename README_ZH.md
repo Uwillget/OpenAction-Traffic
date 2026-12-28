@@ -21,6 +21,11 @@
 - **匿名脱敏题号（`Case_01`–`Case_90`）**：确定性哈希打散，模型可见标题与题面简报完全隐藏场景代号与策略关键词；
 - **2,160 粒全局两两互斥仿真种子**（每例 `8` 校准 + `8` 验证 + `8` 留出种子）。
 
+### 新增：Tier 2 区域级真实场控复合套件（`regional_v2` / `OpenAction-Regional`）
+- **18 个真实城市 4–6 路口区域复合路网**（11 座城市横跨欧/北美/东亚：`train_kb` 3 题来自卢森堡，`test_eval` 15 题来自 10 座严格未见城市，0 城市重合、同城 0 路口重合），覆盖 **R1（5-TLS 借道动态干线）**、**R2（6-TLS 盲发多点事故格网）**、**R3（4-TLS 三进口潮汐可变车道枢纽）**；
+- **真实场控工程约束**：统一 **36 次仿真配额**（禁止原生 `sumo` 刷屏，离线 `netconvert` 免费）、$K \le 6$ 实体传感器上限、禁用全知 `tripinfo`/全网 TraCI 与离线 `routes.rou.xml`、2 个匿名历史校准日 + 8 个跨天非平稳未见运行日；
+- **一键运行**：`./docker/run_gcp.sh verify-regional` 与 `./docker/run_gcp.sh eval-regional <MODEL> 8 2 regional_min none`（支持 `regional_c11` 15 局 / `regional_frontier` 30 局 / `regional_min` 45 局 / `regional_2x2` 90 局 / `all` 228 局；详见 [协作者与 AI Agent 评测手册](docs/COLLABORATOR_EVAL_GUIDE_ZH.md)）。
+
 ---
 
 ## 2. 评测赛道与标准实验矩阵（单模型去重后 `1,098` 局）

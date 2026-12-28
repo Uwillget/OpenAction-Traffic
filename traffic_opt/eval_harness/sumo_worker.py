@@ -110,6 +110,54 @@ ANCHOR_SPECS: dict[str, CaseSpec] = {
         detector_ids=("e2_mid_L1", "e2_mid_L2", "e2_mid_L3"),
         short_name_zh="过饱和干道溢流滞回截流",
     ),
+    "F1": CaseSpec(
+        code="F1",
+        case_id="berlin_mitte_field_f1_01",
+        primary_metric="cohort_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="受限感知下相交走廊绿波与转向重渠化协同",
+    ),
+    "F2": CaseSpec(
+        code="F2",
+        case_id="roma_marconi_field_f2_01",
+        primary_metric="forward_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="施工借道诱导与次生溢流闭环门控协同",
+    ),
+    "F3": CaseSpec(
+        code="F3",
+        case_id="rome_eur_field_f3_01",
+        primary_metric="cohort_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="未知时刻突发事故盲检与绕行信号协同",
+    ),
+    "R1": CaseSpec(
+        code="R1",
+        case_id="madrides_regional_r1_01",
+        primary_metric="forward_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="五路口双向干线施工借道、双波绿波与闭环防溢流协同",
+    ),
+    "R2": CaseSpec(
+        code="R2",
+        case_id="ladowntown_regional_r2_01",
+        primary_metric="cohort_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="六路口城市网格未知位置突发事故盲检、双门架诱导与区域信号协同",
+    ),
+    "R3": CaseSpec(
+        code="R3",
+        case_id="taipeixinyi_regional_r3_01",
+        primary_metric="cohort_travel_time",
+        controllable_tls=(),
+        detector_ids=(),
+        short_name_zh="四路口潮汐可变车道、渠化保护相位与未知反转时刻双波切换协同",
+    ),
 }
 
 
@@ -135,6 +183,9 @@ def load_case_bundle(case_code: str, case_dir: Path | None = None) -> dict[str, 
             cfg.get("detector_ids")
             or [f"e2_mid_L{i}" for i in range(1, len(cfg.get("spillback_detector_lanes", [])) + 1)]
         )
+    elif case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        ctrl_tls = tuple(str(t["id"]) for t in (cfg.get("tls_specs") or []))
+        det_ids = tuple(str(d) for d in (cfg.get("baseline_detectors") or []))
     else:
         ctrl_tls = base_spec.controllable_tls
         det_ids = base_spec.detector_ids
@@ -319,6 +370,44 @@ def _prepare_case_inputs(
             "starting_tll": art / "starting.tll.xml",
             "exogenous_closed_lanes": {},
             "protected_runtime_lanes": set(),
+        }
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        st_tll = _neutral_tll(art / "starting.tll.xml") if (art / "starting.tll.xml").is_file() else empty_tll
+        start_net = (art / "starting.net.xml") if (art / "starting.net.xml").is_file() else (art / "network.net.xml")
+        base_net = (art / "base_network.net.xml") if (art / "base_network.net.xml").is_file() else start_net
+        in_map: dict[str, Path] = {
+            "starting.net.xml": start_net,
+            "starting.tll.xml": st_tll,
+            "calib_day1.rou.xml": art / "calib_day1.rou.xml",
+            "calib_day2.rou.xml": art / "calib_day2.rou.xml",
+            "field_survey_report.json": art / "field_survey_report.json",
+        }
+        if (art / "base_network.net.xml").is_file():
+            in_map["base_network.net.xml"] = base_net
+        closed_lanes = list((cfg.get("topology") or {}).get("workzone_closed_lanes") or [])
+        prot_lanes = set(closed_lanes)
+        ev_d = cfg.get("default_event") or {}
+        if ev_d.get("closed_lane"):
+            prot_lanes.add(str(ev_d["closed_lane"]))
+        for cl_x in (ev_d.get("closed_lanes") or []):
+            prot_lanes.add(str(cl_x))
+        if ev_d.get("open_lane"):
+            prot_lanes.add(str(ev_d["open_lane"]))
+        for _, sc_ev in (cfg.get("seed_scenarios") or {}).items():
+            if isinstance(sc_ev, dict):
+                if sc_ev.get("closed_lane"):
+                    prot_lanes.add(str(sc_ev["closed_lane"]))
+                for cl_x in (sc_ev.get("closed_lanes") or []):
+                    prot_lanes.add(str(cl_x))
+                if sc_ev.get("open_lane"):
+                    prot_lanes.add(str(sc_ev["open_lane"]))
+        return {
+            "inputs": in_map,
+            "base_network": base_net,
+            "starting_net": start_net,
+            "starting_tll": st_tll,
+            "exogenous_closed_lanes": {lid: "all" for lid in closed_lanes},
+            "protected_runtime_lanes": prot_lanes,
         }
     raise ValueError(f"Unsupported case: {case_code}")
 
@@ -572,6 +661,32 @@ def _compose_runtime_additional(case_code: str, bundle: dict[str, Any], final_tl
                 merged.append(copy.deepcopy(tl))
         for ch in ET.parse(art / "downstream_and_detectors.add.xml").getroot():
             merged.append(copy.deepcopy(ch))
+        ET.ElementTree(merged).write(out_path, encoding="utf-8", xml_declaration=True)
+        return out_path
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        art = bundle["artifacts_dir"]
+        ctrl_ids = {str(t["id"]) for t in (bundle["config"].get("tls_specs") or [])}
+        merged = ET.Element("additional")
+        sub_tls_ids: set[str] = set()
+        if final_tll.is_file():
+            for tl in ET.parse(final_tll).getroot().findall("tlLogic"):
+                tid = str(tl.get("id") or "")
+                if tid in ctrl_ids:
+                    merged.append(copy.deepcopy(tl))
+                    sub_tls_ids.add(tid)
+        # Preserve starting.tll.xml programs for any controllable signal omitted in partial tll.xml
+        start_tll_p = art / "starting.tll.xml"
+        if start_tll_p.is_file():
+            for tl in ET.parse(start_tll_p).getroot().findall("tlLogic"):
+                tid = str(tl.get("id") or "")
+                if tid in ctrl_ids and tid not in sub_tls_ids:
+                    merged.append(copy.deepcopy(tl))
+        exog_add = art / "exogenous_runtime.add.xml"
+        if exog_add.is_file():
+            for ch in ET.parse(exog_add).getroot():
+                merged.append(copy.deepcopy(ch))
+        if len(merged) == 0:
+            return None
         ET.ElementTree(merged).write(out_path, encoding="utf-8", xml_declaration=True)
         return out_path
     raise ValueError(f"Unsupported case: {case_code}")

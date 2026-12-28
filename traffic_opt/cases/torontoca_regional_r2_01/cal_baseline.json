@@ -1,0 +1,142 @@
+{
+  "status": "SIMULATED",
+  "valid": true,
+  "seeds": [
+    420301,
+    420302
+  ],
+  "primary_metric_name": "cohort_travel_time",
+  "primary_metric_value": 1238.3685,
+  "primary_threshold": 304.4,
+  "j_global": 13.0885,
+  "j_global_breakdown": {
+    "j_global": 13.0885,
+    "j_eff": 3.2372,
+    "p_guard": 9.8513,
+    "p_safe": 0.0,
+    "eff_terms": {
+      "cohort_travel_time": 2.0341,
+      "post_clear_travel_time": 0.9967,
+      "detour_cross_travel_time": 0.2063
+    },
+    "guard_terms": {
+      "post_clear_travel_time_excess": 8.961,
+      "arrival_ratio_shortfall": 0.8903
+    },
+    "safe_terms": {},
+    "n_seeds": 2,
+    "p_sens": 0.0
+  },
+  "metrics": {
+    "cohort_travel_time": 1238.3685,
+    "post_clear_travel_time": 1938.4785,
+    "detour_cross_travel_time": 86.3325,
+    "arrival_ratio": 0.8055,
+    "deployed_detectors": 0.0
+  },
+  "safety": {
+    "collisions": 0,
+    "teleports": 0,
+    "emergency_stops": 0,
+    "emergency_braking": 0
+  },
+  "safety_pass": true,
+  "thresholds_pass": false,
+  "threshold_checks": {
+    "safety_zero": true,
+    "cohort_travel_time <= 304.4": false,
+    "post_clear_travel_time <= 486.2": false,
+    "detour_cross_travel_time <= 104.6": true,
+    "arrival_ratio >= 0.98": false
+  },
+  "diagnostics": {
+    "by_time_slice": {
+      "0-300s": {
+        "count": 209,
+        "mean_tt_s": 232.98,
+        "p90_tt_s": 655.22
+      },
+      "300-600s": {
+        "count": 212,
+        "mean_tt_s": 405.33,
+        "p90_tt_s": 865.05
+      },
+      "600-900s": {
+        "count": 209,
+        "mean_tt_s": 489.35,
+        "p90_tt_s": 1036.72
+      },
+      "900-1200s": {
+        "count": 209,
+        "mean_tt_s": 927.69,
+        "p90_tt_s": 2000.0
+      },
+      "1200-1500s": {
+        "count": 212,
+        "mean_tt_s": 936.33,
+        "p90_tt_s": 2000.0
+      },
+      "1500-1800s": {
+        "count": 83,
+        "mean_tt_s": 939.13,
+        "p90_tt_s": 2000.0
+      }
+    },
+    "by_movement_group": {
+      "detour_cross_street": {
+        "count": 630,
+        "mean_tt_s": 86.24,
+        "p90_tt_s": 122.09,
+        "unarrived": 0
+      },
+      "main_active": {
+        "count": 249,
+        "mean_tt_s": 699.91,
+        "p90_tt_s": 966.88,
+        "unarrived": 0
+      },
+      "main_post_clear": {
+        "count": 255,
+        "mean_tt_s": 1876.96,
+        "p90_tt_s": 2000.0,
+        "unarrived": 222
+      }
+    },
+    "mean_depart_delay_s": 151.97,
+    "mean_time_loss_s": 92.43
+  },
+  "raw_sensor_telemetry": {
+    "regime": "field_v1",
+    "simulation_horizon_s": 2000,
+    "deployed_detectors": 0,
+    "sensor_budget_max": 6,
+    "detector_telemetry_by_window": {},
+    "active_programs_at_10s_samples": {
+      "29688544": {
+        "starting_plan": 200
+      },
+      "29687912": {
+        "starting_plan": 200
+      },
+      "29687658": {
+        "starting_plan": 200
+      },
+      "29605048": {
+        "starting_plan": 200
+      },
+      "29687913": {
+        "starting_plan": 200
+      },
+      "29687656": {
+        "starting_plan": 200
+      }
+    },
+    "safety_event_counts": {
+      "teleports": 0,
+      "collisions": 0,
+      "emergency_stops": 0,
+      "emergency_braking": 0
+    },
+    "observability_note": "0 roadside detectors deployed! Add up to 6 <e1Detector> or <e2Detector> elements in submission/extra.add.xml to observe traffic."
+  }
+}

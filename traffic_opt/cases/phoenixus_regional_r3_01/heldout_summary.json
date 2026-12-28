@@ -1,0 +1,91 @@
+{
+  "case_code": "R3",
+  "case_id": "phoenixus_regional_r3_01",
+  "s0_heldout_j_global": 24.3009,
+  "s0_heldout_score": 0.0367,
+  "s0_cal_j_global": 28.8884,
+  "s_star_heldout_j_global": 0.8924,
+  "s_star_val_j_global": 0.8946,
+  "s_star_cal_j_global": 0.8947,
+  "s_star_safety_zero_all_14": true,
+  "s_star_pass_all_14": true,
+  "thresholds": {
+    "max_cohort_travel_time": 157.9,
+    "max_am_turn_travel_time": 137.1,
+    "max_pm_rev_travel_time": 242.0,
+    "max_cross_travel_time": 103.3,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 24.3009,
+      "score": 0.0367,
+      "pass": false,
+      "safety_zero": false,
+      "metrics": {
+        "cohort_travel_time": 596.783,
+        "am_turn_travel_time": 104.8399,
+        "pm_rev_travel_time": 1440.2946,
+        "cross_travel_time": 202.8173,
+        "arrival_ratio": 0.7922,
+        "deployed_detectors": 0.0
+      }
+    },
+    "FixedTmr": {
+      "j_global": 1.9747,
+      "score": 0.4519,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 176.2211,
+        "am_turn_travel_time": 141.1361,
+        "pm_rev_travel_time": 300.9267,
+        "cross_travel_time": 104.1045,
+        "arrival_ratio": 0.9938,
+        "deployed_detectors": 6.0
+      }
+    },
+    "NoVarLane": {
+      "j_global": 7.4351,
+      "score": 0.12,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 302.0571,
+        "am_turn_travel_time": 118.6991,
+        "pm_rev_travel_time": 632.2501,
+        "cross_travel_time": 125.5611,
+        "arrival_ratio": 0.9375,
+        "deployed_detectors": 6.0
+      }
+    },
+    "PassiveWait": {
+      "j_global": 20.502,
+      "score": 0.0435,
+      "pass": false,
+      "safety_zero": false,
+      "metrics": {
+        "cohort_travel_time": 484.1517,
+        "am_turn_travel_time": 118.6557,
+        "pm_rev_travel_time": 1077.9889,
+        "cross_travel_time": 197.0369,
+        "arrival_ratio": 0.8645,
+        "deployed_detectors": 6.0
+      }
+    },
+    "J2_Only": {
+      "j_global": 27.6134,
+      "score": 0.0323,
+      "pass": false,
+      "safety_zero": false,
+      "metrics": {
+        "cohort_travel_time": 458.9466,
+        "am_turn_travel_time": 577.0656,
+        "pm_rev_travel_time": 836.0335,
+        "cross_travel_time": 228.7286,
+        "arrival_ratio": 0.8945,
+        "deployed_detectors": 6.0
+      }
+    }
+  }
+}

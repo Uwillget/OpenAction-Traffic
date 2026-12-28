@@ -68,6 +68,39 @@ EFF_WEIGHTS: dict[str, dict[str, float]] = {
         "ew_travel_time": 0.20,
         "nb_travel_time": 0.20,
     },
+    # Regime II (field_v1): Field-Constrained Coupled Operational Scenarios
+    "F1": {
+        "cohort_travel_time": 0.50,
+        "turn_travel_time": 0.25,
+        "cross_travel_time": 0.25,
+    },
+    "F2": {
+        "forward_travel_time": 0.45,
+        "opposing_travel_time": 0.30,
+        "cross_travel_time": 0.25,
+    },
+    "F3": {
+        "cohort_travel_time": 0.50,
+        "post_clear_travel_time": 0.25,
+        "detour_cross_travel_time": 0.25,
+    },
+    # Regime II-Regional (field_v2): 4-6 Signal Regional Compound Operational Scenarios
+    "R1": {
+        "forward_travel_time": 0.45,
+        "opposing_travel_time": 0.30,
+        "cross_travel_time": 0.25,
+    },
+    "R2": {
+        "cohort_travel_time": 0.50,
+        "post_clear_travel_time": 0.25,
+        "detour_cross_travel_time": 0.25,
+    },
+    "R3": {
+        "cohort_travel_time": 0.40,
+        "am_turn_travel_time": 0.20,
+        "pm_rev_travel_time": 0.20,
+        "cross_travel_time": 0.20,
+    },
 }
 
 # Primary metric name per scenario (excluded from companion guardrail double-penalty)
@@ -78,7 +111,15 @@ PRIMARY_METRIC_NAME: dict[str, str] = {
     "S4": "cohort_travel_time",
     "S5": "cohort_travel_time",
     "S6": "cohort_travel_time",
+    "F1": "cohort_travel_time",
+    "F2": "forward_travel_time",
+    "F3": "cohort_travel_time",
+    "R1": "forward_travel_time",
+    "R2": "cohort_travel_time",
+    "R3": "cohort_travel_time",
 }
+
+FIELD_SENSOR_UNIT_COST = 0.005
 
 
 def _normalize_metrics_dict(raw: dict[str, Any]) -> dict[str, float]:
@@ -159,8 +200,12 @@ def compute_j_global(
             safe_terms[sk] = round(pen, 4)
         p_safe += pen
 
-    j_total = j_eff + p_guard + p_safe
-    return {
+    p_sens = 0.0
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3") and "deployed_detectors" in m:
+        p_sens = round(FIELD_SENSOR_UNIT_COST * max(0.0, float(m["deployed_detectors"])), 4)
+
+    j_total = j_eff + p_guard + p_safe + p_sens
+    out_jg: dict[str, Any] = {
         "j_global": round(j_total, 4),
         "j_eff": round(j_eff, 4),
         "p_guard": round(p_guard, 4),
@@ -170,6 +215,9 @@ def compute_j_global(
         "safe_terms": safe_terms,
         "n_seeds": denom_seeds,
     }
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        out_jg["p_sens"] = p_sens
+    return out_jg
 
 
 def compute_optimality_score(
@@ -217,13 +265,18 @@ def global_objective_spec(case_code: str, thresholds: dict[str, Any]) -> dict[st
                 "term": f"{ALPHA_GUARD_ARR:g} * max(0, ({tv_f:g} - {mk}) / {tv_f:g})",
             }
 
+    sens_note = (
+        f" + {FIELD_SENSOR_UNIT_COST:g} * deployed_detectors (active sensor budget <= 6)"
+        if case_code in ("F1", "F2", "F3", "R1", "R2", "R3")
+        else ""
+    )
     return {
         "name": "J_global",
         "version": OBJECTIVE_VERSION,
         "sense": "minimize",
         "units": "dimensionless",
         "formula": (
-            f"J_global(S) = ({' + '.join(eff_expr_parts)}) + P_guard(S) + P_safe(S), "
+            f"J_global(S) = ({' + '.join(eff_expr_parts)}) + P_guard(S) + P_safe(S){sens_note}, "
             f"where P_guard adds {ALPHA_GUARD_TT:g} * relative_excess on companion travel-time guardrails "
             f"and {ALPHA_GUARD_ARR:g} * relative_shortfall below min_arrival_ratio, and "
             "P_safe adds per-seed safety penalties "

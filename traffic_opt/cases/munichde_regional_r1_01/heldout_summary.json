@@ -1,0 +1,72 @@
+{
+  "case_code": "R1",
+  "case_id": "munichde_regional_r1_01",
+  "s0_heldout_j_global": 6.6241,
+  "s0_heldout_score": 0.131,
+  "s0_cal_j_global": 6.9106,
+  "s_star_heldout_j_global": 0.8677,
+  "s_star_val_j_global": 0.8224,
+  "s_star_cal_j_global": 0.8144,
+  "s_star_safety_zero_all_14": true,
+  "s_star_pass_all_14": true,
+  "thresholds": {
+    "max_forward_travel_time": 263.7,
+    "max_opposing_travel_time": 191.6,
+    "max_cross_travel_time": 42.1,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 6.6241,
+      "score": 0.131,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 1111.2713,
+        "opposing_travel_time": 270.3955,
+        "cross_travel_time": 73.4821,
+        "arrival_ratio": 0.902,
+        "deployed_detectors": 0.0
+      }
+    },
+    "NoBorrow": {
+      "j_global": 1.2669,
+      "score": 0.6849,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 469.0605,
+        "opposing_travel_time": 139.9812,
+        "cross_travel_time": 36.5949,
+        "arrival_ratio": 0.9853,
+        "deployed_detectors": 6.0
+      }
+    },
+    "StaticArt": {
+      "j_global": 37.1329,
+      "score": 0.0234,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 154.0731,
+        "opposing_travel_time": 122.4805,
+        "cross_travel_time": 511.2894,
+        "arrival_ratio": 0.9392,
+        "deployed_detectors": 0.0
+      }
+    },
+    "StaticMid": {
+      "j_global": 3.2652,
+      "score": 0.2657,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 262.3245,
+        "opposing_travel_time": 172.7943,
+        "cross_travel_time": 71.855,
+        "arrival_ratio": 1.0,
+        "deployed_detectors": 0.0
+      }
+    }
+  }
+}

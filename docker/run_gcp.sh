@@ -22,14 +22,25 @@ Usage:
   ./docker/run_gcp.sh verify
       Run full 11/11 zero-leakage audit + 7/7 workspace harness verification + dry-run schedule inside Linux Docker.
 
+  ./docker/run_gcp.sh verify-regional
+      Run 8/8 Regime III (regional_v2: 18 real-city 4-6 TLS field-constrained compound cases) verification suite.
+
   ./docker/run_gcp.sh eval <MODEL_NAME> [EP_WORKERS=12] [SIM_WORKERS=2] [TRACKS=all]
-      Launch OpenAction-Traffic 1.0 benchmark (90 maps: 1,098 unique episodes for 'all', 1,008 for 'main',
-      or 90 for 'synergy' [T2C Thinking x Context + T3B KB L1/L2/L3], auto-resumable) detached in background.
+      Launch OpenAction-Traffic 1.0 (v1_frozen, 90 maps) benchmark detached in background.
+
+  ./docker/run_gcp.sh eval-regional <MODEL_NAME> [EP_WORKERS=8] [SIM_WORKERS=2] [TRACKS=regional_min] [BASE_EFFORT=none]
+      Launch Regime III (regional_v2, 15 unseen regional compound maps) detached in background.
+      Recommended TRACKS presets:
+        - regional_c11      (15 episodes: C11 full_context No-KB)
+        - regional_frontier (30 episodes: C11 full_context + CLM-PSC+KB-L2)
+        - regional_min      (45 episodes: C11 full + C00 full + CLM-PSC+KB-L2)
+        - regional_2x2      (90 episodes: C11/C00 full + 2x2 CLM/PSC x KB-L2)
+        - all               (228 unique episodes across all tracks)
       Example:
-        ./docker/run_gcp.sh eval DeepSeek-V4.1-Flash 12 2 all
-        ./docker/run_gcp.sh eval qwen3.8-flash 12 2 all
-        ./docker/run_gcp.sh eval glm-5.3-flash 12 2 all
-        ./docker/run_gcp.sh eval gpt-6.2-sol 8 2 all
+        ./docker/run_gcp.sh eval-regional gpt-6.3-astra 4 2 regional_frontier low
+        ./docker/run_gcp.sh eval-regional DeepSeek-V4.1-Flash 10 2 regional_min none
+        ./docker/run_gcp.sh eval-regional qwen3.8-flash 10 2 regional_min none
+        ./docker/run_gcp.sh eval-regional glm-5.3-flash 10 2 regional_min low
 
   ./docker/run_gcp.sh status
       Show running evaluation containers and latest summary progress.
@@ -50,7 +61,37 @@ case "${cmd}" in
         ;;
     verify)
         "${DC[@]}" run --rm openaction-eval bash -lc \
-            "python traffic_opt/eval_harness/audit_zero_leakage.py && python traffic_opt/eval_harness/verify_workspace_harness.py && python traffic_opt/eval_harness/run_full_benchmark.py --dry-run --tracks all"
+            "python traffic_opt/eval_harness/audit_zero_leakage.py && python traffic_opt/eval_harness/verify_workspace_harness.py && python traffic_opt/eval_harness/verify_regional_regime.py && python traffic_opt/eval_harness/run_full_benchmark.py --dry-run --tracks all"
+        ;;
+    verify-regional)
+        "${DC[@]}" run --rm openaction-eval bash -lc \
+            "python traffic_opt/eval_harness/verify_regional_regime.py && python traffic_opt/eval_harness/run_full_benchmark.py --suite regional_v2 --tracks regional_min --dry-run"
+        ;;
+    eval-regional)
+        MODEL="${1:?Missing MODEL_NAME (e.g. gpt-6.3-astra or DeepSeek-V4.1-Flash)}"
+        EP_W="${2:-${EPISODE_WORKERS:-8}}"
+        SIM_W="${3:-${SIM_WORKERS:-2}}"
+        TRACKS="${4:-regional_min}"
+        BASE_EFF="${5:-none}"
+        SLUG="$(echo "${MODEL}" | tr -c 'a-zA-Z0-9._-' '_' | tr '[:upper:]' '[:lower:]')"
+        CNAME="oa_reg_${SLUG}"
+        echo "Launching detached regional_v2 evaluation '${CNAME}' (model=${MODEL}, workers=${EP_W}x${SIM_W}, tracks=${TRACKS}, base_effort=${BASE_EFF})..."
+        "${DC[@]}" run -d --name "${CNAME}" openaction-eval \
+            python traffic_opt/eval_harness/run_full_benchmark.py \
+                --suite regional_v2 \
+                --model "${MODEL}" \
+                --base-effort "${BASE_EFF}" \
+                --tracks "${TRACKS}" \
+                --max-steps 30 \
+                --checkpoint-steps 10,20 \
+                --context-budget 16000 \
+                --synergy-budget 32000 \
+                --kb-tier L2 \
+                --max-tokens 16384 \
+                --thinking-max-tokens 65536 \
+                --episode-workers "${EP_W}" \
+                --sim-workers "${SIM_W}"
+        echo "Started! Follow logs with: docker logs -f ${CNAME}"
         ;;
     eval)
         MODEL="${1:?Missing MODEL_NAME (e.g. DeepSeek-V4.1-Flash)}"

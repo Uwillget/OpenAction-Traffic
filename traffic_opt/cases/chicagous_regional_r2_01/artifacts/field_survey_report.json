@@ -1,0 +1,58 @@
+{
+  "survey_type": "Regional 2x3 (6-Intersection) Urban Grid Blind Multi-Site Incident Field Survey",
+  "city": "Chicago_US",
+  "horizon_seconds": 2000,
+  "grid_topology": {
+    "main_arterial_signals": [
+      "cluster_102723065_2291929247",
+      "cluster_2291929246_262904584",
+      "cluster_2291929244_262072495"
+    ],
+    "parallel_detour_signals": [
+      "29412098",
+      "262072488",
+      "9408505613"
+    ],
+    "main_arterial_entry_edge": "435551646#2",
+    "main_arterial_destination_edge": "1050971276#0",
+    "authorized_vms_gantries": [
+      "435551646#2",
+      "435555337#0"
+    ],
+    "corridor_incident_prone_blocks": [
+      {
+        "block_id": "Block_1_M1_to_M2",
+        "edges": [
+          "435555337#0",
+          "980796032",
+          "435555338#0"
+        ]
+      },
+      {
+        "block_id": "Block_2_M2_to_M3",
+        "edges": [
+          "435555349#0"
+        ]
+      }
+    ],
+    "cross_connector_chains": {
+      "M1_to_D1": [
+        "435556081#0",
+        "1120565520",
+        "435556092#0"
+      ],
+      "M2_to_D2": [
+        "1285040193#0"
+      ],
+      "D3_to_M3": [
+        "1285040197#0"
+      ]
+    },
+    "parallel_detour_chain": [
+      "1285040194#0",
+      "1285040198#0"
+    ]
+  },
+  "historical_demand_notes": "On operational days, an unannounced multi-lane crash occurs on an UNKNOWN block along the main arterial (either Block 1 between M1-M2 or Block 2 between M2-M3) during an unknown time window, restricting throughput to a single slow lane. Both the crash block and onset/clearance window vary across unseen operational days.",
+  "physical_summary": "Regional 2x3 signalized urban grid in Chicago_US (6 controllable signals: M1-M3 main arterial + D1-D3 parallel detour) over 2000 s. An unscheduled multi-lane crash occurs at an UNKNOWN main-arterial block (between M1-M2 or M2-M3) and unknown time window across days. Physical road geometry is locked (modifying network.net.xml is forbidden). Agents must deploy <= 6 E1/E2 detectors to localize crash block & clearance online, coordinate dual VMS gantries, and adapt all 6 grid signals without detour Wardrop spillback or cross-street collapse, within 36 simulation credits."
+}

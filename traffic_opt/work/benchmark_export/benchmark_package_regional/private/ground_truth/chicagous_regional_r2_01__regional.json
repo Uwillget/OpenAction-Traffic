@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "chicagous_regional_r2_01__regional",
+  "case_number": 313,
+  "blinded_case_id": "RegionalCase_13",
+  "case_code": "R2",
+  "case_id": "chicagous_regional_r2_01",
+  "role": "regional_synthesized",
+  "city": "Chicago_US",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/chicagous_regional_r2_01",
+  "starter_file_relative": "traffic_opt/cases/chicagous_regional_r2_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/chicagous_regional_r2_01/reference_submission",
+  "reference_submission_sha256": "f79d791638cbb89916d5d64989647edb5a807521b060a07781b7f4d47cee639c",
+  "seeds": {
+    "calibration": [
+      420601,
+      420602
+    ],
+    "validation": [
+      420611,
+      420612,
+      420613,
+      420614
+    ],
+    "heldout": [
+      420621,
+      420622,
+      420623,
+      420624,
+      420625,
+      420626,
+      420627,
+      420628
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 121.5,
+    "max_post_clear_travel_time": 114.3,
+    "max_detour_cross_travel_time": 82.9,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8809,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.9622,
+  "s0_heldout_score": 0.2223,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.3276,
+  "s0_cal_seeds": [
+    420601,
+    420602
+  ]
+}

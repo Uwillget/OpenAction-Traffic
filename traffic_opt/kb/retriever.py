@@ -18,6 +18,8 @@ from typing import Any
 
 KB_ROOT = Path(__file__).resolve().parent
 INDEX_PATH = KB_ROOT / "kb_index.json"
+FIELD_INDEX_PATH = KB_ROOT / "kb_index_field.json"
+REGIONAL_INDEX_PATH = KB_ROOT / "kb_index_regional.json"
 
 
 def _tokenize(text: str) -> list[str]:
@@ -36,7 +38,7 @@ def _extract_public_signature(brief_e: dict[str, Any]) -> dict[str, bool]:
         + json.dumps(fec, ensure_ascii=False)
     ).lower()
 
-    return {
+    sig = {
         "has_controllable_tls": len(ctrl_tls) > 0,
         "multi_tls": len(ctrl_tls) >= 2,
         "has_detectors": len(dets) > 0 or ("lane-area detector" in phys_txt),
@@ -49,6 +51,12 @@ def _extract_public_signature(brief_e: dict[str, Any]) -> dict[str, bool]:
             k in phys_txt for k in ("custom1", "custom2", "variable", "reversible", "lane permissions")
         ),
     }
+    if str(brief_e.get("regime", "")).strip().lower() == "field_v1":
+        sig["has_vms_gantry"] = len(brief_e.get("authorized_vms_gantry_edges") or []) > 0
+        if len(ctrl_tls) >= 4:
+            sig["has_variable_lanes"] = sig["has_variable_lanes"] or len(brief_e.get("authorized_dynamic_lanes") or []) > 0
+            sig["geometry_locked"] = "modifying submission/network.net.xml is forbidden" in phys_txt
+    return sig
 
 
 def _brief_query_text(brief_e: dict[str, Any]) -> str:
@@ -72,7 +80,7 @@ def retrieve_kb_cards(
     brief_e: dict[str, Any],
     target_city: str | None = None,
     top_k: int = 1,
-    index_path: Path = INDEX_PATH,
+    index_path: Path | None = None,
     kb_tier: str = "L3",
 ) -> list[dict[str, Any]]:
     """Retrieve Top-k cross-city KB cards strictly from `train_kb` based on public Scenario Brief E.
@@ -86,6 +94,15 @@ def retrieve_kb_cards(
     """
     if kb_tier not in KB_TIER_DIRS:
         raise ValueError(f"Unsupported kb_tier={kb_tier!r}; expected one of {tuple(KB_TIER_DIRS)}")
+    if index_path is None:
+        is_field = str(brief_e.get("regime", "")).strip().lower() == "field_v1"
+        is_regional = is_field and len(brief_e.get("controllable_signals") or []) >= 4
+        if is_regional and REGIONAL_INDEX_PATH.is_file():
+            index_path = REGIONAL_INDEX_PATH
+        elif is_field and FIELD_INDEX_PATH.is_file():
+            index_path = FIELD_INDEX_PATH
+        else:
+            index_path = INDEX_PATH
     idx = json.loads(index_path.read_text(encoding="utf-8"))
     cards = list(idx.get("cards") or [])
     if target_city:

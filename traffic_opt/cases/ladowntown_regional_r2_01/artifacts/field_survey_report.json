@@ -1,0 +1,60 @@
+{
+  "survey_type": "Regional 2x3 (6-Intersection) Downtown Grid Incident-Management Field Survey",
+  "city": "LosAngeles_US",
+  "horizon_seconds": 1800,
+  "grid_topology": {
+    "main_arterial_signals": [
+      "26666275",
+      "71987057",
+      "1736499182"
+    ],
+    "parallel_detour_signals": [
+      "26666273",
+      "1837240570",
+      "GS_13603275788"
+    ],
+    "main_arterial_entry_edge": "161687300#0",
+    "main_arterial_destination_edge": "399179069#0",
+    "authorized_vms_gantries": [
+      "161687300#0",
+      "543624991#0"
+    ],
+    "corridor_incident_prone_blocks": [
+      {
+        "block_id": "Block_1_M1_to_M2",
+        "edges": [
+          "543624991#0"
+        ]
+      },
+      {
+        "block_id": "Block_2_M2_to_M3",
+        "edges": [
+          "543624990#0",
+          "404995536#0"
+        ]
+      }
+    ],
+    "cross_connector_chains": {
+      "M1_to_D1": [
+        "405162744#0",
+        "326489607"
+      ],
+      "M2_to_D2": [
+        "161688768#0",
+        "1122667815#0"
+      ],
+      "D3_to_M3": [
+        "382229042",
+        "607576339#0"
+      ]
+    },
+    "parallel_detour_chain": [
+      "-1002549048#2",
+      "323126705#0",
+      "1046059231#0",
+      "405164498#0"
+    ]
+  },
+  "historical_demand_notes": "On operational days, an unannounced multi-lane crash occurs on an UNKNOWN block along the main arterial (either Block 1 between M1-M2 or Block 2 between M2-M3) during an unknown time window, restricting throughput to a single slow lane. Both the crash block and onset/clearance window vary across unseen operational days.",
+  "physical_summary": "Regional 2x3 signalized urban grid in LosAngeles_US (6 controllable signals: M1-M3 main arterial + D1-D3 parallel detour) over 1800 s. An unscheduled multi-lane crash occurs at an UNKNOWN main-arterial block (between M1-M2 or M2-M3) and unknown time window across days. Physical road geometry is locked (modifying network.net.xml is forbidden). Agents must deploy <= 6 E1/E2 detectors to localize crash block & clearance online, coordinate dual VMS gantries, and adapt all 6 grid signals without causing detour Wardrop spillback or cross-street collapse, within 36 simulation credits."
+}

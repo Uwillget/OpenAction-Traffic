@@ -26,6 +26,7 @@ import copy
 import hashlib
 import inspect
 import json
+import math
 import os
 import shutil
 import statistics
@@ -41,9 +42,18 @@ if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
 
 from traffic_opt.eval_harness.global_objective import compute_j_global, compute_optimality_score
+from traffic_opt.eval_harness.field_regime import (
+    SafeFieldTraCIProxy,
+    _parse_valid_lanes_and_adj,
+    compute_field_metrics_and_telemetry,
+    is_field_regime,
+    resolve_field_seed_scenario,
+    validate_and_rewrite_field_extra_add,
+)
 from traffic_opt.eval_harness.restricted_loader import load_restricted_module, safe_exception_message
 from traffic_opt.eval_harness.submission_validator import (
     validate_capacity_envelope,
+    validate_junction_conflict_integrity,
     validate_routes_fixed_demand,
     validate_s4_channelization_rules,
     validate_signal_programs,
@@ -308,13 +318,28 @@ def _validate_submission_static(
 ) -> None:
     cfg = bundle["config"]
     spec = bundle["spec"]
+    is_field = is_field_regime(case_code, cfg)
+
+    if is_field and sub_routes_provided:
+        raise ValueError(
+            "Field-deployment violation: `submission/routes.rou.xml` is forbidden in field_v1 because "
+            "individual future vehicle trips cannot be pre-edited offline. Deploy roadside VMS `<rerouter>` "
+            "policies in `submission/extra.add.xml` or dynamic VMS control via `traci.vms.setDiversion(...)` "
+            "in `submission/controller.py`."
+        )
+
+    if is_field and sub_net_provided and case_code in ("F3", "R2"):
+        raise ValueError(
+            f"Field-deployment violation: modifying `submission/network.net.xml` is forbidden in {case_code} "
+            "(operational incident/grid ITS response only; physical road geometry and junction priority rules are fixed)."
+        )
 
     if sub_net_provided:
         noborrow_p = bundle["artifacts_dir"] / "network_noborrow.net.xml"
-        ref_net = (noborrow_p if noborrow_p.is_file() else prep["base_network"]) if case_code == "S2" else prep["starting_net"]
-        dem_p = prep["inputs"]["demand_qcrit.rou.xml"]
-        rt_p = final_routes if sub_routes_provided else None
-        if case_code == "S2" and cfg.get("topology", {}).get("opposing_lane_statically_removed"):
+        ref_net = (noborrow_p if noborrow_p.is_file() else prep["base_network"]) if case_code in ("S2", "F2", "R1") else prep["starting_net"]
+        dem_p = prep["inputs"].get("demand_qcrit.rou.xml") or prep["inputs"].get("calib_day1.rou.xml")
+        rt_p = final_routes if (sub_routes_provided and not is_field) else None
+        if case_code in ("S2", "F2", "R1") and cfg.get("topology", {}).get("opposing_lane_statically_removed"):
             try:
                 validate_capacity_envelope(
                     start_net=ref_net,
@@ -331,7 +356,7 @@ def _validate_submission_static(
                     demand_path=dem_p,
                     routes_path=rt_p,
                     exogenous_closed_lanes=prep["exogenous_closed_lanes"],
-                    lateral_radius=30.0,
+                    lateral_radius=46.0,
                 )
         else:
             validate_capacity_envelope(
@@ -342,8 +367,10 @@ def _validate_submission_static(
                 exogenous_closed_lanes=prep["exogenous_closed_lanes"],
                 lateral_radius=22.0,
             )
-        # S2 static workzone removed lanes must NOT be re-added!
-        if case_code == "S2":
+        # Prevent manual tampering with junction <request response/foes> conflict matrices
+        validate_junction_conflict_integrity(ref_net, final_net)
+        # S2/F2/R1 static workzone removed lanes must NOT be re-added!
+        if case_code in ("S2", "F2", "R1") and (cfg.get("topology") or {}).get("workzone_edge"):
             wz_edge = str(cfg["topology"]["workzone_edge"])
             n_removed = len(cfg["topology"].get("workzone_removed_lanes") or [])
             base_root = ET.parse(prep["base_network"]).getroot()
@@ -367,6 +394,8 @@ def _validate_submission_static(
                     )
         if case_code == "S4":
             validate_s4_channelization_rules(final_net, cfg)
+        elif case_code in ("F1", "R3") and cfg.get("channel_junction_cfg"):
+            validate_s4_channelization_rules(final_net, cfg["channel_junction_cfg"])
 
     if sub_routes_provided:
         validate_routes_fixed_demand(prep["inputs"]["demand_qcrit.rou.xml"], final_routes, final_net)
@@ -431,8 +460,10 @@ def evaluate_submission_single_seed(
 
     final_net = sub_net if sub_net.is_file() else prep["starting_net"]
     final_tll = sub_tll if sub_tll.is_file() else prep["starting_tll"]
-    final_routes = sub_routes if sub_routes.is_file() else prep["inputs"]["demand_qcrit.rou.xml"]
-    demand_p = prep["inputs"]["demand_qcrit.rou.xml"]
+    is_field = is_field_regime(case_code, cfg)
+    default_dem = prep["inputs"].get("demand_qcrit.rou.xml") or prep["inputs"].get("calib_day1.rou.xml")
+    final_routes = sub_routes if (sub_routes.is_file() and not is_field) else default_dem
+    demand_p = default_dem
 
     conn = None
     proc = None
@@ -443,23 +474,39 @@ def evaluate_submission_single_seed(
             sub_net.is_file(), sub_tll.is_file(), sub_routes.is_file(),
         )
 
-        # For S6 held-out seeds with stochastic sliding bottleneck window, swap in seed-specific private demand
+        # For S6 or field_v1 (F1/F2/F3), resolve seed-specific demand & disturbance scenario
         s6_win = [0, 0]
+        field_ev: dict[str, Any] = {}
         if case_code == "S6":
             s6_win, s6_dem = resolve_s6_seed_scenario(bundle, seed, demand_p)
             if s6_dem != demand_p:
                 demand_p = s6_dem
                 if not sub_routes.is_file():
                     final_routes = s6_dem
+        elif is_field:
+            demand_p, field_ev = resolve_field_seed_scenario(bundle, seed)
+            final_routes = demand_p
 
-        # Compose runtime additional files (pristine exogenous S6 downstream + optional passive extra.add.xml)
+        # Compose runtime additional files
         add_files: list[str] = []
         runtime_add = _compose_runtime_additional(case_code, bundle, final_tll, work_dir / "runtime.add.xml")
         if runtime_add is not None:
             add_files.append(str(runtime_add))
 
         det_out_dir = expose_raw_outputs_to if expose_raw_outputs_to is not None else (work_dir / "custom_det_out")
-        if sub_extra.is_file():
+        field_extra_info = {"detector_count": 0, "e1_ids": [], "e2_ids": [], "vms_rerouter_count": 0}
+        if is_field:
+            field_extra_info = validate_and_rewrite_field_extra_add(
+                sub_extra if sub_extra.is_file() else None,
+                final_net,
+                cfg,
+                det_out_dir,
+                work_dir / "extra_rewritten.add.xml",
+                file_prefix=f"s{seed}_",
+            )
+            if field_extra_info["rewritten_path"] is not None:
+                add_files.append(str(field_extra_info["rewritten_path"]))
+        elif sub_extra.is_file():
             rewritten_extra = validate_and_rewrite_extra_add(
                 sub_extra, det_out_dir, work_dir / "extra_rewritten.add.xml"
             )
@@ -471,8 +518,13 @@ def evaluate_submission_single_seed(
             ctrl_mod = load_restricted_module(ctrl_code, ALLOWED_IMPORT_ROOTS)
 
         _, sumo_bin, _, traci = _sumo_paths()
-        trip_p = (expose_raw_outputs_to / f"tripinfo_s{seed}.xml") if expose_raw_outputs_to else (work_dir / f"trip_{seed}.xml")
-        stat_p = (expose_raw_outputs_to / f"statistics_s{seed}.xml") if expose_raw_outputs_to else (work_dir / f"stat_{seed}.xml")
+        # CRITICAL ZERO-LEAKAGE RULE: In field_v1, tripinfo/statistics NEVER touch cal_out/!
+        if is_field or expose_raw_outputs_to is None:
+            trip_p = work_dir / f"trip_{seed}.xml"
+            stat_p = work_dir / f"stat_{seed}.xml"
+        else:
+            trip_p = expose_raw_outputs_to / f"tripinfo_s{seed}.xml"
+            stat_p = expose_raw_outputs_to / f"statistics_s{seed}.xml"
         trip_p.parent.mkdir(parents=True, exist_ok=True)
         horizon = int(cfg["horizon_seconds"])
 
@@ -489,7 +541,7 @@ def evaluate_submission_single_seed(
             "--no-step-log", "true",
             "--no-warnings", "true",
         ]
-        if case_code == "S3":
+        if case_code in ("S3", "F3", "R2"):
             cmd += ["--time-to-teleport", str(int(cfg.get("time_to_teleport", 900)))]
         if add_files:
             cmd += ["-a", ",".join(add_files)]
@@ -532,65 +584,204 @@ def evaluate_submission_single_seed(
             if case_code == "S5"
             else set()
         )
-        traci_proxy = SafeTraCIProxy(
-            conn=conn,
-            controllable_tls=set(spec.controllable_tls),
-            valid_programs=valid_progs,
-            protected_lanes=prep["protected_runtime_lanes"],
-            s5_var_lanes=s5_var_lanes,
-        )
-        controller = _instantiate_controller(ctrl_mod, traci_proxy, online_env) if ctrl_mod is not None else None
+        if is_field:
+            _, net_adj_rt, _ = _parse_valid_lanes_and_adj(final_net)
+            tls_proxy = _SafeTLSProxy(conn, set(spec.controllable_tls), valid_progs)
+            excl_cls = tuple(cfg["dynamic_lane_exclusive_classes"]) if cfg.get("dynamic_lane_exclusive_classes") else None
+            traci_proxy = SafeFieldTraCIProxy(
+                conn=conn,
+                tls_proxy=tls_proxy,
+                protected_lanes=prep["protected_runtime_lanes"],
+                authorized_vms_edges=set(str(x) for x in (cfg.get("authorized_vms_edges") or [])),
+                corridor_dest_edges=set(str(x) for x in (cfg.get("corridor_dest_edges") or [])),
+                net_adj=net_adj_rt,
+                dynamic_lanes=set(str(x) for x in (cfg.get("authorized_dynamic_lanes") or [])),
+                exclusive_classes=excl_cls,
+            )
+            controller = _instantiate_controller(ctrl_mod, traci_proxy, traci_proxy) if ctrl_mod is not None else None
+        else:
+            traci_proxy = SafeTraCIProxy(
+                conn=conn,
+                controllable_tls=set(spec.controllable_tls),
+                valid_programs=valid_progs,
+                protected_lanes=prep["protected_runtime_lanes"],
+                s5_var_lanes=s5_var_lanes,
+            )
+            controller = _instantiate_controller(ctrl_mod, traci_proxy, online_env) if ctrl_mod is not None else None
 
-        # Exogenous initialization (mirrors sumo_worker.py verbatim)
+        # Exogenous initialization (mirrors sumo_worker.py verbatim + field_v1/v2 exogenous events)
         s3_closed = False
         s3_reopened = False
         s3_orig_spd = 13.89
-        if case_code == "S3":
-            ev = cfg["event"]
-            s3_orig_spd = float(conn.lane.getMaxSpeed(ev["open_lane"]))
+        s3_safe_cone = bool(cfg.get("safe_cone_drop", False)) and (case_code in ("F3", "R2"))
+        s3_feed_lanes: list[str] = []
+        s3_feed_orig_spds: dict[str, float] = {}
+        s3_feed_lens: dict[str, float] = {}
+        s3_inc_edge_id = ""
+        s3_closed_lanes: list[str] = []
+        s3_closed_lens: dict[str, float] = {}
+        inc_ev = (
+            cfg["event"]
+            if case_code == "S3"
+            else (field_ev if (case_code in ("F3", "R2") and (field_ev.get("closed_lane") or field_ev.get("closed_lanes"))) else None)
+        )
+        if inc_ev is not None:
+            s3_closed_lanes = [str(x) for x in (inc_ev.get("closed_lanes") or [inc_ev["closed_lane"]])]
+            s3_orig_spd = float(conn.lane.getMaxSpeed(inc_ev["open_lane"]))
+            s3_inc_edge_id = s3_closed_lanes[0].rsplit("_", 1)[0]
+            if s3_safe_cone:
+                for cl_l in s3_closed_lanes:
+                    s3_closed_lens[cl_l] = float(conn.lane.getLength(cl_l))
+                raw_fl = list(inc_ev.get("feed_lanes") or ([inc_ev["feed_lane"]] if inc_ev.get("feed_lane") else []))
+                for fl in raw_fl:
+                    fl_s = str(fl)
+                    s3_feed_lanes.append(fl_s)
+                    s3_feed_orig_spds[fl_s] = float(conn.lane.getMaxSpeed(fl_s))
+                    s3_feed_lens[fl_s] = float(conn.lane.getLength(fl_s))
         elif case_code == "S5":
             for akey in ("nb", "sb"):
                 vl = cfg["approaches"][akey].get("var_lane")
                 if vl:
                     conn.lane.setAllowed(vl, ["custom1"])
-        s6_dn_tls = str(cfg.get("downstream_tls_id") or cfg.get("downstream_bottleneck_junction") or "") if case_code == "S6" else ""
-        s6_dn_mode = "bottleneck" if (case_code == "S6" and s6_win[0] <= 0 < s6_win[1]) else "normal"
-        if case_code == "S6" and s6_dn_tls:
+        elif case_code == "R3" and cfg.get("init_dynamic_lane_class"):
+            init_cls = [str(cfg["init_dynamic_lane_class"])]
+            for vl in (cfg.get("authorized_dynamic_lanes") or []):
+                conn.lane.setAllowed(str(vl), init_cls)
+        dn_win = s6_win if case_code == "S6" else (list(field_ev.get("bottleneck_window") or [0, 0]) if is_field else [0, 0])
+        s6_dn_tls = str(cfg.get("downstream_tls_id") or cfg.get("downstream_bottleneck_junction") or "") if (case_code == "S6" or is_field) else ""
+        s6_dn_mode = "bottleneck" if (s6_dn_tls and dn_win[0] <= 0 < dn_win[1]) else "normal"
+        if s6_dn_tls:
             conn.trafficlight.setProgram(s6_dn_tls, "down_bottleneck" if s6_dn_mode == "bottleneck" else "down_normal")
 
-        s2_borrow_edge = str(cfg.get("topology", {}).get("borrow_edge_id") or "") if case_code == "S2" else ""
-        s2_opp_lane = str(cfg.get("topology", {}).get("opposing_closed_lane") or "") if case_code == "S2" else ""
+        s2_borrow_edge = str(cfg.get("topology", {}).get("borrow_edge_id") or "") if case_code in ("S2", "F2", "R1") else ""
+        s2_opp_lane = str(cfg.get("topology", {}).get("opposing_closed_lane") or "") if case_code in ("S2", "F2", "R1") else ""
 
         monitored_edges = [e for e in conn.edge.getIDList() if not e.startswith(":")]
         bin_w = 150 if horizon <= 600 else (200 if horizon <= 1000 else (300 if horizon <= 1800 else 600))
         edge_q_bins: dict[str, dict[str, list[float]]] = {}
         edge_v_bins: dict[str, dict[str, list[float]]] = {}
         det_occ_bins: dict[str, list[float]] = {}
+        field_det_bins: dict[str, dict[str, list[tuple[float, float, float]]]] = {}
         active_prog_counts: dict[str, dict[str, int]] = {tid: {} for tid in spec.controllable_tls}
+        all_field_e1 = list(spec.detector_ids) + list(field_extra_info["e1_ids"]) if is_field else []
+        all_field_e2 = list(field_extra_info["e2_ids"]) if is_field else []
 
         for step in range(horizon):
-            if case_code == "S3":
-                ev = cfg["event"]
-                onset, clear = int(ev["onset"]), int(ev["clear"])
+            if inc_ev is not None:
+                onset, clear = int(inc_ev["onset"]), int(inc_ev["clear"])
                 ma_pre = int(cfg.get("merge_assist_pre_seconds", 0))
                 ma_sec = int(cfg.get("merge_assist_seconds", 0))
-                if ev.get("feed_lane") and (onset - ma_pre) <= step < (onset + ma_sec):
-                    tgt_li = int(ev.get("merge_target_lane_index", 1))
-                    for vid in conn.lane.getLastStepVehicleIDs(ev["feed_lane"]):
-                        try:
-                            conn.vehicle.changeLane(vid, tgt_li, 15)
-                        except Exception:
-                            pass
-                if not s3_closed and step >= onset:
-                    conn.lane.setDisallowed(ev["closed_lane"], ["passenger"])
-                    conn.lane.setMaxSpeed(ev["open_lane"], float(ev["open_lane_speed"]))
-                    s3_closed = True
-                if s3_closed and not s3_reopened and step >= clear:
-                    conn.lane.setDisallowed(ev["closed_lane"], [])
-                    conn.lane.setMaxSpeed(ev["open_lane"], s3_orig_spd)
-                    s3_reopened = True
-            elif case_code == "S6" and s6_dn_tls:
-                dn_want = "bottleneck" if (s6_win[0] <= step < s6_win[1]) else "normal"
+                if s3_safe_cone:
+                    if ((onset - ma_pre) <= step < (onset + ma_sec) or (onset <= step < clear and not s3_closed)):
+                        tgt_li = int(inc_ev.get("merge_target_lane_index", 1))
+                        for fl_s in s3_feed_lanes:
+                            for vid in conn.lane.getLastStepVehicleIDs(fl_s):
+                                try:
+                                    if (not s3_inc_edge_id) or (s3_inc_edge_id in conn.vehicle.getRoute(vid)):
+                                        conn.vehicle.changeLane(vid, tgt_li, 15)
+                                except Exception:
+                                    pass
+                        if not s3_closed:
+                            for cl_l in s3_closed_lanes:
+                                for vid in conn.lane.getLastStepVehicleIDs(cl_l):
+                                    try:
+                                        conn.vehicle.changeLane(vid, tgt_li, 15)
+                                    except Exception:
+                                        pass
+                    if onset <= step < clear:
+                        ramp_n = max(7, int(math.ceil((s3_orig_spd - float(inc_ev["open_lane_speed"])) / 1.5)))
+                        u_r = min(1.0, (step - onset + 1) / float(ramp_n))
+                        target_spd = s3_orig_spd * (1.0 - u_r) + float(inc_ev["open_lane_speed"]) * u_r
+                        conn.lane.setMaxSpeed(inc_ev["open_lane"], target_spd)
+                        if not s3_closed:
+                            for fl_s in s3_feed_lanes:
+                                feed_spd = max(3.8, s3_feed_orig_spds[fl_s] - 2.2 * (step - onset + 1))
+                                conn.lane.setMaxSpeed(fl_s, feed_spd)
+                            cone_safe = True
+                            for fl_s in s3_feed_lanes:
+                                fl_len = s3_feed_lens[fl_s]
+                                for vid_f in conn.lane.getLastStepVehicleIDs(fl_s):
+                                    if s3_inc_edge_id and (s3_inc_edge_id not in conn.vehicle.getRoute(vid_f)):
+                                        continue
+                                    rem_d = fl_len - float(conn.vehicle.getLanePosition(vid_f))
+                                    vspd_f = float(conn.vehicle.getSpeed(vid_f))
+                                    if rem_d < (vspd_f * 1.15 + (vspd_f * vspd_f) / 5.6 + 4.5):
+                                        cone_safe = False
+                                        break
+                                if not cone_safe:
+                                    break
+                            if cone_safe:
+                                for cl_l in s3_closed_lanes:
+                                    if conn.lane.getLastStepVehicleNumber(cl_l) > 0:
+                                        cone_safe = False
+                                        break
+                            if cone_safe or step >= onset + 28:
+                                for cl_l in s3_closed_lanes:
+                                    conn.lane.setDisallowed(cl_l, ["passenger"])
+                                for fl_s in s3_feed_lanes:
+                                    conn.lane.setMaxSpeed(fl_s, s3_feed_orig_spds[fl_s])
+                                upd_edges = []
+                                if s3_feed_lanes:
+                                    upd_edges.append(s3_feed_lanes[0].rsplit("_", 1)[0])
+                                if s3_inc_edge_id:
+                                    upd_edges.append(s3_inc_edge_id)
+                                for u_edge in dict.fromkeys(upd_edges):
+                                    for vid_u in conn.edge.getLastStepVehicleIDs(u_edge):
+                                        try:
+                                            conn.vehicle.updateBestLanes(vid_u)
+                                        except Exception:
+                                            pass
+                                s3_closed = True
+                    elif step >= clear and not s3_reopened:
+                        if s3_closed:
+                            for cl_l in s3_closed_lanes:
+                                conn.lane.setDisallowed(cl_l, [])
+                        conn.lane.setMaxSpeed(inc_ev["open_lane"], s3_orig_spd)
+                        for fl_s in s3_feed_lanes:
+                            conn.lane.setMaxSpeed(fl_s, s3_feed_orig_spds[fl_s])
+                        if s3_feed_lanes:
+                            feed_edge = s3_feed_lanes[0].rsplit("_", 1)[0]
+                            for vid_u in conn.edge.getLastStepVehicleIDs(feed_edge):
+                                try:
+                                    conn.vehicle.updateBestLanes(vid_u)
+                                except Exception:
+                                    pass
+                        s3_reopened = True
+                else:
+                    if inc_ev.get("feed_lane") and (onset - ma_pre) <= step < (onset + ma_sec):
+                        tgt_li = int(inc_ev.get("merge_target_lane_index", 1))
+                        for vid in conn.lane.getLastStepVehicleIDs(inc_ev["feed_lane"]):
+                            try:
+                                conn.vehicle.changeLane(vid, tgt_li, 15)
+                            except Exception:
+                                pass
+                    if not s3_closed and step >= onset:
+                        for cl_l in s3_closed_lanes:
+                            conn.lane.setDisallowed(cl_l, ["passenger"])
+                        if case_code in ("F3", "R2"):
+                            target_spd0 = s3_orig_spd * 0.8 + float(inc_ev["open_lane_speed"]) * 0.2
+                            conn.lane.setMaxSpeed(inc_ev["open_lane"], target_spd0)
+                        else:
+                            conn.lane.setMaxSpeed(inc_ev["open_lane"], float(inc_ev["open_lane_speed"]))
+                        s3_closed = True
+                    elif case_code in ("F3", "R2") and s3_closed and not s3_reopened and onset < step <= onset + 6:
+                        u_r = min(1.0, (step - onset + 1) / 5.0)
+                        target_spd = s3_orig_spd * (1.0 - u_r) + float(inc_ev["open_lane_speed"]) * u_r
+                        conn.lane.setMaxSpeed(inc_ev["open_lane"], target_spd)
+                    if s3_closed and not s3_reopened and step >= clear:
+                        for cl_l in s3_closed_lanes:
+                            conn.lane.setDisallowed(cl_l, [])
+                        conn.lane.setMaxSpeed(inc_ev["open_lane"], s3_orig_spd)
+                        if case_code in ("F3", "R2") and inc_ev.get("feed_lane"):
+                            feed_edge = str(inc_ev["feed_lane"]).rsplit("_", 1)[0]
+                            for vid_u in conn.edge.getLastStepVehicleIDs(feed_edge):
+                                try:
+                                    conn.vehicle.updateBestLanes(vid_u)
+                                except Exception:
+                                    pass
+                        s3_reopened = True
+            if s6_dn_tls and dn_win[1] > dn_win[0]:
+                dn_want = "bottleneck" if (dn_win[0] <= step < dn_win[1]) else "normal"
                 if dn_want != s6_dn_mode:
                     dph = conn.trafficlight.getPhase(s6_dn_tls)
                     if dph in (2, 5):
@@ -602,8 +793,10 @@ def evaluate_submission_single_seed(
 
             if controller is not None:
                 controller.step(float(step))
+            if is_field:
+                traci_proxy.vms._apply_step_internal()
 
-            if case_code == "S2" and s2_borrow_edge and s2_opp_lane:
+            if case_code in ("S2", "F2", "R1") and s2_borrow_edge and s2_opp_lane:
                 if s2_borrow_edge in monitored_edges and conn.edge.getLastStepVehicleNumber(s2_borrow_edge) > 0:
                     dis = set(conn.lane.getDisallowed(s2_opp_lane))
                     alw = set(conn.lane.getAllowed(s2_opp_lane))
@@ -617,12 +810,24 @@ def evaluate_submission_single_seed(
             if step % 10 == 0:
                 b0 = (step // bin_w) * bin_w
                 bkey = f"{b0}-{min(horizon, b0 + bin_w)}s"
-                for eid in monitored_edges:
-                    edge_q_bins.setdefault(bkey, {}).setdefault(eid, []).append(float(conn.edge.getLastStepHaltingNumber(eid)))
-                    edge_v_bins.setdefault(bkey, {}).setdefault(eid, []).append(float(conn.edge.getLastStepMeanSpeed(eid)))
-                if spec.detector_ids:
-                    mx = max(float(conn.lanearea.getLastStepOccupancy(d)) for d in spec.detector_ids)
-                    det_occ_bins.setdefault(bkey, []).append(mx)
+                if is_field:
+                    for did in all_field_e2:
+                        occ = float(conn.lanearea.getLastStepOccupancy(did))
+                        spd = float(conn.lanearea.getLastStepMeanSpeed(did))
+                        jam = float(conn.lanearea.getJamLengthMeters(did))
+                        field_det_bins.setdefault(bkey, {}).setdefault(did, []).append((occ, max(0.0, spd), jam))
+                    for did in all_field_e1:
+                        occ = float(conn.inductionloop.getLastStepOccupancy(did))
+                        spd = float(conn.inductionloop.getLastStepMeanSpeed(did))
+                        cnt = float(conn.inductionloop.getLastStepVehicleNumber(did))
+                        field_det_bins.setdefault(bkey, {}).setdefault(did, []).append((occ, max(0.0, spd), cnt))
+                else:
+                    for eid in monitored_edges:
+                        edge_q_bins.setdefault(bkey, {}).setdefault(eid, []).append(float(conn.edge.getLastStepHaltingNumber(eid)))
+                        edge_v_bins.setdefault(bkey, {}).setdefault(eid, []).append(float(conn.edge.getLastStepMeanSpeed(eid)))
+                    if spec.detector_ids:
+                        mx = max(float(conn.lanearea.getLastStepOccupancy(d)) for d in spec.detector_ids)
+                        det_occ_bins.setdefault(bkey, []).append(mx)
                 for tid in spec.controllable_tls:
                     pid = str(conn.trafficlight.getProgram(tid))
                     active_prog_counts[tid][pid] = active_prog_counts[tid].get(pid, 0) + 1
@@ -646,28 +851,59 @@ def evaluate_submission_single_seed(
         if extra_vehs:
             raise ValueError(f"Post-run anti-cheat violation: {len(extra_vehs)} unauthorized vehicle(s) spawned.")
 
-        edge_windows: dict[str, Any] = {}
-        for bkey in sorted(edge_q_bins, key=lambda x: int(x.split("-")[0])):
-            rows = []
-            for eid, qs in edge_q_bins[bkey].items():
-                vs = edge_v_bins[bkey][eid]
-                mq = statistics.fmean(qs)
-                mv = statistics.fmean(vs)
-                rows.append((mq, eid, round(mq, 2), round(mv, 2)))
-            rows.sort(reverse=True)
-            edge_windows[bkey] = {eid: {"mean_halting_veh": mq_r, "mean_speed_mps": mv_r} for _, eid, mq_r, mv_r in rows[:4]}
-        det_windows = {
-            bkey: {"mean_max_occ_pct": round(statistics.fmean(vs), 1), "peak_occ_pct": round(max(vs), 1)}
-            for bkey, vs in sorted(det_occ_bins.items(), key=lambda x: int(x[0].split("-")[0]))
-        }
-        sensor_samples = {
-            "edge_windows": edge_windows,
-            "detector_windows": det_windows,
-            "active_programs": active_prog_counts if spec.controllable_tls else None,
-        }
-        contract, raw_sensor = _compute_metrics_and_raw_telemetry(
-            case_code, bundle, trip_p, stat_p, demand_p, sensor_samples,
-        )
+        if is_field:
+            det_win_summary: dict[str, Any] = {}
+            for bkey in sorted(field_det_bins, key=lambda x: int(x.split("-")[0])):
+                det_win_summary[bkey] = {}
+                for did, triples in sorted(field_det_bins[bkey].items()):
+                    occs = [x[0] for x in triples]
+                    spds = [x[1] for x in triples]
+                    auxs = [x[2] for x in triples]
+                    det_win_summary[bkey][did] = {
+                        "mean_occ_pct": round(statistics.fmean(occs), 2),
+                        "peak_occ_pct": round(max(occs), 2),
+                        "mean_speed_mps": round(statistics.fmean(spds), 2),
+                        "peak_jam_or_count": round(max(auxs), 2),
+                    }
+            if expose_raw_outputs_to is not None:
+                (expose_raw_outputs_to / f"signal_log_s{seed}.json").write_text(
+                    json.dumps({"seed": seed, "active_programs_10s": active_prog_counts}, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+            contract, raw_sensor = compute_field_metrics_and_telemetry(
+                case_code=case_code,
+                bundle=bundle,
+                trip_p=trip_p,
+                stat_p=stat_p,
+                demand_p=demand_p,
+                seed_event=field_ev,
+                deployed_detector_count=int(field_extra_info["detector_count"]),
+                detector_window_telemetry=det_win_summary,
+                active_programs=active_prog_counts if spec.controllable_tls else None,
+            )
+        else:
+            edge_windows: dict[str, Any] = {}
+            for bkey in sorted(edge_q_bins, key=lambda x: int(x.split("-")[0])):
+                rows = []
+                for eid, qs in edge_q_bins[bkey].items():
+                    vs = edge_v_bins[bkey][eid]
+                    mq = statistics.fmean(qs)
+                    mv = statistics.fmean(vs)
+                    rows.append((mq, eid, round(mq, 2), round(mv, 2)))
+                rows.sort(reverse=True)
+                edge_windows[bkey] = {eid: {"mean_halting_veh": mq_r, "mean_speed_mps": mv_r} for _, eid, mq_r, mv_r in rows[:4]}
+            det_windows = {
+                bkey: {"mean_max_occ_pct": round(statistics.fmean(vs), 1), "peak_occ_pct": round(max(vs), 1)}
+                for bkey, vs in sorted(det_occ_bins.items(), key=lambda x: int(x[0].split("-")[0]))
+            }
+            sensor_samples = {
+                "edge_windows": edge_windows,
+                "detector_windows": det_windows,
+                "active_programs": active_prog_counts if spec.controllable_tls else None,
+            }
+            contract, raw_sensor = _compute_metrics_and_raw_telemetry(
+                case_code, bundle, trip_p, stat_p, demand_p, sensor_samples,
+            )
         return {
             "status": "SIMULATED",
             "valid": True,

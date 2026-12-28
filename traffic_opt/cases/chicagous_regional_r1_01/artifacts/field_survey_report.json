@@ -1,0 +1,35 @@
+{
+  "survey_type": "Regional 5-Intersection Workzone Contraflow & Dynamic Corridor Field Survey",
+  "city": "Chicago_US",
+  "horizon_seconds": 2000,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "cluster_2291929243_262072494",
+      "GS_cluster_2291929241_258965975",
+      "GS_cluster_2291929239_250755823",
+      "cluster_2291929237_258023393",
+      "cluster_2291929233_258023318"
+    ],
+    "inter_junction_spacings_m": [
+      72.5,
+      62.3,
+      71.5,
+      65.2
+    ],
+    "workzone_restricted_chain": [
+      "435551661#0~1",
+      "435551661#0~2",
+      "435551661#0~3"
+    ],
+    "opposing_contraflow_candidate_chain": [
+      "435551662#0~1"
+    ],
+    "authorized_vms_gantry_edge": "1028871527#0",
+    "forward_arterial_origin_edge": "1050971276#0",
+    "forward_arterial_destination_edge": "435551650#0",
+    "opposing_arterial_origin_edge": "416556732#0",
+    "opposing_arterial_destination_edge": "983237119"
+  },
+  "historical_demand_notes": "Mid-corridor work zone between J3 and J4 restricts the forward arterial to 1 lane. Each operational day alternates between Heavy Bidirectional Arterial Peak (requiring contraflow borrowing and high arterial green) and an UNANNOUNCED 580 s Cross-Street Surge across the 5 junctions whose start time shifts anywhere in [160, 860] s across days. Static compromise splits violate capacity.",
+  "physical_summary": "Regional 5-signal bidirectional arterial corridor in Chicago_US over 2000 s with a mid-corridor 1-lane work zone on ['435551661#0~1', '435551661#0~2', '435551661#0~3'] opposite ['435551662#0~1']. Agents must jointly perform capacity-conserving median contraflow lane borrowing (netconvert), authorize VMS balancing on 1028871527#0, deploy <= 6 E1/E2 detectors, and adapt all 5 corridor signals online across unannounced arterial-peak vs cross-surge transitions within 36 simulation credits."
+}

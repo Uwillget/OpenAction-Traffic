@@ -1,0 +1,34 @@
+{
+  "survey_type": "Regional 4-Intersection Multi-Approach Tidal Variable-Lane Boulevard Field Survey",
+  "city": "Taipei_TW",
+  "horizon_seconds": 2200,
+  "corridor_topology": {
+    "corridor_signals_ordered_E_to_W": [
+      "cluster_623479512_623479516",
+      "cluster_618955792_618955793_618956117_618956126",
+      "cluster_618955898_618955901",
+      "cluster_618956038_618956039"
+    ],
+    "central_4leg_tidal_hub": "cluster_618955792_618955793_618956117_618956126",
+    "inter_junction_spacings_m": [
+      369.0,
+      265.0,
+      133.0
+    ],
+    "authorized_variable_lanes": [
+      "304408986#0_2",
+      "255431333#11_2",
+      "1044172127#0_1"
+    ],
+    "variable_lane_vehicle_classes": {
+      "left_turn": "custom1",
+      "through": "custom2"
+    },
+    "initial_variable_lane_mode": "custom1 (AM dual-left on WB, EB, and NB)",
+    "westbound_arterial_approach_at_J2": "304408986#0",
+    "eastbound_arterial_approach_at_J2": "255431333#11",
+    "northbound_cross_approach_at_J2": "1044172127#0"
+  },
+  "historical_demand_notes": "Each operational day transitions from an AM Heavy-Left-Turn Regime (requiring dual left-turn lanes on WB, EB, and NB approaches of central hub J2) to a PM Multi-Approach Through Surge (requiring 3 through lanes each way on WB/EB, 2 through lanes on NB, plus synchronized 4-signal corridor progression). Crucially, residual PM left-turn demand continues arriving steadily throughout PM (preventing passive natural emptiness), and the exact transition time t_flip is UNANNOUNCED and shifts by over +/-350 s across days.",
+  "physical_summary": "Regional 4-signal boulevard in Taipei_TW (4 controllable signals, ~770 m core corridor) over 2200 s. Central 4-leg hub J2 carries THREE overhead tidal variable lanes (['304408986#0_2', '255431333#11_2', '1044172127#0_1'], totaling ~764 m) initialized to 'custom1' (left-turn). Because residual left-turn flow continues in PM and total variable-lane length exceeds 6x120 m, agents must deploy <= 6 E1/E2 detectors to detect the unannounced AM->PM reversal online, actively interlock and close all 3 variable lanes to new entries before flipping them to 'custom2' after full-cycle clearance, and synchronously transition all 4 corridor signals to PM green-wave plans with zero safety violations, within 36 simulation credits."
+}

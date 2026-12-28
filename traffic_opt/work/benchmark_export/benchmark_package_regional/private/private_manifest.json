@@ -1,0 +1,342 @@
+{
+  "schema_version": "openaction-traffic-regional-private-manifest/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "total_cases": 18,
+  "total_tasks": 18,
+  "conditions": [
+    "C11",
+    "C10",
+    "C01",
+    "C00",
+    "unmasked"
+  ],
+  "lookup_by_case_and_degradation": {
+    "luxembourglu_regional_r1_01": {
+      "S0_regional": "luxembourglu_regional_r1_01__regional"
+    },
+    "luxembourglu_regional_r2_01": {
+      "S0_regional": "luxembourglu_regional_r2_01__regional"
+    },
+    "luxembourglu_regional_r3_01": {
+      "S0_regional": "luxembourglu_regional_r3_01__regional"
+    },
+    "madrides_regional_r1_01": {
+      "S0_regional": "madrides_regional_r1_01__regional"
+    },
+    "chicagous_regional_r1_01": {
+      "S0_regional": "chicagous_regional_r1_01__regional"
+    },
+    "berlinde_regional_r1_01": {
+      "S0_regional": "berlinde_regional_r1_01__regional"
+    },
+    "ladowntown_regional_r1_01": {
+      "S0_regional": "ladowntown_regional_r1_01__regional"
+    },
+    "munichde_regional_r1_01": {
+      "S0_regional": "munichde_regional_r1_01__regional"
+    },
+    "ladowntown_regional_r2_01": {
+      "S0_regional": "ladowntown_regional_r2_01__regional"
+    },
+    "torontoca_regional_r2_01": {
+      "S0_regional": "torontoca_regional_r2_01__regional"
+    },
+    "barcelonaes_regional_r2_01": {
+      "S0_regional": "barcelonaes_regional_r2_01__regional"
+    },
+    "phoenixus_regional_r2_01": {
+      "S0_regional": "phoenixus_regional_r2_01__regional"
+    },
+    "chicagous_regional_r2_01": {
+      "S0_regional": "chicagous_regional_r2_01__regional"
+    },
+    "taipeixinyi_regional_r3_01": {
+      "S0_regional": "taipeixinyi_regional_r3_01__regional"
+    },
+    "madrides_regional_r3_01": {
+      "S0_regional": "madrides_regional_r3_01__regional"
+    },
+    "ladowntown_regional_r3_01": {
+      "S0_regional": "ladowntown_regional_r3_01__regional"
+    },
+    "phoenixus_regional_r3_01": {
+      "S0_regional": "phoenixus_regional_r3_01__regional"
+    },
+    "kyotojp_regional_r3_01": {
+      "S0_regional": "kyotojp_regional_r3_01__regional"
+    }
+  },
+  "tasks": [
+    {
+      "task_uid": "luxembourglu_regional_r1_01__regional",
+      "case_number": 301,
+      "blinded_case_id": "RegionalCase_01",
+      "case_code": "R1",
+      "case_id": "luxembourglu_regional_r1_01",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.1821,
+      "s_star_heldout_j_global": 0.8873,
+      "ground_truth_file": "ground_truth/luxembourglu_regional_r1_01__regional.json",
+      "ground_truth_sha256": "5113a2c7f95b04e9663633c772f75d0542c924b3a36713f34df14339eef39577"
+    },
+    {
+      "task_uid": "luxembourglu_regional_r2_01__regional",
+      "case_number": 302,
+      "blinded_case_id": "RegionalCase_02",
+      "case_code": "R2",
+      "case_id": "luxembourglu_regional_r2_01",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0775,
+      "s_star_heldout_j_global": 0.8874,
+      "ground_truth_file": "ground_truth/luxembourglu_regional_r2_01__regional.json",
+      "ground_truth_sha256": "bb7ea5eb7fa64f76d256ad633a07ec94bf8a48e892b7ae049305b33f6082ab81"
+    },
+    {
+      "task_uid": "luxembourglu_regional_r3_01__regional",
+      "case_number": 303,
+      "blinded_case_id": "RegionalCase_03",
+      "case_code": "R3",
+      "case_id": "luxembourglu_regional_r3_01",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0716,
+      "s_star_heldout_j_global": 0.8669,
+      "ground_truth_file": "ground_truth/luxembourglu_regional_r3_01__regional.json",
+      "ground_truth_sha256": "f6174f180c4a51a0d8aa5e40432bf47b97e7d3c29f0655222a4a8627c80f1435"
+    },
+    {
+      "task_uid": "madrides_regional_r1_01__regional",
+      "case_number": 304,
+      "blinded_case_id": "RegionalCase_04",
+      "case_code": "R1",
+      "case_id": "madrides_regional_r1_01",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0982,
+      "s_star_heldout_j_global": 0.8646,
+      "ground_truth_file": "ground_truth/madrides_regional_r1_01__regional.json",
+      "ground_truth_sha256": "30c95b8b0f44c6775ef385c72c524f1fd37bf806730fb6b15fd58ab0a6bd5035"
+    },
+    {
+      "task_uid": "chicagous_regional_r1_01__regional",
+      "case_number": 305,
+      "blinded_case_id": "RegionalCase_05",
+      "case_code": "R1",
+      "case_id": "chicagous_regional_r1_01",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0555,
+      "s_star_heldout_j_global": 0.8011,
+      "ground_truth_file": "ground_truth/chicagous_regional_r1_01__regional.json",
+      "ground_truth_sha256": "39f0ecece8bb87cfe77dbdefac1825d4838b1d16c06fa86f5219ecb77558f71d"
+    },
+    {
+      "task_uid": "berlinde_regional_r1_01__regional",
+      "case_number": 306,
+      "blinded_case_id": "RegionalCase_06",
+      "case_code": "R1",
+      "case_id": "berlinde_regional_r1_01",
+      "city": "Berlin_DE",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.2425,
+      "s_star_heldout_j_global": 0.8867,
+      "ground_truth_file": "ground_truth/berlinde_regional_r1_01__regional.json",
+      "ground_truth_sha256": "d93cf4dfe1433cf81d73958dbf30205dadf7b2d4aea72ddaa63cc6fff0f5cdd1"
+    },
+    {
+      "task_uid": "ladowntown_regional_r1_01__regional",
+      "case_number": 307,
+      "blinded_case_id": "RegionalCase_07",
+      "case_code": "R1",
+      "case_id": "ladowntown_regional_r1_01",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.2462,
+      "s_star_heldout_j_global": 0.8946,
+      "ground_truth_file": "ground_truth/ladowntown_regional_r1_01__regional.json",
+      "ground_truth_sha256": "d24f86fc4edc0d4cc47224e51b8178559db45ec39b4df629098e3e9a7c4d8137"
+    },
+    {
+      "task_uid": "munichde_regional_r1_01__regional",
+      "case_number": 308,
+      "blinded_case_id": "RegionalCase_08",
+      "case_code": "R1",
+      "case_id": "munichde_regional_r1_01",
+      "city": "Munich_DE",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.131,
+      "s_star_heldout_j_global": 0.8677,
+      "ground_truth_file": "ground_truth/munichde_regional_r1_01__regional.json",
+      "ground_truth_sha256": "6c30131e3e4b16da462ef78f6926ea6317ad7ffb45decf7762827481aa3789e7"
+    },
+    {
+      "task_uid": "ladowntown_regional_r2_01__regional",
+      "case_number": 309,
+      "blinded_case_id": "RegionalCase_09",
+      "case_code": "R2",
+      "case_id": "ladowntown_regional_r2_01",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0691,
+      "s_star_heldout_j_global": 0.8762,
+      "ground_truth_file": "ground_truth/ladowntown_regional_r2_01__regional.json",
+      "ground_truth_sha256": "254d70949cd99e5ed832e664fa46209962faa082a6526de87c331f1cd94e53c5"
+    },
+    {
+      "task_uid": "torontoca_regional_r2_01__regional",
+      "case_number": 310,
+      "blinded_case_id": "RegionalCase_10",
+      "case_code": "R2",
+      "case_id": "torontoca_regional_r2_01",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0658,
+      "s_star_heldout_j_global": 0.8578,
+      "ground_truth_file": "ground_truth/torontoca_regional_r2_01__regional.json",
+      "ground_truth_sha256": "518a6af2af01b3541eb1506470e48ce54aa4d6150c9800419d7d6b6150ff07c6"
+    },
+    {
+      "task_uid": "barcelonaes_regional_r2_01__regional",
+      "case_number": 311,
+      "blinded_case_id": "RegionalCase_11",
+      "case_code": "R2",
+      "case_id": "barcelonaes_regional_r2_01",
+      "city": "Barcelona_ES",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0263,
+      "s_star_heldout_j_global": 0.892,
+      "ground_truth_file": "ground_truth/barcelonaes_regional_r2_01__regional.json",
+      "ground_truth_sha256": "e571b444d7b2471ee6026db0f19018c361a19ca1b3fe94d13d5b8e2be07735bc"
+    },
+    {
+      "task_uid": "phoenixus_regional_r2_01__regional",
+      "case_number": 312,
+      "blinded_case_id": "RegionalCase_12",
+      "case_code": "R2",
+      "case_id": "phoenixus_regional_r2_01",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0482,
+      "s_star_heldout_j_global": 0.8994,
+      "ground_truth_file": "ground_truth/phoenixus_regional_r2_01__regional.json",
+      "ground_truth_sha256": "c9acdd16becdeffe25dbc9cad65866e22ab22540eec26649a44363992ac23339"
+    },
+    {
+      "task_uid": "chicagous_regional_r2_01__regional",
+      "case_number": 313,
+      "blinded_case_id": "RegionalCase_13",
+      "case_code": "R2",
+      "case_id": "chicagous_regional_r2_01",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.2223,
+      "s_star_heldout_j_global": 0.8809,
+      "ground_truth_file": "ground_truth/chicagous_regional_r2_01__regional.json",
+      "ground_truth_sha256": "f4df15e3d6b2c7d005867a8758cfd3fbaf82c935f4b325d287251691b6720a5d"
+    },
+    {
+      "task_uid": "taipeixinyi_regional_r3_01__regional",
+      "case_number": 314,
+      "blinded_case_id": "RegionalCase_14",
+      "case_code": "R3",
+      "case_id": "taipeixinyi_regional_r3_01",
+      "city": "Taipei_TW",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0534,
+      "s_star_heldout_j_global": 0.8982,
+      "ground_truth_file": "ground_truth/taipeixinyi_regional_r3_01__regional.json",
+      "ground_truth_sha256": "d260dabda2aa7b69d8ebfe8dc64be51f6a9cc981b9e434cc3e01b3cc95c61bac"
+    },
+    {
+      "task_uid": "madrides_regional_r3_01__regional",
+      "case_number": 315,
+      "blinded_case_id": "RegionalCase_15",
+      "case_code": "R3",
+      "case_id": "madrides_regional_r3_01",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0315,
+      "s_star_heldout_j_global": 0.896,
+      "ground_truth_file": "ground_truth/madrides_regional_r3_01__regional.json",
+      "ground_truth_sha256": "90744b83097792e505d710eb0fb2701d1e990969f084f3483c752fcd1652deb6"
+    },
+    {
+      "task_uid": "ladowntown_regional_r3_01__regional",
+      "case_number": 316,
+      "blinded_case_id": "RegionalCase_16",
+      "case_code": "R3",
+      "case_id": "ladowntown_regional_r3_01",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0414,
+      "s_star_heldout_j_global": 0.8308,
+      "ground_truth_file": "ground_truth/ladowntown_regional_r3_01__regional.json",
+      "ground_truth_sha256": "564d934701abd3a6bec109eb6234cfe1e78773a037e6e37de8d91eed7f94312a"
+    },
+    {
+      "task_uid": "phoenixus_regional_r3_01__regional",
+      "case_number": 317,
+      "blinded_case_id": "RegionalCase_17",
+      "case_code": "R3",
+      "case_id": "phoenixus_regional_r3_01",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0367,
+      "s_star_heldout_j_global": 0.8924,
+      "ground_truth_file": "ground_truth/phoenixus_regional_r3_01__regional.json",
+      "ground_truth_sha256": "1fa3075fc6c1e4f266949f0b55e574de0c92ce315964543040d84d7def988520"
+    },
+    {
+      "task_uid": "kyotojp_regional_r3_01__regional",
+      "case_number": 318,
+      "blinded_case_id": "RegionalCase_18",
+      "case_code": "R3",
+      "case_id": "kyotojp_regional_r3_01",
+      "city": "Kyoto_JP",
+      "split": "test_eval",
+      "degradation_type": "S0_regional",
+      "starting_variant": "default",
+      "s0_heldout_score": 0.0366,
+      "s_star_heldout_j_global": 0.8995,
+      "ground_truth_file": "ground_truth/kyotojp_regional_r3_01__regional.json",
+      "ground_truth_sha256": "de325b98af23dd8c2b001fcf1aa0cb4d869e7abe4a499f7a284eadd1077155b5"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "survey_type": "Regional 5-Intersection Workzone Contraflow & Dynamic Corridor Field Survey",
+  "city": "LosAngeles_US",
+  "horizon_seconds": 2000,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "68214664",
+      "123396141",
+      "1736513666",
+      "72017905",
+      "26666271"
+    ],
+    "inter_junction_spacings_m": [
+      180.9,
+      172.7,
+      180.2,
+      178.2
+    ],
+    "workzone_restricted_chain": [
+      "-382238932#3~1",
+      "-382238932#3~2",
+      "-382238932#3~3"
+    ],
+    "opposing_contraflow_candidate_chain": [
+      "382238932#0~1"
+    ],
+    "authorized_vms_gantry_edge": "-382238485#2",
+    "forward_arterial_origin_edge": "-425993525#1",
+    "forward_arterial_destination_edge": "-294585476#2",
+    "opposing_arterial_origin_edge": "294585476#0",
+    "opposing_arterial_destination_edge": "382237279"
+  },
+  "historical_demand_notes": "Mid-corridor work zone between J3 and J4 restricts the forward arterial to 1 lane. Each operational day alternates between Heavy Bidirectional Arterial Peak (requiring contraflow borrowing and high arterial green) and an UNANNOUNCED 580 s Cross-Street Surge across the 5 junctions whose start time shifts anywhere in [160, 860] s across days. Static compromise splits violate capacity.",
+  "physical_summary": "Regional 5-signal bidirectional arterial corridor in LosAngeles_US over 2000 s with a mid-corridor 1-lane work zone on ['-382238932#3~1', '-382238932#3~2', '-382238932#3~3'] opposite ['382238932#0~1']. Agents must jointly perform capacity-conserving median contraflow lane borrowing (netconvert), authorize VMS balancing on -382238485#2, deploy <= 6 E1/E2 detectors, and adapt all 5 corridor signals online across unannounced arterial-peak vs cross-surge transitions within 36 simulation credits."
+}

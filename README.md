@@ -23,6 +23,11 @@ Unlike closed-parameter tuning wrappers or static single-turn Q&A tasks, every e
 - **90 neutral public task IDs** (`Case_01`–`Case_90`, SHA-256 permuted with zero strategy-keyword leakage in titles or scenario briefs)
 - **2,160 globally disjoint simulation seeds** (`8` calibration + `8` validation + `8` held-out per network; zero seed collisions benchmark-wide)
 
+### Tier 2 — `OpenAction-Regional` (`regional_v2`, Field-Constrained Regional Compound Suite)
+- **18 real-city 4-to-6 signal regional compound networks** across **11 OSM cities on 3 continents** (`3` `train_kb` cases in `Luxembourg_LU`; `15` strictly unseen `test_eval` cases across 10 cities; `0` city overlap and `0` intra-city interior-junction overlap) spanning **R1** (5-TLS work-zone contraflow + adaptive corridor), **R2** (2×3 6-TLS blind multi-site incident grid, locked road geometry), and **R3** (4-TLS 3-approach tidal hub with exclusive reversible lanes + active upstream clearance)
+- **Real-world operational constraints**: unified **36-credit simulation budget** (raw un-metered `sumo` blocked; offline `netconvert` 0 credits), active hardware sensor cap ($K \le 6$ E1/E2 detectors, `<edgeData>` / `tripinfo` / omniscient TraCI blocked), roadside VMS actuation (`routes.rou.xml` forbidden), and 2 noisy historical calibration days vs. 8 unseen non-stationary held-out operational days
+- **One-command verification & run**: `./docker/run_gcp.sh verify-regional` and `python traffic_opt/eval_harness/run_full_benchmark.py --suite regional_v2 --tracks regional_min` (presets: `regional_c11`=15, `regional_frontier`=30, `regional_min`=45, `regional_2x2`=90, `all`=228 unique episodes; see [Collaborator & Agent Guide](docs/COLLABORATOR_EVAL_GUIDE_ZH.md))
+
 ---
 
 ## 2. Six Operational Control Families (`S1`–`S6`)

@@ -25,11 +25,13 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
 import signal
 import stat
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -40,6 +42,13 @@ if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
 
 from traffic_opt.eval_harness.context_managers import CONTEXT_MODES, ContextManager
+from traffic_opt.eval_harness.field_regime import (
+    DEFAULT_SIM_BUDGET_CREDITS,
+    MAX_FIELD_DETECTORS,
+    MeteredFieldSimServer,
+    is_field_regime,
+    render_field_sim_client_py,
+)
 from traffic_opt.eval_harness.llm_client import LLMConfig, OpenAICompatClient, extract_json_object
 from traffic_opt.eval_harness.prompt_builder import (
     ALL_CONDITIONS,
@@ -59,7 +68,7 @@ PKG_ROOT = WORKSPACE / "traffic_opt" / "work" / "benchmark_export" / "benchmark_
 RUN_ROOT = WORKSPACE / "traffic_opt" / "work" / "workspace_eval_runs"
 MODEL_DEFAULT = "DeepSeek-V4.1-Flash"
 BASE_URL_DEFAULT = "https://api.openai.com/v1"
-ALL_SCENARIOS = ("S1", "S2", "S3", "S4", "S5", "S6")
+ALL_SCENARIOS = ("S1", "S2", "S3", "S4", "S5", "S6", "F1", "F2", "F3", "R1", "R2", "R3")
 ALL_DEGS = ("S0_comp", "S0_dom", "S0_param")
 
 # Reference API pricing (USD per 1M tokens: input, cached_input, output); overridable via CLI
@@ -144,6 +153,60 @@ WORKSPACE_SYSTEM_PROMPT_TOOLS = (
     + f"- Invoke exactly ONE workspace tool per step via native function calling (`run_shell` {_SHELL_NOTE}; no internet or out-of-workspace access).\n"
     + "- `run_cal` validates `submission/` against physical red lines and runs SUMO with locked exogenous events on calibration seed(s), writing raw outputs to `cal_out/`.\n"
     + "- Call `submit` once satisfied to trigger final 8-seed held-out evaluation by the independent judge.\n\n"
+    + _WORKSPACE_REDLINES
+)
+
+_FIELD_SHELL_NOTE = (
+    "Runs in Windows PowerShell 5.1 inside workspace with `python`, `netconvert`, and `field_sim` on PATH; chain commands with `;`, NEVER `&&`"
+    if os.name == "nt"
+    else "Runs in bash inside workspace with `python`, `netconvert`, and `field_sim` on PATH"
+)
+
+_FIELD_PROMPT_BODY = (
+    "You are an autonomous traffic-control engineering agent operating under Field-Constrained Operational Rules (`field_v1`, SUMO 1.29.0). "
+    "Unlike idealized simulator tuning, you do NOT have future vehicle OD trajectories, omniscient `tripinfo.xml`, or unlimited free simulations.\n\n"
+    "### Field Workspace Layout\n"
+    "- `README_TASK.md` (read-only): scenario brief, field constraints, and red lines.\n"
+    "- `inputs/` (read-only, SHA-256 locked): `starting.net.xml`, `starting.tll.xml`, `field_survey_report.json` (historical movement counts & geometry), "
+    "and 2 noisy reconstructed historical days (`calib_day1.rou.xml`, `calib_day2.rou.xml` with anonymous `veh_XXXXX` IDs).\n"
+    "- `field_sim.py` (read-only Python helper): metered calibration client (`import field_sim; res = field_sim.evaluate(days=[1])`) for `scratch/` scripts.\n"
+    "- `scratch/` (writable): put analytical HCM/kinematic calculations, `netconvert` patches, and sample-efficient optimization scripts here (`netconvert` costs 0 simulation credits).\n"
+    "- `submission/` (writable — EVALUATED BY THE 8-DAY HELD-OUT FIELD JUDGE):\n"
+    "    * `submission/network.net.xml` (optional; bidirectional cross-section lane count & speed conserved)\n"
+    "    * `submission/tll.xml`         (optional; validated signal timing plans / multi-program library)\n"
+    "    * `submission/extra.add.xml`   (optional; **Active Sensor Budget <= 6** single-lane `<e1Detector>` or `<e2Detector length=\"<=120\">` units "
+    "[each +0.005 J_global], plus authorized roadside VMS `<route>`/`<rerouter>` policies. `<edgeData>`/`<laneData>`/`<e3Detector>` and `submission/routes.rou.xml` are FORBIDDEN!)\n"
+    "    * `submission/controller.py`   (optional online controller `class Controller` with `__init__(self, traci)` and `step(self, t)`):\n"
+    "        - Strict Field Observability: ONLY `traci.inductionloop` (`E1`), `traci.lanearea` (`E2`), `traci.trafficlight` (all-red switches), "
+    "`traci.vms.setDiversion(vms_edge, alt_edges, prob)` / `clearDiversion(vms_edge)`, static `traci.lane` geometry, and `traci.simulation.getTime()` are available. "
+    "`traci.vehicle.*`, `traci.edge.*`, and live traffic reads on uninstrumented lanes are BLOCKED — you can only sense lanes where you deployed E1/E2 detectors!\n\n"
+    "### Unified Digital-Twin Simulation Budget (`36` Seed-Runs Total)\n"
+    "- Every calibration day simulated via `run_cal` (`seeds=1` -> 1 credit; `seeds=2` -> 2 credits) OR `field_sim.evaluate(days=[1])` deducts from a shared **36-credit episode cap**.\n"
+    "- Unseen operational test days exhibit day-to-day volume/turning-ratio fluctuations, peak-wave shifts, and unscheduled disturbance onset/duration shifts. "
+    "Use domain theory to narrow the design space, deploy sensors on critical throats/cross-streets, build robust closed-loop feedback, and iterate sample-efficiently.\n\n"
+)
+
+FIELD_WORKSPACE_SYSTEM_PROMPT = (
+    _FIELD_PROMPT_BODY
+    + "### Available Tools (return EXACTLY ONE JSON object per step)\n"
+    + '1. Read file slice: `{"thought": "...", "tool": "read_file", "path": "inputs/field_survey_report.json", "start_line": 1, "end_line": 120}`\n'
+    + '2. Write file:      `{"thought": "...", "tool": "write_file", "path": "submission/extra.add.xml", "content": "..."}`\n'
+    + '3. Edit file:       `{"thought": "...", "tool": "edit_file", "path": "submission/controller.py", "old": "...", "new": "..."}`\n'
+    + '4. Run command:     `{"thought": "...", "tool": "run_shell", "command": "python scratch/design.py"}`\n'
+    + f"   ({_FIELD_SHELL_NOTE}; direct un-metered `sumo` is disabled — use `field_sim.evaluate` or `run_cal`.)\n"
+    + '5. Calibration sim: `{"thought": "...", "tool": "run_cal", "seeds": 2}`\n'
+    + "   (Deducts `seeds` credits from your 36-credit simulation budget; writes deployed E1/E2 detector XMLs to `cal_out/`.)\n"
+    + '6. Final submit:    `{"thought": "...", "tool": "submit", "summary": "brief engineering summary"}`\n\n'
+    + _WORKSPACE_REDLINES
+    + "Respond ONLY with a single valid double-quoted JSON object."
+)
+
+FIELD_WORKSPACE_SYSTEM_PROMPT_TOOLS = (
+    _FIELD_PROMPT_BODY
+    + "### Tool Usage Rules\n"
+    + f"- Invoke exactly ONE workspace tool per step via native function calling (`run_shell` {_FIELD_SHELL_NOTE}).\n"
+    + "- `run_cal` and `field_sim.evaluate` share the 36-credit simulation budget and output ONLY deployed E1/E2 detector data to `cal_out/`.\n"
+    + "- Call `submit` once satisfied to trigger final 8-day unseen operational judging.\n\n"
     + _WORKSPACE_REDLINES
 )
 
@@ -324,7 +387,7 @@ def _git_head_sha() -> str:
     except Exception:
         return "unknown"
 
-READONLY_PREFIXES = ("inputs/", "inputs\\", "README_TASK.md", "starting_strategy.py")
+READONLY_PREFIXES = ("inputs/", "inputs\\", "README_TASK.md", "starting_strategy.py", "field_sim.py")
 
 
 def _write_json(path: Path, obj: Any) -> None:
@@ -530,6 +593,17 @@ def prepare_agent_workspace(
             "starting.tll.xml": art / "starting.tll.xml",
             "demand_qcrit.rou.xml": art / "demand_qcrit.rou.xml",
         }
+    elif sc in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        st_net = (art / "starting.net.xml") if (art / "starting.net.xml").is_file() else (art / "network.net.xml")
+        src_map = {
+            "starting.net.xml": st_net,
+            "starting.tll.xml": art / "starting.tll.xml",
+            "field_survey_report.json": art / "field_survey_report.json",
+            "calib_day1.rou.xml": art / "calib_day1.rou.xml",
+            "calib_day2.rou.xml": art / "calib_day2.rou.xml",
+        }
+        if (art / "base_network.net.xml").is_file():
+            src_map["base_network.net.xml"] = art / "base_network.net.xml"
     else:
         raise ValueError(f"Unsupported scenario: {sc}")
 
@@ -567,8 +641,10 @@ def prepare_agent_workspace(
     st_bytes = (workspace_dir / "starting_strategy.py").read_bytes()
     file_inv.append(f"`starting_strategy.py` ({st_bytes.count(b'\\n')+1} lines)")
 
-    # Load cached calibration baseline for Turn 0 prompt
+    # Load cached calibration baseline for Turn 0 prompt (falls back to case_dir/cal_baseline.json for field_v1)
     cal_p = PKG_ROOT / "cal_baseline_cache" / f"{cid}__{gt['degradation_type']}.json"
+    if not cal_p.is_file() and (cdir / "cal_baseline.json").is_file():
+        cal_p = cdir / "cal_baseline.json"
     cal_baseline = json.loads(cal_p.read_text(encoding="utf-8"))
 
     task_prompt = build_workspace_task_prompt(
@@ -580,6 +656,8 @@ def prepare_agent_workspace(
 
 class WorkspaceToolExecutor:
     """Sandboxed tool executor confined strictly to `<ep_dir>/workspace/`."""
+
+    _SHARED_NC_LOCK = threading.Lock()
 
     def __init__(
         self,
@@ -619,6 +697,177 @@ class WorkspaceToolExecutor:
             float(gt["s0_cal_j_global"]) if gt.get("s0_cal_j_global") is not None else None
         )
         self.current_step: int = 0
+
+        # Regime II (field_v1) Unified Digital-Twin Simulation Credit Meter & Loopback Server
+        cdir_f = WORKSPACE / gt["case_dir_relative"]
+        self._bundle = load_case_bundle(gt["case_code"], case_dir=cdir_f)
+        self.is_field = is_field_regime(gt["case_code"], self._bundle["config"])
+        self.sim_budget_max = int(self._bundle["config"].get("sim_budget_credits", DEFAULT_SIM_BUDGET_CREDITS)) if self.is_field else 0
+        self.sim_credits_used = 0
+        self._sim_lock = threading.Lock()
+        self._field_sim_server: MeteredFieldSimServer | None = None
+        self._safe_bin_dir: Path | None = None
+        if self.is_field:
+            self._init_field_metered_environment()
+
+    def _init_field_metered_environment(self) -> None:
+        # 1. Isolated binary directory exposing ONLY `netconvert` (+ shared DLLs) with ZERO `sumo.exe`,
+        #    plus shell shims & Python `sitecustomize.py` subprocess guard blocking raw `sumo`/`sumo-gui`.
+        sbin = self.cal_work_root / "_safe_bin"
+        sbin.mkdir(parents=True, exist_ok=True)
+        msg = "BLOCKED: Direct un-metered sumo execution is disabled in field_v1. Use run_cal or 'import field_sim; field_sim.evaluate(days=[1])' (36-credit budget)."
+        for bname in ("sumo", "sumo-gui", "duarouter", "marouter"):
+            if os.name == "nt":
+                (sbin / f"{bname}.cmd").write_text(f"@echo off\r\necho {msg} 1>&2\r\nexit /b 1\r\n", encoding="utf-8")
+                (sbin / f"{bname}.bat").write_text(f"@echo off\r\necho {msg} 1>&2\r\nexit /b 1\r\n", encoding="utf-8")
+            else:
+                sh_p = sbin / bname
+                sh_p.write_text(f"#!/usr/bin/env bash\necho {msg!r} >&2\nexit 1\n", encoding="utf-8")
+                os.chmod(sh_p, 0o755)
+
+        src_bin = Path(self.sumo_home) / "bin"
+        shared_nc = WORKSPACE / "traffic_opt" / "work" / "_field_nc_bin"
+        with WorkspaceToolExecutor._SHARED_NC_LOCK:
+            shared_nc.mkdir(parents=True, exist_ok=True)
+            if os.name == "nt":
+                for fp in src_bin.iterdir():
+                    if not fp.is_file():
+                        continue
+                    low_n = fp.name.lower()
+                    if low_n == "netconvert.exe" or low_n.endswith(".dll"):
+                        dst_f = shared_nc / fp.name
+                        if not dst_f.exists():
+                            try:
+                                os.link(fp, dst_f)
+                            except FileExistsError:
+                                pass
+                            except Exception:
+                                tmp_f = shared_nc / f".{fp.name}.{os.getpid()}.{threading.get_ident()}.tmp"
+                                try:
+                                    shutil.copy2(fp, tmp_f)
+                                    os.replace(tmp_f, dst_f)
+                                except Exception:
+                                    try:
+                                        tmp_f.unlink(missing_ok=True)
+                                    except Exception:
+                                        pass
+                                    if not dst_f.exists():
+                                        raise
+            else:
+                nc_src = src_bin / "netconvert"
+                nc_dst = shared_nc / "netconvert"
+                if nc_src.exists() and not nc_dst.exists():
+                    try:
+                        os.symlink(str(nc_src), str(nc_dst))
+                    except FileExistsError:
+                        pass
+                    except Exception:
+                        tmp_f = shared_nc / f".netconvert.{os.getpid()}.{threading.get_ident()}.tmp"
+                        try:
+                            shutil.copy2(nc_src, tmp_f)
+                            os.replace(tmp_f, nc_dst)
+                        except Exception:
+                            try:
+                                tmp_f.unlink(missing_ok=True)
+                            except Exception:
+                                pass
+                            if not nc_dst.exists():
+                                raise
+
+        py_guard = self.cal_work_root / "_py_guard"
+        py_guard.mkdir(parents=True, exist_ok=True)
+        (py_guard / "sitecustomize.py").write_text(
+            "import os, pathlib, subprocess\n"
+            "_ORIG_POPEN = subprocess.Popen\n"
+            "_BLOCKED_BINS = {'sumo', 'sumo.exe', 'sumo-gui', 'sumo-gui.exe', 'duarouter', 'duarouter.exe', 'marouter', 'marouter.exe'}\n"
+            "class _GuardedPopen(_ORIG_POPEN):\n"
+            "    def __init__(self, args, *a, **kw):\n"
+            "        first = args.split()[0] if isinstance(args, str) and args.strip() else (str(args[0]) if isinstance(args, (list, tuple)) and args else '')\n"
+            "        bname = pathlib.Path(first.strip('\"\\'')).name.lower() if first else ''\n"
+            "        if bname in _BLOCKED_BINS:\n"
+            f"            raise PermissionError({msg!r})\n"
+            "        super().__init__(args, *a, **kw)\n"
+            "subprocess.Popen = _GuardedPopen\n",
+            encoding="utf-8",
+        )
+        self._safe_bin_dir = sbin
+        self._shared_nc_dir = shared_nc
+        self._py_guard_dir = py_guard
+
+        # 2. Ephemeral authenticated loopback RPC server + read-only `field_sim.py` client in workspace
+        tok = secrets.token_hex(16)
+        self._field_sim_server = MeteredFieldSimServer(self._run_metered_field_days, tok)
+        fs_p = self.workspace_dir / "field_sim.py"
+        if fs_p.exists():
+            try:
+                os.chmod(fs_p, stat.S_IWRITE | stat.S_IREAD)
+            except Exception:
+                pass
+        fs_p.write_text(render_field_sim_client_py(self._field_sim_server.port, tok, self.sim_budget_max), encoding="utf-8")
+        try:
+            os.chmod(fs_p, stat.S_IREAD)
+        except Exception:
+            pass
+
+    def close(self) -> None:
+        if self._field_sim_server is not None:
+            self._field_sim_server.close()
+            self._field_sim_server = None
+
+    def _run_metered_field_days(self, day_indices: list[int]) -> dict[str, Any]:
+        all_cal_seeds = [int(s) for s in self.gt["seeds"]["calibration"]]
+        chosen_seeds = [all_cal_seeds[d - 1] for d in day_indices if 1 <= d <= len(all_cal_seeds)]
+        if not chosen_seeds:
+            chosen_seeds = [all_cal_seeds[0]]
+        cost_credits = len(chosen_seeds)
+        with self._sim_lock:
+            rem = max(0, self.sim_budget_max - self.sim_credits_used)
+            if rem <= 0:
+                return {
+                    "status": "BUDGET_EXHAUSTED",
+                    "errors": [
+                        f"SIMULATION BUDGET EXHAUSTED: 0/{self.sim_budget_max} simulation credits remain. "
+                        "Finalize your best submission/ and call `submit`."
+                    ],
+                    "sim_credits_used": self.sim_credits_used,
+                    "sim_credits_remaining": 0,
+                    "sim_budget_max": self.sim_budget_max,
+                }
+            if cost_credits > rem:
+                chosen_seeds = chosen_seeds[:rem]
+                cost_credits = len(chosen_seeds)
+            self.cal_runs += 1
+            run_id = self.cal_runs
+            self.sim_credits_used += cost_credits
+            used_now = self.sim_credits_used
+
+        cal_out_dir = self.workspace_dir / "cal_out"
+        cal_out_dir.mkdir(parents=True, exist_ok=True)
+        res = judge_workspace_submission(
+            gt=self.gt,
+            workspace_dir=self.workspace_dir,
+            judge_work_dir=self.cal_work_root / f"cal_run_{run_id:02d}",
+            expected_readonly_sha=self.readonly_sha,
+            seeds=chosen_seeds,
+            max_workers=min(2, len(chosen_seeds)),
+            expose_raw_outputs_to=cal_out_dir,
+        )
+        # Refund credits if rejected purely at static XML/AST validation before any simulation ran!
+        if res.get("status") != "SIMULATED" and float(res.get("wall_seconds", 0.0) or 0.0) < 0.35:
+            with self._sim_lock:
+                self.sim_credits_used = max(0, self.sim_credits_used - cost_credits)
+                used_now = self.sim_credits_used
+        res["sim_credits_used"] = used_now
+        res["sim_credits_remaining"] = max(0, self.sim_budget_max - used_now)
+        res["sim_budget_max"] = self.sim_budget_max
+        vis = visible_feedback(res, m_visible=self.m_visible)
+        self._last_cal_fp = self._submission_fingerprint()
+        self._last_cal_status = str(res.get("status", ""))
+        self._record_psc_cal(res, vis)
+        if res.get("status") == "SIMULATED":
+            cal_files = sorted(f.name for f in cal_out_dir.iterdir() if f.is_file())
+            vis["cal_out_files"] = [f"cal_out/{n}" for n in cal_files]
+        return vis
 
     def has_best_snapshot(self) -> bool:
         return bool(self.enable_psc and self.best_snapshot_dir and self.best_snapshot_dir.is_dir() and self._best_cal_id is not None)
@@ -728,6 +977,29 @@ class WorkspaceToolExecutor:
         for bad in forbidden_substrings:
             if bad in low:
                 raise PermissionError(f"Command blocked by workspace isolation guard (matched {bad!r})")
+        if self.is_field:
+            field_blocked = (
+                "sumo.exe", "/bin/sumo", "sumo-gui", "sumo_home", "eclipse_sumo", "sumo_data",
+                "--tripinfo-output", "--vehroute-output", "--fcd-output", "--netstate-dump",
+                "import traci", "import sumo", "from sumo ",
+            )
+            for fb in field_blocked:
+                if fb in low:
+                    raise PermissionError(
+                        f"Field-regime isolation guard blocked {fb!r}: direct un-metered SUMO/tripinfo execution is disabled. "
+                        "Use `run_cal` or `import field_sim; field_sim.evaluate(days=[1])` (36-credit budget)."
+                    )
+            scratch_d = self.workspace_dir / "scratch"
+            if scratch_d.is_dir():
+                for sp in scratch_d.rglob("*"):
+                    if sp.is_file() and sp.suffix.lower() in (".py", ".sh", ".ps1", ".bat", ".cmd") and sp.stat().st_size < 300_000:
+                        stxt = sp.read_text(encoding="utf-8", errors="ignore").lower()
+                        for fb in ("sumo.exe", "/bin/sumo", "sumo-gui", "sumo_home", "sumo_data", "--tripinfo-output", "--fcd-output", "import traci", "import sumo"):
+                            if fb in stxt:
+                                raise PermissionError(
+                                    f"Field-regime isolation guard blocked {fb!r} inside {sp.name!r}: "
+                                    "use `import field_sim; field_sim.evaluate(days=[1])` for metered simulations."
+                                )
 
     def execute(self, action: dict[str, Any]) -> tuple[str, bool]:
         """Execute one tool action. Returns (output_text, is_submit)."""
@@ -776,11 +1048,20 @@ class WorkspaceToolExecutor:
                     return "ERROR: empty command", False
                 self._check_shell_command(cmd)
                 env = os.environ.copy()
-                env["SUMO_HOME"] = str(self.sumo_home)
                 sumo_bin_dir = str(Path(self.sumo_home) / "bin")
                 py_dir = str(Path(sys.executable).parent)
-                env["PATH"] = f"{py_dir}{os.pathsep}{sumo_bin_dir}{os.pathsep}{env.get('PATH', '')}"
-                env["PYTHONPATH"] = str(Path(self.sumo_home) / "tools")
+                if self.is_field and self._safe_bin_dir is not None:
+                    env.pop("SUMO_HOME", None)
+                    clean_parts = [
+                        p for p in env.get("PATH", "").split(os.pathsep)
+                        if p and "sumo" not in p.lower() and os.path.normcase(os.path.abspath(p)) != os.path.normcase(os.path.abspath(sumo_bin_dir))
+                    ]
+                    env["PATH"] = os.pathsep.join([str(self._safe_bin_dir), str(self._shared_nc_dir), py_dir] + clean_parts)
+                    env["PYTHONPATH"] = f"{self._py_guard_dir}{os.pathsep}{self.workspace_dir}"
+                else:
+                    env["SUMO_HOME"] = str(self.sumo_home)
+                    env["PATH"] = f"{py_dir}{os.pathsep}{sumo_bin_dir}{os.pathsep}{env.get('PATH', '')}"
+                    env["PYTHONPATH"] = str(Path(self.sumo_home) / "tools")
                 shell_cmd = ["powershell", "-NoProfile", "-Command", cmd] if os.name == "nt" else ["bash", "-lc", cmd]
                 t0 = time.monotonic()
                 proc = subprocess.Popen(
@@ -820,8 +1101,17 @@ class WorkspaceToolExecutor:
                 return f"[EXIT {rc} | {time.monotonic()-t0:.2f}s]\n{combined or '(no output)'}", False
 
             if tool == "run_cal":
-                self.cal_runs += 1
                 n_sd = min(self.max_cal_seeds, max(1, int(action.get("seeds", self.max_cal_seeds))))
+                if self.is_field:
+                    vis = self._run_metered_field_days(list(range(1, n_sd + 1)))
+                    cal_seeds = [int(s) for s in self.gt["seeds"]["calibration"][:n_sd]]
+                    return (
+                        f"[run_cal #{self.cal_runs} | days={list(range(1, n_sd + 1))} | "
+                        f"credits={vis.get('sim_credits_used')}/{self.sim_budget_max}]\n"
+                        f"```json\n{json.dumps(vis, ensure_ascii=False, indent=2)}\n```",
+                        False,
+                    )
+                self.cal_runs += 1
                 cal_seeds = [int(s) for s in self.gt["seeds"]["calibration"][:n_sd]]
                 cal_out_dir = self.workspace_dir / "cal_out"
                 cal_out_dir.mkdir(parents=True, exist_ok=True)
@@ -866,7 +1156,21 @@ class WorkspaceToolExecutor:
                         False,
                     )
                 if cur_fp != "EMPTY" and cur_fp != self._last_cal_fp and self._reject_blocks < 2:
+                    if self.is_field and self.sim_credits_used >= self.sim_budget_max:
+                        return f"SUBMITTED (simulation budget 36/36 full): {str(action.get('summary', ''))[:500]}", True
                     # Auto-validate unverified submission/ on 1 calibration seed so broken artifacts get actionable feedback
+                    if self.is_field:
+                        vis_pre = self._run_metered_field_days([1])
+                        if vis_pre.get("status") != "SIMULATED":
+                            self._reject_blocks += 1
+                            return (
+                                f"SUBMIT BLOCKED (pre-submit validation failed, attempt {self._reject_blocks}/2): "
+                                "Your latest `submission/` failed validation on calibration Day 1 and would score 0.0. "
+                                "Fix the error below, verify with `run_cal`, then call `submit` again.\n"
+                                f"```json\n{json.dumps(vis_pre, ensure_ascii=False, indent=2)}\n```",
+                                False,
+                            )
+                        return f"SUBMITTED: {str(action.get('summary', ''))[:500]}", True
                     cal_seeds = [int(self.gt["seeds"]["calibration"][0])]
                     cal_out_dir = self.workspace_dir / "cal_out"
                     cal_out_dir.mkdir(parents=True, exist_ok=True)
@@ -976,7 +1280,10 @@ def run_workspace_episode(
         best_snapshot_dir=(ep_dir / "best_cal_snapshot") if context_mode in ("clm_psc", "clm_psc_head") else None,
     )
 
-    sys_prompt = WORKSPACE_SYSTEM_PROMPT_TOOLS if use_native_tools else WORKSPACE_SYSTEM_PROMPT
+    if executor.is_field:
+        sys_prompt = FIELD_WORKSPACE_SYSTEM_PROMPT_TOOLS if use_native_tools else FIELD_WORKSPACE_SYSTEM_PROMPT
+    else:
+        sys_prompt = WORKSPACE_SYSTEM_PROMPT_TOOLS if use_native_tools else WORKSPACE_SYSTEM_PROMPT
     tools_schema = build_workspace_tools(context_mode) if use_native_tools else None
 
     ckpts = sorted(s for s in (checkpoint_steps or []) if 0 < s < max_steps)
@@ -1182,6 +1489,7 @@ def run_workspace_episode(
                 psc_auto_rollback = True
 
     # Independent black-box held-out evaluation (8 unseen held-out seeds)
+    executor.close()
     heldout_seeds = [int(s) for s in gt["seeds"]["heldout"]]
     final_eval = judge_workspace_submission(
         gt=gt,
@@ -1229,6 +1537,8 @@ def run_workspace_episode(
         "max_steps": max_steps,
         "submitted_early": submitted_early,
         "cal_runs": executor.cal_runs,
+        "sim_credits_used": executor.sim_credits_used if executor.is_field else None,
+        "sim_budget_max": executor.sim_budget_max if executor.is_field else None,
         "length_truncations": length_truncations,
         "format_retries": format_retries,
         "parse_errors": parse_errors,

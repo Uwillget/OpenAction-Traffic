@@ -1,0 +1,85 @@
+{
+  "schema_version": "openaction-traffic-regional-kb-index/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "source_split": "train_kb",
+  "allowed_source_cities": ["Luxembourg_LU"],
+  "cards": [
+    {
+      "kb_id": "KB-R1",
+      "scenario_family": "R1",
+      "title": "Regional 5-Signal Work-Zone Median Contraflow, Roadside VMS Balancing & Adaptive Corridor Coordination",
+      "source_city": "Luxembourg_LU",
+      "source_case_id": "luxembourglu_regional_r1_01",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_R1_regional_contraflow_corridor.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": true,
+        "has_detectors": false,
+        "has_base_network": true,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": true,
+        "has_variable_lanes": false,
+        "has_vms_gantry": true,
+        "geometry_locked": false
+      },
+      "keywords": [
+        "5-signal", "5-intersection", "regional", "bidirectional", "arterial",
+        "work zone", "workzone", "work-zone", "median", "contraflow", "borrowing",
+        "opposing", "vms", "balancing", "cross-surge", "cross-street", "netconvert",
+        "base_network.net.xml", "corridor"
+      ]
+    },
+    {
+      "kb_id": "KB-R2",
+      "scenario_family": "R2",
+      "title": "Regional 2x3 (6-Signal) Urban Grid Blind Multi-Site Incident Localization, Dual-VMS Diversion & Grid Signal Co-Control",
+      "source_city": "Luxembourg_LU",
+      "source_case_id": "luxembourglu_regional_r2_01",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_R2_regional_blind_incident_grid.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": true,
+        "has_detectors": false,
+        "has_base_network": true,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": true,
+        "has_variable_lanes": false,
+        "has_vms_gantry": true,
+        "geometry_locked": true
+      },
+      "keywords": [
+        "2x3", "6-signal", "6-intersection", "grid", "unscheduled", "multi-lane",
+        "crash", "incident", "unknown", "block", "blind", "parallel", "detour",
+        "dual", "vms", "gantries", "wardrop", "spillback", "locked", "forbidden"
+      ]
+    },
+    {
+      "kb_id": "KB-R3",
+      "scenario_family": "R3",
+      "title": "Regional 4-Signal 3-Approach Tidal Hub Exclusive Variable-Lane Reversal & Active Upstream Clearance Coordination",
+      "source_city": "Luxembourg_LU",
+      "source_case_id": "luxembourglu_regional_r3_01",
+      "source_split": "train_kb",
+      "card_file": "cards/kb_R3_regional_tidal_hub_varlane.md",
+      "structural_signature": {
+        "has_controllable_tls": true,
+        "multi_tls": true,
+        "has_detectors": false,
+        "has_base_network": true,
+        "has_exogenous_signal": false,
+        "has_workzone_or_incident": false,
+        "has_variable_lanes": true,
+        "has_vms_gantry": false,
+        "geometry_locked": false
+      },
+      "keywords": [
+        "4-signal", "hub", "3-approach", "tidal", "reversible", "variable-permission",
+        "variable", "custom1", "custom2", "gantry", "clearance", "upstream",
+        "feeder", "turning", "am", "pm", "protected", "phase"
+      ]
+    }
+  ]
+}

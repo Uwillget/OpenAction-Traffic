@@ -1,0 +1,61 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "kyotojp_regional_r3_01__regional",
+  "case_number": 318,
+  "blinded_case_id": "RegionalCase_18",
+  "case_code": "R3",
+  "case_id": "kyotojp_regional_r3_01",
+  "role": "regional_synthesized",
+  "city": "Kyoto_JP",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/kyotojp_regional_r3_01",
+  "starter_file_relative": "traffic_opt/cases/kyotojp_regional_r3_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/kyotojp_regional_r3_01/reference_submission",
+  "reference_submission_sha256": "0225456b815580776dab9880b11d736e5864a267f18906f0d4619e787dd64b7b",
+  "seeds": {
+    "calibration": [
+      430601,
+      430602
+    ],
+    "validation": [
+      430611,
+      430612,
+      430613,
+      430614
+    ],
+    "heldout": [
+      430621,
+      430622,
+      430623,
+      430624,
+      430625,
+      430626,
+      430627,
+      430628
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 119.8,
+    "max_am_turn_travel_time": 107.3,
+    "max_pm_rev_travel_time": 174.8,
+    "max_cross_travel_time": 76.1,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8995,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 24.5901,
+  "s0_heldout_score": 0.0366,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 24.7683,
+  "s0_cal_seeds": [
+    430601,
+    430602
+  ]
+}

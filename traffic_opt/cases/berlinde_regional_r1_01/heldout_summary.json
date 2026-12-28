@@ -1,0 +1,72 @@
+{
+  "case_code": "R1",
+  "case_id": "berlinde_regional_r1_01",
+  "s0_heldout_j_global": 3.6564,
+  "s0_heldout_score": 0.2425,
+  "s0_cal_j_global": 4.2644,
+  "s_star_heldout_j_global": 0.8867,
+  "s_star_val_j_global": 0.8803,
+  "s_star_cal_j_global": 0.8929,
+  "s_star_safety_zero_all_14": true,
+  "s_star_pass_all_14": true,
+  "thresholds": {
+    "max_forward_travel_time": 552.5,
+    "max_opposing_travel_time": 352.6,
+    "max_cross_travel_time": 56.4,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 3.6564,
+      "score": 0.2425,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 1108.5618,
+        "opposing_travel_time": 265.5949,
+        "cross_travel_time": 88.0971,
+        "arrival_ratio": 0.8916,
+        "deployed_detectors": 0.0
+      }
+    },
+    "NoBorrow": {
+      "j_global": 1.7755,
+      "score": 0.4994,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 1118.604,
+        "opposing_travel_time": 273.315,
+        "cross_travel_time": 48.0726,
+        "arrival_ratio": 0.9038,
+        "deployed_detectors": 6.0
+      }
+    },
+    "StaticArt": {
+      "j_global": 38.4335,
+      "score": 0.0231,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 229.831,
+        "opposing_travel_time": 191.463,
+        "cross_travel_time": 706.7491,
+        "arrival_ratio": 0.9099,
+        "deployed_detectors": 0.0
+      }
+    },
+    "StaticMid": {
+      "j_global": 3.9896,
+      "score": 0.2223,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 471.9949,
+        "opposing_travel_time": 260.7223,
+        "cross_travel_time": 110.7755,
+        "arrival_ratio": 0.9871,
+        "deployed_detectors": 0.0
+      }
+    }
+  }
+}

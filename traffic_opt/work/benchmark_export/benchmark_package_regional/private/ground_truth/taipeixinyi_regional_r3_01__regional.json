@@ -1,0 +1,61 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "taipeixinyi_regional_r3_01__regional",
+  "case_number": 314,
+  "blinded_case_id": "RegionalCase_14",
+  "case_code": "R3",
+  "case_id": "taipeixinyi_regional_r3_01",
+  "role": "regional_synthesized",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/taipeixinyi_regional_r3_01",
+  "starter_file_relative": "traffic_opt/cases/taipeixinyi_regional_r3_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/taipeixinyi_regional_r3_01/reference_submission",
+  "reference_submission_sha256": "bd5399e5ce54beaa465fb2cb6c107cc2ec7f0152b14ed84c2d961f7409fa893b",
+  "seeds": {
+    "calibration": [
+      430101,
+      430102
+    ],
+    "validation": [
+      430111,
+      430112,
+      430113,
+      430114
+    ],
+    "heldout": [
+      430121,
+      430122,
+      430123,
+      430124,
+      430125,
+      430126,
+      430127,
+      430128
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 188.7,
+    "max_am_turn_travel_time": 150.8,
+    "max_pm_rev_travel_time": 243.4,
+    "max_cross_travel_time": 150.9,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8982,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 16.8334,
+  "s0_heldout_score": 0.0534,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 17.1595,
+  "s0_cal_seeds": [
+    430101,
+    430102
+  ]
+}

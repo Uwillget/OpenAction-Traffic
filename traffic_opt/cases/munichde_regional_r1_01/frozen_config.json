@@ -1,0 +1,231 @@
+{
+  "schema_version": "openaction-traffic-field-regional/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "case_code": "R1",
+  "case_id": "munichde_regional_r1_01",
+  "blinded_case_id": "RegionalCase_08",
+  "city": "Munich_DE",
+  "split": "test_eval",
+  "network_id": "munich_central",
+  "template_id": "regional_5tls_contraflow_dynamic_corridor",
+  "horizon_seconds": 2000,
+  "cohort_window": [
+    0,
+    2000
+  ],
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "baseline_detectors": [],
+  "authorized_vms_edges": [
+    "62140744#0"
+  ],
+  "corridor_dest_edges": [
+    "172457732"
+  ],
+  "forward_origin_edges": [
+    "122926430#0"
+  ],
+  "opposing_origin_edges": [
+    "313576545#0"
+  ],
+  "cross_origin_edges": [
+    "313579589",
+    "705107443#0",
+    "-86969970",
+    "4673703#1",
+    "456486315#0"
+  ],
+  "topology": {
+    "workzone_chain": [
+      "146808037#0"
+    ],
+    "opposing_section": "1118923876#0",
+    "borrow_edge_id": "BORROW_LANE"
+  },
+  "tls_specs": [
+    {
+      "id": "GS_cluster_20981711_21026891_21026892_361786",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "GS_cluster_13883943_20980561",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "GS_cluster_20980554_353285655_361790",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "GS_cluster_20980553_361802",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "GS_cluster_20980546_361803",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    }
+  ],
+  "default_event": {
+    "wave_order": "arterial_first",
+    "t_mid": 860
+  },
+  "seed_scenarios": {
+    "410601": {
+      "wave_order": "arterial_first",
+      "t_mid": 860
+    },
+    "410602": {
+      "wave_order": "cross_first",
+      "t_mid": 800
+    },
+    "410611": {
+      "wave_order": "arterial_first",
+      "t_mid": 744
+    },
+    "410612": {
+      "wave_order": "arterial_first",
+      "t_mid": 951
+    },
+    "410613": {
+      "wave_order": "arterial_first",
+      "t_mid": 689
+    },
+    "410614": {
+      "wave_order": "arterial_first",
+      "t_mid": 824
+    },
+    "410621": {
+      "wave_order": "cross_first",
+      "t_mid": 967
+    },
+    "410622": {
+      "wave_order": "arterial_first",
+      "t_mid": 1022
+    },
+    "410623": {
+      "wave_order": "cross_first",
+      "t_mid": 855
+    },
+    "410624": {
+      "wave_order": "arterial_first",
+      "t_mid": 716
+    },
+    "410625": {
+      "wave_order": "arterial_first",
+      "t_mid": 1027
+    },
+    "410626": {
+      "wave_order": "cross_first",
+      "t_mid": 748
+    },
+    "410627": {
+      "wave_order": "arterial_first",
+      "t_mid": 933
+    },
+    "410628": {
+      "wave_order": "arterial_first",
+      "t_mid": 922
+    }
+  },
+  "thresholds": {
+    "max_forward_travel_time": 263.7,
+    "max_opposing_travel_time": 191.6,
+    "max_cross_travel_time": 42.1,
+    "min_arrival_ratio": 0.98
+  },
+  "seeds": {
+    "calibration": [
+      410601,
+      410602
+    ],
+    "validation": [
+      410611,
+      410612,
+      410613,
+      410614
+    ],
+    "heldout": [
+      410621,
+      410622,
+      410623,
+      410624,
+      410625,
+      410626,
+      410627,
+      410628
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.45*(forward_travel_time/263.7) + 0.30*(opposing_travel_time/191.6) + 0.25*(cross_travel_time/42.1)) + P_guard(S) + P_safe(S) + 0.005 * deployed_detectors (active sensor budget <= 6), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "forward_travel_time": {
+        "weight": 0.45,
+        "norm_threshold": 263.7
+      },
+      "opposing_travel_time": {
+        "weight": 0.3,
+        "norm_threshold": 191.6
+      },
+      "cross_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 42.1
+      }
+    },
+    "companion_guardrail_penalties": {
+      "opposing_travel_time": {
+        "sense": "<=",
+        "threshold": 191.6,
+        "alpha": 3.0,
+        "term": "3 * max(0, (opposing_travel_time - 191.6) / 191.6)"
+      },
+      "cross_travel_time": {
+        "sense": "<=",
+        "threshold": 42.1,
+        "alpha": 3.0,
+        "term": "3 * max(0, (cross_travel_time - 42.1) / 42.1)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.98,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.98 - arrival_ratio) / 0.98)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  }
+}

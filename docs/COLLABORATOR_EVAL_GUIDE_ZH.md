@@ -1,12 +1,85 @@
-# OpenAction-Traffic 1.0 协同评测与场景图文手册（给协作者 & AI Agent）
+# OpenAction-Traffic（Tier 1 基础 90 题 + Tier 2 区域场控复合 18 题）协同评测与场景手册
 
-> **仓库地址**：`https://github.com/Uwillget/OpenAction-Traffic`（Public，开箱即用，已内置全部 90 张真实城市路网、270 组任务包、1,350 份盲化提示包、跨城知识库 L1/L2/L3 与 Linux Docker 评测环境）  
-> **协议版本**：`openaction-traffic/1.0`（Eclipse SUMO `1.29.0` 严格物理对齐）  
-> **适用对象**：协助分担 **GPT 系列 / Codex 反代 API 模型** 评测的协作者及其 AI Agent。
+> **仓库地址**：`https://github.com/Uwillget/OpenAction-Traffic`（Public，开箱即用）  
+> **已内置两级完整基准**：
+> - **Tier 1 — `v1_frozen`（`openaction-traffic/1.0`）**：90 张真实城市单机制路网（`S1`–`S6` × 15 城）、270 组退化任务、跨城知识库 L1/L2/L3；
+> - **Tier 2 — `regional_v2`（`openaction-traffic/regional-2.0`）【最新重点测评】**：**18 张真实城市 4–6 路口区域复合场控路网**（11 座真实 OSM 城市横跨欧/北美/东亚，3 题 `train_kb` 来自卢森堡 + **15 题严格未见 `test_eval`**），叠加 **36 次仿真配额 + $K \le 6$ 实体传感器上限 + 禁用全知 `tripinfo` + 跨天盲发扰动** 等真实工程约束，专用于检验前沿旗舰模型是否真的具备真实交通工程闭环优化能力。  
+> **物理引擎**：Eclipse SUMO `1.29.0`（跨平台严格对齐）  
+> **适用对象**：协助测评 **GPT 系列（如 `gpt-6.3-astra`）** 与 **国产/开源模型** 的协作者及其 AI Agent。
 
 ---
 
-## 一、快速总览：我们在测什么、要怎么对齐？
+## ⚡ 优先阅读：Tier 2 `regional_v2`（15 道未见区域复合场控题）快速开跑指南
+
+> **为什么新增 `regional_v2`？**  
+> 在 Tier 1（理想仿真 + 免费无限次 `sumo` + 全知 `tripinfo.xml`）上，顶级编码旗舰模型会自发编写暴力/坐标搜索脚本刷至近满分。**`regional_v2` 直接引入真实世界工程约束 + 4–6 路口强耦合复合机制**，彻底封堵暴力穷举路径：
+> 1. **统一数字孪生仿真配额（`36 credits / 局`）**：禁止直接调原生 `sumo` 刷屏；每次 `run_cal` 或 `field_sim.evaluate(days=[...])` 均扣减配额，而离线 `netconvert` 拓扑编译免费（0 credit）；
+> 2. **硬件传感器预算上限（$K \le 6$）**：禁止 `<edgeData>` / `<laneData>` / `<e3Detector>` 与 `tripinfo.xml` 导出；在线控制器仅能读取自主布设的 E1/E2 局部检测器、`traci.trafficlight` 与 `traci.vms`，严禁 `traci.vehicle.*` / `traci.edge.*` 全知视角；
+> 3. **禁止离线改写单车轨迹（`routes.rou.xml` 禁用）**：绕行/借道分流必须通过授权路侧 VMS（`traci.vms.setDiversion`）实施；
+> 4. **跨天非平稳与盲发扰动**：校准只提供 2 个匿名历史日（`calib_day1/2.rou.xml`，匿名 `veh_XXXXX`），终审在 **8 个未见运行日**上评判，且拥堵波次顺序、事故发生路段与起止时刻、潮汐转向翻转时刻均跨天大幅漂移，硬编码校准时间戳的开环策略必然失败。
+
+### A. 给 Codex / GPT 反代测评的特别公平性要求（务必确认！）
+我们在前期轨迹审计中发现：**部分 Codex CLI 反代会在每轮请求的 System Prompt 中额外注入 ~6.6k tokens 的 Codex 编码代理系统提示词**，这会与标准 OpenAI API / 国产模型评测口径产生显著偏差。
+- **强烈建议**：请在反代端关闭 Codex 默认 coding-agent 系统提示词注入，使用**纯净 OpenAI Chat Completions 透传模式**（只传递本框架自身的系统提示词）；
+- 若所用反代工具暂时无法剥离 Codex 注入，请保留真实请求日志并在回传时注明 `codex_prompt_injected=true`，以便我们在论文中与纯净 API 组分开单列，确保审稿绝对公平。
+
+### B. `regional_v2` 一键运行命令（已内置 4 档精简轨道，全部自动断点续跑与去重复用）
+
+请先在仓库根目录拉取最新代码并执行零成本自检（`verify_regional_regime.py` 应全部 **8/8 PASS**）：
+```bash
+git pull origin main
+./docker/run_gcp.sh build
+./docker/run_gcp.sh verify-regional
+# 若使用本地原生 Python：
+# python traffic_opt/eval_harness/verify_regional_regime.py
+```
+
+| 推荐用途 | 轨道参数 (`--tracks`) | 唯一局数 | 包含配置（全部 15 道未见 `test_eval` 题） |
+|---|---|---:|---|
+| **前沿模型核心单列 / 开源 35B** | `regional_c11` | **15 局** | `C11 / full_context / No-KB` |
+| **学长 `gpt-6.3-astra` 推荐完整包** | `regional_frontier` | **30 局** | `C11 / full_context / No-KB`（15）+ `C11 / clm_psc + 跨城 KB-L2`（15） |
+| **GCP 国产三模型极简主表包** | `regional_min` | **45 局** | `C11 full`（15）+ `C00 full`（15）+ `C11 clm_psc + KB-L2`（15） |
+| **含完整 2×2 消融包** | `regional_2x2` | **90 局** | `C11 full`（15）+ `C00 full`（15）+ `{clm, clm_psc} × {No-KB, KB-L2}`（60） |
+
+- **学长运行 `gpt-6.3-astra`（推荐先跑 3 局冒烟，确认零 400/429 后直接跑完 15 或 30 局）**：
+  ```bash
+  # 1) 3 局冒烟检查（R1/R2/R3 各 1 题，结果自动保留复用）
+  docker compose -f docker/docker-compose.yml run --rm openaction-eval \
+    python traffic_opt/eval_harness/run_full_benchmark.py \
+      --suite regional_v2 --model <GPT63_MODEL_NAME> \
+      --base-effort low --thinking-effort medium \
+      --tracks regional_frontier --sanity-limit 3 \
+      --episode-workers 3 --sim-workers 2
+
+  # 2) 后台正式跑满 30 局（若时间紧张可把 regional_frontier 改为 regional_c11 先跑核心 15 局）
+  ./docker/run_gcp.sh eval-regional <GPT63_MODEL_NAME> 4 2 regional_frontier low
+  ```
+- **GCP 运行三款国产模型（极简 45 局/模型，合计仅约 \$5.3，2–3 小时跑完）**：
+  ```bash
+  ./docker/run_gcp.sh eval-regional DeepSeek-V4.1-Flash 10 2 regional_min none
+  ./docker/run_gcp.sh eval-regional qwen3.8-flash       10 2 regional_min none
+  ./docker/run_gcp.sh eval-regional glm-5.3-flash       10 2 regional_min low
+  ```
+- **打包回传**：运行 `./docker/run_gcp.sh export`，生成位于 `gcp_runs/regional_v2_<model>_s30/` 下的 `tables_summary.md`（内置总表及 `R1/R2/R3` 分族汇总）、`experiment_manifest.json` 与全部 `episode_summary.json`。
+
+### C. `regional_v2` 三大区域复合机制与 18 题跨城清单
+
+| 族 | 规模与复合机理 | 必须同时掌握的工程耦合 | 禁用捷径（均已实测 8 种子 FAIL） |
+|---|---|---|---|
+| **R1** | **5-TLS 双向干线施工借道 + 跨天波次自适应协调** | `netconvert` 路中双向守恒借道（0 credit）+ 路侧 VMS 50% 均衡分流 + $\le 6$ 路检测器驱动 5 路口全红切方案 | `NoBorrow`（不借道）、`StaticArt`（静态偏主路）、`StaticMid`（静态折中配时） |
+| **R2** | **2×3（6-TLS）城市格网盲发多点事故协同管控**（路网几何锁定） | 双路段上游半段检测器在线定位事故路段与消散（防红灯误触发与清空积分器防拖尾）+ 绕行占有率限流双 VMS + 6 路口 3 态协同配时 | `OpenLoop_D1`（硬编码校准日时段/位置）、`AlwaysDiv`（永久绕行打爆支路）、`VMS_NoTLS`（只诱导不调格网信号） |
+| **R3** | **4-TLS 三进口潮汐枢纽互斥可变车道 + 上游主动清空** | 6 路直/左成对检测器感知盲发转向反转 + **上游进流口全红主动封闭 `["authority"]` 清空残留车流** + 3 条互斥可变车道（`custom1`/`custom2` 严禁共存）+ 4 路口同步切换 | `FixedTmr`（固定时刻切换）、`NoVarLane`（不开可变车道）、`PassiveWait`（被动干等清空卡死）、`J2_Only`（只调中心路口不协同上游） |
+
+**18 题跨城划分总览（11 座真实城市，252/252 种子 0 安全事故，`train_kb` 与 `test_eval` 0 城市重合，同城 0 路口重合）**：
+- **跨城知识库源域（`train_kb`，3 题，仅 `Luxembourg_LU`）**：`RegionalCase_01` (R1)、`RegionalCase_02` (R2)、`RegionalCase_03` (R3) → 提炼无代码跨城指南 `KB-R1/R2/R3`（`L1/L2/L3`）。
+- **严格未见跨城评测集（`test_eval`，15 题，10 座未见城市）**：
+  - **R1（5 城，5 TLS）**：`Madrid_ES`、`Chicago_US`、`Berlin_DE`、`LosAngeles_US`、`Munich_DE`
+  - **R2（5 城，6 TLS）**：`LosAngeles_US`、`Toronto_CA`、`Barcelona_ES`、`Phoenix_US`、`Chicago_US`
+  - **R3（5 城，4 TLS）**：`Taipei_TW`、`Madrid_ES`、`LosAngeles_US`、`Phoenix_US`、`Kyoto_JP`
+
+---
+
+## 一、Tier 1（`v1_frozen` / 90 题基础诊断套件）快速总览与对齐说明
 
 **OpenAction-Traffic 1.0** 是一个面向真实城市微观交通仿真（Eclipse SUMO 1.29.0）的**开放动作多轮闭环优化基准**。与传统只让模型选离散按钮的基准不同，被测 LLM Agent 在隔离工作区中直接拥有：
 - 完整只读路网/配时/需求 XML 与基线策略脚本（`inputs/`、`starting_strategy.py`）；

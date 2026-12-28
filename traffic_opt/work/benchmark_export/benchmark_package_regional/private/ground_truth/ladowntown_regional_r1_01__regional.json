@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "ladowntown_regional_r1_01__regional",
+  "case_number": 307,
+  "blinded_case_id": "RegionalCase_07",
+  "case_code": "R1",
+  "case_id": "ladowntown_regional_r1_01",
+  "role": "regional_synthesized",
+  "city": "LosAngeles_US",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/ladowntown_regional_r1_01",
+  "starter_file_relative": "traffic_opt/cases/ladowntown_regional_r1_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/ladowntown_regional_r1_01/reference_submission",
+  "reference_submission_sha256": "1c261061ca44a1e8ca80d6a65e9147e0d7bee249e6ef9c9354b1b161b3b2c01c",
+  "seeds": {
+    "calibration": [
+      410501,
+      410502
+    ],
+    "validation": [
+      410511,
+      410512,
+      410513,
+      410514
+    ],
+    "heldout": [
+      410521,
+      410522,
+      410523,
+      410524,
+      410525,
+      410526,
+      410527,
+      410528
+    ]
+  },
+  "thresholds": {
+    "max_forward_travel_time": 389.7,
+    "max_opposing_travel_time": 154.4,
+    "max_cross_travel_time": 59.8,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8946,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.6342,
+  "s0_heldout_score": 0.2462,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 3.5742,
+  "s0_cal_seeds": [
+    410501,
+    410502
+  ]
+}

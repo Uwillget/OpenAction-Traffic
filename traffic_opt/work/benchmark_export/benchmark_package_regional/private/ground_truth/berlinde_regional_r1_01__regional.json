@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "berlinde_regional_r1_01__regional",
+  "case_number": 306,
+  "blinded_case_id": "RegionalCase_06",
+  "case_code": "R1",
+  "case_id": "berlinde_regional_r1_01",
+  "role": "regional_synthesized",
+  "city": "Berlin_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/berlinde_regional_r1_01",
+  "starter_file_relative": "traffic_opt/cases/berlinde_regional_r1_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/berlinde_regional_r1_01/reference_submission",
+  "reference_submission_sha256": "0c9eea1dce50f290ae43a936b53f144a07fb87093758d331fd85c68a503ebf1d",
+  "seeds": {
+    "calibration": [
+      410401,
+      410402
+    ],
+    "validation": [
+      410411,
+      410412,
+      410413,
+      410414
+    ],
+    "heldout": [
+      410421,
+      410422,
+      410423,
+      410424,
+      410425,
+      410426,
+      410427,
+      410428
+    ]
+  },
+  "thresholds": {
+    "max_forward_travel_time": 552.5,
+    "max_opposing_travel_time": 352.6,
+    "max_cross_travel_time": 56.4,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8867,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 3.6564,
+  "s0_heldout_score": 0.2425,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 4.2644,
+  "s0_cal_seeds": [
+    410401,
+    410402
+  ]
+}

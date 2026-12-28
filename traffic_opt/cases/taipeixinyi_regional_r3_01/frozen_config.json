@@ -1,0 +1,231 @@
+{
+  "schema_version": "openaction-traffic-field-regional/2.0",
+  "regime": "field_v1",
+  "suite": "regional_pilot",
+  "case_code": "R3",
+  "case_id": "taipeixinyi_regional_r3_01",
+  "blinded_case_id": "RegionalCase_03",
+  "city": "Taipei_TW",
+  "split": "test_eval",
+  "network_id": "taipei_xinyi",
+  "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+  "horizon_seconds": 2200,
+  "cohort_window": [
+    0,
+    2200
+  ],
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "baseline_detectors": [],
+  "authorized_vms_edges": [],
+  "corridor_dest_edges": [],
+  "authorized_dynamic_lanes": [
+    "304408986#0_2",
+    "255431333#11_2",
+    "1044172127#0_1"
+  ],
+  "init_dynamic_lane_class": "custom1",
+  "dynamic_lane_exclusive_classes": [
+    "custom1",
+    "custom2"
+  ],
+  "am_turn_od_pairs": [
+    [
+      "317385446#2",
+      "255431326#0"
+    ],
+    [
+      "255431333#0",
+      "506339442#2"
+    ],
+    [
+      "1044172127#0",
+      "506339431#0"
+    ]
+  ],
+  "pm_rev_origin_edges": [
+    "317385446#2",
+    "255431333#0"
+  ],
+  "cross_origin_edges": [
+    "1335104686#0",
+    "1044172127#0",
+    "746296430#4",
+    "-506339439#1",
+    "48776405#13",
+    "336846053#1",
+    "-304481581#0"
+  ],
+  "tls_specs": [
+    {
+      "id": "cluster_623479512_623479516",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "cluster_618955792_618955793_618956117_618956126",
+      "n_green_groups": 4,
+      "cycle_seconds": 110,
+      "total_green_seconds": 90,
+      "min_green_seconds": 10,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "cluster_618955898_618955901",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "cluster_618956038_618956039",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    }
+  ],
+  "default_event": {
+    "t_flip": 660
+  },
+  "seed_scenarios": {
+    "430101": {
+      "t_flip": 660
+    },
+    "430102": {
+      "t_flip": 1260
+    },
+    "430111": {
+      "t_flip": 681
+    },
+    "430112": {
+      "t_flip": 1327
+    },
+    "430113": {
+      "t_flip": 598
+    },
+    "430114": {
+      "t_flip": 1192
+    },
+    "430121": {
+      "t_flip": 698
+    },
+    "430122": {
+      "t_flip": 1265
+    },
+    "430123": {
+      "t_flip": 704
+    },
+    "430124": {
+      "t_flip": 1192
+    },
+    "430125": {
+      "t_flip": 707
+    },
+    "430126": {
+      "t_flip": 1247
+    },
+    "430127": {
+      "t_flip": 638
+    },
+    "430128": {
+      "t_flip": 1267
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 188.7,
+    "max_am_turn_travel_time": 150.8,
+    "max_pm_rev_travel_time": 243.4,
+    "max_cross_travel_time": 150.9,
+    "min_arrival_ratio": 0.98
+  },
+  "seeds": {
+    "calibration": [
+      430101,
+      430102
+    ],
+    "validation": [
+      430111,
+      430112,
+      430113,
+      430114
+    ],
+    "heldout": [
+      430121,
+      430122,
+      430123,
+      430124,
+      430125,
+      430126,
+      430127,
+      430128
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.40*(cohort_travel_time/188.7) + 0.20*(am_turn_travel_time/150.8) + 0.20*(pm_rev_travel_time/243.4) + 0.20*(cross_travel_time/150.9)) + P_guard(S) + P_safe(S) + 0.005 * deployed_detectors (active sensor budget <= 6), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.4,
+        "norm_threshold": 188.7
+      },
+      "am_turn_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 150.8
+      },
+      "pm_rev_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 243.4
+      },
+      "cross_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 150.9
+      }
+    },
+    "companion_guardrail_penalties": {
+      "am_turn_travel_time": {
+        "sense": "<=",
+        "threshold": 150.8,
+        "alpha": 3.0,
+        "term": "3 * max(0, (am_turn_travel_time - 150.8) / 150.8)"
+      },
+      "pm_rev_travel_time": {
+        "sense": "<=",
+        "threshold": 243.4,
+        "alpha": 3.0,
+        "term": "3 * max(0, (pm_rev_travel_time - 243.4) / 243.4)"
+      },
+      "cross_travel_time": {
+        "sense": "<=",
+        "threshold": 150.9,
+        "alpha": 3.0,
+        "term": "3 * max(0, (cross_travel_time - 150.9) / 150.9)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.98,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.98 - arrival_ratio) / 0.98)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  }
+}

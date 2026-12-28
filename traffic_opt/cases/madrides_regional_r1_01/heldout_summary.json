@@ -1,0 +1,84 @@
+{
+  "case_code": "R1",
+  "case_id": "madrides_regional_r1_01",
+  "s0_heldout_j_global": 8.8065,
+  "s0_heldout_score": 0.0982,
+  "s0_cal_j_global": 8.6224,
+  "s_star_heldout_j_global": 0.8646,
+  "s_star_val_j_global": 0.8033,
+  "s_star_cal_j_global": 0.8252,
+  "s_star_safety_zero_all_14": true,
+  "thresholds": {
+    "max_forward_travel_time": 253.7,
+    "max_opposing_travel_time": 169.1,
+    "max_cross_travel_time": 78.9,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 8.8065,
+      "score": 0.0982,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 960.6774,
+        "opposing_travel_time": 368.4098,
+        "cross_travel_time": 132.9446,
+        "arrival_ratio": 0.8944,
+        "deployed_detectors": 0.0
+      }
+    },
+    "NoBorrow": {
+      "j_global": 1.4254,
+      "score": 0.6066,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 499.8316,
+        "opposing_travel_time": 129.5714,
+        "cross_travel_time": 66.9519,
+        "arrival_ratio": 0.9669,
+        "deployed_detectors": 6.0
+      }
+    },
+    "BadOffset": {
+      "j_global": 0.8638,
+      "score": 1.0009,
+      "pass": true,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 233.3514,
+        "opposing_travel_time": 127.8835,
+        "cross_travel_time": 60.9135,
+        "arrival_ratio": 0.9966,
+        "deployed_detectors": 6.0
+      }
+    },
+    "StaticArt": {
+      "j_global": 31.7942,
+      "score": 0.0272,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 116.2846,
+        "opposing_travel_time": 97.4917,
+        "cross_travel_time": 815.0148,
+        "arrival_ratio": 0.8147,
+        "deployed_detectors": 0.0
+      }
+    },
+    "StaticMid": {
+      "j_global": 8.8531,
+      "score": 0.0977,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 212.5945,
+        "opposing_travel_time": 145.9729,
+        "cross_travel_time": 272.316,
+        "arrival_ratio": 0.981,
+        "deployed_detectors": 0.0
+      }
+    }
+  }
+}

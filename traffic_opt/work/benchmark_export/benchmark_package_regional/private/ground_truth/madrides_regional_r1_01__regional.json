@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "madrides_regional_r1_01__regional",
+  "case_number": 304,
+  "blinded_case_id": "RegionalCase_04",
+  "case_code": "R1",
+  "case_id": "madrides_regional_r1_01",
+  "role": "regional_synthesized",
+  "city": "Madrid_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/madrides_regional_r1_01",
+  "starter_file_relative": "traffic_opt/cases/madrides_regional_r1_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/madrides_regional_r1_01/reference_submission",
+  "reference_submission_sha256": "859930e696c48ac4d5093a222d67f3c6086820d821d9bd796c467ec0e46f2a43",
+  "seeds": {
+    "calibration": [
+      410101,
+      410102
+    ],
+    "validation": [
+      410111,
+      410112,
+      410113,
+      410114
+    ],
+    "heldout": [
+      410121,
+      410122,
+      410123,
+      410124,
+      410125,
+      410126,
+      410127,
+      410128
+    ]
+  },
+  "thresholds": {
+    "max_forward_travel_time": 253.7,
+    "max_opposing_travel_time": 169.1,
+    "max_cross_travel_time": 78.9,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8646,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 8.8065,
+  "s0_heldout_score": 0.0982,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 8.6224,
+  "s0_cal_seeds": [
+    410101,
+    410102
+  ]
+}

@@ -319,6 +319,142 @@ def validate_capacity_envelope(
     }
 
 
+def _parse_junction_conflict_graph(net_path: Path) -> dict[str, dict[str, Any]]:
+    """Parse each non-internal junction's type, ordered connections (via intLanes), and <request> matrices."""
+    root = ET.parse(net_path).getroot()
+    via_to_conn: dict[str, tuple[str, str, str, str]] = {}
+    for c in root.findall("connection"):
+        via = c.get("via") or ""
+        fr = c.get("from") or ""
+        to = c.get("to") or ""
+        if via and fr and not fr.startswith(":"):
+            via_to_conn[via] = (fr, to, str(c.get("fromLane") or "0"), str(c.get("toLane") or "0"))
+
+    out: dict[str, dict[str, Any]] = {}
+    for j in root.findall("junction"):
+        jid = j.get("id") or ""
+        if not jid or jid.startswith(":") or j.get("type") == "internal":
+            continue
+        int_lanes = [tok for tok in (j.get("intLanes") or "").split() if tok]
+        reqs: dict[int, tuple[str, str]] = {}
+        for rq in j.findall("request"):
+            idx = int(rq.get("index", "-1"))
+            if idx >= 0:
+                reqs[idx] = (rq.get("response") or "", rq.get("foes") or "")
+        conns_by_idx: dict[int, tuple[str, str, str, str]] = {}
+        for idx, il in enumerate(int_lanes):
+            if il in via_to_conn:
+                conns_by_idx[idx] = via_to_conn[il]
+        out[jid] = {
+            "type": j.get("type") or "",
+            "conns_by_idx": conns_by_idx,
+            "reqs": reqs,
+        }
+    return out
+
+
+def validate_junction_conflict_integrity(start_net: Path, submitted_net: Path) -> None:
+    """Prevent manual tampering with SUMO junction <request response="..." foes="..."/> conflict matrices.
+
+    Enforces three physics-preserving invariants:
+      1. Unchanged-junction lock: if a junction's connection set {(from, to, fromLane, toLane)} is
+         identical to start_net, its junction type and every <request> (response, foes) pair must match.
+      2. Monotonic conflict conservation: for every surviving ordered pair of connections (c_a, c_b)
+         at an existing junction (identical from/to/fromLane/toLane), if c_b was a foe (or yield
+         response) of c_a in start_net, it cannot be erased in submitted_net.
+      3. Same-target-lane merge guard: at any junction in submitted_net, two distinct connections
+         merging into the exact same (to, toLane) must mark each other in `foes`.
+    """
+    st_j = _parse_junction_conflict_graph(start_net)
+    sub_j = _parse_junction_conflict_graph(submitted_net)
+
+    def _bit(bits: str, idx: int) -> bool:
+        pos = len(bits) - 1 - idx
+        return 0 <= pos < len(bits) and bits[pos] == "1"
+
+    for jid, sj in sub_j.items():
+        # Rule 3: any two distinct connections merging into the same (to, toLane) must be mutual foes
+        conns_by_idx = sj["conns_by_idx"]
+        reqs = sj["reqs"]
+        if reqs and conns_by_idx:
+            by_target: dict[tuple[str, str], list[int]] = {}
+            for idx, ctup in conns_by_idx.items():
+                by_target.setdefault((ctup[1], ctup[3]), []).append(idx)
+            for tgt, idxs in by_target.items():
+                if len(idxs) >= 2:
+                    for a in idxs:
+                        if a not in reqs:
+                            continue
+                        _, fa = reqs[a]
+                        for b in idxs:
+                            if a == b:
+                                continue
+                            if not _bit(fa, b):
+                                raise ValueError(
+                                    f"Junction conflict-matrix violation at {jid!r}: merging connections "
+                                    f"{conns_by_idx[a]} and {conns_by_idx[b]} share target lane {tgt} "
+                                    "but do not mark each other as foes in <request>."
+                                )
+
+        if jid not in st_j:
+            continue
+        oj = st_j[jid]
+        o_set = set(oj["conns_by_idx"].values())
+        s_set = set(conns_by_idx.values())
+
+        # Rule 1: unchanged junction must keep exact type and <request> table
+        if o_set == s_set and o_set:
+            if sj["type"] != oj["type"]:
+                raise ValueError(
+                    f"Junction conflict-matrix violation at unchanged junction {jid!r}: "
+                    f"type altered from {oj['type']!r} to {sj['type']!r}."
+                )
+            o_sig = {
+                oj["conns_by_idx"][i]: (
+                    {oj["conns_by_idx"][j] for j in oj["conns_by_idx"] if _bit(oj["reqs"].get(i, ("", ""))[0], j)},
+                    {oj["conns_by_idx"][j] for j in oj["conns_by_idx"] if _bit(oj["reqs"].get(i, ("", ""))[1], j)},
+                )
+                for i in oj["conns_by_idx"]
+            }
+            s_sig = {
+                conns_by_idx[i]: (
+                    {conns_by_idx[j] for j in conns_by_idx if _bit(reqs.get(i, ("", ""))[0], j)},
+                    {conns_by_idx[j] for j in conns_by_idx if _bit(reqs.get(i, ("", ""))[1], j)},
+                )
+                for i in conns_by_idx
+            }
+            if o_sig != s_sig:
+                raise ValueError(
+                    f"Junction conflict-matrix violation at unchanged junction {jid!r}: "
+                    "manual tampering with <request response/foes> conflict bits is forbidden."
+                )
+            continue
+
+        # Rule 2: surviving connection pairs at modified junctions cannot drop existing foe/yield bits
+        o_c2i = {c: i for i, c in oj["conns_by_idx"].items()}
+        s_c2i = {c: i for i, c in conns_by_idx.items()}
+        common = set(o_c2i) & set(s_c2i)
+        is_tls_j = "traffic_light" in sj["type"]
+        for ca in common:
+            oa, sa = o_c2i[ca], s_c2i[ca]
+            o_resp, o_foes = oj["reqs"].get(oa, ("", ""))
+            s_resp, s_foes = reqs.get(sa, ("", ""))
+            for cb in common:
+                if ca == cb:
+                    continue
+                ob, sb = o_c2i[cb], s_c2i[cb]
+                if _bit(o_foes, ob) and not _bit(s_foes, sb):
+                    raise ValueError(
+                        f"Junction conflict-matrix violation at {jid!r}: surviving conflict foe between "
+                        f"{ca} and {cb} was erased in submitted network.net.xml."
+                    )
+                if (not is_tls_j) and _bit(o_resp, ob) and not _bit(s_resp, sb):
+                    raise ValueError(
+                        f"Junction conflict-matrix violation at unsignalized junction {jid!r}: "
+                        f"yield response of {ca} to {cb} was erased in submitted network.net.xml."
+                    )
+
+
 def validate_s4_channelization_rules(net_path: Path, cfg: dict[str, Any]) -> None:
     """Enforce declared S4 engineering channelization rules on MEC00076.
 
@@ -592,5 +728,68 @@ def validate_signal_programs(
                 raise ValueError(f"{case_code} TLS {tls_id}/{pid}: cycle={d_sum}s != {cycle}s.")
             ids.append(pid)
         return {tls_id: ids}
+
+    if case_code in ("F1", "F2", "F3", "R1", "R2", "R3"):
+        tls_specs = cfg.get("tls_specs") or []
+        allowed_f: dict[str, list[str]] = {}
+        for ts in tls_specs:
+            tls_id = str(ts["id"])
+            nodes = [tl for tl in root.findall("tlLogic") if tl.get("id") == tls_id]
+            if not nodes:
+                # Allowed if starting.tll.xml supplies the unchanged program for this junction
+                continue
+            n_green = int(ts["n_green_groups"])
+            cycle = float(ts["cycle_seconds"])
+            total_green = float(ts["total_green_seconds"])
+            min_green = float(ts.get("min_green_seconds", 10.0))
+            yellow = float(ts.get("yellow_seconds", 3.0))
+            all_red = float(ts.get("all_red_seconds", 2.0))
+            exp_len = expected_len(tls_id)
+            seen_f: set[str] = set()
+            ids_f: list[str] = []
+            for tl in nodes:
+                pid = tl.get("programID") or ""
+                if not pid:
+                    raise ValueError(f"{case_code} TLS {tls_id}: missing programID.")
+                if pid in seen_f:
+                    raise ValueError(f"{case_code} TLS {tls_id}: duplicate programID {pid!r}.")
+                seen_f.add(pid)
+                phs = tl.findall("phase")
+                if len(phs) != n_green * 3:
+                    raise ValueError(
+                        f"{case_code} TLS {tls_id}/{pid}: expected {n_green * 3} phases "
+                        f"({n_green} green/yellow/all-red groups), got {len(phs)}."
+                    )
+                g_sum = d_sum = 0.0
+                for ph in phs:
+                    st = ph.get("state") or ""
+                    if exp_len > 0 and len(st) != exp_len:
+                        raise ValueError(
+                            f"{case_code} TLS {tls_id}/{pid}: phase state length {len(st)} != "
+                            f"{exp_len} controlled links in submitted network.net.xml."
+                        )
+                for g in range(n_green):
+                    blk = phs[g * 3 : g * 3 + 3]
+                    kinds = [_phase_kind(p.get("state") or "") for p in blk]
+                    if kinds != ["green", "yellow", "all_red"]:
+                        raise ValueError(
+                            f"{case_code} TLS {tls_id}/{pid}: group {g + 1} has kinds {kinds}, expected green/yellow/all_red."
+                        )
+                    gd, yd, rd = (float(blk[k].get("duration", "0")) for k in range(3))
+                    if gd < min_green:
+                        raise ValueError(f"{case_code} TLS {tls_id}/{pid}: green {gd}s < min_green {min_green}s.")
+                    if abs(yd - yellow) > 1e-6:
+                        raise ValueError(f"{case_code} TLS {tls_id}/{pid}: yellow {yd}s != {yellow}s.")
+                    if abs(rd - all_red) > 1e-6:
+                        raise ValueError(f"{case_code} TLS {tls_id}/{pid}: all-red {rd}s != {all_red}s.")
+                    g_sum += gd
+                    d_sum += gd + yd + rd
+                if abs(g_sum - total_green) > 1e-6:
+                    raise ValueError(f"{case_code} TLS {tls_id}/{pid}: sum(green)={g_sum}s != {total_green}s.")
+                if abs(d_sum - cycle) > 1e-6:
+                    raise ValueError(f"{case_code} TLS {tls_id}/{pid}: cycle={d_sum}s != {cycle}s.")
+                ids_f.append(pid)
+            allowed_f[tls_id] = ids_f
+        return allowed_f
 
     raise ValueError(f"Unsupported case: {case_code}")

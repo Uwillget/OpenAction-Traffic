@@ -1,0 +1,57 @@
+{
+  "survey_type": "Regional 5-Intersection Divided Boulevard Work-Zone & Signal Corridor Field Survey",
+  "city": "Madrid_ES",
+  "horizon_seconds": 1800,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "GS_cluster_1505184330_25552416",
+      "GS_cluster_1505184338_28096486",
+      "GS_cluster_1505184351_28096489",
+      "GS_cluster_1505184360_28096492",
+      "GS_cluster_1505184366_28096709"
+    ],
+    "inter_junction_spacings_m": [
+      106.0,
+      143.0,
+      143.0,
+      82.0
+    ],
+    "forward_arterial_entry_edge": "137206573",
+    "forward_arterial_destination_edge": "137519643#0",
+    "opposing_arterial_entry_edge": "31784766#0",
+    "opposing_arterial_destination_edge": "137216215#0",
+    "authorized_vms_gantry_edge": "137519645#0",
+    "workzone_pinch_chain": [
+      "912795013#0~1",
+      "912795013#0~2",
+      "912795013#0~3"
+    ],
+    "workzone_surviving_lanes": 1,
+    "opposing_parallel_chain": [
+      "423874152#0~0",
+      "423874152#0~1",
+      "423874152#0~2"
+    ],
+    "opposing_initial_lanes": 3,
+    "cross_street_approaches": {
+      "GS_cluster_1505184330_25552416": [
+        "109462900#0",
+        "-137519639#1"
+      ],
+      "GS_cluster_1505184338_28096486": [
+        "656511222#6"
+      ],
+      "GS_cluster_1505184351_28096489": [
+        "1454458569#0"
+      ],
+      "GS_cluster_1505184360_28096492": [
+        "1253915896#0"
+      ],
+      "GS_cluster_1505184366_28096709": [
+        "43405586#0"
+      ]
+    }
+  },
+  "historical_demand_notes": "Permanent construction barriers reduce the mid-corridor forward carriageway between J2 and J3 from 3 lanes to 1 lane, while the opposing carriageway retains 3 lanes. Surveyed operational days exhibit severe bidirectional arterial surges alternating with intense perpendicular cross-street surges across all 5 intersections (J1-J5), with flipped wave order, shifting regime-transition times, and +/-14% day-to-day OD drift.",
+  "physical_summary": "Regional 5-signal divided urban boulevard in Madrid_ES (5 controllable signals, ~500m core corridor) over 1800 s. Mid-corridor work zone between J2 and J3 narrows the forward carriageway to 1 lane while opposing has 3 lanes. Agents must coordinate capacity-conserving median contraflow borrowing, authorized VMS balancing, 5-signal bidirectional green-wave offsets, and sparse E1/E2 sensor-actuated split adaptation across all 5 junctions within <= 6 sensors and 36 simulation credits."
+}

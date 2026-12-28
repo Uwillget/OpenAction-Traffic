@@ -1,0 +1,61 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "luxembourglu_regional_r3_01__regional",
+  "case_number": 303,
+  "blinded_case_id": "RegionalCase_03",
+  "case_code": "R3",
+  "case_id": "luxembourglu_regional_r3_01",
+  "role": "regional_synthesized",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/luxembourglu_regional_r3_01",
+  "starter_file_relative": "traffic_opt/cases/luxembourglu_regional_r3_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/luxembourglu_regional_r3_01/reference_submission",
+  "reference_submission_sha256": "6cbdd2b2ecd6cca0918facfb96bb4c2132d114e201dc224da450618c32be3e1e",
+  "seeds": {
+    "calibration": [
+      430201,
+      430202
+    ],
+    "validation": [
+      430211,
+      430212,
+      430213,
+      430214
+    ],
+    "heldout": [
+      430221,
+      430222,
+      430223,
+      430224,
+      430225,
+      430226,
+      430227,
+      430228
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 258.5,
+    "max_am_turn_travel_time": 161.2,
+    "max_pm_rev_travel_time": 471.0,
+    "max_cross_travel_time": 118.0,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8669,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 12.1056,
+  "s0_heldout_score": 0.0716,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 12.5461,
+  "s0_cal_seeds": [
+    430201,
+    430202
+  ]
+}

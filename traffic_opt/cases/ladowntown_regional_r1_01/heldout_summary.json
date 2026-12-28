@@ -1,0 +1,72 @@
+{
+  "case_code": "R1",
+  "case_id": "ladowntown_regional_r1_01",
+  "s0_heldout_j_global": 3.6342,
+  "s0_heldout_score": 0.2462,
+  "s0_cal_j_global": 3.5742,
+  "s_star_heldout_j_global": 0.8946,
+  "s_star_val_j_global": 0.8813,
+  "s_star_cal_j_global": 0.8864,
+  "s_star_safety_zero_all_14": true,
+  "s_star_pass_all_14": true,
+  "thresholds": {
+    "max_forward_travel_time": 389.7,
+    "max_opposing_travel_time": 154.4,
+    "max_cross_travel_time": 59.8,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 3.6342,
+      "score": 0.2462,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 1095.1545,
+        "opposing_travel_time": 229.3794,
+        "cross_travel_time": 38.7372,
+        "arrival_ratio": 0.9202,
+        "deployed_detectors": 0.0
+      }
+    },
+    "NoBorrow": {
+      "j_global": 1.1605,
+      "score": 0.7709,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 570.5381,
+        "opposing_travel_time": 134.5561,
+        "cross_travel_time": 49.0704,
+        "arrival_ratio": 0.979,
+        "deployed_detectors": 6.0
+      }
+    },
+    "StaticArt": {
+      "j_global": 10.5963,
+      "score": 0.0844,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 271.8814,
+        "opposing_travel_time": 117.2164,
+        "cross_travel_time": 240.2038,
+        "arrival_ratio": 0.9858,
+        "deployed_detectors": 0.0
+      }
+    },
+    "StaticMid": {
+      "j_global": 1.7237,
+      "score": 0.519,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 822.3465,
+        "opposing_travel_time": 161.4406,
+        "cross_travel_time": 44.4708,
+        "arrival_ratio": 0.953,
+        "deployed_detectors": 0.0
+      }
+    }
+  }
+}

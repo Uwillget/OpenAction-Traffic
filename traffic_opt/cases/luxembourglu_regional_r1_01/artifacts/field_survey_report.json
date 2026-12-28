@@ -1,0 +1,35 @@
+{
+  "survey_type": "Regional 5-Intersection Workzone Contraflow & Dynamic Corridor Field Survey",
+  "city": "Luxembourg_LU",
+  "horizon_seconds": 2000,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "-20994",
+      "-20674",
+      "-8782",
+      "-11144",
+      "-1086"
+    ],
+    "inter_junction_spacings_m": [
+      59.6,
+      289.3,
+      88.9,
+      200.1
+    ],
+    "workzone_restricted_chain": [
+      "-30892#10~1",
+      "-30892#10~2",
+      "-30892#10~3"
+    ],
+    "opposing_contraflow_candidate_chain": [
+      "--30892#10~1"
+    ],
+    "authorized_vms_gantry_edge": "-30892#6",
+    "forward_arterial_origin_edge": "-30892#4",
+    "forward_arterial_destination_edge": "-30892#13",
+    "opposing_arterial_origin_edge": "--30892#13",
+    "opposing_arterial_destination_edge": "--30892#4"
+  },
+  "historical_demand_notes": "Mid-corridor work zone between J3 and J4 restricts the forward arterial to 1 lane. Each operational day alternates between Heavy Bidirectional Arterial Peak (requiring contraflow borrowing and high arterial green) and an UNANNOUNCED 580 s Cross-Street Surge across the 5 junctions whose start time shifts anywhere in [160, 860] s across days. Static compromise splits violate capacity.",
+  "physical_summary": "Regional 5-signal bidirectional arterial corridor in Luxembourg_LU over 2000 s with a mid-corridor 1-lane work zone on ['-30892#10~1', '-30892#10~2', '-30892#10~3'] opposite ['--30892#10~1']. Agents must jointly perform capacity-conserving median contraflow lane borrowing (netconvert), authorize VMS balancing on -30892#6, deploy <= 6 E1/E2 detectors, and adapt all 5 corridor signals online across unannounced arterial-peak vs cross-surge transitions within 36 simulation credits."
+}

@@ -1,0 +1,30 @@
+{
+  "survey_type": "Regional 4-Intersection Multi-Approach Tidal Variable-Lane Boulevard Field Survey",
+  "city": "Kyoto_JP",
+  "horizon_seconds": 2200,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "cluster_338916695_354839893",
+      "cluster_243797600_302832043_304192597_655626264",
+      "cluster_402756487_419194569",
+      "cluster_402756502_419194581"
+    ],
+    "central_4leg_tidal_hub": "cluster_243797600_302832043_304192597_655626264",
+    "authorized_variable_lanes": [
+      "592012033#13_1",
+      "27580563#16_1"
+    ],
+    "variable_lane_vehicle_classes": {
+      "left_turn": "custom1",
+      "through": "custom2"
+    },
+    "initial_variable_lane_mode": "custom1 (AM dual-left)",
+    "hub_approaches": {
+      "wb": "592012033#13",
+      "eb": "27580563#16",
+      "cross_var": null
+    }
+  },
+  "historical_demand_notes": "Each operational day transitions from an AM Heavy-Left-Turn Regime to a PM Multi-Approach Through Surge at an UNANNOUNCED transition time t_flip shifting by over +/-350 s across days. Continuous residual PM left-turn traffic prevents passive empty-lane gaps, requiring active upstream-interlocked gantry closure.",
+  "physical_summary": "Regional 4-signal boulevard in Kyoto_JP over 2200 s. Central 4-leg hub J2 carries 2 overhead tidal variable lanes (['592012033#13_1', '27580563#16_1']) initialized to 'custom1' (left-turn). Agents must deploy <= 6 E1/E2 detectors to detect the unannounced AM->PM reversal online, actively interlock and close all variable lanes to new entries before flipping them to 'custom2' after full-cycle clearance, and synchronously transition all 4 corridor signals to PM timing with zero safety violations, within 36 simulation credits."
+}

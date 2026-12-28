@@ -1,0 +1,31 @@
+{
+  "survey_type": "Regional 4-Intersection Multi-Approach Tidal Variable-Lane Boulevard Field Survey",
+  "city": "LosAngeles_US",
+  "horizon_seconds": 2200,
+  "corridor_topology": {
+    "corridor_signals_ordered": [
+      "1788042419",
+      "21302771",
+      "123308403",
+      "123281084"
+    ],
+    "central_4leg_tidal_hub": "21302771",
+    "authorized_variable_lanes": [
+      "381189085_1",
+      "-381189087#1_1",
+      "-381189083#1_1"
+    ],
+    "variable_lane_vehicle_classes": {
+      "left_turn": "custom1",
+      "through": "custom2"
+    },
+    "initial_variable_lane_mode": "custom1 (AM dual-left)",
+    "hub_approaches": {
+      "wb": "381189085",
+      "eb": "-381189087#1",
+      "cross_var": "-381189083#1"
+    }
+  },
+  "historical_demand_notes": "Each operational day transitions from an AM Heavy-Left-Turn Regime to a PM Multi-Approach Through Surge at an UNANNOUNCED transition time t_flip shifting by over +/-350 s across days. Continuous residual PM left-turn traffic prevents passive empty-lane gaps, requiring active upstream-interlocked gantry closure.",
+  "physical_summary": "Regional 4-signal boulevard in LosAngeles_US over 2200 s. Central 4-leg hub J2 carries 3 overhead tidal variable lanes (['381189085_1', '-381189087#1_1', '-381189083#1_1']) initialized to 'custom1' (left-turn). Agents must deploy <= 6 E1/E2 detectors to detect the unannounced AM->PM reversal online, actively interlock and close all variable lanes to new entries before flipping them to 'custom2' after full-cycle clearance, and synchronously transition all 4 corridor signals to PM timing with zero safety violations, within 36 simulation credits."
+}

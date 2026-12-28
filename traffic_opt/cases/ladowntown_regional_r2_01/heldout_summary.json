@@ -1,0 +1,71 @@
+{
+  "case_code": "R2",
+  "case_id": "ladowntown_regional_r2_01",
+  "s0_heldout_j_global": 12.6795,
+  "s0_heldout_score": 0.0691,
+  "s0_cal_j_global": 11.2027,
+  "s_star_heldout_j_global": 0.8762,
+  "s_star_val_j_global": 0.7723,
+  "s_star_cal_j_global": 0.7612,
+  "s_star_safety_zero_all_14": true,
+  "thresholds": {
+    "max_cohort_travel_time": 253.1,
+    "max_post_clear_travel_time": 339.0,
+    "max_detour_cross_travel_time": 116.1,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 12.6795,
+      "score": 0.0691,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 706.3411,
+        "post_clear_travel_time": 1437.6372,
+        "detour_cross_travel_time": 82.8935,
+        "arrival_ratio": 0.9167,
+        "deployed_detectors": 0.0
+      }
+    },
+    "Day1Only": {
+      "j_global": 1.9761,
+      "score": 0.4434,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 274.0152,
+        "post_clear_travel_time": 435.5188,
+        "detour_cross_travel_time": 106.5691,
+        "arrival_ratio": 0.9841,
+        "deployed_detectors": 6.0
+      }
+    },
+    "AlwaysDiv": {
+      "j_global": 19.0054,
+      "score": 0.0461,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 905.0688,
+        "post_clear_travel_time": 1754.4754,
+        "detour_cross_travel_time": 200.0289,
+        "arrival_ratio": 0.8295,
+        "deployed_detectors": 6.0
+      }
+    },
+    "VMS_NoTLS": {
+      "j_global": 7.3621,
+      "score": 0.119,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "cohort_travel_time": 507.9561,
+        "post_clear_travel_time": 932.8508,
+        "detour_cross_travel_time": 85.3836,
+        "arrival_ratio": 0.9405,
+        "deployed_detectors": 6.0
+      }
+    }
+  }
+}

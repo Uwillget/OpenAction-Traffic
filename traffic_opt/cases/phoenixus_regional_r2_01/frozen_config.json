@@ -1,0 +1,414 @@
+{
+  "schema_version": "openaction-traffic-field-regional/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "case_code": "R2",
+  "case_id": "phoenixus_regional_r2_01",
+  "blinded_case_id": "RegionalCase_12",
+  "city": "Phoenix_US",
+  "split": "test_eval",
+  "network_id": "phoenix_central",
+  "template_id": "regional_6tls_blind_multisite_incident_grid",
+  "horizon_seconds": 2000,
+  "cohort_window": [
+    0,
+    2000
+  ],
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "safe_cone_drop": true,
+  "merge_assist_pre_seconds": 45,
+  "merge_assist_seconds": 40,
+  "time_to_teleport": 900,
+  "baseline_detectors": [],
+  "authorized_vms_edges": [
+    "-325145990#1",
+    "-436946889#1"
+  ],
+  "corridor_dest_edges": [
+    "-218678331#1"
+  ],
+  "main_origin_edges": [
+    "-325145990#1"
+  ],
+  "detour_cross_origin_edges": [
+    "-1187063221#1",
+    "519271830",
+    "-218678329",
+    "421759981#0"
+  ],
+  "tls_specs": [
+    {
+      "id": "42217181",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "1680570366",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "1680570361",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "1556606712",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "1680570139",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "joinedS_1501879405_42482209",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    }
+  ],
+  "default_event": {
+    "site": "Seg_A",
+    "onset": 200,
+    "clear": 800,
+    "closed_lane": "-436946891#1_0",
+    "closed_lanes": [
+      "-436946891#1_0",
+      "-436946891#1_2"
+    ],
+    "open_lane": "-436946891#1_1",
+    "open_lane_speed": 1.4,
+    "feed_lanes": [
+      "-30788758#0_0"
+    ],
+    "merge_target_lane_index": 1
+  },
+  "seed_scenarios": {
+    "420501": {
+      "site": "Seg_A",
+      "onset": 200,
+      "clear": 800,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420502": {
+      "site": "Seg_B",
+      "onset": 880,
+      "clear": 1480,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420511": {
+      "site": "Seg_A",
+      "onset": 253,
+      "clear": 853,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420512": {
+      "site": "Seg_B",
+      "onset": 216,
+      "clear": 816,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420513": {
+      "site": "Seg_A",
+      "onset": 887,
+      "clear": 1487,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420514": {
+      "site": "Seg_B",
+      "onset": 895,
+      "clear": 1495,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420521": {
+      "site": "Seg_A",
+      "onset": 214,
+      "clear": 814,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420522": {
+      "site": "Seg_B",
+      "onset": 228,
+      "clear": 828,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420523": {
+      "site": "Seg_A",
+      "onset": 890,
+      "clear": 1490,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420524": {
+      "site": "Seg_B",
+      "onset": 930,
+      "clear": 1530,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420525": {
+      "site": "Seg_A",
+      "onset": 273,
+      "clear": 873,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420526": {
+      "site": "Seg_B",
+      "onset": 214,
+      "clear": 814,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420527": {
+      "site": "Seg_A",
+      "onset": 847,
+      "clear": 1447,
+      "closed_lane": "-436946891#1_0",
+      "closed_lanes": [
+        "-436946891#1_0",
+        "-436946891#1_2"
+      ],
+      "open_lane": "-436946891#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-30788758#0_0"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420528": {
+      "site": "Seg_B",
+      "onset": 912,
+      "clear": 1512,
+      "closed_lane": "-436946893#1_0",
+      "closed_lanes": [
+        "-436946893#1_0",
+        "-436946893#1_2"
+      ],
+      "open_lane": "-436946893#1_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "-436946894#1_0"
+      ],
+      "merge_target_lane_index": 1
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 216.5,
+    "max_post_clear_travel_time": 186.6,
+    "max_detour_cross_travel_time": 132.1,
+    "min_arrival_ratio": 0.98
+  },
+  "seeds": {
+    "calibration": [
+      420501,
+      420502
+    ],
+    "validation": [
+      420511,
+      420512,
+      420513,
+      420514
+    ],
+    "heldout": [
+      420521,
+      420522,
+      420523,
+      420524,
+      420525,
+      420526,
+      420527,
+      420528
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(cohort_travel_time/216.5) + 0.25*(post_clear_travel_time/186.6) + 0.25*(detour_cross_travel_time/132.1)) + P_guard(S) + P_safe(S) + 0.005 * deployed_detectors (active sensor budget <= 6), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 216.5
+      },
+      "post_clear_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 186.6
+      },
+      "detour_cross_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 132.1
+      }
+    },
+    "companion_guardrail_penalties": {
+      "post_clear_travel_time": {
+        "sense": "<=",
+        "threshold": 186.6,
+        "alpha": 3.0,
+        "term": "3 * max(0, (post_clear_travel_time - 186.6) / 186.6)"
+      },
+      "detour_cross_travel_time": {
+        "sense": "<=",
+        "threshold": 132.1,
+        "alpha": 3.0,
+        "term": "3 * max(0, (detour_cross_travel_time - 132.1) / 132.1)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.98,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.98 - arrival_ratio) / 0.98)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  }
+}

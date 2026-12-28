@@ -89,8 +89,60 @@ SANITY_6_KEYS: tuple[tuple[str, str, str, str, str, str, str, int], ...] = (
     ("lingang_mec01_gating_002",   "S0_comp", "C11", "clm",          "none",     "none", "none", 16000),
 )
 
+FIELD_PKG_ROOT = PKG_ROOT.parent / "benchmark_package_field"
+REGIONAL_PKG_ROOT = PKG_ROOT.parent / "benchmark_package_regional"
+
+# Stratified 9-case unseen test_eval subset for regional_v2 T2B/T2C/T3B (3 per family across Europe/NA/East Asia)
+REGIONAL_STRATIFIED_9_CASE_IDS: tuple[str, ...] = (
+    "madrides_regional_r1_01",
+    "chicagous_regional_r1_01",
+    "berlinde_regional_r1_01",
+    "ladowntown_regional_r2_01",
+    "torontoca_regional_r2_01",
+    "phoenixus_regional_r2_01",
+    "taipeixinyi_regional_r3_01",
+    "madrides_regional_r3_01",
+    "kyotojp_regional_r3_01",
+)
+
+REGIONAL_SANITY_6_KEYS: tuple[tuple[str, str, str, str, str, str, str, int], ...] = (
+    ("madrides_regional_r1_01",    "S0_regional", "C11", "full_context", "none",     "none", "none", 16000),
+    ("ladowntown_regional_r2_01",  "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
+    ("taipeixinyi_regional_r3_01", "S0_regional", "C00", "full_context", "none",     "none", "none", 16000),
+    ("chicagous_regional_r1_01",   "S0_regional", "C11", "compaction",   "none",     "none", "none", 16000),
+    ("torontoca_regional_r2_01",   "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
+    ("kyotojp_regional_r3_01",     "S0_regional", "C11", "clm",          "none",     "none", "none", 16000),
+)
+
+# Stratified 12-case unseen test_eval subset for field_v1 T2C & T3B (4 continents/regions x F1/F2/F3)
+FIELD_STRATIFIED_12_CASE_IDS: tuple[str, ...] = (
+    "berlinde_field_f1_01",
+    "berlinde_field_f2_01",
+    "berlinde_field_f3_01",
+    "shanghailingan_field_f1_01",
+    "shanghailingan_field_f2_01",
+    "shanghailingan_field_f3_01",
+    "torontoca_field_f1_01",
+    "torontoca_field_f2_01",
+    "torontoca_field_f3_01",
+    "seoulkr_field_f1_01",
+    "seoulkr_field_f2_01",
+    "seoulkr_field_f3_01",
+)
+
+FIELD_SANITY_6_KEYS: tuple[tuple[str, str, str, str, str, str, str, int], ...] = (
+    ("berlinde_field_f1_01",       "S0_field", "C11", "full_context", "none",     "none", "none", 16000),
+    ("berlinde_field_f2_01",       "S0_field", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
+    ("berlinde_field_f3_01",       "S0_field", "C00", "full_context", "none",     "none", "none", 16000),
+    ("torontoca_field_f1_01",      "S0_field", "C11", "compaction",   "none",     "none", "none", 16000),
+    ("torontoca_field_f2_01",      "S0_field", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
+    ("torontoca_field_f3_01",      "S0_field", "C11", "clm",          "none",     "none", "none", 16000),
+)
+
 ALL_TRACK_NAMES = ("T1", "T1B", "T2", "T2B", "T3", "T2C", "T3B")
 MAIN_TRACK_NAMES = ("T1", "T1B", "T2", "T2B", "T3")
+REGIONAL_EXTRA_TRACKS = ("RC11", "RC00", "RKB")
+VALID_TRACK_NAMES = ALL_TRACK_NAMES + REGIONAL_EXTRA_TRACKS
 
 
 @dataclass(frozen=True)
@@ -137,13 +189,174 @@ class CellSpec:
         )
 
 
-def load_gt_index() -> dict[tuple[str, str], dict[str, Any]]:
-    priv_m = json.loads((PKG_ROOT / "private" / "private_manifest.json").read_text(encoding="utf-8"))
+def load_gt_index(suite: str = "v1_frozen") -> dict[tuple[str, str], dict[str, Any]]:
+    if suite == "regional_v2":
+        pkg = REGIONAL_PKG_ROOT
+    elif suite == "field_v1":
+        pkg = FIELD_PKG_ROOT
+    else:
+        pkg = PKG_ROOT
+    priv_m = json.loads((pkg / "private" / "private_manifest.json").read_text(encoding="utf-8"))
     idx: dict[tuple[str, str], dict[str, Any]] = {}
     for entry in priv_m["tasks"]:
-        gt = json.loads((PKG_ROOT / "private" / entry["ground_truth_file"]).read_text(encoding="utf-8"))
+        gt = json.loads((pkg / "private" / entry["ground_truth_file"]).read_text(encoding="utf-8"))
         idx[(gt["case_id"], gt["degradation_type"])] = gt
     return idx
+
+
+def build_regional_track_specs(
+    gt_index: dict[tuple[str, str], dict[str, Any]],
+    selected_tracks: set[str],
+    base_budget: int = 16000,
+    synergy_budget: int = 32000,
+    default_kb_tier: str = "L2",
+) -> tuple[dict[str, list[CellSpec]], list[CellSpec]]:
+    test_15_gts = sorted(
+        [gt for (_, deg), gt in gt_index.items() if deg == "S0_regional" and gt["split"] == "test_eval"],
+        key=lambda g: (g["case_code"], g["case_id"]),
+    )
+    assert len(test_15_gts) == 15, f"Expected 15 unseen regional_v2 test_eval cases, got {len(test_15_gts)}"
+    strat_set = set(REGIONAL_STRATIFIED_9_CASE_IDS)
+    strat_9_gts = [gt for gt in test_15_gts if gt["case_id"] in strat_set]
+    if len(strat_9_gts) != 9:
+        strat_9_gts = []
+        for rc in ("R1", "R2", "R3"):
+            strat_9_gts.extend([g for g in test_15_gts if g["case_code"] == rc][:3])
+
+    tracks: dict[str, list[CellSpec]] = {k: [] for k in VALID_TRACK_NAMES}
+    for gt in test_15_gts:
+        tracks["RC11"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "full_context", "none", "none", "none", base_budget))
+        tracks["RC00"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", "full_context", "none", "none", "none", base_budget))
+        tracks["RKB"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", "retrieve", default_kb_tier, "none", base_budget))
+    for cond in ("C11", "C10", "C01", "C00"):
+        for gt in test_15_gts:
+            tracks["T1"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", cond, "full_context", "none", "none", "none", base_budget))
+    for cm in ("full_context", "sliding_window", "compaction", "offloading", "clm"):
+        for gt in test_15_gts:
+            tracks["T2"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", "none", base_budget))
+    for cm in ("full_context", "clm", "clm_psc"):
+        for gt in strat_9_gts:
+            tracks["T2B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", cm, "none", "none", "none", base_budget))
+    for cm, kb, tier in (
+        ("clm", "none", "none"),
+        ("clm", "retrieve", default_kb_tier),
+        ("clm_psc", "none", "none"),
+        ("clm_psc", "retrieve", default_kb_tier),
+    ):
+        for gt in test_15_gts:
+            tracks["T3"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, kb, tier, "none", base_budget))
+    for cm, eff, bud in (
+        ("full_context", "none",   base_budget),
+        ("full_context", "medium", base_budget),
+        ("clm_psc",      "none",   synergy_budget),
+        ("clm_psc",      "medium", synergy_budget),
+    ):
+        for gt in strat_9_gts:
+            tracks["T2C"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", eff, bud))
+    for kb, tier in (("none", "none"), ("retrieve", "L1"), ("retrieve", "L2"), ("retrieve", "L3")):
+        for gt in strat_9_gts:
+            tracks["T3B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", kb, tier, "none", base_budget))
+
+    unique_map: dict[tuple[str, str, str, str, str, str, str, int], CellSpec] = {}
+    ordered_unique: list[CellSpec] = []
+
+    def _add(spec: CellSpec) -> None:
+        k = spec.key()
+        if k not in unique_map:
+            unique_map[k] = spec
+            ordered_unique.append(spec)
+
+    selected_lookup: dict[tuple[str, str, str, str, str, str, str, int], CellSpec] = {}
+    for tname in VALID_TRACK_NAMES:
+        if tname in selected_tracks:
+            for sp in tracks[tname]:
+                selected_lookup.setdefault(sp.key(), sp)
+
+    for sk in REGIONAL_SANITY_6_KEYS:
+        if sk in selected_lookup:
+            _add(selected_lookup[sk])
+    for tname in ("RC11", "RKB", "RC00", "T1", "T1B", "T2", "T2B", "T3", "T3B", "T2C"):
+        if tname not in selected_tracks:
+            continue
+        for sp in tracks[tname]:
+            _add(sp)
+    return tracks, ordered_unique
+
+
+def build_field_track_specs(
+    gt_index: dict[tuple[str, str], dict[str, Any]],
+    selected_tracks: set[str],
+    base_budget: int = 16000,
+    synergy_budget: int = 32000,
+    default_kb_tier: str = "L2",
+) -> tuple[dict[str, list[CellSpec]], list[CellSpec]]:
+    test_30_gts = sorted(
+        [gt for (_, deg), gt in gt_index.items() if deg == "S0_field" and gt["split"] == "test_eval"],
+        key=lambda g: (g["case_code"], g["case_id"]),
+    )
+    assert len(test_30_gts) == 30, f"Expected 30 unseen field_v1 test_eval cases, got {len(test_30_gts)}"
+    strat_set = set(FIELD_STRATIFIED_12_CASE_IDS)
+    strat_12_gts = [gt for gt in test_30_gts if gt["case_id"] in strat_set]
+    if len(strat_12_gts) != 12:
+        # Fallback: first 4 unseen cities per family
+        strat_12_gts = []
+        for fc in ("F1", "F2", "F3"):
+            strat_12_gts.extend([g for g in test_30_gts if g["case_code"] == fc][:4])
+
+    tracks: dict[str, list[CellSpec]] = {k: [] for k in ALL_TRACK_NAMES}
+    for cond in ("C11", "C10", "C01", "C00"):
+        for gt in test_30_gts:
+            tracks["T1"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", cond, "full_context", "none", "none", "none", base_budget))
+    for cm in ("full_context", "sliding_window", "compaction", "offloading", "clm"):
+        for gt in test_30_gts:
+            tracks["T2"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", "C11", cm, "none", "none", "none", base_budget))
+    for cm in ("full_context", "clm", "clm_psc"):
+        for gt in strat_12_gts:
+            tracks["T2B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", "C00", cm, "none", "none", "none", base_budget))
+    for cm, kb, tier in (
+        ("clm", "none", "none"),
+        ("clm", "retrieve", default_kb_tier),
+        ("clm_psc", "none", "none"),
+        ("clm_psc", "retrieve", default_kb_tier),
+    ):
+        for gt in test_30_gts:
+            tracks["T3"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", "C11", cm, kb, tier, "none", base_budget))
+    for cm, eff, bud in (
+        ("full_context", "none",   base_budget),
+        ("full_context", "medium", base_budget),
+        ("clm_psc",      "none",   synergy_budget),
+        ("clm_psc",      "medium", synergy_budget),
+    ):
+        for gt in strat_12_gts:
+            tracks["T2C"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", "C11", cm, "none", "none", eff, bud))
+    for kb, tier in (("none", "none"), ("retrieve", "L1"), ("retrieve", "L2"), ("retrieve", "L3")):
+        for gt in strat_12_gts:
+            tracks["T3B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_field", "C11", "clm_psc", kb, tier, "none", base_budget))
+
+    unique_map: dict[tuple[str, str, str, str, str, str, str, int], CellSpec] = {}
+    ordered_unique: list[CellSpec] = []
+
+    def _add(spec: CellSpec) -> None:
+        k = spec.key()
+        if k not in unique_map:
+            unique_map[k] = spec
+            ordered_unique.append(spec)
+
+    selected_lookup: dict[tuple[str, str, str, str, str, str, str, int], CellSpec] = {}
+    for tname in ALL_TRACK_NAMES:
+        if tname in selected_tracks:
+            for sp in tracks[tname]:
+                selected_lookup.setdefault(sp.key(), sp)
+
+    for sk in FIELD_SANITY_6_KEYS:
+        if sk in selected_lookup:
+            _add(selected_lookup[sk])
+    for tname in ("T1", "T1B", "T2", "T2B", "T3", "T3B", "T2C"):
+        if tname not in selected_tracks:
+            continue
+        for sp in tracks[tname]:
+            _add(sp)
+    return tracks, ordered_unique
 
 
 def build_track_specs(
@@ -309,7 +522,7 @@ def _summarize_group(eps: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str) -> dict[str, Any]:
+def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str, suite: str = "v1_frozen") -> dict[str, Any]:
     loaded: dict[tuple[str, str, str, str, str, str, str, int], dict[str, Any]] = {}
     for sp_list in tracks.values():
         for sp in sp_list:
@@ -323,9 +536,14 @@ def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str) -
                 except Exception:
                     pass
 
+    proto_ver = (
+        "openaction-traffic/regional-2.0" if suite == "regional_v2"
+        else ("openaction-traffic/field-1.0" if suite == "field_v1" else "openaction-traffic/1.0")
+    )
     tables: dict[str, Any] = {
         "model": model,
-        "protocol_version": "openaction-traffic/1.0",
+        "suite": suite,
+        "protocol_version": proto_ver,
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "completed_unique_cells": len(loaded),
         "T1": {},
@@ -336,6 +554,19 @@ def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str) -
         "T2C": {},
         "T3B": {},
     }
+    if suite == "regional_v2":
+        tables["Regional_Core"] = {}
+        for lbl, tkey in (
+            ("C11_full_NoKB", "RC11"),
+            ("C00_full_NoKB", "RC00"),
+            ("C11_PSC_KB_L2", "RKB"),
+        ):
+            eps_all = [loaded[sp.key()] for sp in tracks.get(tkey, []) if sp.key() in loaded]
+            tables["Regional_Core"][lbl] = _summarize_group(eps_all)
+            for fam in ("R1", "R2", "R3"):
+                eps_f = [loaded[sp.key()] for sp in tracks.get(tkey, []) if sp.case_code == fam and sp.key() in loaded]
+                if eps_f:
+                    tables["Regional_Core"][f"{lbl}__{fam}"] = _summarize_group(eps_f)
 
     for cond in ("C11", "C10", "C01", "C00"):
         eps = [loaded[sp.key()] for sp in tracks["T1"] if sp.condition == cond and sp.key() in loaded]
@@ -383,7 +614,7 @@ def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str) -
     (run_dir / "tables_summary.json").write_text(json.dumps(tables, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     md_lines = [
-        f"# OpenAction-Traffic (`benchmark-v1.0-frozen`) Full Summary — `{model}`",
+        f"# OpenAction-Traffic (`{suite}` / `{proto_ver}`) Full Summary — `{model}`",
         f"- Generated: `{tables['generated_at']}` | Completed unique cells: `{tables['completed_unique_cells']}`",
         "",
     ]
@@ -406,7 +637,9 @@ def write_tables(run_dir: Path, tracks: dict[str, list[CellSpec]], model: str) -
                 )
         md_lines.append("")
 
-    _emit_tbl("Track 1 — Masking Diagnostic (90 maps, full_context, S0_comp, T=30, eff=none)", tables["T1"])
+    if suite == "regional_v2" and tables.get("Regional_Core"):
+        _emit_tbl("Regime III Regional-Core Summary & R1/R2/R3 Breakdown (15 unseen regional compound maps)", tables["Regional_Core"])
+    _emit_tbl("Track 1 — Masking Diagnostic (full_context, T=30, eff=none)", tables["T1"])
     _emit_tbl("Track 1-B — Degradation Sensitivity (18 unseen maps, C11, full_context, T=30, eff=none)", tables["T1B"])
     _emit_tbl("Track 2 — 5 Canonical Context Managers (90 maps, C11, 16k, S0_comp, T=30, eff=none)", tables["T2"])
     _emit_tbl("Track 2-B — C00 × Context Interaction (18 unseen maps, C00, 16k, S0_comp, T=30, eff=none)", tables["T2B"])
@@ -426,20 +659,32 @@ def _parse_tracks(tracks_arg: str) -> set[str]:
         return set(MAIN_TRACK_NAMES)
     if low == "synergy":
         return {"T2C", "T3B"}
+    if low == "regional_c11":
+        return {"RC11"}
+    if low == "regional_frontier":
+        return {"RC11", "RKB"}
+    if low == "regional_min":
+        return {"RC11", "RC00", "RKB"}
+    if low == "regional_2x2":
+        return {"RC11", "RC00", "T3"}
     out = {t.strip().upper() for t in tracks_arg.split(",") if t.strip()}
-    unknown = out - set(ALL_TRACK_NAMES)
+    unknown = out - set(VALID_TRACK_NAMES)
     if unknown:
-        raise SystemExit(f"Unknown track(s): {sorted(unknown)}; valid: {ALL_TRACK_NAMES} or all|main|synergy")
+        raise SystemExit(
+            f"Unknown track(s): {sorted(unknown)}; valid: {VALID_TRACK_NAMES} or "
+            "all|main|synergy|regional_c11|regional_frontier|regional_min|regional_2x2"
+        )
     return out
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Deduplicated Full Benchmark Runner (benchmark-v1.0-frozen, Option A)")
+    ap = argparse.ArgumentParser(description="Deduplicated Full Benchmark Runner (v1_frozen, field_v1, regional_v2)")
+    ap.add_argument("--suite", default="v1_frozen", choices=("v1_frozen", "field_v1", "regional_v2"), help="v1_frozen (Regime I: 90 maps), field_v1 (Regime II: 30 unseen), or regional_v2 (Regime III: 15 unseen regional compound)")
     ap.add_argument("--model", default=MODEL_DEFAULT)
     ap.add_argument("--base-url", default=os.environ.get("EVAL_BASE_URL", BASE_URL_DEFAULT))
     ap.add_argument("--api-key", default=os.environ.get("EVAL_API_KEY", ""))
     ap.add_argument("--run-name", default="")
-    ap.add_argument("--tracks", default="all", help="all (1098) | main (1008) | synergy (T2C,T3B) | comma-separated T1,T1B,T2,T2B,T3,T2C,T3B")
+    ap.add_argument("--tracks", default="all", help="all | main | synergy | regional_c11 (15) | regional_frontier (30) | regional_min (45) | regional_2x2 (90) | comma-separated T1,T1B,T2,T2B,T3,T2C,T3B,RC11,RC00,RKB")
     ap.add_argument("--max-steps", type=int, default=30)
     ap.add_argument("--checkpoint-steps", default="10,20")
     ap.add_argument("--context-budget", type=int, default=16000)
@@ -462,33 +707,42 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     slug = re.sub(r"[^a-zA-Z0-9._-]+", "_", args.model).strip("_").lower()
-    run_name = args.run_name or f"v1_frozen_{slug}_s{args.max_steps}"
+    run_name = args.run_name or f"{args.suite}_{slug}_s{args.max_steps}"
     run_dir = RUN_ROOT / run_name
 
     selected_tracks = _parse_tracks(args.tracks)
-    gt_index = load_gt_index()
-    tracks, unique_specs = build_track_specs(
+    gt_index = load_gt_index(args.suite)
+    if args.suite == "regional_v2":
+        spec_builder = build_regional_track_specs
+        proto_label = "openaction-traffic/regional-2.0"
+    elif args.suite == "field_v1":
+        spec_builder = build_field_track_specs
+        proto_label = "openaction-traffic/field-1.0"
+    else:
+        spec_builder = build_track_specs
+        proto_label = "openaction-traffic/1.0"
+    tracks, unique_specs = spec_builder(
         gt_index,
         selected_tracks,
         base_budget=args.context_budget,
         synergy_budget=args.synergy_budget,
         default_kb_tier=args.kb_tier,
     )
-
     logical_sel = sum(len(tracks[t]) for t in selected_tracks)
     if args.dry_run:
         print(
-            f"[DRY-RUN] openaction-traffic/1.0 | model={args.model} | tracks={sorted(selected_tracks)}\n"
+            f"[DRY-RUN] {proto_label} | model={args.model} | tracks={sorted(selected_tracks)}\n"
             f"  Logical cells (selected): {logical_sel}\n"
             f"  Unique deduplicated     : {len(unique_specs)} (shared reused: {logical_sel - len(unique_specs)})\n"
-            f"  Per-track logical counts: { {t: len(tracks[t]) for t in ALL_TRACK_NAMES if t in selected_tracks} }\n"
+            f"  Per-track logical counts: { {t: len(tracks[t]) for t in VALID_TRACK_NAMES if t in selected_tracks} }\n"
             f"  Defaults                : T={args.max_steps}, kb_tier={args.kb_tier}, max_tok={args.max_tokens}/{args.thinking_max_tokens}, budget={args.context_budget}/{args.synergy_budget}"
         )
         return 0
 
     run_dir.mkdir(parents=True, exist_ok=True)
     manifest_info = {
-        "protocol_version": "openaction-traffic/1.0",
+        "protocol_version": proto_label,
+        "suite": args.suite,
         "model": args.model,
         "run_name": run_name,
         "max_steps": args.max_steps,
@@ -509,7 +763,7 @@ def main(argv: list[str] | None = None) -> int:
     (run_dir / "experiment_manifest.json").write_text(json.dumps(manifest_info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if args.summary_only:
-        tables = write_tables(run_dir, tracks, args.model)
+        tables = write_tables(run_dir, tracks, args.model, suite=args.suite)
         print(f"Summary written -> {run_dir / 'tables_summary.md'} ({tables['completed_unique_cells']} cells)")
         return 0
 
@@ -523,14 +777,14 @@ def main(argv: list[str] | None = None) -> int:
         pending_specs = pending_specs[: args.sanity_limit]
 
     print(
-        f"=== OpenAction-Traffic openaction-traffic/1.0 | model={args.model} | run={run_name} ===\n"
+        f"=== OpenAction-Traffic {proto_label} | model={args.model} | run={run_name} ===\n"
         f"Tracks: {sorted(selected_tracks)} | Total unique: {len(unique_specs)} | Done: {len(done_specs)} | Pending: {len(pending_specs)}\n"
         f"Steps: {args.max_steps} (ckpts={ckpts}) | Budgets: {args.context_budget}/{args.synergy_budget} | KB={args.kb_tier} | Efforts: {args.base_effort}/{args.thinking_effort} | Workers: {args.episode_workers}x{args.sim_workers}",
         flush=True,
     )
 
     if not pending_specs:
-        write_tables(run_dir, tracks, args.model)
+        write_tables(run_dir, tracks, args.model, suite=args.suite)
         print("All selected episodes already completed! Tables refreshed.", flush=True)
         return 0
 
@@ -604,7 +858,7 @@ def main(argv: list[str] | None = None) -> int:
                     flush=True,
                 )
                 if stats["done"] % 10 == 0 or cur == len(pending_specs):
-                    write_tables(run_dir, tracks, args.model)
+                    write_tables(run_dir, tracks, args.model, suite=args.suite)
         except Exception as exc:
             with lock:
                 stats["err"] += 1
@@ -623,7 +877,7 @@ def main(argv: list[str] | None = None) -> int:
         for fut in as_completed(futs):
             fut.result()
 
-    tables = write_tables(run_dir, tracks, args.model)
+    tables = write_tables(run_dir, tracks, args.model, suite=args.suite)
     tot_min = (time.monotonic() - t_start) / 60.0
     agg_ch = (stats["cached_tok"] / max(1, stats["in_tok"])) * 100.0
     print(

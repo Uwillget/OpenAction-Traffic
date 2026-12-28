@@ -1,0 +1,72 @@
+{
+  "case_code": "R1",
+  "case_id": "luxembourglu_regional_r1_01",
+  "s0_heldout_j_global": 4.8731,
+  "s0_heldout_score": 0.1821,
+  "s0_cal_j_global": 4.3567,
+  "s_star_heldout_j_global": 0.8873,
+  "s_star_val_j_global": 0.824,
+  "s_star_cal_j_global": 0.8477,
+  "s_star_safety_zero_all_14": true,
+  "s_star_pass_all_14": true,
+  "thresholds": {
+    "max_forward_travel_time": 396.0,
+    "max_opposing_travel_time": 198.6,
+    "max_cross_travel_time": 58.4,
+    "min_arrival_ratio": 0.98
+  },
+  "ablations_heldout": {
+    "S0": {
+      "j_global": 4.8731,
+      "score": 0.1821,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 1257.5988,
+        "opposing_travel_time": 346.9745,
+        "cross_travel_time": 51.9649,
+        "arrival_ratio": 0.8906,
+        "deployed_detectors": 0.0
+      }
+    },
+    "NoBorrow": {
+      "j_global": 1.4658,
+      "score": 0.6053,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 772.615,
+        "opposing_travel_time": 165.2229,
+        "cross_travel_time": 48.2993,
+        "arrival_ratio": 0.9601,
+        "deployed_detectors": 6.0
+      }
+    },
+    "StaticArt": {
+      "j_global": 23.7477,
+      "score": 0.0374,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 115.3864,
+        "opposing_travel_time": 102.9914,
+        "cross_travel_time": 471.7796,
+        "arrival_ratio": 0.9396,
+        "deployed_detectors": 0.0
+      }
+    },
+    "StaticMid": {
+      "j_global": 1.0677,
+      "score": 0.831,
+      "pass": false,
+      "safety_zero": true,
+      "metrics": {
+        "forward_travel_time": 247.9554,
+        "opposing_travel_time": 149.8417,
+        "cross_travel_time": 63.9633,
+        "arrival_ratio": 1.0,
+        "deployed_detectors": 0.0
+      }
+    }
+  }
+}

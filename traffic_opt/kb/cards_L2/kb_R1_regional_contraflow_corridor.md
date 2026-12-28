@@ -1,0 +1,13 @@
+# Domain Playbook L2-R1 — Regional 5-Signal Work-Zone Contraflow & Adaptive Corridor Coordination
+
+- **Cross-City Transfer Scope**: Distilled from a 5-signal arterial corridor in `Luxembourg_LU` (`train_kb`). Never copy edge names, junction IDs, offsets, or demand timings across cities—always derive topology and spacings from `inputs/field_survey_report.json` and `inputs/starting.net.xml`.
+
+## Part A — Engineering Principles & Sample-Efficient Workflow
+When a mid-corridor work zone compresses a 5-signal bidirectional arterial to one surviving forward lane and daily arterial-peak vs. cross-surge order and switch timing are unknown:
+1. **Capacity-Conserving Mid-Block Crossover (`netconvert`, 0 credits)**: Export plain XML from `inputs/starting.net.xml`, verify the split work-zone chain (`~0` through `~4`) and parallel opposing chain (`~0`, `~1`, `~2`), reduce the middle opposing segment (`~1`) by exactly one lane, add a single-lane `BORROW_LANE` linking the upstream crossover node (`~0` end) to the downstream re-entry node (`~4` start) along the inner opposing alignment with clean 1-to-1 inner-lane connections, and compile `submission/network.net.xml`. Keep all 5 junction geometries and conflict matrices untouched.
+2. **Roadside VMS Load Balancing**: In `submission/controller.py`, invoke `traci.vms.setDiversion` on the authorized upstream gantry edge with an explicit continuation route replacing the 3-edge work-zone chain by `BORROW_LANE` at roughly a 50% split.
+3. **Sparse 6-Sensor Multi-Signal Adaptive Control**: Deploy up to 6 `<laneAreaDetector>` units in `submission/extra.add.xml` (one on forward arterial, one on opposing arterial, and up to four on cross-street approaches). Author two coordinated 5-signal programs (`prog_cross` and `prog_art`, placed last) in `submission/tll.xml` using inter-junction spacings for green-wave offsets, and switch each signal strictly at all-red boundaries using EWMA occupancy hysteresis across cross-street vs. arterial detectors.
+
+## Part B — Sanitized Cross-City Walkthrough (`Luxembourg_LU`)
+- **Diagnosis**: On a 5-intersection Luxembourg arterial with a 1-lane mid-block work zone, removing contraflow left forward throughput below peak arterial demand, while static arterial or compromise splits failed whenever the unannounced cross-street surge arrived early or late.
+- **Resolution**: Building the capacity-conserving mid-block `BORROW_LANE` at 0 credits, activating a ~50% roadside VMS split, instrumenting 2 arterial + 4 cross-street E2 detectors, and co-switching all 5 distance-offset signals at all-red boundaries passed all forward, opposing, and cross-street thresholds with zero safety events across unseen days within a fraction of the 36-credit budget.

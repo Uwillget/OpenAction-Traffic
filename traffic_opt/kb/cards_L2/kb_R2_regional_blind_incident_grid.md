@@ -1,0 +1,13 @@
+# Domain Playbook L2-R2 — Regional 2x3 (6-Signal) Grid Blind Multi-Site Incident Co-Control
+
+- **Cross-City Transfer Scope**: Distilled from a 2x3 (6-signal) urban grid in `Luxembourg_LU` (`train_kb`). Never copy edge names, signal IDs, or diversion ratios across cities—always read `inputs/field_survey_report.json` and `inputs/starting.net.xml`.
+
+## Part A — Engineering Principles & Sample-Efficient Workflow
+When road geometry is locked (`submission/network.net.xml` forbidden) across a 6-signal grid (three main-arterial signals M1–M3 and three parallel-detour signals D1–D3) and an unscheduled multi-lane crash strikes an unknown main-arterial block at an unknown time:
+1. **Upstream-Half Block Crash Sensors & Detour Guard Sensors**: Within the 6-detector budget (`submission/extra.add.xml`), place one `<laneAreaDetector>` on the upstream half of each crash-prone main block's straight-connected lane (away from downstream signal red queues), two detectors on the parallel detour segments (D1–D2 and D2–D3) to monitor Wardrop spillback, and up to two on key cross-street approaches.
+2. **Three-Regime 6-Signal Plan Library (`submission/tll.xml`)**: Define three 90 s 2-phase programs for all 6 signals with distance-derived offsets: `prog_incA` (boosts M1->D1 connector, detour D1–D2–D3, and D3->M3 re-entry), `prog_incB` (boosts M2->D2 connector, D2–D3, and D3->M3 re-entry), and `prog_norm` (placed last, balanced arterial progression).
+3. **Bounded Hysteresis Localization + Detour-Throttled Dual VMS (`submission/controller.py`)**: Track bounded slowdown counters on Block 1 and Block 2 detectors using a strict crash-speed threshold sustained longer than a red phase (e.g., mean speed below ~2.3 m/s for ~36 s) and reset the counter to zero immediately once free-flow speed (>3.5 m/s) returns for several seconds. Actuate Gantry 1 (upstream of M1) when Block 1 is active and Gantry 2 (upstream of M2) when only Block 2 is active, throttling diversion down if parallel-detour occupancy exceeds ~48%, and clearing VMS immediately upon clearance while switching all 6 signals at all-red boundaries.
+
+## Part B — Sanitized Cross-City Walkthrough (`Luxembourg_LU`)
+- **Diagnosis**: On a 6-signal Luxembourg urban grid, hardcoding Day-1 crash timing or diverting permanently failed whenever crashes shifted to the alternate block or late window, and unbounded slowdown counters caused post-clearance diversion lock-in.
+- **Resolution**: Combining upstream-half block sensors with bounded clearance-reset hysteresis, detour-occupancy-throttled dual VMS gantries, and 3-regime all-red 6-signal switching cleared every unseen early/late Block-1 and Block-2 crash with zero safety events and strong post-clearance recovery.

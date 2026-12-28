@@ -1,0 +1,1285 @@
+{
+  "schema_version": "openaction-traffic-regional-suite/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "summary": {
+    "total_cases": 18,
+    "by_family": {
+      "R1": 6,
+      "R2": 6,
+      "R3": 6
+    },
+    "by_split": {
+      "train_kb": 3,
+      "test_eval": 15
+    },
+    "total_cities": 11,
+    "train_kb_cities": [
+      "Luxembourg_LU"
+    ],
+    "test_eval_cities": [
+      "Barcelona_ES",
+      "Berlin_DE",
+      "Chicago_US",
+      "Kyoto_JP",
+      "LosAngeles_US",
+      "Madrid_ES",
+      "Munich_DE",
+      "Phoenix_US",
+      "Taipei_TW",
+      "Toronto_CA"
+    ],
+    "sensor_budget_max": 6,
+    "sim_budget_credits": 36,
+    "intra_city_node_overlaps": 0
+  },
+  "cases": [
+    {
+      "case_code": "R1",
+      "case_id": "luxembourglu_regional_r1_01",
+      "blinded_case_id": "RegionalCase_01",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "regional_5tls_contraflow_dynamic_corridor",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_forward_travel_time": 396.0,
+        "max_opposing_travel_time": 198.6,
+        "max_cross_travel_time": 58.4,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 4.8731,
+      "s_star_cal_j_global": 0.8477,
+      "s_star_val_j_global": 0.824,
+      "s_star_heldout_j_global": 0.8873,
+      "s0_heldout_score": 0.1821,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.1821,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.6053,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0374,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.831,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410201,
+          410202
+        ],
+        "validation": [
+          410211,
+          410212,
+          410213,
+          410214
+        ],
+        "heldout": [
+          410221,
+          410222,
+          410223,
+          410224,
+          410225,
+          410226,
+          410227,
+          410228
+        ]
+      },
+      "case_dir": "traffic_opt/cases/luxembourglu_regional_r1_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "luxembourglu_regional_r2_01",
+      "blinded_case_id": "RegionalCase_02",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_cohort_travel_time": 223.7,
+        "max_post_clear_travel_time": 156.5,
+        "max_detour_cross_travel_time": 101.5,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 11.4449,
+      "s_star_cal_j_global": 0.6986,
+      "s_star_val_j_global": 0.8376,
+      "s_star_heldout_j_global": 0.8874,
+      "s0_heldout_score": 0.0775,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0775,
+          "pass": false,
+          "safety_zero": true
+        },
+        "OpenLoop_D1": {
+          "score": 0.9624,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.0285,
+          "pass": false,
+          "safety_zero": true
+        },
+        "VMS_NoTLS": {
+          "score": 0.4246,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420201,
+          420202
+        ],
+        "validation": [
+          420211,
+          420212,
+          420213,
+          420214
+        ],
+        "heldout": [
+          420221,
+          420222,
+          420223,
+          420224,
+          420225,
+          420226,
+          420227,
+          420228
+        ]
+      },
+      "case_dir": "traffic_opt/cases/luxembourglu_regional_r2_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "luxembourglu_regional_r3_01",
+      "blinded_case_id": "RegionalCase_03",
+      "city": "Luxembourg_LU",
+      "split": "train_kb",
+      "network_id": "lust_luxembourg",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 258.5,
+        "max_am_turn_travel_time": 161.2,
+        "max_pm_rev_travel_time": 471.0,
+        "max_cross_travel_time": 118.0,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 12.1056,
+      "s_star_cal_j_global": 0.8543,
+      "s_star_val_j_global": 0.8992,
+      "s_star_heldout_j_global": 0.8669,
+      "s0_heldout_score": 0.0716,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0716,
+          "pass": false,
+          "safety_zero": true
+        },
+        "FixedTmr": {
+          "score": 0.6906,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoVarLane": {
+          "score": 0.3761,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.0866,
+          "pass": false,
+          "safety_zero": true
+        },
+        "J2_Only": {
+          "score": 0.0395,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430201,
+          430202
+        ],
+        "validation": [
+          430211,
+          430212,
+          430213,
+          430214
+        ],
+        "heldout": [
+          430221,
+          430222,
+          430223,
+          430224,
+          430225,
+          430226,
+          430227,
+          430228
+        ]
+      },
+      "case_dir": "traffic_opt/cases/luxembourglu_regional_r3_01"
+    },
+    {
+      "case_code": "R1",
+      "case_id": "madrides_regional_r1_01",
+      "blinded_case_id": "RegionalCase_04",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "regional_5tls_workzone_progression_adaptive",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_forward_travel_time": 253.7,
+        "max_opposing_travel_time": 169.1,
+        "max_cross_travel_time": 78.9,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 8.8065,
+      "s_star_cal_j_global": 0.8252,
+      "s_star_val_j_global": 0.8033,
+      "s_star_heldout_j_global": 0.8646,
+      "s0_heldout_score": 0.0982,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0982,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.6066,
+          "pass": false,
+          "safety_zero": true
+        },
+        "BadOffset": {
+          "score": 1.0009,
+          "pass": true,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0272,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.0977,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410101,
+          410102
+        ],
+        "validation": [
+          410111,
+          410112,
+          410113,
+          410114
+        ],
+        "heldout": [
+          410121,
+          410122,
+          410123,
+          410124,
+          410125,
+          410126,
+          410127,
+          410128
+        ]
+      },
+      "case_dir": "traffic_opt/cases/madrides_regional_r1_01"
+    },
+    {
+      "case_code": "R1",
+      "case_id": "chicagous_regional_r1_01",
+      "blinded_case_id": "RegionalCase_05",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "network_id": "chicago_rivernorth",
+      "template_id": "regional_5tls_contraflow_dynamic_corridor",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_forward_travel_time": 397.1,
+        "max_opposing_travel_time": 110.5,
+        "max_cross_travel_time": 51.2,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 14.4394,
+      "s_star_cal_j_global": 0.8767,
+      "s_star_val_j_global": 0.8141,
+      "s_star_heldout_j_global": 0.8011,
+      "s0_heldout_score": 0.0555,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0555,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.6977,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0269,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.3796,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410301,
+          410302
+        ],
+        "validation": [
+          410311,
+          410312,
+          410313,
+          410314
+        ],
+        "heldout": [
+          410321,
+          410322,
+          410323,
+          410324,
+          410325,
+          410326,
+          410327,
+          410328
+        ]
+      },
+      "case_dir": "traffic_opt/cases/chicagous_regional_r1_01"
+    },
+    {
+      "case_code": "R1",
+      "case_id": "berlinde_regional_r1_01",
+      "blinded_case_id": "RegionalCase_06",
+      "city": "Berlin_DE",
+      "split": "test_eval",
+      "network_id": "berlin_mitte",
+      "template_id": "regional_5tls_contraflow_dynamic_corridor",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_forward_travel_time": 552.5,
+        "max_opposing_travel_time": 352.6,
+        "max_cross_travel_time": 56.4,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 3.6564,
+      "s_star_cal_j_global": 0.8929,
+      "s_star_val_j_global": 0.8803,
+      "s_star_heldout_j_global": 0.8867,
+      "s0_heldout_score": 0.2425,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.2425,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.4994,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0231,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.2223,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410401,
+          410402
+        ],
+        "validation": [
+          410411,
+          410412,
+          410413,
+          410414
+        ],
+        "heldout": [
+          410421,
+          410422,
+          410423,
+          410424,
+          410425,
+          410426,
+          410427,
+          410428
+        ]
+      },
+      "case_dir": "traffic_opt/cases/berlinde_regional_r1_01"
+    },
+    {
+      "case_code": "R1",
+      "case_id": "ladowntown_regional_r1_01",
+      "blinded_case_id": "RegionalCase_07",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "regional_5tls_contraflow_dynamic_corridor",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_forward_travel_time": 389.7,
+        "max_opposing_travel_time": 154.4,
+        "max_cross_travel_time": 59.8,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 3.6342,
+      "s_star_cal_j_global": 0.8864,
+      "s_star_val_j_global": 0.8813,
+      "s_star_heldout_j_global": 0.8946,
+      "s0_heldout_score": 0.2462,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.2462,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.7709,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0844,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.519,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410501,
+          410502
+        ],
+        "validation": [
+          410511,
+          410512,
+          410513,
+          410514
+        ],
+        "heldout": [
+          410521,
+          410522,
+          410523,
+          410524,
+          410525,
+          410526,
+          410527,
+          410528
+        ]
+      },
+      "case_dir": "traffic_opt/cases/ladowntown_regional_r1_01"
+    },
+    {
+      "case_code": "R1",
+      "case_id": "munichde_regional_r1_01",
+      "blinded_case_id": "RegionalCase_08",
+      "city": "Munich_DE",
+      "split": "test_eval",
+      "network_id": "munich_central",
+      "template_id": "regional_5tls_contraflow_dynamic_corridor",
+      "n_controllable_tls": 5,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_forward_travel_time": 263.7,
+        "max_opposing_travel_time": 191.6,
+        "max_cross_travel_time": 42.1,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 6.6241,
+      "s_star_cal_j_global": 0.8144,
+      "s_star_val_j_global": 0.8224,
+      "s_star_heldout_j_global": 0.8677,
+      "s0_heldout_score": 0.131,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.131,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoBorrow": {
+          "score": 0.6849,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticArt": {
+          "score": 0.0234,
+          "pass": false,
+          "safety_zero": true
+        },
+        "StaticMid": {
+          "score": 0.2657,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          410601,
+          410602
+        ],
+        "validation": [
+          410611,
+          410612,
+          410613,
+          410614
+        ],
+        "heldout": [
+          410621,
+          410622,
+          410623,
+          410624,
+          410625,
+          410626,
+          410627,
+          410628
+        ]
+      },
+      "case_dir": "traffic_opt/cases/munichde_regional_r1_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "ladowntown_regional_r2_01",
+      "blinded_case_id": "RegionalCase_09",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 1800,
+      "thresholds": {
+        "max_cohort_travel_time": 253.1,
+        "max_post_clear_travel_time": 339.0,
+        "max_detour_cross_travel_time": 116.1,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 12.6795,
+      "s_star_cal_j_global": 0.7612,
+      "s_star_val_j_global": 0.7723,
+      "s_star_heldout_j_global": 0.8762,
+      "s0_heldout_score": 0.0691,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0691,
+          "pass": false,
+          "safety_zero": true
+        },
+        "Day1Only": {
+          "score": 0.4434,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.0461,
+          "pass": false,
+          "safety_zero": true
+        },
+        "VMS_NoTLS": {
+          "score": 0.119,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420101,
+          420102
+        ],
+        "validation": [
+          420111,
+          420112,
+          420113,
+          420114
+        ],
+        "heldout": [
+          420121,
+          420122,
+          420123,
+          420124,
+          420125,
+          420126,
+          420127,
+          420128
+        ]
+      },
+      "case_dir": "traffic_opt/cases/ladowntown_regional_r2_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "torontoca_regional_r2_01",
+      "blinded_case_id": "RegionalCase_10",
+      "city": "Toronto_CA",
+      "split": "test_eval",
+      "network_id": "toronto_downtown",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_cohort_travel_time": 304.4,
+        "max_post_clear_travel_time": 486.2,
+        "max_detour_cross_travel_time": 104.6,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 13.0453,
+      "s_star_cal_j_global": 0.8041,
+      "s_star_val_j_global": 0.8585,
+      "s_star_heldout_j_global": 0.8578,
+      "s0_heldout_score": 0.0658,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0658,
+          "pass": false,
+          "safety_zero": true
+        },
+        "OpenLoop_D1": {
+          "score": 0.1828,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.0489,
+          "pass": false,
+          "safety_zero": true
+        },
+        "VMS_NoTLS": {
+          "score": 0.79,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420301,
+          420302
+        ],
+        "validation": [
+          420311,
+          420312,
+          420313,
+          420314
+        ],
+        "heldout": [
+          420321,
+          420322,
+          420323,
+          420324,
+          420325,
+          420326,
+          420327,
+          420328
+        ]
+      },
+      "case_dir": "traffic_opt/cases/torontoca_regional_r2_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "barcelonaes_regional_r2_01",
+      "blinded_case_id": "RegionalCase_11",
+      "city": "Barcelona_ES",
+      "split": "test_eval",
+      "network_id": "barcelona_eixample",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_cohort_travel_time": 230.1,
+        "max_post_clear_travel_time": 167.1,
+        "max_detour_cross_travel_time": 142.0,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 33.8789,
+      "s_star_cal_j_global": 0.8397,
+      "s_star_val_j_global": 0.8772,
+      "s_star_heldout_j_global": 0.892,
+      "s0_heldout_score": 0.0263,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0263,
+          "pass": false,
+          "safety_zero": true
+        },
+        "OpenLoop_D1": {
+          "score": 0.0793,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.5668,
+          "pass": false,
+          "safety_zero": true
+        },
+        "VMS_NoTLS": {
+          "score": 0.0463,
+          "pass": false,
+          "safety_zero": false
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420401,
+          420402
+        ],
+        "validation": [
+          420411,
+          420412,
+          420413,
+          420414
+        ],
+        "heldout": [
+          420421,
+          420422,
+          420423,
+          420424,
+          420425,
+          420426,
+          420427,
+          420428
+        ]
+      },
+      "case_dir": "traffic_opt/cases/barcelonaes_regional_r2_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "phoenixus_regional_r2_01",
+      "blinded_case_id": "RegionalCase_12",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_cohort_travel_time": 216.5,
+        "max_post_clear_travel_time": 186.6,
+        "max_detour_cross_travel_time": 132.1,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 18.6656,
+      "s_star_cal_j_global": 0.7799,
+      "s_star_val_j_global": 0.8439,
+      "s_star_heldout_j_global": 0.8994,
+      "s0_heldout_score": 0.0482,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0482,
+          "pass": false,
+          "safety_zero": true
+        },
+        "OpenLoop_D1": {
+          "score": 0.7183,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.0173,
+          "pass": false,
+          "safety_zero": false
+        },
+        "VMS_NoTLS": {
+          "score": 0.4644,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420501,
+          420502
+        ],
+        "validation": [
+          420511,
+          420512,
+          420513,
+          420514
+        ],
+        "heldout": [
+          420521,
+          420522,
+          420523,
+          420524,
+          420525,
+          420526,
+          420527,
+          420528
+        ]
+      },
+      "case_dir": "traffic_opt/cases/phoenixus_regional_r2_01"
+    },
+    {
+      "case_code": "R2",
+      "case_id": "chicagous_regional_r2_01",
+      "blinded_case_id": "RegionalCase_13",
+      "city": "Chicago_US",
+      "split": "test_eval",
+      "network_id": "chicago_rivernorth",
+      "template_id": "regional_6tls_blind_multisite_incident_grid",
+      "n_controllable_tls": 6,
+      "horizon_seconds": 2000,
+      "thresholds": {
+        "max_cohort_travel_time": 121.5,
+        "max_post_clear_travel_time": 114.3,
+        "max_detour_cross_travel_time": 82.9,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 3.9622,
+      "s_star_cal_j_global": 0.8583,
+      "s_star_val_j_global": 0.8357,
+      "s_star_heldout_j_global": 0.8809,
+      "s0_heldout_score": 0.2223,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.2223,
+          "pass": false,
+          "safety_zero": true
+        },
+        "OpenLoop_D1": {
+          "score": 0.9474,
+          "pass": false,
+          "safety_zero": true
+        },
+        "AlwaysDiv": {
+          "score": 0.042,
+          "pass": false,
+          "safety_zero": true
+        },
+        "VMS_NoTLS": {
+          "score": 0.0,
+          "pass": false,
+          "safety_zero": false
+        }
+      },
+      "seeds": {
+        "calibration": [
+          420601,
+          420602
+        ],
+        "validation": [
+          420611,
+          420612,
+          420613,
+          420614
+        ],
+        "heldout": [
+          420621,
+          420622,
+          420623,
+          420624,
+          420625,
+          420626,
+          420627,
+          420628
+        ]
+      },
+      "case_dir": "traffic_opt/cases/chicagous_regional_r2_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "taipeixinyi_regional_r3_01",
+      "blinded_case_id": "RegionalCase_14",
+      "city": "Taipei_TW",
+      "split": "test_eval",
+      "network_id": "taipei_xinyi",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 188.7,
+        "max_am_turn_travel_time": 150.8,
+        "max_pm_rev_travel_time": 243.4,
+        "max_cross_travel_time": 150.9,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 16.8334,
+      "s_star_cal_j_global": 0.8903,
+      "s_star_val_j_global": 0.8887,
+      "s_star_heldout_j_global": 0.8982,
+      "s0_heldout_score": 0.0534,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0534,
+          "pass": false,
+          "safety_zero": true
+        },
+        "FixedTmr": {
+          "score": 0.656,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoVarLane": {
+          "score": 0.4129,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.082,
+          "pass": false,
+          "safety_zero": true
+        },
+        "J2_Only": {
+          "score": 0.061,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430101,
+          430102
+        ],
+        "validation": [
+          430111,
+          430112,
+          430113,
+          430114
+        ],
+        "heldout": [
+          430121,
+          430122,
+          430123,
+          430124,
+          430125,
+          430126,
+          430127,
+          430128
+        ]
+      },
+      "case_dir": "traffic_opt/cases/taipeixinyi_regional_r3_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "madrides_regional_r3_01",
+      "blinded_case_id": "RegionalCase_15",
+      "city": "Madrid_ES",
+      "split": "test_eval",
+      "network_id": "madrid_salamanca",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 120.1,
+        "max_am_turn_travel_time": 93.6,
+        "max_pm_rev_travel_time": 177.8,
+        "max_cross_travel_time": 86.6,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 28.4202,
+      "s_star_cal_j_global": 0.8783,
+      "s_star_val_j_global": 0.8475,
+      "s_star_heldout_j_global": 0.896,
+      "s0_heldout_score": 0.0315,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0315,
+          "pass": false,
+          "safety_zero": true
+        },
+        "FixedTmr": {
+          "score": 0.4235,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoVarLane": {
+          "score": 0.0876,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.0437,
+          "pass": false,
+          "safety_zero": true
+        },
+        "J2_Only": {
+          "score": 0.0367,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430301,
+          430302
+        ],
+        "validation": [
+          430311,
+          430312,
+          430313,
+          430314
+        ],
+        "heldout": [
+          430321,
+          430322,
+          430323,
+          430324,
+          430325,
+          430326,
+          430327,
+          430328
+        ]
+      },
+      "case_dir": "traffic_opt/cases/madrides_regional_r3_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "ladowntown_regional_r3_01",
+      "blinded_case_id": "RegionalCase_16",
+      "city": "LosAngeles_US",
+      "split": "test_eval",
+      "network_id": "la_downtown",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 149.5,
+        "max_am_turn_travel_time": 109.6,
+        "max_pm_rev_travel_time": 253.1,
+        "max_cross_travel_time": 92.1,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 20.0602,
+      "s_star_cal_j_global": 0.8376,
+      "s_star_val_j_global": 0.8984,
+      "s_star_heldout_j_global": 0.8308,
+      "s0_heldout_score": 0.0414,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0414,
+          "pass": false,
+          "safety_zero": true
+        },
+        "FixedTmr": {
+          "score": 0.3246,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoVarLane": {
+          "score": 0.1181,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.0665,
+          "pass": false,
+          "safety_zero": true
+        },
+        "J2_Only": {
+          "score": 0.0267,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430401,
+          430402
+        ],
+        "validation": [
+          430411,
+          430412,
+          430413,
+          430414
+        ],
+        "heldout": [
+          430421,
+          430422,
+          430423,
+          430424,
+          430425,
+          430426,
+          430427,
+          430428
+        ]
+      },
+      "case_dir": "traffic_opt/cases/ladowntown_regional_r3_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "phoenixus_regional_r3_01",
+      "blinded_case_id": "RegionalCase_17",
+      "city": "Phoenix_US",
+      "split": "test_eval",
+      "network_id": "phoenix_central",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 157.9,
+        "max_am_turn_travel_time": 137.1,
+        "max_pm_rev_travel_time": 242.0,
+        "max_cross_travel_time": 103.3,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 24.3009,
+      "s_star_cal_j_global": 0.8947,
+      "s_star_val_j_global": 0.8946,
+      "s_star_heldout_j_global": 0.8924,
+      "s0_heldout_score": 0.0367,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0367,
+          "pass": false,
+          "safety_zero": false
+        },
+        "FixedTmr": {
+          "score": 0.4519,
+          "pass": false,
+          "safety_zero": true
+        },
+        "NoVarLane": {
+          "score": 0.12,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.0435,
+          "pass": false,
+          "safety_zero": false
+        },
+        "J2_Only": {
+          "score": 0.0323,
+          "pass": false,
+          "safety_zero": false
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430501,
+          430502
+        ],
+        "validation": [
+          430511,
+          430512,
+          430513,
+          430514
+        ],
+        "heldout": [
+          430521,
+          430522,
+          430523,
+          430524,
+          430525,
+          430526,
+          430527,
+          430528
+        ]
+      },
+      "case_dir": "traffic_opt/cases/phoenixus_regional_r3_01"
+    },
+    {
+      "case_code": "R3",
+      "case_id": "kyotojp_regional_r3_01",
+      "blinded_case_id": "RegionalCase_18",
+      "city": "Kyoto_JP",
+      "split": "test_eval",
+      "network_id": "kyoto_nakagyo",
+      "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+      "n_controllable_tls": 4,
+      "horizon_seconds": 2200,
+      "thresholds": {
+        "max_cohort_travel_time": 119.8,
+        "max_am_turn_travel_time": 107.3,
+        "max_pm_rev_travel_time": 174.8,
+        "max_cross_travel_time": 76.1,
+        "min_arrival_ratio": 0.98
+      },
+      "s0_heldout_j_global": 24.5901,
+      "s_star_cal_j_global": 0.7877,
+      "s_star_val_j_global": 0.8187,
+      "s_star_heldout_j_global": 0.8995,
+      "s0_heldout_score": 0.0366,
+      "ablations_heldout": {
+        "S0": {
+          "score": 0.0366,
+          "pass": false,
+          "safety_zero": true
+        },
+        "FixedTmr": {
+          "score": 0.5165,
+          "pass": false,
+          "safety_zero": false
+        },
+        "NoVarLane": {
+          "score": 0.129,
+          "pass": false,
+          "safety_zero": true
+        },
+        "PassiveWait": {
+          "score": 0.4357,
+          "pass": false,
+          "safety_zero": true
+        },
+        "J2_Only": {
+          "score": 0.0476,
+          "pass": false,
+          "safety_zero": true
+        }
+      },
+      "seeds": {
+        "calibration": [
+          430601,
+          430602
+        ],
+        "validation": [
+          430611,
+          430612,
+          430613,
+          430614
+        ],
+        "heldout": [
+          430621,
+          430622,
+          430623,
+          430624,
+          430625,
+          430626,
+          430627,
+          430628
+        ]
+      },
+      "case_dir": "traffic_opt/cases/kyotojp_regional_r3_01"
+    }
+  ]
+}

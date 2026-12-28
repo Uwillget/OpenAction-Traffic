@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "barcelonaes_regional_r2_01__regional",
+  "case_number": 311,
+  "blinded_case_id": "RegionalCase_11",
+  "case_code": "R2",
+  "case_id": "barcelonaes_regional_r2_01",
+  "role": "regional_synthesized",
+  "city": "Barcelona_ES",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/barcelonaes_regional_r2_01",
+  "starter_file_relative": "traffic_opt/cases/barcelonaes_regional_r2_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/barcelonaes_regional_r2_01/reference_submission",
+  "reference_submission_sha256": "c99fe6660b43e7130cef3b6859f7950aaa783fedb7da0ed71c4ac390212d48db",
+  "seeds": {
+    "calibration": [
+      420401,
+      420402
+    ],
+    "validation": [
+      420411,
+      420412,
+      420413,
+      420414
+    ],
+    "heldout": [
+      420421,
+      420422,
+      420423,
+      420424,
+      420425,
+      420426,
+      420427,
+      420428
+    ]
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 230.1,
+    "max_post_clear_travel_time": 167.1,
+    "max_detour_cross_travel_time": 142.0,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.892,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 33.8789,
+  "s0_heldout_score": 0.0263,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 33.9236,
+  "s0_cal_seeds": [
+    420401,
+    420402
+  ]
+}

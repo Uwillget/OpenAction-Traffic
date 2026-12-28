@@ -1,0 +1,229 @@
+{
+  "schema_version": "openaction-traffic-field-regional/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "case_code": "R3",
+  "case_id": "luxembourglu_regional_r3_01",
+  "blinded_case_id": "RegionalCase_14",
+  "city": "Luxembourg_LU",
+  "split": "train_kb",
+  "network_id": "lust_luxembourg",
+  "template_id": "regional_4tls_blind_3approach_tidal_varlane",
+  "horizon_seconds": 2200,
+  "cohort_window": [
+    0,
+    2200
+  ],
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "baseline_detectors": [],
+  "authorized_vms_edges": [],
+  "corridor_dest_edges": [],
+  "authorized_dynamic_lanes": [
+    "-31780_1",
+    "-31068#1_1",
+    "--31504#0_1"
+  ],
+  "init_dynamic_lane_class": "custom1",
+  "dynamic_lane_exclusive_classes": [
+    "custom1",
+    "custom2"
+  ],
+  "am_turn_od_pairs": [
+    [
+      "--31330",
+      "-30620"
+    ],
+    [
+      "--32672",
+      "-31504#0"
+    ],
+    [
+      "--31504#0",
+      "-31330"
+    ]
+  ],
+  "pm_rev_origin_edges": [
+    "--31330",
+    "--32672"
+  ],
+  "cross_origin_edges": [
+    "--31504#0",
+    "--30620",
+    "--30632#1",
+    "-31544#1",
+    "--30528#2"
+  ],
+  "tls_specs": [
+    {
+      "id": "-15010",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "-5236",
+      "n_green_groups": 4,
+      "cycle_seconds": 110,
+      "total_green_seconds": 90,
+      "min_green_seconds": 10,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "-5554",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "-8178",
+      "n_green_groups": 2,
+      "cycle_seconds": 110,
+      "total_green_seconds": 100,
+      "min_green_seconds": 12,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    }
+  ],
+  "default_event": {
+    "t_flip": 660
+  },
+  "seed_scenarios": {
+    "430201": {
+      "t_flip": 660
+    },
+    "430202": {
+      "t_flip": 1260
+    },
+    "430211": {
+      "t_flip": 584
+    },
+    "430212": {
+      "t_flip": 1149
+    },
+    "430213": {
+      "t_flip": 763
+    },
+    "430214": {
+      "t_flip": 1173
+    },
+    "430221": {
+      "t_flip": 706
+    },
+    "430222": {
+      "t_flip": 1159
+    },
+    "430223": {
+      "t_flip": 627
+    },
+    "430224": {
+      "t_flip": 1322
+    },
+    "430225": {
+      "t_flip": 670
+    },
+    "430226": {
+      "t_flip": 1290
+    },
+    "430227": {
+      "t_flip": 730
+    },
+    "430228": {
+      "t_flip": 1182
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 258.5,
+    "max_am_turn_travel_time": 161.2,
+    "max_pm_rev_travel_time": 471.0,
+    "max_cross_travel_time": 118.0,
+    "min_arrival_ratio": 0.98
+  },
+  "seeds": {
+    "calibration": [
+      430201,
+      430202
+    ],
+    "validation": [
+      430211,
+      430212,
+      430213,
+      430214
+    ],
+    "heldout": [
+      430221,
+      430222,
+      430223,
+      430224,
+      430225,
+      430226,
+      430227,
+      430228
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.40*(cohort_travel_time/258.5) + 0.20*(am_turn_travel_time/161.2) + 0.20*(pm_rev_travel_time/471) + 0.20*(cross_travel_time/118)) + P_guard(S) + P_safe(S) + 0.005 * deployed_detectors (active sensor budget <= 6), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.4,
+        "norm_threshold": 258.5
+      },
+      "am_turn_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 161.2
+      },
+      "pm_rev_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 471.0
+      },
+      "cross_travel_time": {
+        "weight": 0.2,
+        "norm_threshold": 118.0
+      }
+    },
+    "companion_guardrail_penalties": {
+      "am_turn_travel_time": {
+        "sense": "<=",
+        "threshold": 161.2,
+        "alpha": 3.0,
+        "term": "3 * max(0, (am_turn_travel_time - 161.2) / 161.2)"
+      },
+      "pm_rev_travel_time": {
+        "sense": "<=",
+        "threshold": 471.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (pm_rev_travel_time - 471) / 471)"
+      },
+      "cross_travel_time": {
+        "sense": "<=",
+        "threshold": 118.0,
+        "alpha": 3.0,
+        "term": "3 * max(0, (cross_travel_time - 118) / 118)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.98,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.98 - arrival_ratio) / 0.98)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  }
+}

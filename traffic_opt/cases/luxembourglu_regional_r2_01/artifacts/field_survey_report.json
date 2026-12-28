@@ -1,0 +1,57 @@
+{
+  "survey_type": "Regional 2x3 (6-Intersection) Urban Grid Blind Multi-Site Incident Field Survey",
+  "city": "Luxembourg_LU",
+  "horizon_seconds": 2000,
+  "grid_topology": {
+    "main_arterial_signals": [
+      "-3120",
+      "-10438",
+      "-21042"
+    ],
+    "parallel_detour_signals": [
+      "-8670",
+      "-17472",
+      "-28504"
+    ],
+    "main_arterial_entry_edge": "-32750#10",
+    "main_arterial_destination_edge": "-31648#0",
+    "authorized_vms_gantries": [
+      "-32750#10",
+      "-32750#11"
+    ],
+    "corridor_incident_prone_blocks": [
+      {
+        "block_id": "Block_1_M1_to_M2",
+        "edges": [
+          "-32750#11"
+        ]
+      },
+      {
+        "block_id": "Block_2_M2_to_M3",
+        "edges": [
+          "-32750#12"
+        ]
+      }
+    ],
+    "cross_connector_chains": {
+      "M1_to_D1": [
+        "-30384#2",
+        "-30384#3",
+        "-30384#4",
+        "-30384#5"
+      ],
+      "M2_to_D2": [
+        "-30644#1"
+      ],
+      "D3_to_M3": [
+        "-30528#4"
+      ]
+    },
+    "parallel_detour_chain": [
+      "--31834#1",
+      "--31834#0"
+    ]
+  },
+  "historical_demand_notes": "On operational days, an unannounced multi-lane crash occurs on an UNKNOWN block along the main arterial (either Block 1 between M1-M2 or Block 2 between M2-M3) during an unknown time window, restricting throughput to a single slow lane. Both the crash block and onset/clearance window vary across unseen operational days.",
+  "physical_summary": "Regional 2x3 signalized urban grid in Luxembourg_LU (6 controllable signals: M1-M3 main arterial + D1-D3 parallel detour) over 2000 s. An unscheduled multi-lane crash occurs at an UNKNOWN main-arterial block (between M1-M2 or M2-M3) and unknown time window across days. Physical road geometry is locked (modifying network.net.xml is forbidden). Agents must deploy <= 6 E1/E2 detectors to localize crash block & clearance online, coordinate dual VMS gantries, and adapt all 6 grid signals without detour Wardrop spillback or cross-street collapse, within 36 simulation credits."
+}

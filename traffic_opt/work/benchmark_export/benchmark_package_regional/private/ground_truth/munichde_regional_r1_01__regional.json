@@ -1,0 +1,60 @@
+{
+  "schema_version": "openaction-traffic-regional-gt/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "task_uid": "munichde_regional_r1_01__regional",
+  "case_number": 308,
+  "blinded_case_id": "RegionalCase_08",
+  "case_code": "R1",
+  "case_id": "munichde_regional_r1_01",
+  "role": "regional_synthesized",
+  "city": "Munich_DE",
+  "split": "test_eval",
+  "degradation_type": "S0_regional",
+  "degradation_preset": "uninstrumented_regional_baseline",
+  "starting_variant": "default",
+  "case_dir_relative": "traffic_opt/cases/munichde_regional_r1_01",
+  "starter_file_relative": "traffic_opt/cases/munichde_regional_r1_01/starting_strategy.py",
+  "reference_submission_relative": "traffic_opt/cases/munichde_regional_r1_01/reference_submission",
+  "reference_submission_sha256": "d4c71877a57a182beea38700d5d27ed4110e74bc799c18d4d712f143b8e273bf",
+  "seeds": {
+    "calibration": [
+      410601,
+      410602
+    ],
+    "validation": [
+      410611,
+      410612,
+      410613,
+      410614
+    ],
+    "heldout": [
+      410621,
+      410622,
+      410623,
+      410624,
+      410625,
+      410626,
+      410627,
+      410628
+    ]
+  },
+  "thresholds": {
+    "max_forward_travel_time": 263.7,
+    "max_opposing_travel_time": 191.6,
+    "max_cross_travel_time": 42.1,
+    "min_arrival_ratio": 0.98
+  },
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "s_star_heldout_j_global": 0.8677,
+  "s_star_heldout_safety": 0,
+  "s0_heldout_j_global": 6.6241,
+  "s0_heldout_score": 0.131,
+  "s0_heldout_pass": false,
+  "s0_cal_j_global": 6.9106,
+  "s0_cal_seeds": [
+    410601,
+    410602
+  ]
+}

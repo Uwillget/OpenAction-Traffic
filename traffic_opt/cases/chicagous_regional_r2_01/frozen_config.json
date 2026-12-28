@@ -1,0 +1,444 @@
+{
+  "schema_version": "openaction-traffic-field-regional/2.0",
+  "regime": "field_v1",
+  "suite": "regional_v2",
+  "case_code": "R2",
+  "case_id": "chicagous_regional_r2_01",
+  "blinded_case_id": "RegionalCase_13",
+  "city": "Chicago_US",
+  "split": "test_eval",
+  "network_id": "chicago_rivernorth",
+  "template_id": "regional_6tls_blind_multisite_incident_grid",
+  "horizon_seconds": 2000,
+  "cohort_window": [
+    0,
+    2000
+  ],
+  "sensor_budget_max": 6,
+  "sim_budget_credits": 36,
+  "safe_cone_drop": true,
+  "merge_assist_pre_seconds": 30,
+  "merge_assist_seconds": 35,
+  "time_to_teleport": 900,
+  "baseline_detectors": [],
+  "authorized_vms_edges": [
+    "435551646#2",
+    "435555337#0"
+  ],
+  "corridor_dest_edges": [
+    "1050971276#0"
+  ],
+  "main_origin_edges": [
+    "435551646#2"
+  ],
+  "detour_cross_origin_edges": [
+    "1285040192#0",
+    "435556083",
+    "1532074180#0",
+    "145857390#0"
+  ],
+  "tls_specs": [
+    {
+      "id": "cluster_102723065_2291929247",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "cluster_2291929246_262904584",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "cluster_2291929244_262072495",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "29412098",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "262072488",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    },
+    {
+      "id": "9408505613",
+      "n_green_groups": 2,
+      "cycle_seconds": 90,
+      "total_green_seconds": 80,
+      "min_green_seconds": 14,
+      "yellow_seconds": 3,
+      "all_red_seconds": 2
+    }
+  ],
+  "default_event": {
+    "site": "Seg_A",
+    "onset": 200,
+    "clear": 800,
+    "closed_lane": "435555338#0_0",
+    "closed_lanes": [
+      "435555338#0_0",
+      "435555338#0_2",
+      "435555338#0_3"
+    ],
+    "open_lane": "435555338#0_1",
+    "open_lane_speed": 1.4,
+    "feed_lanes": [
+      "980796032_0",
+      "980796032_2"
+    ],
+    "merge_target_lane_index": 1
+  },
+  "seed_scenarios": {
+    "420601": {
+      "site": "Seg_A",
+      "onset": 200,
+      "clear": 800,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420602": {
+      "site": "Seg_B",
+      "onset": 880,
+      "clear": 1480,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420611": {
+      "site": "Seg_A",
+      "onset": 235,
+      "clear": 835,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420612": {
+      "site": "Seg_B",
+      "onset": 183,
+      "clear": 783,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420613": {
+      "site": "Seg_A",
+      "onset": 912,
+      "clear": 1512,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420614": {
+      "site": "Seg_B",
+      "onset": 933,
+      "clear": 1533,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420621": {
+      "site": "Seg_A",
+      "onset": 241,
+      "clear": 841,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420622": {
+      "site": "Seg_B",
+      "onset": 180,
+      "clear": 780,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420623": {
+      "site": "Seg_A",
+      "onset": 931,
+      "clear": 1531,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420624": {
+      "site": "Seg_B",
+      "onset": 931,
+      "clear": 1531,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420625": {
+      "site": "Seg_A",
+      "onset": 187,
+      "clear": 787,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420626": {
+      "site": "Seg_B",
+      "onset": 261,
+      "clear": 861,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420627": {
+      "site": "Seg_A",
+      "onset": 903,
+      "clear": 1503,
+      "closed_lane": "435555338#0_0",
+      "closed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "open_lane": "435555338#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "980796032_0",
+        "980796032_2"
+      ],
+      "merge_target_lane_index": 1
+    },
+    "420628": {
+      "site": "Seg_B",
+      "onset": 865,
+      "clear": 1465,
+      "closed_lane": "435555349#0_0",
+      "closed_lanes": [
+        "435555349#0_0",
+        "435555349#0_2"
+      ],
+      "open_lane": "435555349#0_1",
+      "open_lane_speed": 1.4,
+      "feed_lanes": [
+        "435555338#0_0",
+        "435555338#0_2",
+        "435555338#0_3"
+      ],
+      "merge_target_lane_index": 1
+    }
+  },
+  "thresholds": {
+    "max_cohort_travel_time": 121.5,
+    "max_post_clear_travel_time": 114.3,
+    "max_detour_cross_travel_time": 82.9,
+    "min_arrival_ratio": 0.98
+  },
+  "seeds": {
+    "calibration": [
+      420601,
+      420602
+    ],
+    "validation": [
+      420611,
+      420612,
+      420613,
+      420614
+    ],
+    "heldout": [
+      420621,
+      420622,
+      420623,
+      420624,
+      420625,
+      420626,
+      420627,
+      420628
+    ]
+  },
+  "global_objective": {
+    "name": "J_global",
+    "version": "j_global_dimensionless/1.0",
+    "sense": "minimize",
+    "units": "dimensionless",
+    "formula": "J_global(S) = (0.50*(cohort_travel_time/121.5) + 0.25*(post_clear_travel_time/114.3) + 0.25*(detour_cross_travel_time/82.9)) + P_guard(S) + P_safe(S) + 0.005 * deployed_detectors (active sensor budget <= 6), where P_guard adds 3 * relative_excess on companion travel-time guardrails and 5 * relative_shortfall below min_arrival_ratio, and P_safe adds per-seed safety penalties (4.0*collisions + 3.0*teleports + 1.2*emergency_stops + 0.8*emergency_braking) / N_seeds.",
+    "score_formula": "Score(S) = clip(J_global(S*) / J_global(S), 0.0, 1.2) (0.0 if invalid/rejected)",
+    "efficiency_terms": {
+      "cohort_travel_time": {
+        "weight": 0.5,
+        "norm_threshold": 121.5
+      },
+      "post_clear_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 114.3
+      },
+      "detour_cross_travel_time": {
+        "weight": 0.25,
+        "norm_threshold": 82.9
+      }
+    },
+    "companion_guardrail_penalties": {
+      "post_clear_travel_time": {
+        "sense": "<=",
+        "threshold": 114.3,
+        "alpha": 3.0,
+        "term": "3 * max(0, (post_clear_travel_time - 114.3) / 114.3)"
+      },
+      "detour_cross_travel_time": {
+        "sense": "<=",
+        "threshold": 82.9,
+        "alpha": 3.0,
+        "term": "3 * max(0, (detour_cross_travel_time - 82.9) / 82.9)"
+      },
+      "arrival_ratio": {
+        "sense": ">=",
+        "threshold": 0.98,
+        "alpha": 5.0,
+        "term": "5 * max(0, (0.98 - arrival_ratio) / 0.98)"
+      }
+    },
+    "safety_penalties_per_seed": {
+      "collisions": 4.0,
+      "teleports": 3.0,
+      "emergency_stops": 1.2,
+      "emergency_braking": 0.8
+    }
+  }
+}
