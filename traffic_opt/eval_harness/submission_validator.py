@@ -43,11 +43,23 @@ def _parse_shape(shape_str: str) -> list[tuple[float, float]]:
 
 def _parse_network_edges(net_path: Path) -> tuple[ET.Element, dict[str, EdgeGeom]]:
     root = ET.parse(net_path).getroot()
+    # Align all geometries to un-offset world coordinates (x - ox, y - oy) using <location netOffset="ox,oy"/>
+    # so standard `netconvert` invocations without `--offset.disable-normalization true` stay frame-aligned.
+    ox, oy = 0.0, 0.0
+    loc = root.find("location")
+    if loc is not None and loc.get("netOffset"):
+        parts = [p.strip() for p in loc.get("netOffset", "").split(",")]
+        if len(parts) >= 2:
+            try:
+                ox, oy = float(parts[0]), float(parts[1])
+            except ValueError:
+                ox, oy = 0.0, 0.0
+
     jcoords: dict[str, tuple[float, float]] = {}
     for j in root.findall("junction"):
         jid = j.get("id", "")
         if jid and j.get("x") is not None and j.get("y") is not None:
-            jcoords[jid] = (float(j.get("x")), float(j.get("y")))
+            jcoords[jid] = (float(j.get("x")) - ox, float(j.get("y")) - oy)
 
     edges: dict[str, EdgeGeom] = {}
     for e in root.findall("edge"):
@@ -58,7 +70,8 @@ def _parse_network_edges(net_path: Path) -> tuple[ET.Element, dict[str, EdgeGeom
         if not lanes:
             continue
         mid_lane = lanes[len(lanes) // 2]
-        poly = _parse_shape(mid_lane.get("shape", "")) or _parse_shape(e.get("shape", ""))
+        raw_poly = _parse_shape(mid_lane.get("shape", "")) or _parse_shape(e.get("shape", ""))
+        poly = [(px - ox, py - oy) for px, py in raw_poly]
         if len(poly) < 2:
             fn, tn = e.get("from", ""), e.get("to", "")
             if fn in jcoords and tn in jcoords:
@@ -253,6 +266,9 @@ def validate_capacity_envelope(
             pose = _sample_polyline_pose(e.polyline, 0.5)
             if pose is not None:
                 rad = edge_radius.get(e.edge_id, lateral_radius)
+                if e.edge_id not in edge_radius and start_list:
+                    nearest_st = min(start_list, key=lambda st: _point_to_polyline_dist(pose[0], pose[1], st.polyline))
+                    rad = max(rad, edge_radius.get(nearest_st.edge_id, lateral_radius))
                 sample_poses.append((e.edge_id, *pose, rad))
 
         for ref_eid, px, py, tx, ty, rad in sample_poses:

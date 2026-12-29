@@ -117,12 +117,18 @@ def test_rv2_rv3_budget_and_field_guards(gt_r2: dict) -> None:
         r_tv, _ = ex.execute({"tool": "run_cal", "seeds": 1})
         assert "REJECTED" in r_tv and "traci.vehicle" in r_tv, r_tv
 
-        # Clean sensor-only controller passes & leaks 0 tripinfo/j_global under C00
-        ex.execute({"tool": "write_file", "path": "submission/controller.py", "content": "class Controller:\n    def __init__(self, traci): self.traci=traci\n    def step(self, t): _ = self.traci.lanearea.getLastStepOccupancy('d1')\n"})
+        # Clean sensor-only controller using `class Controller(object):` passes & leaks 0 tripinfo/j_global under C00
+        ex.execute({"tool": "write_file", "path": "submission/controller.py", "content": "class Controller(object):\n    def __init__(self, traci): self.traci=traci\n    def step(self, t): _ = self.traci.lanearea.getLastStepOccupancy('d1')\n"})
         r_ok, _ = ex.execute({"tool": "run_cal", "seeds": 1})
         assert '"status": "SIMULATED"' in r_ok and "j_global" not in r_ok, r_ok
         cal_files = [p.name for p in (ws / "cal_out").iterdir()]
         assert not any("tripinfo" in n or "statistic" in n for n in cal_files), cal_files
+
+        # `sed` cleanup of accidental `import traci` is permitted, while executing `import traci` in python stays blocked!
+        out_py_tr, _ = ex.execute({"tool": "run_shell", "command": "python -c \"import traci; print(1)\""})
+        assert "BLOCKED" in out_py_tr or "blocked" in out_py_tr.lower(), out_py_tr
+        out_sed_ok, _ = ex.execute({"tool": "run_shell", "command": "grep -n \"import traci\" submission/controller.py || true"})
+        assert "PermissionError" not in out_sed_ok, out_sed_ok
     finally:
         ex.close()
     print("  [PASS] 36-credit metering, field_sim RPC, 0-credit netconvert, raw sumo block, sensor cap & TraCI proxy verified.")

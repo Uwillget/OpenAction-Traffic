@@ -107,11 +107,11 @@ REGIONAL_STRATIFIED_9_CASE_IDS: tuple[str, ...] = (
 
 REGIONAL_SANITY_6_KEYS: tuple[tuple[str, str, str, str, str, str, str, int], ...] = (
     ("madrides_regional_r1_01",    "S0_regional", "C11", "full_context", "none",     "none", "none", 16000),
-    ("ladowntown_regional_r2_01",  "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
+    ("ladowntown_regional_r2_01",  "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 24000),
     ("taipeixinyi_regional_r3_01", "S0_regional", "C00", "full_context", "none",     "none", "none", 16000),
-    ("chicagous_regional_r1_01",   "S0_regional", "C11", "compaction",   "none",     "none", "none", 16000),
-    ("torontoca_regional_r2_01",   "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 16000),
-    ("kyotojp_regional_r3_01",     "S0_regional", "C11", "clm",          "none",     "none", "none", 16000),
+    ("chicagous_regional_r1_01",   "S0_regional", "C11", "compaction",   "none",     "none", "none", 24000),
+    ("torontoca_regional_r2_01",   "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 24000),
+    ("kyotojp_regional_r3_01",     "S0_regional", "C11", "clm",          "none",     "none", "none", 24000),
 )
 
 # Stratified 12-case unseen test_eval subset for field_v1 T2C & T3B (4 continents/regions x F1/F2/F3)
@@ -223,20 +223,23 @@ def build_regional_track_specs(
         for rc in ("R1", "R2", "R3"):
             strat_9_gts.extend([g for g in test_15_gts if g["case_code"] == rc][:3])
 
+    # 4-to-6 TLS regional networks have 2x larger base topology/contract context (~35-52k full_context peak);
+    # scale default working-memory budget from 16k -> 24k (still ~50% smaller than full_context) to prevent early amnesia loops.
+    reg_budget = max(base_budget, 24000)
     tracks: dict[str, list[CellSpec]] = {k: [] for k in VALID_TRACK_NAMES}
     for gt in test_15_gts:
-        tracks["RC11"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "full_context", "none", "none", "none", base_budget))
-        tracks["RC00"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", "full_context", "none", "none", "none", base_budget))
-        tracks["RKB"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", "retrieve", default_kb_tier, "none", base_budget))
+        tracks["RC11"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "full_context", "none", "none", "none", reg_budget))
+        tracks["RC00"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", "full_context", "none", "none", "none", reg_budget))
+        tracks["RKB"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", "retrieve", default_kb_tier, "none", reg_budget))
     for cond in ("C11", "C10", "C01", "C00"):
         for gt in test_15_gts:
-            tracks["T1"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", cond, "full_context", "none", "none", "none", base_budget))
+            tracks["T1"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", cond, "full_context", "none", "none", "none", reg_budget))
     for cm in ("full_context", "sliding_window", "compaction", "offloading", "clm"):
         for gt in test_15_gts:
-            tracks["T2"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", "none", base_budget))
+            tracks["T2"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", "none", reg_budget))
     for cm in ("full_context", "clm", "clm_psc"):
         for gt in strat_9_gts:
-            tracks["T2B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", cm, "none", "none", "none", base_budget))
+            tracks["T2B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C00", cm, "none", "none", "none", reg_budget))
     for cm, kb, tier in (
         ("clm", "none", "none"),
         ("clm", "retrieve", default_kb_tier),
@@ -244,10 +247,10 @@ def build_regional_track_specs(
         ("clm_psc", "retrieve", default_kb_tier),
     ):
         for gt in test_15_gts:
-            tracks["T3"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, kb, tier, "none", base_budget))
+            tracks["T3"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, kb, tier, "none", reg_budget))
     for cm, eff, bud in (
-        ("full_context", "none",   base_budget),
-        ("full_context", "medium", base_budget),
+        ("full_context", "none",   reg_budget),
+        ("full_context", "medium", reg_budget),
         ("clm_psc",      "none",   synergy_budget),
         ("clm_psc",      "medium", synergy_budget),
     ):
@@ -255,7 +258,7 @@ def build_regional_track_specs(
             tracks["T2C"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", eff, bud))
     for kb, tier in (("none", "none"), ("retrieve", "L1"), ("retrieve", "L2"), ("retrieve", "L3")):
         for gt in strat_9_gts:
-            tracks["T3B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", kb, tier, "none", base_budget))
+            tracks["T3B"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "clm_psc", kb, tier, "none", reg_budget))
 
     unique_map: dict[tuple[str, str, str, str, str, str, str, int], CellSpec] = {}
     ordered_unique: list[CellSpec] = []

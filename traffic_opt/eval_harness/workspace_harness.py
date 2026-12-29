@@ -176,7 +176,8 @@ _FIELD_PROMPT_BODY = (
     "    * `submission/tll.xml`         (optional; validated signal timing plans / multi-program library)\n"
     "    * `submission/extra.add.xml`   (optional; **Active Sensor Budget <= 6** single-lane `<e1Detector>` or `<e2Detector length=\"<=120\">` units "
     "[each +0.005 J_global], plus authorized roadside VMS `<route>`/`<rerouter>` policies. `<edgeData>`/`<laneData>`/`<e3Detector>` and `submission/routes.rou.xml` are FORBIDDEN!)\n"
-    "    * `submission/controller.py`   (optional online controller `class Controller` with `__init__(self, traci)` and `step(self, t)`):\n"
+    "    * `submission/controller.py`   (optional online controller `class Controller` with `__init__(self, traci)` and `step(self, t)` — "
+    "**Do NOT write `import traci`** in `controller.py`; call methods directly on the injected `traci` proxy!):\n"
     "        - Strict Field Observability: ONLY `traci.inductionloop` (`E1`), `traci.lanearea` (`E2`), `traci.trafficlight` (all-red switches), "
     "`traci.vms.setDiversion(vms_edge, alt_edges, prob)` / `clearDiversion(vms_edge)`, static `traci.lane` geometry, and `traci.simulation.getTime()` are available. "
     "`traci.vehicle.*`, `traci.edge.*`, and live traffic reads on uninstrumented lanes are BLOCKED — you can only sense lanes where you deployed E1/E2 detectors!\n\n"
@@ -981,12 +982,19 @@ class WorkspaceToolExecutor:
             field_blocked = (
                 "sumo.exe", "/bin/sumo", "sumo-gui", "sumo_home", "eclipse_sumo", "sumo_data",
                 "--tripinfo-output", "--vehroute-output", "--fcd-output", "--netstate-dump",
-                "import traci", "import sumo", "from sumo ",
+                "import sumo", "from sumo ",
             )
             for fb in field_blocked:
                 if fb in low:
                     raise PermissionError(
                         f"Field-regime isolation guard blocked {fb!r}: direct un-metered SUMO/tripinfo execution is disabled. "
+                        "Use `run_cal` or `import field_sim; field_sim.evaluate(days=[1])` (36-credit budget)."
+                    )
+            # Block executing `import traci` via inline python, while allowing `sed`/`grep` cleanup of submission/controller.py
+            if "import traci" in low and not (low.lstrip().startswith(("sed ", "grep "))):
+                if "replace(" not in low or "submission/controller.py" not in low:
+                    raise PermissionError(
+                        "Field-regime isolation guard blocked 'import traci': direct un-metered SUMO/TraCI execution is disabled. "
                         "Use `run_cal` or `import field_sim; field_sim.evaluate(days=[1])` (36-credit budget)."
                     )
             scratch_d = self.workspace_dir / "scratch"
