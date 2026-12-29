@@ -71,6 +71,13 @@ def test_t1_context_managers() -> None:
                 assert len(res) == 1 and res[0]["applied"], f"Native CLM edit failed: {res}"
             msgs, meta = cm.build_messages("SYS", st + 1, 12)
             assert msgs and meta["est_tokens"] > 0
+            if mode == "clm_psc" and st == 2:
+                # Verify message-boundary prefix immutability for API KV-cache (e.g. GLM)
+                assert len(msgs) >= 6 and msgs[1]["role"] == "user" and msgs[2]["role"] == "assistant"
+                prev_prefix = list(msgs[:-1])
+                cm.apply_model_edits([{"op": "update_memory", "verified_facts": ["fact_A"]}], st)
+                msgs_after, _ = cm.build_messages("SYS", st + 1, 12)
+                assert msgs_after[:-1] == prev_prefix, "clm_psc update_memory must NOT mutate historical prefix messages!"
         m = cm.get_metrics()
         if mode == "full_context":
             assert m["evicted_turns"] == 0 and m["peak_working_tokens"] > 3000
@@ -437,9 +444,10 @@ def test_t7_kb_retriever_and_clm_psc() -> None:
         m_visible=False, is_new_best=True,
     )
     msgs0, _ = cm0.build_messages("SYS", 3, 10)
-    user_txt0 = msgs0[1]["content"]
-    assert "edge E1 has 3 lanes" in user_txt0 and "BEST_VERIFIED_SNAPSHOT" in user_txt0
-    assert "j_global" not in user_txt0.lower(), "M=0 CLM-PSC ledger leaked J_global!"
+    tail_txt0 = msgs0[-1]["content"]
+    all_user_txt0 = "\n".join(m["content"] for m in msgs0[1:])
+    assert "TASK" in msgs0[1]["content"] and "edge E1 has 3 lanes" in tail_txt0 and "BEST_VERIFIED_SNAPSHOT" in tail_txt0
+    assert "j_global" not in all_user_txt0.lower(), "M=0 CLM-PSC ledger leaked J_global!"
 
     # Test end-to-end CLM-PSC transactional rollback when last step breaks submission/ after a valid run_cal!
     gt_s1 = _load_gt("bologna_pasubio_signal_010", "S0_comp")

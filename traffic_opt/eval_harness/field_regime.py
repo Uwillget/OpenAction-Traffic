@@ -166,7 +166,16 @@ def validate_and_rewrite_field_extra_add(
             cloned = ET.Element(tag, dict(child.attrib))
             cloned.set("pos", f"{min(pos, max(0.1, L_lane - 0.5)):.2f}")
             if tag in ("e2Detector", "laneAreaDetector"):
-                d_len = float(child.get("length", str(min(40.0, L_lane))))
+                if "length" in child.attrib:
+                    d_len = float(child.get("length"))
+                elif "endPos" in child.attrib:
+                    epos = float(child.get("endPos"))
+                    if epos < 0:
+                        epos = max(0.0, L_lane + epos)
+                    d_len = epos - float(cloned.get("pos", "0"))
+                else:
+                    d_len = min(40.0, L_lane)
+                cloned.attrib.pop("endPos", None)
                 if d_len <= 0 or d_len > max_e2_len + 1e-6:
                     raise ValueError(
                         f"E2 detector {did!r} length={d_len:.1f}m exceeds physical sensor range limit ({max_e2_len:.0f}m)."
@@ -415,17 +424,24 @@ class SafeVMSProxy:
                         continue
                 except Exception:
                     pass
+                try:
+                    if str(self._conn.vehicle.getRoadID(vid)) != ve:
+                        continue
+                except Exception:
+                    continue
                 cur_rt = list(self._conn.vehicle.getRoute(vid))
                 if not cur_rt or cur_rt[-1] != target_end:
                     continue
                 # Deterministic uniform hash on (ve, vid) so VMS compliance is smooth and reproducible
                 u = int(hashlib.md5(f"{ve}:{vid}".encode("utf-8")).hexdigest()[:8], 16) / 4294967296.0
                 if u < prob:
-                    self._conn.vehicle.setRoute(vid, alt_seq)
                     try:
+                        self._conn.vehicle.setRoute(vid, alt_seq)
                         self._conn.vehicle.updateBestLanes(vid)
                     except Exception:
-                        pass
+                        # Driver cannot legally weave onto the alternate exit from their current lane/position;
+                        # safely ignore the roadside VMS sign and remain on original route.
+                        continue
 
 
 class SafeFieldTraCIProxy:

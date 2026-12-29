@@ -107,11 +107,11 @@ REGIONAL_STRATIFIED_9_CASE_IDS: tuple[str, ...] = (
 
 REGIONAL_SANITY_6_KEYS: tuple[tuple[str, str, str, str, str, str, str, int], ...] = (
     ("madrides_regional_r1_01",    "S0_regional", "C11", "full_context", "none",     "none", "none", 16000),
-    ("ladowntown_regional_r2_01",  "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 24000),
+    ("ladowntown_regional_r2_01",  "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 80000),
     ("taipeixinyi_regional_r3_01", "S0_regional", "C00", "full_context", "none",     "none", "none", 16000),
-    ("chicagous_regional_r1_01",   "S0_regional", "C11", "compaction",   "none",     "none", "none", 24000),
-    ("torontoca_regional_r2_01",   "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 24000),
-    ("kyotojp_regional_r3_01",     "S0_regional", "C11", "clm",          "none",     "none", "none", 24000),
+    ("chicagous_regional_r1_01",   "S0_regional", "C11", "compaction",   "none",     "none", "none", 80000),
+    ("torontoca_regional_r2_01",   "S0_regional", "C11", "clm_psc",      "retrieve", "L2",   "none", 80000),
+    ("kyotojp_regional_r3_01",     "S0_regional", "C11", "clm",          "none",     "none", "none", 80000),
 )
 
 # Stratified 12-case unseen test_eval subset for field_v1 T2C & T3B (4 continents/regions x F1/F2/F3)
@@ -223,9 +223,11 @@ def build_regional_track_specs(
         for rc in ("R1", "R2", "R3"):
             strat_9_gts.extend([g for g in test_15_gts if g["case_code"] == rc][:3])
 
-    # 4-to-6 TLS regional networks have 2x larger base topology/contract context (~35-52k full_context peak);
-    # scale default working-memory budget from 16k -> 24k (still ~50% smaller than full_context) to prevent early amnesia loops.
-    reg_budget = max(base_budget, 24000)
+    # 4-to-6 TLS regional compound networks naturally span 30k-65k working tokens in full_context;
+    # default to an 80k working-memory budget (85% soft threshold = 68k, safely above natural peak) to
+    # prevent premature mid-exploration topology amnesia while honoring explicit positive --context-budget overrides.
+    reg_budget = base_budget if base_budget > 0 else 80000
+    reg_syn_budget = synergy_budget if synergy_budget >= reg_budget else reg_budget
     tracks: dict[str, list[CellSpec]] = {k: [] for k in VALID_TRACK_NAMES}
     for gt in test_15_gts:
         tracks["RC11"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", "full_context", "none", "none", "none", reg_budget))
@@ -251,8 +253,8 @@ def build_regional_track_specs(
     for cm, eff, bud in (
         ("full_context", "none",   reg_budget),
         ("full_context", "medium", reg_budget),
-        ("clm_psc",      "none",   synergy_budget),
-        ("clm_psc",      "medium", synergy_budget),
+        ("clm_psc",      "none",   reg_syn_budget),
+        ("clm_psc",      "medium", reg_syn_budget),
     ):
         for gt in strat_9_gts:
             tracks["T2C"].append(CellSpec(gt["case_code"], gt["case_id"], "S0_regional", "C11", cm, "none", "none", eff, bud))
@@ -690,7 +692,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tracks", default="all", help="all | main | synergy | regional_c11 (15) | regional_frontier (30) | regional_min (45) | regional_2x2 (90) | comma-separated T1,T1B,T2,T2B,T3,T2C,T3B,RC11,RC00,RKB")
     ap.add_argument("--max-steps", type=int, default=30)
     ap.add_argument("--checkpoint-steps", default="10,20")
-    ap.add_argument("--context-budget", type=int, default=16000)
+    ap.add_argument("--context-budget", type=int, default=0, help="Working context token budget (0 = suite default: 16000 for v1_frozen/field_v1, 80000 for regional_v2)")
     ap.add_argument("--synergy-budget", type=int, default=32000)
     ap.add_argument("--kb-tier", default="L2", choices=("L1", "L2", "L3"))
     ap.add_argument("--cal-seeds", type=int, default=2)
@@ -724,11 +726,13 @@ def main(argv: list[str] | None = None) -> int:
     else:
         spec_builder = build_track_specs
         proto_label = "openaction-traffic/1.0"
+    resolved_budget = args.context_budget if args.context_budget > 0 else (80000 if args.suite == "regional_v2" else 16000)
+    resolved_syn_budget = max(args.synergy_budget, resolved_budget) if args.suite == "regional_v2" else args.synergy_budget
     tracks, unique_specs = spec_builder(
         gt_index,
         selected_tracks,
-        base_budget=args.context_budget,
-        synergy_budget=args.synergy_budget,
+        base_budget=resolved_budget,
+        synergy_budget=resolved_syn_budget,
         default_kb_tier=args.kb_tier,
     )
     logical_sel = sum(len(tracks[t]) for t in selected_tracks)
@@ -738,7 +742,7 @@ def main(argv: list[str] | None = None) -> int:
             f"  Logical cells (selected): {logical_sel}\n"
             f"  Unique deduplicated     : {len(unique_specs)} (shared reused: {logical_sel - len(unique_specs)})\n"
             f"  Per-track logical counts: { {t: len(tracks[t]) for t in VALID_TRACK_NAMES if t in selected_tracks} }\n"
-            f"  Defaults                : T={args.max_steps}, kb_tier={args.kb_tier}, max_tok={args.max_tokens}/{args.thinking_max_tokens}, budget={args.context_budget}/{args.synergy_budget}"
+            f"  Defaults                : T={args.max_steps}, kb_tier={args.kb_tier}, max_tok={args.max_tokens}/{args.thinking_max_tokens}, budget={resolved_budget}/{resolved_syn_budget}"
         )
         return 0
 
@@ -750,8 +754,8 @@ def main(argv: list[str] | None = None) -> int:
         "run_name": run_name,
         "max_steps": args.max_steps,
         "checkpoint_steps": [int(x) for x in args.checkpoint_steps.split(",") if x.strip()],
-        "context_budget_tokens": args.context_budget,
-        "synergy_budget_tokens": args.synergy_budget,
+        "context_budget_tokens": resolved_budget,
+        "synergy_budget_tokens": resolved_syn_budget,
         "default_kb_tier": args.kb_tier,
         "max_tokens_none": args.max_tokens,
         "max_tokens_thinking": args.thinking_max_tokens,
@@ -782,7 +786,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"=== OpenAction-Traffic {proto_label} | model={args.model} | run={run_name} ===\n"
         f"Tracks: {sorted(selected_tracks)} | Total unique: {len(unique_specs)} | Done: {len(done_specs)} | Pending: {len(pending_specs)}\n"
-        f"Steps: {args.max_steps} (ckpts={ckpts}) | Budgets: {args.context_budget}/{args.synergy_budget} | KB={args.kb_tier} | Efforts: {args.base_effort}/{args.thinking_effort} | Workers: {args.episode_workers}x{args.sim_workers}",
+        f"Steps: {args.max_steps} (ckpts={ckpts}) | Budgets: {resolved_budget}/{resolved_syn_budget} | KB={args.kb_tier} | Efforts: {args.base_effort}/{args.thinking_effort} | Workers: {args.episode_workers}x{args.sim_workers}",
         flush=True,
     )
 

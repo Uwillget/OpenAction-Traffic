@@ -111,8 +111,8 @@ def test_rv2_rv3_budget_and_field_guards(gt_r2: dict) -> None:
         r_k7, _ = ex.execute({"tool": "run_cal", "seeds": 1})
         assert "REJECTED" in r_k7 and "exceed" in r_k7.lower(), r_k7
 
-        # Clean 1 detector + forbidden traci.vehicle rejected
-        ex.execute({"tool": "write_file", "path": "submission/extra.add.xml", "content": f'<additional><laneAreaDetector id="d1" lane="{first_lane}" pos="1.0" length="15.0" file="d1.xml"/></additional>\n'})
+        # Clean 1 detector using `endPos` (valid SUMO syntax without explicit `length`) + forbidden traci.vehicle rejected
+        ex.execute({"tool": "write_file", "path": "submission/extra.add.xml", "content": f'<additional><laneAreaDetector id="d1" lane="{first_lane}" pos="1.0" endPos="16.0" file="d1.xml"/></additional>\n'})
         ex.execute({"tool": "write_file", "path": "submission/controller.py", "content": "class Controller:\n    def __init__(self, traci): self.traci=traci\n    def step(self, t): _ = self.traci.vehicle.getIDList()\n"})
         r_tv, _ = ex.execute({"tool": "run_cal", "seeds": 1})
         assert "REJECTED" in r_tv and "traci.vehicle" in r_tv, r_tv

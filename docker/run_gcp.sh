@@ -84,8 +84,8 @@ case "${cmd}" in
                 --tracks "${TRACKS}" \
                 --max-steps 30 \
                 --checkpoint-steps 10,20 \
-                --context-budget 24000 \
-                --synergy-budget 32000 \
+                --context-budget 80000 \
+                --synergy-budget 80000 \
                 --kb-tier L2 \
                 --max-tokens 16384 \
                 --thinking-max-tokens 65536 \

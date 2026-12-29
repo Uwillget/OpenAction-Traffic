@@ -16,7 +16,7 @@
            self.r1, self.r2 = ["<det1_edges...>"], ["<det2_edges...>"]
            self.slowA = self.fastA = self.slowB = self.fastB = 0
            self.actA = self.actB = False
-           self.cur_p1 = self.cur_p2 = 0.0
+           self.cur_p = {self.g1: 0.0, self.g2: 0.0}
            self.last_sw = [-999.0] * 6
 
        def _is_all_red(self, tid):
@@ -44,11 +44,11 @@
            od1, od2 = la.getLastStepOccupancy("e2_det1"), la.getLastStepOccupancy("e2_det2")
            p1 = (0.50 if max(od1, od2) > 48.0 else 0.72) if self.actA else 0.0
            p2 = (0.50 if od2 > 48.0 else 0.72) if (self.actB and not self.actA) else 0.0
-           for g, r, p, cur_attr in ((self.g1, self.r1, p1, "cur_p1"), (self.g2, self.r2, p2, "cur_p2")):
-               if abs(p - getattr(self, cur_attr)) > 0.01:
+           for g, r, p in ((self.g1, self.r1, p1), (self.g2, self.r2, p2)):
+               if abs(p - self.cur_p[g]) > 0.01:
                    if p <= 0.0: self.traci.vms.clearDiversion(g)
                    else: self.traci.vms.setDiversion(g, r, p)
-                   setattr(self, cur_attr, p)
+                   self.cur_p[g] = p
            want = "prog_incA" if self.actA else ("prog_incB" if self.actB else "prog_norm")
            for i, tid in enumerate(self.tls):
                if self.traci.trafficlight.getProgram(tid) != want and (t - self.last_sw[i]) >= 35.0 and self._is_all_red(tid):

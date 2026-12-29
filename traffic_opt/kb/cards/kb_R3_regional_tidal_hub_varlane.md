@@ -5,7 +5,7 @@
 
 ## 1. Coupled Architecture (`extra.add.xml` + `tll.xml` + `controller.py`)
 1. **6 E2 Detectors (`3` variable-lane clearance + `3` regime detection)**: Place `e2_v1..3` directly on the 3 authorized variable lanes (legally read via `traci.lanearea.getLastStepVehicleNumber`), plus `e2_l` on a dedicated left lane and `e2_s1, e2_s2` on dedicated straight lanes in `submission/extra.add.xml`.
-2. **2-Regime 4-Signal `tll.xml`**: Author `prog_pm` (straight-dominant splits) and `prog_am` (left-dominant splits, placed last) for the central 4-phase hub and all 3 2-phase feeders, strictly preserving each signal's cycle length and total green sum from `inputs/starting.tll.xml`.
+2. **2-Regime 4-Signal `tll.xml`**: Author `prog_pm` (straight-dominant splits **plus shifting each variable lane's hub signal link from the AM left-turn phase to the PM straight-through phase**) and `prog_am` (left-dominant splits, placed last) for the central 4-phase hub and all 3 2-phase feeders, strictly preserving each signal's cycle length and total green sum from `inputs/starting.tll.xml`.
 3. **Active Upstream Clearance FSM + Exclusive Dynamic-Lane & 4-Signal Controller**:
    ```python
    from collections import deque

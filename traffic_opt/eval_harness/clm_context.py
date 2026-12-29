@@ -36,6 +36,8 @@ class ContextTurn:
     role: str             # "contract_frozen", "contract_editable", "persistent_state", "trial", "compacted"
     content: str
     protected: bool = False
+    assistant_text: str = ""
+    tool_output_text: str = ""
 
 
 def _common_prefix_len(a: str, b: str) -> int:
@@ -79,7 +81,13 @@ class LiveContextFile:
         self.prefix_reuse_ratios: list[float] = []
         self.turn_0_modified_or_evicted: bool = False
 
-    def append_trial(self, turn_num: int, content: str) -> None:
+    def append_trial(
+        self,
+        turn_num: int,
+        content: str,
+        assistant_text: str = "",
+        tool_output_text: str = "",
+    ) -> None:
         self.turns.append(
             ContextTurn(
                 turn_id=str(turn_num),
@@ -88,6 +96,8 @@ class LiveContextFile:
                 role="trial",
                 content=content,
                 protected=False,
+                assistant_text=assistant_text,
+                tool_output_text=tool_output_text,
             )
         )
 
@@ -207,6 +217,8 @@ class LiveContextFile:
                         self.blocked_frozen_edits += 1
                         return rec
                     t.content = rep[:4000]
+                    t.assistant_text = ""
+                    t.tool_output_text = ""
                     if t.turn_id == "0":
                         self.turn_0_modified_or_evicted = True
                     rec["applied"] = True
@@ -296,6 +308,8 @@ class LiveContextFile:
                         self.blocked_frozen_edits += 1
                         return rec
                     t.content = t.content.replace(old, new, 1)
+                    t.assistant_text = ""
+                    t.tool_output_text = ""
                     if t.turn_id == "0":
                         self.turn_0_modified_or_evicted = True
                     rec["applied"] = True

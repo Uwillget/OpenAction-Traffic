@@ -82,8 +82,9 @@ def clm_psc_system_addendum(budget_tokens: int) -> str:
         "You may call `restore_best_cal` at any time to roll back `submission/` "
         "to your best verified calibration run. Keep `verified_facts` ultra-brief and exact (IDs, lane counts, cycle) "
         "and ONLY call `update_memory` when you discover new verified facts or change plan (do not rewrite memory every step). "
-        "To preserve API KV-cache prefix reuse and avoid losing active debugging context, ONLY batch-compact older "
-        "superseded turns when working context exceeds ~85% (never compact early below 80%).\n"
+        "To preserve API KV-cache prefix reuse and avoid losing active topology or debugging context, ONLY use "
+        "`compact_turns`/`replace_turn`/`delete_turns` when working context exceeds ~85% (never compact, delete, "
+        "or replace earlier turns below 80%).\n"
     )
 
 
@@ -186,7 +187,12 @@ class ContextManager:
 
         if self.mode in ("clm",) + PSC_CONTEXT_MODES:
             assert self._clm is not None
-            self._clm.append_trial(step_num, block)
+            self._clm.append_trial(
+                step_num,
+                block,
+                assistant_text=assistant_action.strip(),
+                tool_output_text=tool_output.strip(),
+            )
             reserved = estimate_tokens(self._render_psc_pinned_block()) if self._is_psc else 0
             self._clm.enforce_budget(step_num, extra_reserved_tokens=reserved)
             self.evicted_turns = self._clm.overflow_evictions
@@ -457,13 +463,39 @@ class ContextManager:
                 self.est_token_history.append(est_tok)
                 if self.mode == "clm_psc_head":
                     full_user = "\n\n".join(p for p in (t0_blk, pinned_blk, rest_blk, f"{dyn_footer}\n\n{step_hint}") if p)
+                    msgs = [
+                        {"role": "system", "content": sys_txt},
+                        {"role": "user", "content": full_user},
+                    ]
                 else:
+                    # Emit immutable per-turn OpenAI messages so BOTH token-level KV caches (DeepSeek/Qwen)
+                    # AND message-boundary KV caches (GLM) stay hot across turns, while keeping volatile
+                    # pinned memory + read-only calibration ledger strictly in the trailing user message.
                     volatile_tail = f"{pinned_blk}\n\n{dyn_footer}\n\n{step_hint}"
-                    full_user = "\n\n".join(p for p in (t0_blk, rest_blk, volatile_tail) if p)
-                msgs = [
-                    {"role": "system", "content": sys_txt},
-                    {"role": "user", "content": full_user},
-                ]
+                    msgs = [
+                        {"role": "system", "content": sys_txt},
+                        {"role": "user", "content": t0_blk},
+                    ]
+                    for tr_blk in self._clm.turns:
+                        if tr_blk.turn_id == "0":
+                            continue
+                        if tr_blk.role == "trial" and tr_blk.assistant_text:
+                            msgs.append({"role": "assistant", "content": tr_blk.assistant_text})
+                            msgs.append({
+                                "role": "user",
+                                "content": (
+                                    f"[[CTX_TURN {tr_blk.turn_id} role=trial]]\n"
+                                    f"### Step {tr_blk.turn_id} Tool Output\n"
+                                    f"{tr_blk.tool_output_text}\n"
+                                    f"[[/CTX_TURN {tr_blk.turn_id}]]"
+                                ),
+                            })
+                        else:
+                            msgs.append({
+                                "role": "user",
+                                "content": f"[[CTX_TURN {tr_blk.turn_id} role={tr_blk.role}]]\n{tr_blk.content}\n[[/CTX_TURN {tr_blk.turn_id}]]",
+                            })
+                    msgs.append({"role": "user", "content": volatile_tail})
                 meta = {
                     "mode": self.mode,
                     "est_tokens": est_tok,

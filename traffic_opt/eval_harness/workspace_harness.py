@@ -180,7 +180,8 @@ _FIELD_PROMPT_BODY = (
     "**Do NOT write `import traci`** in `controller.py`; call methods directly on the injected `traci` proxy!):\n"
     "        - Strict Field Observability: ONLY `traci.inductionloop` (`E1`), `traci.lanearea` (`E2`), `traci.trafficlight` (all-red switches), "
     "`traci.vms.setDiversion(vms_edge, alt_edges, prob)` / `clearDiversion(vms_edge)`, static `traci.lane` geometry, and `traci.simulation.getTime()` are available. "
-    "`traci.vehicle.*`, `traci.edge.*`, and live traffic reads on uninstrumented lanes are BLOCKED — you can only sense lanes where you deployed E1/E2 detectors!\n\n"
+    "`traci.vehicle.*`, `traci.edge.*`, and live traffic reads on uninstrumented lanes are BLOCKED — you can only sense lanes where you deployed E1/E2 detectors!\n"
+    "        - Sandbox: pure Python + stdlib `math/statistics/collections/itertools/re/json/hashlib` only (no `os`/`open`/`getattr`/`hasattr`/`setattr`/`traci`).\n\n"
     "### Unified Digital-Twin Simulation Budget (`36` Seed-Runs Total)\n"
     "- Every calibration day simulated via `run_cal` (`seeds=1` -> 1 credit; `seeds=2` -> 2 credits) OR `field_sim.evaluate(days=[1])` deducts from a shared **36-credit episode cap**.\n"
     "- Unseen operational test days exhibit day-to-day volume/turning-ratio fluctuations, peak-wave shifts, and unscheduled disturbance onset/duration shifts. "
@@ -1453,14 +1454,14 @@ def run_workspace_episode(
             if cur_fp == "EMPTY":
                 psc_auto_rollback = executor.restore_best_snapshot()
             elif cur_fp != executor._last_cal_fp or executor._last_cal_status != "SIMULATED":
-                cal_check_seed = [int(gt["seeds"]["calibration"][0])]
+                cal_check_seeds = [int(s) for s in gt["seeds"]["calibration"][:max(1, cal_seeds_count)]]
                 chk = judge_workspace_submission(
                     gt=gt,
                     workspace_dir=ws_dir,
                     judge_work_dir=ep_dir / "judge_cal_runs" / "psc_end_verify",
                     expected_readonly_sha=readonly_sha,
-                    seeds=cal_check_seed,
-                    max_workers=1,
+                    seeds=cal_check_seeds,
+                    max_workers=min(2, len(cal_check_seeds)),
                 )
                 chk_key = executor._psc_cal_rank_key(chk)
                 if chk.get("status") != "SIMULATED" or (executor._best_cal_key is not None and chk_key < executor._best_cal_key):
@@ -1477,14 +1478,14 @@ def run_workspace_episode(
             need_verify = (cur_fp != executor._last_cal_fp)
             is_rejected = (executor._last_cal_status != "SIMULATED")
             if need_verify:
-                cal_check_seed = [int(gt["seeds"]["calibration"][0])]
+                cal_check_seeds = [int(s) for s in gt["seeds"]["calibration"][:max(1, cal_seeds_count)]]
                 chk = judge_workspace_submission(
                     gt=gt,
                     workspace_dir=ws_dir,
                     judge_work_dir=ep_dir / "judge_cal_runs" / "psc_end_verify",
                     expected_readonly_sha=readonly_sha,
-                    seeds=cal_check_seed,
-                    max_workers=1,
+                    seeds=cal_check_seeds,
+                    max_workers=min(2, len(cal_check_seeds)),
                 )
                 is_rejected = (chk.get("status") != "SIMULATED")
             if is_rejected:
